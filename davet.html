@@ -1,37 +1,41 @@
 <!doctype html>
-<html lang="tr" translate="no">
+<html lang="ru" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#16121f">
 <link rel="preconnect" href="https://questistanbul-e7942-default-rtdb.europe-west1.firebasedatabase.app" crossorigin>
-<title>Davet Girişi · Invibe Global</title>
-<meta name="description" content="Etkinliğe giriş: adınızı ve soyadınızı yazın.">
+<title>Davetli Listesi · Список гостей</title>
+<meta name="description" content="Girişte adınızı ve soyadınızı yazın · Отметьтесь на входе: имя и фамилия.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Invibe Global">
-<meta property="og:title" content="Davet Girişi">
-<meta property="og:description" content="Girişte adınızı ve soyadınızı bu linkten yazın.">
+<meta property="og:title" content="Davetli Listesi · Список гостей">
+<meta property="og:description" content="Girişte adınızı ve soyadınızı yazın · Отметьтесь на входе: имя и фамилия.">
 <meta property="og:url" content="https://invibeglobalquest.github.io/davet.html">
 <link rel="icon" type="image/png" href="medya/favicon.png">
 <link rel="apple-touch-icon" href="medya/apple-touch-icon.png">
 <link rel="stylesheet" href="vendor/fonts/fonts.css?v=24.11p">
-<link rel="stylesheet" href="davet.css?v=1">
+<link rel="stylesheet" href="davet.css?v=2">
 </head>
 <body>
+<div class="dil misafir-dil" role="group" aria-label="Язык / Dil">
+  <button class="dil-btn" type="button" data-dil="ru" lang="ru">RU</button>
+  <button class="dil-btn" type="button" data-dil="tr" lang="tr">TR</button>
+</div>
 <main class="misafir">
   <div class="kart-m">
-    <p class="ust-yazi">Hoş geldiniz</p>
-    <h1 id="etkinlikAd">Davet Girişi</h1>
+    <p class="ust-yazi" id="ustYazi"></p>
+    <h1 data-t="sayfaBaslik">Davetli Listesi</h1>
 
     <div id="girisKutu" class="kart-m" hidden>
-      <p class="soluk">Girişinizin kaydedilmesi için adınızı ve soyadınızı yazın.</p>
+      <p class="soluk" data-t="aciklama"></p>
       <form id="form" autocomplete="off" novalidate>
-        <input id="ad" type="text" name="ad" placeholder="Adınız Soyadınız" aria-label="Adınız ve soyadınız" autocapitalize="words" autocomplete="name" enterkeyhint="go" maxlength="80">
-        <button id="gonder" class="btn ana" type="submit">Giriş yap</button>
+        <input id="ad" type="text" name="ad" data-tp="adYer" data-ta="adYer" autocapitalize="words" autocomplete="name" enterkeyhint="go" maxlength="80">
+        <button id="gonder" class="btn ana" type="submit"></button>
         <div id="mesaj" class="mesaj" role="alert"></div>
       </form>
-      <p class="alt-not">Birlikte geldiğiniz kişiler aynı telefondan sırayla giriş yapabilir.</p>
+      <p class="alt-not" data-t="birlikte"></p>
     </div>
 
     <div id="tamamKutu" class="kart-m" hidden>
@@ -39,15 +43,15 @@
       <h1 id="tamamBaslik" style="font-size:2.2rem"></h1>
       <div id="tamamAd" class="isim-kart"></div>
       <p id="tamamAlt" class="soluk"></p>
-      <button id="baskasi" class="link-btn" type="button">Yanımdaki kişi için de giriş yap</button>
+      <button id="baskasi" class="link-btn" type="button" data-t="baskasi"></button>
     </div>
 
     <div id="kapaliKutu" class="kart-m" hidden>
-      <p class="soluk">Giriş şu an kapalı. Lütfen kapıdaki görevliye adınızı söyleyin.</p>
+      <p class="soluk" data-t="kapali"></p>
     </div>
   </div>
 </main>
-<script src="davet.js?v=1"></script>
+<script src="davet.js?v=2"></script>
 <script>misafirBaslat();</script>
 </body>
 </html>

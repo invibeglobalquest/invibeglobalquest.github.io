@@ -84,8 +84,8 @@ Sarnıçtaki projeksiyon için: dizüstünü projektöre bağlayın → https://
 
 | Kim | Link | Ne yapar |
 |---|---|---|
-| Misafir | https://invibeglobalquest.github.io/davet.html | Adını ve soyadını yazar → «Hoş geldiniz». Aynı telefondan yanındakiler için de giriş yapabilir. Hesap gerekmez. |
-| Organizatör | https://invibeglobalquest.github.io/davet-panel.html | Quest yönetici PIN'i ile girer; kim ne zaman geldi canlı görür (4 sn'de bir), QR kod + link, girişi aç/kapat, başlık |
+| Misafir | https://invibeglobalquest.github.io/davet.html | Başlık «Davetli Listesi / Список гостей», Rusça/Türkçe (sağ üstte RU / TR). Adını ve soyadını yazar → «Hoş geldiniz». Aynı telefondan yanındakiler için de giriş yapabilir. Hesap gerekmez. |
+| Organizatör | https://invibeglobalquest.github.io/davet-panel.html | Rusça/Türkçe (sağ üstte RU / TR). Quest yönetici PIN'i ile girer; kim ne zaman geldi canlı görür (4 sn'de bir), QR kod + link, girişi aç/kapat, başlık |
 
 - **Ön liste isteğe bağlı.** Panel → **Liste** sekmesine yapıştırılırsa girişler listeyle eşleşir (Türkçe harf/büyük-küçük farkı önemsiz); **Gelmeyenler** sekmesi çıkar, listede olmayanlar «Listede yok» etiketiyle görünür. Kapıda adını yazamayan için **Gelmeyenler → Giriş yaptır**.
 - Aynı kişi iki kez yazarsa tek sayılır («2 kez yazdı»). Yanlış/şaka kayıt panelden silinir.

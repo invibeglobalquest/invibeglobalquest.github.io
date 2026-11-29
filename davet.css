@@ -103,3 +103,11 @@ textarea.metin-giris { min-height: 150px; font-family: ui-monospace, Menlo, Cons
   .qr { width: 140px; height: 140px; }
 }
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+
+/* Dil seçici (RU / TR) */
+.dil { display: flex; gap: 6px; }
+.misafir-dil { position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); z-index: 5; }
+.dil-btn { min-width: 46px; min-height: 40px; border-radius: 10px; border: 1px solid var(--cizgi); background: var(--kart); color: var(--yazi); font-weight: 800; font-size: .85rem; cursor: pointer; }
+.dil-btn[aria-pressed="true"] { background: var(--vurgu); color: var(--vurgu-yazi); border-color: var(--vurgu); }
+.ust-sag { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.iki-dil { font: 600 1rem/1.2 var(--serif); color: var(--soluk); margin: 4px 0 2px; }
