@@ -79,6 +79,22 @@ Lider telefon değiştirirse lider linkini yeni telefonda açar; takım kaldığ
 ## Final ekranı (`ekran.html`)
 Sarnıçtaki projeksiyon için: dizüstünü projektöre bağlayın → https://invibeglobalquest.github.io/ekran.html → PIN → **Gösterimi başlat** (tam ekran, sesli logo animasyonu; video yalnızca bu ekranda yüklenir, telefonları yavaşlatmaz). Ekranda canlı takım sıralaması, son fotoğrafların slayt gösterisi, olay şeridi ve her tamamlanan görevde büyük «artefakt kazandı» duyurusu çıkar. Yönetici panelinde **Linkler → Final ekranı** ile de açılır.
 
+## Davet girişi (`davet.html`) — quest'ten bağımsız
+150 kişilik davet gibi etkinliklerde kapıda kâğıt-kalem yerine: misafir linki açar, adını soyadını yazar, giriş kaydedilir.
+
+| Kim | Link | Ne yapar |
+|---|---|---|
+| Misafir | https://invibeglobalquest.github.io/davet.html | Adını ve soyadını yazar → «Hoş geldiniz». Aynı telefondan yanındakiler için de giriş yapabilir. Hesap gerekmez. |
+| Organizatör | https://invibeglobalquest.github.io/davet-panel.html | Quest yönetici PIN'i ile girer; kim ne zaman geldi canlı görür (4 sn'de bir), QR kod + link, girişi aç/kapat, başlık |
+
+- **Ön liste isteğe bağlı.** Panel → **Liste** sekmesine yapıştırılırsa girişler listeyle eşleşir (Türkçe harf/büyük-küçük farkı önemsiz); **Gelmeyenler** sekmesi çıkar, listede olmayanlar «Listede yok» etiketiyle görünür. Kapıda adını yazamayan için **Gelmeyenler → Giriş yaptır**.
+- Aynı kişi iki kez yazarsa tek sayılır («2 kez yazdı»). Yanlış/şaka kayıt panelden silinir.
+- **Excel için indir (CSV)**: gelenler (saatiyle) + gelmeyenler.
+- **Girişleri sıfırla**: yeni etkinlik için tüm girişleri siler, misafir telefonlarındaki «giriş yaptınız» işaretini de sıfırlar.
+- Misafirler listeyi ve diğer girişleri **göremez**; yalnızca yeni kayıt ekleyebilir. Panelden «Girişi kapat» denince yeni kayıt kabul edilmez.
+
+**Kurulum (bir kez):** Firebase kurallarına `davet` dalı eklenmeli. Panel ilk açıldığında kurallar eksikse tam metni (quest kuralları dahil) «Kuralları kopyala» düğmesiyle gösterir → Firebase → Realtime Database → **Rules** → yapıştır → **Publish**.
+
 ## Güvenli mod — ✅ açık (24 Kasım 2026)
 - Lider kodlarını ve yönetici PIN'ini **Firebase Authentication** kontrol eder; ikisi de site dosyalarında yok.
 - Hesaplar: `takim1…takim10@invibequest.app` (şifre = lider kodu, büyük harf) ve `yonetici@invibequest.app` (şifre = `quest#` + PIN).
@@ -139,6 +155,7 @@ Depo → **Settings → Pages → Deploy from a branch → main / (root)**. `mai
 | `vendor/qrcode/` | QR kod üretici (qrcode-generator 1.4.4, MIT lisansı) |
 | `vendor/fonts/` | Baskı yazı tipleri: Nunito, Cormorant Garamond, Noto Sans Egyptian Hieroglyphs (Fontsource, OFL-1.1) |
 | `baski.html`, `baski.js`, `baski.css`, `materyal.json` | Baskı paketi |
+| `davet.html`, `davet-panel.html`, `davet.js`, `davet.css` | Davet girişi (misafir sayfası + organizatör paneli) |
 
 ### Lider kodları
 Her takımın 6 haneli kodu Firebase'de (`gizli/kodlar` + takım hesabının şifresi); panel → Linkler'de görünür. Kod değişirse o takımın eski lider linki/QR'ı çalışmaz; yeni kartı yazdırın.
