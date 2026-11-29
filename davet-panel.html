@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#16121f">
+<meta name="theme-color" content="#fbf6fc">
 <meta name="robots" content="noindex">
 <title>Davetli Listesi · Список гостей — Panel</title>
 <link rel="icon" type="image/png" href="medya/favicon.png">
 <link rel="stylesheet" href="vendor/fonts/fonts.css?v=24.11p">
-<link rel="stylesheet" href="davet.css?v=2">
+<link rel="stylesheet" href="davet.css?v=3">
 </head>
-<body>
+<body class="panel-govde">
 <div class="sarma">
   <div class="dil" role="group" aria-label="Язык / Dil" style="justify-content:flex-end;margin-bottom:8px">
     <button class="dil-btn" type="button" data-dil="ru" lang="ru">RU</button>
@@ -19,6 +19,7 @@
   </div>
   <section id="girisEkran" class="pin-ekran" hidden>
     <form id="pinForm" autocomplete="off">
+      <img class="logo" src="medya/davet-logo.jpg" width="520" height="493" alt="Invibe Global" style="width:160px">
       <h1 data-t="panel"></h1>
       <p class="soluk" data-t="pinAcik"></p>
       <input id="pin" type="password" inputmode="numeric" aria-label="PIN">
@@ -29,10 +30,13 @@
 
   <section id="panel" hidden>
     <div class="baslik">
-      <div>
+      <div class="baslik-sol">
+        <img src="medya/davet-logo.jpg" width="520" height="493" alt="Invibe Global">
+        <div>
         <h1 data-t="panel"></h1>
         <p class="iki-dil">Davetli Listesi · Список гостей</p>
         <span id="baglanti" class="baglanti"></span>
+        </div>
       </div>
       <button id="cikisBtn" class="btn sade" type="button" data-t="cikis"></button>
     </div>
@@ -104,7 +108,7 @@
 </div>
 <div id="bildirim" class="bildirim" hidden role="status"></div>
 <script src="vendor/qrcode/qrcode.js"></script>
-<script src="davet.js?v=2"></script>
+<script src="davet.js?v=3"></script>
 <script>PANEL.baslat();</script>
 </body>
 </html>
