@@ -82,6 +82,7 @@ const DVT = {
     girisKapat: "Girişi kapat", girisAc: "Girişi aç",
     gelenler: "Gelenler", gelmeyenler: "Gelmeyenler", liste: "Liste", ara: "İsim ara…",
     listedeYok: "Listede yok", kezYazdi: "{n} kez yazdı", yazdigi: "yazdığı: {x}", gorevliIsaretledi: "görevli işaretledi",
+    listedenCikar: "Listeden çıkar", listedenCikarildi: "{ad} listeden çıkarıldı",
     sil: "Sil", silAria: "{ad} girişini sil", emin: "Emin misiniz?",
     bosGelen: "Henüz kimse giriş yapmadı. Misafir linkini paylaştığınızda girişler burada anında görünür.",
     aramaBos: "Aramaya uyan kayıt yok.", girisYaptir: "Giriş yaptır",
@@ -120,6 +121,7 @@ const DVT = {
     girisKapat: "Закрыть регистрацию", girisAc: "Открыть регистрацию",
     gelenler: "Пришли", gelmeyenler: "Не пришли", liste: "Список", ara: "Поиск по имени…",
     listedeYok: "Нет в списке", kezYazdi: "отметился {n} раза", yazdigi: "написал(а): {x}", gorevliIsaretledi: "отметил администратор",
+    listedenCikar: "Убрать из списка", listedenCikarildi: "{ad} убран(а) из списка",
     sil: "Удалить", silAria: "Удалить отметку: {ad}", emin: "Точно?",
     bosGelen: "Пока никто не отметился. Когда вы отправите ссылку гостям, их отметки сразу появятся здесь.",
     aramaBos: "Ничего не найдено.", girisYaptir: "Отметить",
@@ -391,7 +393,7 @@ const PANEL = {
         if (l.not) sol.append(dvEl("div", "alt", l.not));
         const b = dvEl("button", "btn ana", dt("girisYaptir")); b.type = "button";
         b.onclick = async () => { b.disabled = true; try { await this.db("POST", "davet/girisler", { ad: l.ad, zaman: { ".sv": "timestamp" }, kaynak: "gorevli" }); await this.yenile(); } catch (e) { b.disabled = false; this.bildir(dt("kaydedilemedi")); } };
-        li.append(sol, b);
+        li.append(sol, b, this.listedenSilDugmesi(l));
         kutu.append(li);
       }
       if (!n) bos.textContent = dt(!davetli ? "listeYok" : q ? "aramaBos" : "herkesGeldi");
@@ -410,6 +412,20 @@ const PANEL = {
       if (Date.now() - hazir > 3000) { hazir = Date.now(); b.textContent = dt("emin"); b.classList.add("tehlike"); setTimeout(() => { b.textContent = dt("sil"); b.classList.remove("tehlike"); }, 3000); return; }
       b.disabled = true;
       try { for (const k of p.kayitlar) await this.db("DELETE", "davet/girisler/" + k.id); await this.yenile(); }
+      catch (e) { b.disabled = false; this.bildir(dt("silinemedi")); }
+    };
+    return b;
+  },
+
+  // Ön listeden tek kişiyi çıkarır (başlık satırı, yanlış yazım, tekrar)
+  listedenSilDugmesi(l) {
+    const b = dvEl("button", "btn sade", "×"); b.type = "button";
+    b.title = dt("listedenCikar"); b.setAttribute("aria-label", dt("listedenCikar") + ": " + l.ad);
+    let hazir = 0;
+    b.onclick = async () => {
+      if (Date.now() - hazir > 3000) { hazir = Date.now(); b.textContent = dt("emin"); b.classList.add("tehlike"); setTimeout(() => { b.textContent = "×"; b.classList.remove("tehlike"); }, 3000); return; }
+      b.disabled = true;
+      try { await this.db("DELETE", "davet/liste/" + l.id); await this.yenile(); this.bildir(dt("listedenCikarildi", { ad: l.ad })); }
       catch (e) { b.disabled = false; this.bildir(dt("silinemedi")); }
     };
     return b;
