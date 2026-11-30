@@ -5,7 +5,7 @@
 | Kim | Hangi link | Ne yapabilir |
 |---|---|---|
 | Tüm katılımcılar | Ortak link `https://invibeglobalquest.github.io/` | Takımını seçer (ya da takım kartındaki üye QR'ını okutur); **kendi oyun ekranı**: rota, «Konuma git», görevler, sayaç, süre uyarısı, noktaya uzaklık. Fotoğrafı yalnızca lider yükler |
-| Takım lideri | Kendi lider linki `…/?t=3&k=KOD` (veya ortak linkte "Lider kodunu gir") | Başlatır, fotoğraf yükler, **Görev tamamlandı**'ya basar |
+| Takım lideri | Kendi lider linki `…/?t=3&k=KOD` (veya ortak linkte "Lider kodunu gir") | Başlatır, **Noktaya vardık**'a basar, ödül fotoğrafını yükler |
 | Ana yönetici | Ortak linkin altındaki **🔒 Yönetici paneli** (PIN) | Tüm takımları canlı izler, puan verir, konumları düzeltir |
 
 Lider linkleri ve QR kodları yönetici panelinde **Linkler** sekmesinde. Etkinliğin bütün basılı malzemesi **Baskı paketi**nde: https://invibeglobalquest.github.io/baski.html (yönetici PIN'i).
@@ -45,9 +45,9 @@ Site Rusça ve Türkçe çalışır (sağ üstteki RU / TR). Derleme gerekmez; H
 1. Lider kendi linkini açar → efsane, rota (Başlangıç: Binbirdirek Sarnıcı → 10 nokta → Final: Sarnıç) ve kurallar görünür → **Questi başlat**.
 2. Üstte büyük sayaç: **her nokta için 15 dk (yol + görev birlikte)**; önceki nokta bitince başlar (`data.json → nokta_dk`). Süre aşılırsa sayaç kırmızıya döner, `+02:15 gecikme` gösterir; telefon titrer, kısa bir uyarı sesi çalar ve üstte uyarı çıkar. Oyun sırasında lider telefonunun ekranı kendiliğinden kapanmaz (GPS ve uyarılar çalışmaya devam eder).
 3. Sıradaki nokta kartında: **📍 Konuma git** (Google Maps yürüyüş yol tarifi), hikâye, görev maddeleri, koşul ve kazanılacak artefakt.
-4. **Adım 1 — noktanın fotoğrafı:** Noktaya varınca yüklenir; varış kaydıdır (GPS açıksa noktaya uzaklık da kaydedilir).
+4. **Adım 1 — Noktaya vardık:** Noktaya varınca lider düğmeye basar (onay sorar); varış kaydıdır, fotoğraf gerekmez. GPS açıksa noktaya uzaklık da kaydedilir ve 150 m'den uzaksa onay kutusunda uyarı çıkar; uzaklık yönetici panelinde görünür. Her noktada **tek fotoğraf** vardır: ödül fotoğrafı.
 5. **Adım 2 — ödül fotoğrafı:** Görev bitince takım ödülle (artefaktla) birlikte fotoğraflanır; bu fotoğraf yüklenince nokta **tamamlanır**, saat kaydedilir ve sıradaki nokta açılır. Fotoğraf çekilemezse küçük «Fotoğrafsız bitir» bağlantısı var.
-6. "Rotadaki tüm noktalar" listesinde her noktaya basınca konuma git + görev açılır; sırası gelmeyen noktalarda kilit ve «N. noktadan sonra açılır» yazar; biten noktalarda iki fotoğraf görünür; her noktanın **plan saat dilimi** (ör. `Plan 12:10–12:20`) ve gerçek saatleri görünür.
+6. "Rotadaki tüm noktalar" listesinde her noktaya basınca konuma git + görev açılır; sırası gelmeyen noktalarda kilit ve «N. noktadan sonra açılır» yazar; biten noktalarda ödül fotoğrafı görünür; her noktanın **plan saat dilimi** (ör. `Plan 12:10–12:20`) ve gerçek saatleri görünür.
 7. **Yol görevleri (bonus):** «Следы исчезнувшей хозяйки» (harita parçası), «Взгляд сверху», «Стражи квартала» — istenen an fotoğraf eklenir.
 8. 10 nokta bitince final kartı: Sarnıç'a git → **🏁 Sarnıca vardık**.
 
@@ -62,7 +62,7 @@ Lider telefon değiştirirse lider linkini yeni telefonda açar; takım kaldığ
 
 ## Yönetici paneli
 - **Canlı:** harita (noktalar + takımların GPS konumu; GPS yoksa bulunduğu/gittiği nokta, kesikli çerçeveyle), 10 takım kartı (durum, kalan süre/gecikme, ilerleme, artefakt, puan, son hareket), **olay akışı** (kim ne zaman başladı, hangi noktaya vardı + fotoğrafı, hangi görevi tamamladı).
-- **Geri al:** Lider yanlışlıkla ödül fotoğrafı (veya varış fotoğrafı, «Sarnıca vardık») yüklediyse takım detayındaki **Geri al** son işareti siler; liderin telefonu 20 sn içinde güncellenir.
+- **Geri al:** Lider yanlışlıkla ödül fotoğrafı yüklediyse (veya «Noktaya vardık», «Sarnıca vardık»'a bastıysa) takım detayındaki **Geri al** son işareti siler; liderin telefonu 20 sn içinde güncellenir.
 - Takım kartına basınca **detay**: her nokta için plan / varış / bitiş saatleri, yol ve görev süreleri (aşanlar kırmızı), fotoğraflar (basınca büyük hali), **★ artefakt** düzeltme ve **puan** girişi, bonus fotoğrafları, **Takımı sıfırla**.
 - **Sıralama:** artefakt → puan → bitiş süresi.
 - **Linkler:** ortak link + 10 lider linki, QR kodlarıyla; **🖨 Yazdır** ile 1. sayfa ortak link, sonraki sayfalar lider kartları.
@@ -135,6 +135,7 @@ Depo → **Settings → Pages → Deploy from a branch → main / (root)**. `mai
 
 ## Etkinlik öncesi kontrol listesi
 - [x] **PIN değiştirildi** (güvenli mod; PIN Firebase'de).
+- [x] **Varışta fotoğraf yok (30 Kasım):** noktaya varınca lider **«Noktaya vardık»** düğmesine basar; her noktada tek fotoğraf kalır (ödülle takım fotoğrafı). Kanıt olarak GPS uzaklığı kaydedilir; 150 m'den uzaksa liderin onay kutusunda uyarı çıkar, panel detayında kırmızı görünür. Eski kayıtlardaki varış fotoğrafları gösterilmeye devam eder.
 - [x] **Gülhane fark fotoğrafı** `medya/gulhane-fark.jpg` (30 Kasım): girişin fotoğrafına 5 kalıcı fark eklendi (sarı bina→mavi, girilmez tabelası→mavi, kamera tabelası→yeşil, direk dibindeki altın süs→gümüş, sarı yol çizgileri→beyaz). Cevaplar görevli kartında; baskı paketi bu fotoğrafı kendiliğinden kullanır.
 - [x] **Gülhane = park girişi (30 Kasım).** Kötü havada park kapanabildiği için nokta girişte (41.010537, 28.978664). **B planı:** etkinlik sabahı park açıksa ve iç noktaya gitmek istenirse yönetici paneli → Ayarlar → Gülhane satırına iç noktayı (41.0117649, 28.9793671) yazıp Kaydet; telefonlar en geç 1 dakikada güncellenir. Fark kartı fotoğrafı da o noktaya göre olmalı.
 - [x] **Konumlar kesinleşti (26 Kasım).** Organizatörün Google Maps linklerinden: Sarnıç, amfitiyatro alanı, Gülhane noktası, Dikilitaş, Palude, Kuşbakışı Sultanahmet (Hanımın Oyunu), dondurmacı, simitçi, baharatçı, çantacı; Arasta Çarşısı Google'ın çarşı noktasından. Amfitiyatro alanı da organizatörün linkinden — bütün noktalar kesin.

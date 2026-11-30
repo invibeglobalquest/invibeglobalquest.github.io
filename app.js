@@ -355,16 +355,16 @@ function oyunCiz() {
       '<p class="plan">' + ikon("saat") + " " + esc(t("plan")) + " " + saat(pb) + "–" + saat(ps) + "</p>" +
       (d.faz === "bekle" ? '<div class="bekle-not" role="status">' + ikon("saat") + "<div><b>" + esc(t("bekleBaslik")) + "</b><p>" + esc(t("bekleAcik", { s: saat(d.plan), d: noktaDk() })) + "</p></div></div>" : "") +
       noktaDetayHTML(id);
-    // Adım 1: noktanın fotoğrafı (varış) · Adım 2: ödülle takım fotoğrafı (görev tamamlandı)
+    // Adım 1: "Noktaya vardık" düğmesi (varış) · Adım 2: ödülle takım fotoğrafı (görev tamamlandı)
+    // eski kayıtlarda varış fotoğrafı olabilir: varsa küçük resmi gösterilir
     const foto1 = kucukler[id] ? '<img class="foto-kucuk" data-foto="' + esc(id) + '" src="' + kucukler[id] + '" alt="">' : "";
     h += '<div class="adim' + (a.varis ? " bitti" : "") + '"><div class="adim-no">1</div><div class="adim-ic"><h4 class="adim-baslik">' + esc(t("adim1Baslik")) + "</h4>";
     if (a.varis) {
       h += '<div class="foto-satir">' + foto1 + "<div><b>✓ " + esc(t("varis", { s: saat(a.varis) })) + "</b>" +
-        (a.mesafe != null ? '<small class="soluk">' + esc(t("uzak", { m: a.mesafe })) + "</small>" : "") +
-        (lider() ? '<label class="metin-btn"><span class="et">' + esc(t("fotoDegistir")) + '</span><input type="file" accept="image/*" class="foto-input" data-tur="nokta" data-id="' + esc(id) + '"></label>' : "") + "</div></div>";
+        (a.mesafe != null ? '<small class="soluk">' + esc(t("uzak", { m: a.mesafe })) + "</small>" : "") + "</div></div>";
     } else if (lider()) {
       h += '<p class="soluk">' + esc(t("adimFoto")) + "</p>" +
-        '<label class="btn ana foto-btn">' + etiketli("foto", t("fotoCek")) + '<input type="file" accept="image/*" class="foto-input" data-tur="nokta" data-id="' + esc(id) + '"></label>';
+        '<button type="button" class="btn ana" id="varisBtn">' + etiketli("konum", t("varisBtn")) + "</button>";
     } else h += '<p class="soluk">' + esc(t("liderFotoBekle")) + "</p>";
     h += '</div></div><div class="adim' + (a.varis ? "" : " kilitli") + '"><div class="adim-no">2</div><div class="adim-ic"><h4 class="adim-baslik">' + esc(t("adim2Baslik")) + "</h4>";
     if (lider()) {
@@ -458,6 +458,8 @@ function oyunBagla() {
       b.setAttribute("aria-expanded", ac);
     };
   });
+  const vb = $("varisBtn");
+  if (vb) vb.onclick = noktayaVar;
   const tb = $("tamamBtn");
   if (tb) tb.onclick = tamamla;
   const fb = $("finalBtn");
@@ -480,24 +482,7 @@ async function fotoSecildi(inp, dosya, tur, id) {
     return;
   }
   const ts = Date.now(), n = durum.takim;
-  if (tur === "nokta") {
-    durum.adimlar = durum.adimlar || {};
-    const a = durum.adimlar[id] || (durum.adimlar[id] = {});
-    if (!a.varis) a.varis = ts;
-    a.foto = ts;
-    const no = nokta(id);
-    if (sonKonum && ts - sonKonum.ts < 120000) a.mesafe = mesafe(sonKonum, no);
-    kucukler[id] = f.kucuk;
-    kucukYaz();
-    durumYaz();
-    const p = { guncel: ts };
-    p["adimlar/" + id + "/varis"] = a.varis;
-    p["adimlar/" + id + "/foto"] = a.foto;
-    p["adimlar/" + id + "/mesafe"] = a.mesafe ?? null;
-    kuyrukEkle("PATCH", takimYolu(), p);
-    kuyrukEkle("PUT", "kucuk/" + n + "/" + id, f.kucuk);
-    kuyrukEkle("PUT", "foto/" + n + "/" + id, f.buyuk, true);
-  } else if (tur === "tamam") {
+  if (tur === "tamam") {
     const a = (durum.adimlar || {})[id];
     if (!a || !a.varis || a.bitis) return;
     a.bitis = ts;
@@ -535,6 +520,28 @@ async function fotoSecildi(inp, dosya, tur, id) {
   const y = window.scrollY;
   if ($("bitis").classList.contains("gizli")) oyunCiz(); else bitisCiz();
   window.scrollTo(0, y);
+  tik();
+}
+
+// Noktaya varış: fotoğraf yok, tek dokunuş; konum tazeyse noktaya uzaklık da kaydedilir
+function noktayaVar() {
+  if (!lider()) return;
+  const d = durumHesapla(durum, rota());
+  if (d.faz !== "yol" && d.faz !== "bekle") return;
+  const id = d.id, ts = Date.now();
+  const m = sonKonum && ts - sonKonum.ts < 120000 ? mesafe(sonKonum, nokta(id)) : null;
+  if (!confirm(t("varisOnay") + " · " + noktaAdi(id) + (m != null && m > 150 ? "\n" + t("varisUzak", { m }) : ""))) return;
+  durum.adimlar = durum.adimlar || {};
+  const a = durum.adimlar[id] || (durum.adimlar[id] = {});
+  if (a.varis) return;
+  a.varis = ts;
+  if (m != null) a.mesafe = m;
+  durumYaz();
+  const p = { guncel: ts };
+  p["adimlar/" + id + "/varis"] = ts;
+  p["adimlar/" + id + "/mesafe"] = m;
+  kuyrukEkle("PATCH", takimYolu(), p);
+  yerindeCiz();
   tik();
 }
 
@@ -874,7 +881,7 @@ function izOzet(d) {
 function gerekenFotolar() {
   const k = [];
   for (const id in durum.adimlar || {}) {
-    if (durum.adimlar[id].foto || durum.adimlar[id].varis) k.push(id);
+    if (durum.adimlar[id].foto) k.push(id); // yalnız eski kayıtlarda varış fotoğrafı var
     if (durum.adimlar[id].foto2) k.push(id + "_tamam");
   }
   for (const b in durum.bonus || {}) for (const x in durum.bonus[b] || {}) k.push("b_" + b + "_" + x);

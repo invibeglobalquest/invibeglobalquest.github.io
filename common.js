@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.11s";
+const UYGULAMA_SURUM = "24.11t";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -23,7 +23,7 @@ const METIN = {
   ru: {
     takimSec: "Выберите свою команду", takim: "Команда", ilkNokta: "Старт: {x}",
     yoneticiLink: "Панель организатора", rota: "Ваш маршрут", baslangicN: "Старт", finalN: "Финал",
-    kurallar: "На каждую точку — {d} минут: дорога и задание вместе. Таймер стартует, когда вы завершаете предыдущую точку. На точке загрузите фото — это отметка о прибытии.",
+    kurallar: "На каждую точку — {d} минут: дорога и задание вместе. Таймер стартует, когда вы завершаете предыдущую точку. На точке лидер нажимает «Мы на точке», а после задания фотографирует команду с наградой.",
     takimAdi: "Название команды (необязательно)", konumPaylas: "Показывать организатору, где мы (GPS)",
     basla: "Начать квест", degistir: "Сменить команду",
     degistirOnay: "Сменить команду? Прогресс на этом телефоне будет удалён.",
@@ -33,13 +33,13 @@ const METIN = {
     yolaCik: "Пора выходить к следующей точке!", dBekle: "Раньше плана, дальше: {x}",
     toplam: "Всего", nokta: "Точка", konumaGit: "Как дойти", hikaye: "Легенда", gorevB: "Задание",
     artefakt: "Артефакт", kosul: "Условие",
-    adimFoto: "Когда придёте, сфотографируйте точку — это отметка о прибытии.",
-    adim1Baslik: "Фото точки", adim2Baslik: "Фото с наградой", adim2Acik: "Задание выполнено? Сфотографируйте команду с наградой — фото завершит точку.",
+    adimFoto: "Когда придёте на место, нажмите кнопку — это отметка о прибытии.", varisBtn: "Мы на точке", varisOnay: "Вы на точке?", varisUzak: "По GPS вы примерно в {m} м от точки.",
+    adim1Baslik: "Прибытие на точку", adim2Baslik: "Фото с наградой", adim2Acik: "Задание выполнено? Сфотографируйте команду с наградой — фото завершит точку.",
     odulFoto: "Загрузить фото с наградой", fotoYok: "Завершить без фото", fotoYokOnay: "Завершить точку без фото?", kilitli: "Откроется после точки {n}",
     geri: "Назад", foto1: "Точка", foto2: "Награда", liderimBtn: "Я лидер",
-    fotoCek: "Загрузить фото точки", fotoDegistir: "Заменить фото", fotoHazirlaniyor: "Фото обрабатывается…",
+    fotoDegistir: "Заменить фото", fotoHazirlaniyor: "Фото обрабатывается…",
     fotoHata: "Не удалось прочитать фото. Попробуйте ещё раз.",
-    varis: "Прибытие {s}", tamamla: "Задание выполнено", tamamlaOnce: "Сначала загрузите фото точки",
+    varis: "Прибытие {s}", tamamla: "Задание выполнено", tamamlaOnce: "Сначала отметьте прибытие на точку",
     artefaktAldik: "Мы получили артефакт: {a}", tamamlandi: "Выполнено · {s}", plan: "План",
     tumNoktalar: "Все точки маршрута", yolGorevleri: "Задания в пути (бонус)",
     yolGorevAcik: "Можно выполнить в любой момент квеста.", fotoEkle: "Добавить фото", fotoSayisi: "Фото: {n}",
@@ -77,7 +77,7 @@ const METIN = {
     linkHata: "Ссылка лидера недействительна. Попросите у организатора новую.",
     izleyiciBant: "Вы участник команды · фото на точках загружает лидер", liderBant: "Вы лидер: только вы отмечаете точки этой команды.",
     bekleniyor: "Ждём старта — лидер команды нажмёт «Начать квест». Экран обновится сам.",
-    liderFotoBekle: "Когда команда придёт, лидер загрузит фото точки.", liderBitirecek: "Лидер отметит выполнение задания.",
+    liderFotoBekle: "Когда команда придёт, лидер отметит прибытие.", liderBitirecek: "Лидер отметит выполнение задания.",
     guncellendi: "обновлено {x}", izleme: "участник", liderCikis: "Выйти из режима лидера",
     liderCikisOnay: "Выйти из режима лидера на этом телефоне? Данные команды сохранятся; войти снова можно по ссылке лидера.",
     linkler: "Ссылки", ortakLink: "Общая ссылка для всех участников", ortakAcik: "Участники выбирают свою команду и только смотрят маршрут, задания и таймер.",
@@ -98,7 +98,7 @@ const METIN = {
   tr: {
     takimSec: "Takımınızı seçin", takim: "Takım", ilkNokta: "İlk nokta: {x}",
     yoneticiLink: "Yönetici paneli", rota: "Rotanız", baslangicN: "Başlangıç", finalN: "Final",
-    kurallar: "Her nokta için {d} dakika: yol ve görev birlikte. Sayaç önceki noktayı bitirdiğiniz an başlar. Noktada fotoğraf yükleyin — bu varış kaydınızdır.",
+    kurallar: "Her nokta için {d} dakika: yol ve görev birlikte. Sayaç önceki noktayı bitirdiğiniz an başlar. Noktaya varınca lider «Noktaya vardık» düğmesine basar; görev bitince ödülle takım fotoğrafı çekilir.",
     takimAdi: "Takım adı (isteğe bağlı)", konumPaylas: "Yöneticiye konumumuzu göster (GPS)",
     basla: "Questi başlat", degistir: "Takımı değiştir",
     degistirOnay: "Takımı değiştirmek istiyor musunuz? Bu telefondaki ilerleme silinir.",
@@ -108,13 +108,13 @@ const METIN = {
     yolaCik: "Sıradaki noktaya yola çıkma zamanı!", dBekle: "Erken bitirdi, sıradaki: {x}",
     toplam: "Toplam", nokta: "Nokta", konumaGit: "Konuma git", hikaye: "Hikâye", gorevB: "Görev",
     artefakt: "Artefakt", kosul: "Koşul",
-    adimFoto: "Noktaya varınca fotoğrafını çekin — bu varış kaydınızdır.",
-    adim1Baslik: "Noktanın fotoğrafı", adim2Baslik: "Ödül fotoğrafı", adim2Acik: "Görev bitti mi? Takımı ödülle birlikte fotoğraflayın — nokta bu fotoğrafla tamamlanır.",
+    adimFoto: "Noktaya varınca düğmeye basın — bu varış kaydınızdır.", varisBtn: "Noktaya vardık", varisOnay: "Noktaya vardınız mı?", varisUzak: "Konumunuz noktaya yaklaşık {m} m uzak görünüyor.",
+    adim1Baslik: "Noktaya varış", adim2Baslik: "Ödül fotoğrafı", adim2Acik: "Görev bitti mi? Takımı ödülle birlikte fotoğraflayın — nokta bu fotoğrafla tamamlanır.",
     odulFoto: "Ödül fotoğrafını yükle", fotoYok: "Fotoğrafsız bitir", fotoYokOnay: "Nokta fotoğrafsız tamamlansın mı?", kilitli: "{n}. noktadan sonra açılır",
     geri: "Geri", foto1: "Nokta", foto2: "Ödül", liderimBtn: "Liderim",
-    fotoCek: "Noktanın fotoğrafını yükle", fotoDegistir: "Fotoğrafı değiştir", fotoHazirlaniyor: "Fotoğraf hazırlanıyor…",
+    fotoDegistir: "Fotoğrafı değiştir", fotoHazirlaniyor: "Fotoğraf hazırlanıyor…",
     fotoHata: "Fotoğraf okunamadı. Tekrar deneyin.",
-    varis: "Varış {s}", tamamla: "Görev tamamlandı", tamamlaOnce: "Önce noktanın fotoğrafını yükleyin",
+    varis: "Varış {s}", tamamla: "Görev tamamlandı", tamamlaOnce: "Önce noktaya vardığınızı işaretleyin",
     artefaktAldik: "Artefaktı aldık: {a}", tamamlandi: "Tamamlandı · {s}", plan: "Plan",
     tumNoktalar: "Rotadaki tüm noktalar", yolGorevleri: "Yol görevleri (bonus)",
     yolGorevAcik: "Quest boyunca istediğiniz an yapabilirsiniz.", fotoEkle: "Fotoğraf ekle", fotoSayisi: "{n} fotoğraf",
@@ -151,7 +151,7 @@ const METIN = {
     linkHata: "Lider linki geçersiz. Organizatörden yenisini isteyin.",
     izleyiciBant: "Takım üyesisiniz · noktalarda fotoğrafı lider yükler", liderBant: "Liderisiniz: bu takımın noktalarını yalnızca siz işaretlersiniz.",
     bekleniyor: "Başlangıç bekleniyor — takım lideri «Questi başlat»a basacak. Ekran kendiliğinden güncellenir.",
-    liderFotoBekle: "Takım noktaya varınca lider fotoğrafı yükleyecek.", liderBitirecek: "Görev bitince lider işaretleyecek.",
+    liderFotoBekle: "Takım noktaya varınca lider işaretleyecek.", liderBitirecek: "Görev bitince lider işaretleyecek.",
     guncellendi: "güncellendi {x}", izleme: "takım üyesi", liderCikis: "Lider modundan çık",
     liderCikisOnay: "Bu telefonda lider modundan çıkılsın mı? Takımın verileri korunur; lider linkiyle tekrar girebilirsiniz.",
     linkler: "Linkler", ortakLink: "Tüm katılımcılar için ortak link", ortakAcik: "Katılımcılar takımını seçer; rotayı, görevleri ve sayacı yalnızca izler.",

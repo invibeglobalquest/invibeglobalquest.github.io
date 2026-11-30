@@ -234,7 +234,7 @@ function akisCiz() {
     const ad = s ? TL(s.baslik) : "";
     if (o.tur === "basla") metin = ikon("baslat") + " " + esc(t("oBasla"));
     else if (o.tur === "varis") {
-      metin = ikon("foto") + " " + esc(t("oVaris", { x: ad }) + (o.a.mesafe != null ? " · " + t("uzak", { m: o.a.mesafe }) : ""));
+      metin = ikon("konum") + " " + esc(t("oVaris", { x: ad }) + (o.a.mesafe != null ? " · " + t("uzak", { m: o.a.mesafe }) : ""));
       foto = (KUCUK[o.n] || {})[o.id] ? o.id : "";
     } else if (o.tur === "bitis") {
       const sure = o.a.varis ? " (" + dakika(o.a.bitis - o.a.varis) + ")" : "";
@@ -376,20 +376,21 @@ function detayCiz() {
   r.forEach((id, i) => {
     const s = VERI.istasyonlar[id], a = (k.adimlar || {})[id] || {};
     const [pb, ps] = k.baslangic ? planDilim(k.baslangic, i) : [null, null];
-    const kc = (KUCUK[n] || {})[id];
+    const kc = (KUCUK[n] || {})[id], kt = (KUCUK[n] || {})[id + "_tamam"]; // kc: yalnız eski kayıtlarda (varış fotoğrafı)
     const yolSure = a.varis && onceki ? a.varis - onceki : null;
     const gorevSure = a.bitis && a.varis ? a.bitis - a.varis : null;
     const yolGec = yolSure != null && yolSure > noktaMs(), gorevGec = !!(a.bitis && onceki && a.bitis - onceki > noktaMs());
     const art = artefaktVar(n, id);
     h += '<div class="d-satir' + (a.bitis ? " tamam" : i === d.i ? " aktif" : "") + '">' +
-      (kc ? '<img class="foto-mini" data-n="' + esc(n) + '" data-k="' + esc(id) + '" src="' + kc + '" alt="" title="' + esc(t("foto1")) + '">' : '<span class="foto-mini bos">' + (i + 1) + "</span>") +
-      ((KUCUK[n] || {})[id + "_tamam"] ? '<img class="foto-mini odul" data-n="' + esc(n) + '" data-k="' + esc(id + "_tamam") + '" src="' + KUCUK[n][id + "_tamam"] + '" alt="" title="' + esc(t("foto2")) + '">' : "") +
+      (kc ? '<img class="foto-mini" data-n="' + esc(n) + '" data-k="' + esc(id) + '" src="' + kc + '" alt="" title="' + esc(t("foto1")) + '">' : "") +
+      (!kc && !kt ? '<span class="foto-mini bos">' + (i + 1) + "</span>" : "") +
+      (kt ? '<img class="foto-mini odul" data-n="' + esc(n) + '" data-k="' + esc(id + "_tamam") + '" src="' + KUCUK[n][id + "_tamam"] + '" alt="" title="' + esc(t("foto2")) + '">' : "") +
       '<div class="d-bilgi"><b>' + (i + 1) + ". " + noktaIkon(id) + " " + esc(TL(s.baslik)) + "</b>" +
       "<small>" + esc(t("kPlan")) + " " + saat(pb) + "–" + saat(ps) + " · " + esc(t("kVaris")) + " " + saat(a.varis) +
       (yolSure != null ? ' <span class="' + (yolGec ? "kirmizi-yazi" : "") + '">(' + esc(t("kYol")) + " " + dakika(yolSure) + ")</span>" : "") +
       " · " + esc(t("kBitis")) + " " + saat(a.bitis) +
       (gorevSure != null ? ' <span class="' + (gorevGec ? "kirmizi-yazi" : "") + '">(' + esc(t("kGorev")) + " " + dakika(gorevSure) + ")</span>" : "") +
-      (a.mesafe != null ? " · 📍 " + a.mesafe + " m" : "") + "</small></div>" +
+      (a.mesafe != null ? ' · <span class="' + (a.mesafe > 150 ? "kirmizi-yazi" : "") + '">📍 ' + a.mesafe + " m</span>" : "") + "</small></div>" +
       '<div class="d-islem">' + geriBtn("bitis", id) + geriBtn("varis", id) + '<button type="button" class="yildiz' + (art ? " var" : "") + '" data-n="' + esc(n) + '" data-k="' + esc(id) + '" data-v="' + (art ? 1 : 0) + '" title="' + esc(TL(s.artefakt)) + '" aria-label="' + esc(t("artefakt")) + '">' + (art ? "★" : "☆") + "</button>" +
       puanGirdi(n, id) + "</div></div>";
     if (a.bitis) onceki = a.bitis;
