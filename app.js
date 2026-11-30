@@ -608,7 +608,7 @@ function bitisCiz() {
 
 // ---------- Artefakt koleksiyonu ve kutlama ----------
 function izleBantHTML() {
-  return '<div class="izle-bant">' + ikon("goz") + " <span>" + esc(t("izleyiciBant")) + "</span>" +
+  return '<div class="izle-bant">' + ikon("bayrak") + " <span>" + esc(t("izleyiciBant")) + "</span>" +
     '<button type="button" class="bant-btn" data-lider-ol="1">' + esc(t("liderimBtn")) + "</button>" +
     '<form class="bant-form" hidden><input maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="' + esc(t("kod")) + '" aria-label="' + esc(t("kod")) + '"><button type="submit" class="bant-btn">OK</button><span class="bant-hata" role="alert"></span></form></div>';
 }
@@ -742,7 +742,7 @@ async function hatiraKarti() {
 // ---------- Ekran açık kalsın, süre dolunca uyar ----------
 let ekranKilidi = null, sesBaglam = null;
 async function ekranAcikTut() {
-  const gerek = lider() && durum.baslangic && !durum.final && !document.hidden;
+  const gerek = !!durum.takim && !!durum.baslangic && !durum.final && !document.hidden;
   try {
     if (gerek && !ekranKilidi && navigator.wakeLock) {
       ekranKilidi = await navigator.wakeLock.request("screen");
@@ -780,7 +780,6 @@ function yolaCikUyar() {
 function sureDolduUyar() {
   if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 300]);
   bip();
-  if (!lider()) return;
   let u = $("sureUyari");
   if (!u) { u = document.createElement("div"); u.id = "sureUyari"; u.className = "sure-uyari"; u.setAttribute("role", "alert"); document.body.appendChild(u); }
   u.innerHTML = ikon("saat") + "<span>" + esc(t("sureDolduUyari")) + "</span>";
@@ -830,12 +829,13 @@ function tik() {
 // ---------- Konum paylaşımı ----------
 let konumIzleId = null, sonGonderim = 0, sonGonderilen = null;
 function konumBaslat() {
-  if (!lider() || durum.konumPaylas === false || !navigator.geolocation || konumIzleId !== null || !durum.baslangic) return;
+  // herkes hedefe uzaklığı görür; konumu sunucuya yalnızca lider gönderir
+  if (durum.konumPaylas === false || !navigator.geolocation || konumIzleId !== null || !durum.baslangic || durum.final) return;
   konumIzleId = navigator.geolocation.watchPosition((p) => {
     const simdi = Date.now();
     sonKonum = { lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6), acc: Math.round(p.coords.accuracy), ts: simdi };
     const uzak = sonGonderilen ? mesafe(sonGonderilen, sonKonum) : Infinity;
-    if (DB.var() && durum.takim && (simdi - sonGonderim > 20000 || (uzak > 30 && simdi - sonGonderim > 5000))) {
+    if (lider() && DB.var() && durum.takim && (simdi - sonGonderim > 20000 || (uzak > 30 && simdi - sonGonderim > 5000))) {
       sonGonderim = simdi;
       sonGonderilen = sonKonum;
       DB.put(takimYolu("konum"), sonKonum).catch(() => {});
@@ -918,6 +918,7 @@ async function izleyiciYenileIc() {
   }
   if (yoklamaSay++ % 4 === 0 && await konumAyarKontrol()) degisti = true;
   if (degisti) yerindeCiz(); else senkronGoster();
+  if (durum.baslangic) { konumBaslat(); ekranAcikTut(); }
   // lider yeni bir görevi tamamladıysa izleyicilere de kutlama
   const b = bitisSayisi();
   if (!ilkYukleme && gorulenBitis !== null && b > gorulenBitis && !document.hidden) {
@@ -989,7 +990,7 @@ async function yokla() {
   konumBaslat();
   kuyrukIsle();
   yenile();
-  yoklamaZ = setInterval(yenile, 15000);
+  yoklamaZ = setInterval(yenile, 10000);
   ekranAcikTut();
   setInterval(ekranAcikTut, 30000);
   document.addEventListener("visibilitychange", () => {

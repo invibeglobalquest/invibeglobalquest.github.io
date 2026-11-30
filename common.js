@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.11p";
+const UYGULAMA_SURUM = "24.11q";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -75,10 +75,10 @@ const METIN = {
     liderMisin: "Вы лидер команды?", liderAcik: "Откройте личную ссылку лидера, которую дал организатор, или введите код.",
     kodGir: "Ввести код лидера", kod: "Код лидера", liderOl: "Войти как лидер", kodHata: "Неверный код для этой команды.",
     linkHata: "Ссылка лидера недействительна. Попросите у организатора новую.",
-    izleyiciBant: "Режим просмотра — точки отмечает лидер команды", liderBant: "Вы лидер: только вы отмечаете точки этой команды.",
+    izleyiciBant: "Вы участник команды · фото на точках загружает лидер", liderBant: "Вы лидер: только вы отмечаете точки этой команды.",
     bekleniyor: "Ждём старта — лидер команды нажмёт «Начать квест». Экран обновится сам.",
     liderFotoBekle: "Когда команда придёт, лидер загрузит фото точки.", liderBitirecek: "Лидер отметит выполнение задания.",
-    guncellendi: "обновлено {x}", izleme: "просмотр", liderCikis: "Выйти из режима лидера",
+    guncellendi: "обновлено {x}", izleme: "участник", liderCikis: "Выйти из режима лидера",
     liderCikisOnay: "Выйти из режима лидера на этом телефоне? Данные команды сохранятся; войти снова можно по ссылке лидера.",
     linkler: "Ссылки", ortakLink: "Общая ссылка для всех участников", ortakAcik: "Участники выбирают свою команду и только смотрят маршрут, задания и таймер.",
     liderLinkleri: "Личные ссылки лидеров", liderUyari: "Давайте каждую ссылку только лидеру этой команды: кто её откроет, сможет отмечать точки.",
@@ -149,10 +149,10 @@ const METIN = {
     liderMisin: "Takım lideri misiniz?", liderAcik: "Organizatörün verdiği lider linkini açın veya kodu girin.",
     kodGir: "Lider kodunu gir", kod: "Lider kodu", liderOl: "Lider olarak gir", kodHata: "Bu takım için kod yanlış.",
     linkHata: "Lider linki geçersiz. Organizatörden yenisini isteyin.",
-    izleyiciBant: "İzleme modu — noktaları takım lideri işaretler", liderBant: "Liderisiniz: bu takımın noktalarını yalnızca siz işaretlersiniz.",
+    izleyiciBant: "Takım üyesisiniz · noktalarda fotoğrafı lider yükler", liderBant: "Liderisiniz: bu takımın noktalarını yalnızca siz işaretlersiniz.",
     bekleniyor: "Başlangıç bekleniyor — takım lideri «Questi başlat»a basacak. Ekran kendiliğinden güncellenir.",
     liderFotoBekle: "Takım noktaya varınca lider fotoğrafı yükleyecek.", liderBitirecek: "Görev bitince lider işaretleyecek.",
-    guncellendi: "güncellendi {x}", izleme: "izleme", liderCikis: "Lider modundan çık",
+    guncellendi: "güncellendi {x}", izleme: "takım üyesi", liderCikis: "Lider modundan çık",
     liderCikisOnay: "Bu telefonda lider modundan çıkılsın mı? Takımın verileri korunur; lider linkiyle tekrar girebilirsiniz.",
     linkler: "Linkler", ortakLink: "Tüm katılımcılar için ortak link", ortakAcik: "Katılımcılar takımını seçer; rotayı, görevleri ve sayacı yalnızca izler.",
     liderLinkleri: "Lider linkleri", liderUyari: "Her linki yalnızca o takımın liderine verin: linki açan herkes noktaları işaretleyebilir.",

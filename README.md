@@ -4,7 +4,7 @@
 
 | Kim | Hangi link | Ne yapabilir |
 |---|---|---|
-| Tüm katılımcılar | Ortak link `https://invibeglobalquest.github.io/` | Takımını seçer; rotayı, görevleri, sayacı ve fotoğrafları **yalnızca izler** |
+| Tüm katılımcılar | Ortak link `https://invibeglobalquest.github.io/` | Takımını seçer (ya da takım kartındaki üye QR'ını okutur); **kendi oyun ekranı**: rota, «Konuma git», görevler, sayaç, süre uyarısı, noktaya uzaklık. Fotoğrafı yalnızca lider yükler |
 | Takım lideri | Kendi lider linki `…/?t=3&k=KOD` (veya ortak linkte "Lider kodunu gir") | Başlatır, fotoğraf yükler, **Görev tamamlandı**'ya basar |
 | Ana yönetici | Ortak linkin altındaki **🔒 Yönetici paneli** (PIN) | Tüm takımları canlı izler, puan verir, konumları düzeltir |
 
@@ -22,7 +22,7 @@ A4, 76 sayfa; bölüm bölüm seçilip yazdırılır (Yazdır penceresi: kenar b
 | Bölüm | Adet | Kime |
 |---|---|---|
 | Ortak link afişi | 1 | Toplanma yeri |
-| Takım zarfı kartı (lider QR + kod, rota, kurallar, üyeler için izleme QR'ı) | 10 | Liderler |
+| Takım zarfı kartı (lider QR + kod, rota, kurallar, takım üyeleri için oyun ekranı QR'ı) | 10 | Liderler |
 | Yol görevi fotoğrafı | 10 | Takım zarfları |
 | Başlangıç sunucusu metni (RU + TR) | 1 | Sunucu |
 | Görevli kartı + puan çizelgesi (takımlar beklenen varış sırasıyla) | 10 + 10 | Nokta görevlileri |
@@ -58,7 +58,7 @@ Lider linki başka bir tarayıcıda (ör. WhatsApp/Telegram içinden) açılırs
 İnternet kesilirse kayıtlar telefonda bekler ve bağlantı gelince otomatik gönderilir (üstte "gönderiliyor… (n)").
 Lider telefon değiştirirse lider linkini yeni telefonda açar; takım kaldığı yerden devam eder.
 
-**Takım üyeleri (izleme modu):** Aynı ekranı görür ama buton yoktur. Lider başlatınca, fotoğraf yükleyince ve görevi tamamlayınca ekranları 15 saniye içinde kendiliğinden güncellenir.
+**Takım üyeleri:** Liderle aynı oyun ekranını görür: rota, «Konuma git», görevler, sayaç; ekran açık kalır, süre dolunca titreşim/uyarı gelir, noktaya uzaklık görünür (konumları sunucuya gönderilmez). Yalnızca fotoğraf yükleme düğmeleri yoktur. Lider başlatınca, fotoğraf yükleyince ve görevi tamamlayınca ekranları 10 saniye içinde kendiliğinden güncellenir.
 
 ## Yönetici paneli
 - **Canlı:** harita (noktalar + takımların GPS konumu; GPS yoksa bulunduğu/gittiği nokta, kesikli çerçeveyle), 10 takım kartı (durum, kalan süre/gecikme, ilerleme, artefakt, puan, son hareket), **olay akışı** (kim ne zaman başladı, hangi noktaya vardı + fotoğrafı, hangi görevi tamamladı).
@@ -149,6 +149,6 @@ Her takımın 6 haneli kodu Firebase'de (`gizli/kodlar` + takım hesabının şi
 ## Sınırlar (bilmeniz gerekenler)
 - Lider kodları ve PIN `data.json`'da açık yazılı (karışıklığı önler, kötü niyete karşı koruma değildir). Veritabanı kuralları da herkese açık: meraklı biri teknik olarak verileri görebilir/değiştirebilir. Etkinlik sonrası Firebase'de kuralları `false` yapın veya projeyi silin.
 - GPS konumu yalnızca takım sayfası telefonda **açıkken** gönderilir (ekran kilitlenince durur).
-- Ücretsiz Firebase planı aynı anda 100 bağlantıya izin verir. İzleme ekranları sürekli bağlı kalmaz (15 sn'de bir kısa sorgu), bu yüzden 100+ katılımcı sorun olmaz.
+- Ücretsiz Firebase planı aynı anda 100 bağlantıya izin verir. Takım üyelerinin ekranları sürekli bağlı kalmaz (10 sn'de bir kısa sorgu), bu yüzden 100+ katılımcı sorun olmaz.
 - Fotoğraflar telefonda küçültülür (≈150–250 KB); 10 takım × ~15 fotoğraf ücretsiz kotanın çok altında kalır.
 - Harita altlığı OpenStreetMap'ten gelir (internet gerekir).

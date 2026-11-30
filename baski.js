@@ -98,7 +98,7 @@ function zarfKartiYarim(n) {
     "<li>После задания — фото команды с наградой: точка завершена.</li>" +
     "<li>Задания в пути (бонус) можно выполнять в любой момент.</li></ul>" +
     '<div class="telefon">Телефон организатора: ' + (tel ? E(tel) : "__________________") + "</div></div>" +
-    '<div class="uye-qr"><div class="qr">' + qr(izle) + "</div>Участникам команды: смотреть маршрут</div></div></div>";
+    '<div class="uye-qr"><div class="qr">' + qr(izle) + "</div>Участникам команды: ваш экран игры</div></div></div>";
 }
 function zarfKarti(n) {
   const tel = telefon();
@@ -124,7 +124,7 @@ function zarfKarti(n) {
       "<li>После задания лидер загружает фото команды с наградой — точка завершена.</li>" +
       "<li>Задания в пути (бонус) можно выполнять в любой момент.</li></ul>" +
       '<div class="telefon">Телефон организатора: ' + (tel ? E(tel) : "______________________") + "</div></div>" +
-      '<div class="uye-qr"><div class="qr">' + qr(izle) + "</div>Участникам команды: смотреть маршрут</div></div>",
+      '<div class="uye-qr"><div class="qr">' + qr(izle) + "</div>Участникам команды: ваш экран игры</div></div>",
     "Takım zarfı " + n);
   }
 }
