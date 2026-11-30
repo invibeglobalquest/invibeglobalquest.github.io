@@ -165,7 +165,7 @@
     ]
   },
 
-  "gulhane_farklar": ["скамейка · bank", "фонарь · fener", "лестница · merdiven", "арка · kemer", "дерево необычной формы · ilginç şekilli ağaç"],
+  "gulhane_farklar": ["жёлтое здание вдали стало голубым · uzaktaki sarı bina mavi olmuş", "красный знак «въезд запрещён» стал синим · kırmızı «girilmez» tabelası mavi olmuş", "синий знак камеры стал зелёным · mavi kamera tabelası yeşil olmuş", "золотое украшение внизу фонарного столба стало серебряным · direğin dibindeki altın süs gümüş olmuş", "жёлтая разметка на дороге стала белой · yoldaki sarı çizgiler beyaz olmuş"],
 
   "mektup": {
     "hitap": "Тому, кто нашёл это письмо.",

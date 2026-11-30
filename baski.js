@@ -3,7 +3,7 @@
 GUVEN.anahtar = "kv_oturum_y";
 
 let M = null, SITE = "";
-const FOTO = { gulhane: null, yolfoto: null };
+const FOTO = { gulhane: "medya/gulhane-fark.jpg", yolfoto: null }; // Gülhane: 5 farklı fotoğraf (sayfada başka fotoğraf seçilebilir)
 const E = esc;
 // Dil modu: "iki" = Rusça + Türkçe (organizatör için), "ru" = yalnızca Rusça (oyunculara basılacak set).
 // Türkçe yalnızca oyunun kendisi olduğu yerde kalır: tekerlemeler, atasözlerinin aslı, baharatçıya söylenecek adlar.
@@ -154,8 +154,8 @@ function ozelBolum(id) {
     case "canta":
       return "<h3>" + ik("Подсказки (заполните заранее)", "İpuçları") + "</h3>" + satir(ik("1 — общая характеристика", "genel özellik")) + satir(ik("2 — конкретная деталь", "belirgin detay")) + satir(ik("3 — почти прямое указание", "neredeyse doğrudan"));
     case "gulhane":
-      return "<h3>" + ik("Отличия на фото (заполните заранее)", "Fotoğraftaki farklar") + '</h3><div class="satirlar">' + [1, 2, 3, 4, 5].map((i) => satir(i + ".")).join("") + "</div>" +
-        '<p class="tr" style="margin-top:1.5mm">Пример: ' + E(M.gulhane_farklar.map(ruKisim).join(", ")) + "</p>";
+      return "<h3>" + ik("Ответы: 5 отличий на фото", "Cevaplar: fotoğraftaki 5 fark") + '</h3><ol class="cevaplar">' +
+        M.gulhane_farklar.map((f) => "<li>" + (RU ? E(ruKisim(f)) : E(f.split(" · ")[0]) + ' <span class="tr">· ' + E(f.split(" · ")[1] || "") + "</span>") + "</li>").join("") + "</ol>";
     case "baharat":
       return '<div class="cevap" style="margin-top:4mm"><b>' + ik("Список", "Liste") + ":</b> " + M.baharatlar.map((b) => E(b.ru) + " " + b.g + " г").join(", ") + " = 30 г</div>";
     case "amfi": return '<p class="kutu-not" style="margin-top:4mm">' + ik("Карточки пословиц — отдельный набор (20 шт.): читайте начало, команда продолжает и объясняет смысл.", "Atasözü kartları ayrı bir takımdır.") + "</p>";
@@ -262,11 +262,11 @@ function alisverisKart(n) {
     '<p style="margin-top:3mm;font-weight:800">' + ik("Итого потрачено", "Toplam") + ": ____________ TL</p></div>";
 }
 
-function gulhane() { return kartSayfalari(takimNolari().map(gulhaneKart), "Gülhane fark kartı"); }
+function gulhane() { return yarimlar(takimNolari().map(gulhaneKart), "Gülhane fark kartı"); } // fotoğraf görevi: hep yarım sayfa
 function gulhaneKart(n) {
   const s = ist("gulhane");
   return '<div class="cerceve">' + yarimBaslik(s.baslik.ru, ik("Парк Гюльхане", "Gülhane") + "<br>Команда " + E(n)) +
-    '<p style="font-size:9.5pt">Найдите это место в парке. Время исказило воспоминание: на фото есть 5 деталей, которых в реальности нет. Обведите их на фото.</p>' +
+    '<p style="font-size:9.5pt">Найдите это место у входа в парк. Время исказило воспоминание: на фото есть 5 деталей, которых в реальности нет. Обведите их на фото.</p>' +
     fotoAlan("gulhane", 80) +
     '<p style="margin-top:2mm;font-weight:800">' + ik("Найдено отличий", "Bulunan fark") + ": ____ / 5</p></div>";
 }
@@ -334,7 +334,8 @@ function zarfEtiketi(n) {
       "Zarf başlangıçta takım liderine verilir. Bu etiket kesilip zarfın üstüne yapıştırılabilir.") + "</p></div>";
 }
 function takimZarfi(n) {
-  if (KUCUK) return dortlu([zarfEtiketi(n), yolfotoKart(n), sifreKart(n), baharatKart(n)], "").concat([yarimVeIkiCeyrek(zarfKartiYarim(n), alisverisKart(n), gulhaneKart(n), "")]);
+  // tasarruflu: 2 sayfa. Gülhane kartı fotoğraf görevi olduğu için yarım sayfa (fotoğraf küçük kalmasın)
+  if (KUCUK) return [yarimVeIkiCeyrek(zarfKartiYarim(n), yolfotoKart(n), sifreKart(n), ""), yarimVeIkiCeyrek(gulhaneKart(n), baharatKart(n), alisverisKart(n), "")];
   return yarimlar([zarfEtiketi(n), yolfotoKart(n), sifreKart(n), baharatKart(n), alisverisKart(n), gulhaneKart(n)], "").concat([zarfKarti(n)]);
 }
 // Yönetici zarfında her noktanın görevlisine verilecek ek kartlar
@@ -352,6 +353,7 @@ function yoneticiKapak() {
   const sat = (ru, tr) => '<li><span class="kare"></span><span><b>' + E(tr) + '</b><span class="ru-alt">' + E(ru) + "</span></span></li>";
   let h = '<div class="yz"><div class="ust-etiket">Yönetici zarfı · Конверт организатора</div><h1>İçindekiler <span>· Содержимое</span></h1>' +
     '<p class="tr">Sayfalar bu sırayla basılır; her sayfanın sağ altında ✉ işaretiyle zarfın adı yazar. · Страницы напечатаны в этом порядке; внизу справа — ✉ и название конверта.</p>' +
+    '<h3>Takım zarfları (10) · Конверты команд</h3><p class="tr" style="margin:1mm 0 0">Her birinde: takım kartı (lider QR + rota), yol görevi fotoğrafı, şifre kartı, baharat listesi, alışveriş listesi, Gülhane fark kartı. · В каждом: карточка команды, фото задания в пути, шифр, список специй, список покупок, карточка «Найдите отличия».</p>' +
     '<h3>Genel · Общее</h3><ul class="ze-liste">' +
     sat("Афиша с общей ссылкой — место сбора", "Ortak link afişi — toplanma yeri") +
     sat("Слово ведущего на старте", "Başlangıç sunucusu metni") +

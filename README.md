@@ -13,7 +13,7 @@ Lider linkleri ve QR kodları yönetici panelinde **Linkler** sekmesinde. Etkinl
 ## Baskı paketi (`baski.html`)
 A4, 76 sayfa; bölüm bölüm seçilip yazdırılır (Yazdır penceresi: kenar boşluğu «Yok», arka plan grafikleri açık, üstbilgi/altbilgi kapalı).
 
-**Kâğıt:** varsayılan **tasarruflu**: oyuncu kartları A4'e 4 (A6, kesik çizgilerden kesilir), takım kartı ve görevli kartı + puan çizelgesi yarım A4, ödül kartları A4'e 12. Zarf düzeninde toplam **48 sayfa** (takım zarfı 2, yönetici zarfı 28). «Büyük (A4'e 2 kart)» seçeneği eski boyutlarla basar (84 sayfa; `baski.html?kagit=buyuk`).
+**Kâğıt:** varsayılan **tasarruflu**: oyuncu kartları A4'e 4 (A6, kesik çizgilerden kesilir), takım kartı ve görevli kartı + puan çizelgesi yarım A4, ödül kartları A4'e 12. Zarf düzeninde toplam **48 sayfa** (takım zarfı 2: takım kartı + yol görevi + şifre / Gülhane kartı (yarım sayfa, fotoğraf büyük kalsın) + baharat + alışveriş; yönetici zarfı 28). Takım zarflarının içeriği yönetici zarfının paketleme sayfasında yazılı. «Büyük (A4'e 2 kart)» seçeneği eski boyutlarla basar (84 sayfa; `baski.html?kagit=buyuk`).
 
 **Düzen:** varsayılan **zarf zarf**: her takıma bir zarf (4 sayfa: kesilip zarfa yapıştırılacak etiket + içindekiler, yol görevi fotoğrafı, şifre kartı, baharat listesi, alışveriş listesi, Gülhane kartı, takım kartı) ve bir **yönetici zarfı** (44 sayfa: içindekiler listesi, afiş, sunucu ve final metni, ardından rota sırasıyla her noktanın görevlisine verilecekler: görevli kartı, puan çizelgesi, o noktanın kartları ve kâğıt ödülleri; en sonda yol görevi ödülü harita parçaları). Her sayfanın sağ altında hangi zarfa ait olduğu yazar (✉ 1 … ✉ Yönetici). Eski «bölüm bölüm» düzeni de seçilebilir (`baski.html?duzen=bolum`).
 
@@ -135,6 +135,7 @@ Depo → **Settings → Pages → Deploy from a branch → main / (root)**. `mai
 
 ## Etkinlik öncesi kontrol listesi
 - [x] **PIN değiştirildi** (güvenli mod; PIN Firebase'de).
+- [x] **Gülhane fark fotoğrafı** `medya/gulhane-fark.jpg` (30 Kasım): girişin fotoğrafına 5 kalıcı fark eklendi (sarı bina→mavi, girilmez tabelası→mavi, kamera tabelası→yeşil, direk dibindeki altın süs→gümüş, sarı yol çizgileri→beyaz). Cevaplar görevli kartında; baskı paketi bu fotoğrafı kendiliğinden kullanır.
 - [x] **Gülhane = park girişi (30 Kasım).** Kötü havada park kapanabildiği için nokta girişte (41.010537, 28.978664). **B planı:** etkinlik sabahı park açıksa ve iç noktaya gitmek istenirse yönetici paneli → Ayarlar → Gülhane satırına iç noktayı (41.0117649, 28.9793671) yazıp Kaydet; telefonlar en geç 1 dakikada güncellenir. Fark kartı fotoğrafı da o noktaya göre olmalı.
 - [x] **Konumlar kesinleşti (26 Kasım).** Organizatörün Google Maps linklerinden: Sarnıç, amfitiyatro alanı, Gülhane noktası, Dikilitaş, Palude, Kuşbakışı Sultanahmet (Hanımın Oyunu), dondurmacı, simitçi, baharatçı, çantacı; Arasta Çarşısı Google'ın çarşı noktasından. Amfitiyatro alanı da organizatörün linkinden — bütün noktalar kesin.
   **Düzeltme:** Yönetici paneli → **Ayarlar** → noktanın yanında durup **📍 Bulunduğum yer** → **Kaydet**; ya da koordinat / Google Maps bağlantısı yapıştırın; ya da "Noktaları haritada sürükle"yi açıp işareti taşıyın. Takımlar yeni konumu otomatik alır.

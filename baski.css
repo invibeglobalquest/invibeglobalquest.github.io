@@ -305,3 +305,8 @@ p { margin: 0 0 2mm; }
 .gk-yarim { grid-template-rows: minmax(0, 1fr) auto; }
 .ceyrek .liste-tablo td.yaz[style*="width:46%"] { width: 34% !important; }
 .ceyrek .liste-tablo td.yaz[style*="width:16%"] { width: 14% !important; }
+.cevaplar { margin: 1mm 0 0; padding-left: 5mm; font-size: 9.5pt; }
+.cevaplar li { margin: .6mm 0; }
+.gk-yarim .cevaplar { font-size: 7.6pt; }
+.yz h1 { font-size: 22pt; margin-bottom: 1mm; }
+.yz .ze-liste li { padding: .9mm 0; }
