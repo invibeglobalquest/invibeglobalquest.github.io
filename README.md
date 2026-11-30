@@ -135,6 +135,7 @@ Depo → **Settings → Pages → Deploy from a branch → main / (root)**. `mai
 
 ## Etkinlik öncesi kontrol listesi
 - [x] **PIN değiştirildi** (güvenli mod; PIN Firebase'de).
+- [x] **Gülhane = park girişi (30 Kasım).** Kötü havada park kapanabildiği için nokta girişte (41.010537, 28.978664). **B planı:** etkinlik sabahı park açıksa ve iç noktaya gitmek istenirse yönetici paneli → Ayarlar → Gülhane satırına iç noktayı (41.0117649, 28.9793671) yazıp Kaydet; telefonlar en geç 1 dakikada güncellenir. Fark kartı fotoğrafı da o noktaya göre olmalı.
 - [x] **Konumlar kesinleşti (26 Kasım).** Organizatörün Google Maps linklerinden: Sarnıç, amfitiyatro alanı, Gülhane noktası, Dikilitaş, Palude, Kuşbakışı Sultanahmet (Hanımın Oyunu), dondurmacı, simitçi, baharatçı, çantacı; Arasta Çarşısı Google'ın çarşı noktasından. Amfitiyatro alanı da organizatörün linkinden — bütün noktalar kesin.
   **Düzeltme:** Yönetici paneli → **Ayarlar** → noktanın yanında durup **📍 Bulunduğum yer** → **Kaydet**; ya da koordinat / Google Maps bağlantısı yapıştırın; ya da "Noktaları haritada sürükle"yi açıp işareti taşıyın. Takımlar yeni konumu otomatik alır.
 - [ ] **Linkler** sekmesinden QR kodlarını yazdırın; her lidere yalnızca kendi kartını verin. Ortak linki herkese gönderin.

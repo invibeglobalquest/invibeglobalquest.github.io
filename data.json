@@ -56,9 +56,9 @@
 
     "gulhane": {
       "emoji": "🌳",
-      "lat": 41.0117649, "lng": 28.9793671,
+      "lat": 41.010537, "lng": 28.978664,
       "baslik": { "ru": "Последнее воспоминание", "tr": "Son Hatıra" },
-      "yer": { "ru": "Парк Гюльхане", "tr": "Gülhane Parkı" },
+      "yer": { "ru": "Вход в парк Гюльхане", "tr": "Gülhane Parkı girişi" },
       "hikaye": {
         "ru": "Память духа угасает. Он оставил вам изображение места, где Гевхерли бывала незадолго до гибели, но время исказило его. Найдите это место в парке и заметьте, что изменилось.",
         "tr": "Ruhun hafızası soluyor. Gevherli'nin ölümünden kısa süre önce gittiği yerin resmini bıraktı ama zaman onu bozdu. O yeri parkta bulun ve neyin değiştiğini fark edin."
