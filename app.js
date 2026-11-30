@@ -353,7 +353,7 @@ function oyunCiz() {
       '<h2 class="nokta-baslik"><span class="emoji">' + noktaIkon(id) + "</span> " + (d.i + 1) + ". " + esc(TL(n.baslik)) + "</h2>" +
       '<p class="yer">' + ikon("konum") + " " + esc(TL(n.yer)) + '<span id="kartMesafe" class="mesafe"></span></p>' +
       '<p class="plan">' + ikon("saat") + " " + esc(t("plan")) + " " + saat(pb) + "–" + saat(ps) + "</p>" +
-      (d.faz === "bekle" ? '<div class="bekle-not" role="status">' + ikon("saat") + "<div><b>" + esc(t("bekleBaslik")) + "</b><p>" + esc(t("bekleAcik", { s: saat(d.plan) })) + "</p></div></div>" : "") +
+      (d.faz === "bekle" ? '<div class="bekle-not" role="status">' + ikon("saat") + "<div><b>" + esc(t("bekleBaslik")) + "</b><p>" + esc(t("bekleAcik", { s: saat(d.plan), d: noktaDk() })) + "</p></div></div>" : "") +
       noktaDetayHTML(id);
     // Adım 1: noktanın fotoğrafı (varış) · Adım 2: ödülle takım fotoğrafı (görev tamamlandı)
     const foto1 = kucukler[id] ? '<img class="foto-kucuk" data-foto="' + esc(id) + '" src="' + kucukler[id] + '" alt="">' : "";

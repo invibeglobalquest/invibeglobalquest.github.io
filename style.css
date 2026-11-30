@@ -133,7 +133,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Üst bar (sayaç) ---------- */
 .ust {
-  position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
+  position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: minmax(0, 1.5fr) auto minmax(0, 1fr); align-items: center; gap: 8px;
   padding: 8px 14px 11px; padding-top: max(8px, env(safe-area-inset-top)); background: var(--koyu); color: var(--krem);
 }
 .ust small { display: block; font-size: .72rem; color: #b9aec4; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
@@ -523,3 +523,9 @@ body.yonetici main { max-width: none; }
 .bekle-not { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; padding: 12px 14px; border-radius: 12px; background: #fff6dc; border: 1px solid #e8cf8f; color: #4a3a10; }
 .bekle-not .ik { flex: none; width: 22px; height: 22px; margin-top: 2px; color: #a5781a; }
 .bekle-not p { margin: 2px 0 0; }
+/* üst çubuk: dar telefonlarda takım adı sığsın (Rusça «Команда 10») */
+.ust { gap: 6px; padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
+.ust .geri-btn { width: 34px; height: 34px; flex: none; }
+.ust-sol { gap: 6px; }
+.ust-sol b { font-size: .88rem; }
+.ust-orta small { font-size: .64rem; letter-spacing: .03em; white-space: nowrap; }

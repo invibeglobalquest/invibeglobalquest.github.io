@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.11r";
+const UYGULAMA_SURUM = "24.11s";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -28,9 +28,9 @@ const METIN = {
     basla: "Начать квест", degistir: "Сменить команду",
     degistirOnay: "Сменить команду? Прогресс на этом телефоне будет удалён.",
     devamOnay: "Команда {n} уже начала квест на другом телефоне. Продолжить с того же места?",
-    fazYol: "В пути", fazGorev: "Задание", fazFinal: "К финалу", fazBitti: "Финиш", fazBekle: "Ожидание",
-    bekleBaslik: "Вы справились раньше времени!", bekleAcik: "Следующая точка сейчас занята другой командой. Время выхода: {s}. Пока можно выполнить задания в пути (бонус).",
-    yolaCik: "Пора выходить к следующей точке!", dBekle: "Ждёт выхода: {x}",
+    fazYol: "В пути", fazGorev: "Задание", fazFinal: "К финалу", fazBitti: "Финиш", fazBekle: "Раньше",
+    bekleBaslik: "Вы закончили раньше — следующая точка уже открыта", bekleAcik: "Время по плану: {s}. Можно выходить сразу, но до этого времени на точке может быть другая команда. Если подождёте, в {s} телефон завибрирует, и {d} минут на точку начнутся тогда. А пока можно выполнить задания в пути (бонус).",
+    yolaCik: "Пора выходить к следующей точке!", dBekle: "Раньше плана, дальше: {x}",
     toplam: "Всего", nokta: "Точка", konumaGit: "Как дойти", hikaye: "Легенда", gorevB: "Задание",
     artefakt: "Артефакт", kosul: "Условие",
     adimFoto: "Когда придёте, сфотографируйте точку — это отметка о прибытии.",
@@ -103,9 +103,9 @@ const METIN = {
     basla: "Questi başlat", degistir: "Takımı değiştir",
     degistirOnay: "Takımı değiştirmek istiyor musunuz? Bu telefondaki ilerleme silinir.",
     devamOnay: "Takım {n} questi başka bir telefonda başlatmış. Kaldığı yerden devam edilsin mi?",
-    fazYol: "Yolda", fazGorev: "Görev", fazFinal: "Finale", fazBitti: "Bitti", fazBekle: "Bekleme",
-    bekleBaslik: "Erken bitirdiniz!", bekleAcik: "Sıradaki nokta şu an başka bir takımda. Yola çıkma saatiniz: {s}. Bu arada yol görevlerini (bonus) yapabilirsiniz.",
-    yolaCik: "Sıradaki noktaya yola çıkma zamanı!", dBekle: "Yola çıkmayı bekliyor: {x}",
+    fazYol: "Yolda", fazGorev: "Görev", fazFinal: "Finale", fazBitti: "Bitti", fazBekle: "Erken",
+    bekleBaslik: "Erken bitirdiniz — sıradaki nokta açık", bekleAcik: "Plan saatiniz: {s}. İsterseniz hemen yola çıkabilirsiniz, ama o saate kadar noktada başka bir takım olabilir. Beklerseniz o saatte telefon titreşir ve noktanın {d} dakikası o zaman başlar. Bu arada yol görevlerini (bonus) yapabilirsiniz.",
+    yolaCik: "Sıradaki noktaya yola çıkma zamanı!", dBekle: "Erken bitirdi, sıradaki: {x}",
     toplam: "Toplam", nokta: "Nokta", konumaGit: "Konuma git", hikaye: "Hikâye", gorevB: "Görev",
     artefakt: "Artefakt", kosul: "Koşul",
     adimFoto: "Noktaya varınca fotoğrafını çekin — bu varış kaydınızdır.",
