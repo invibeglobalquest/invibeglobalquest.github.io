@@ -308,7 +308,8 @@ function fotoIkili(id) {
 function ustCiz() {
   $("geriBtn").setAttribute("aria-label", t("geri"));
   $("geriBtn").onclick = geriGit;
-  $("ustTakim").textContent = (lider() ? "★ " : "") + t("takim") + " " + durum.takim + (durum.ad ? " · " + durum.ad : "");
+  // çok dar ekranda (≈320 px) "Команда" yerine "№": takım numarası kesilmesin
+  $("ustTakim").innerHTML = (lider() ? "★ " : "") + '<span class="ust-et">' + esc(t("takim")) + ' </span><span class="ust-kisa">№</span>' + esc(durum.takim) + (durum.ad ? " · " + esc(durum.ad) : "");
   $("ustToplamE").textContent = t("toplam");
   senkronGoster();
 }

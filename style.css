@@ -139,6 +139,8 @@ button { font: inherit; color: inherit; }
 .ust small { display: block; font-size: .72rem; color: #b9aec4; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
 .ust-sol b { display: block; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ust-sol small { text-transform: none; letter-spacing: 0; }
+.ust-kisa { display: none; }
+@media (max-width: 350px) { .ust-et { display: none; } .ust-kisa { display: inline; } }
 .ust-orta { text-align: center; }
 .ust-orta span { font: 800 2rem/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--altin); }
 .ust-orta span.az { color: #f6b44d; }
