@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.11t";
+const UYGULAMA_SURUM = "24.11u";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -33,7 +33,7 @@ const METIN = {
     yolaCik: "Пора выходить к следующей точке!", dBekle: "Раньше плана, дальше: {x}",
     toplam: "Всего", nokta: "Точка", konumaGit: "Как дойти", hikaye: "Легенда", gorevB: "Задание",
     artefakt: "Артефакт", kosul: "Условие",
-    adimFoto: "Когда придёте на место, нажмите кнопку — это отметка о прибытии.", varisBtn: "Мы на точке", varisOnay: "Вы на точке?", varisUzak: "По GPS вы примерно в {m} м от точки.",
+    adimFoto: "Когда придёте на место, нажмите кнопку — это отметка о прибытии.", varisBtn: "Мы на точке", gorselBuyut: "Нажмите на фото, чтобы увеличить", gorselYakin: "нажмите на фото, чтобы приблизить", varisOnay: "Вы на точке?", varisUzak: "По GPS вы примерно в {m} м от точки.",
     adim1Baslik: "Прибытие на точку", adim2Baslik: "Фото с наградой", adim2Acik: "Задание выполнено? Сфотографируйте команду с наградой — фото завершит точку.",
     odulFoto: "Загрузить фото с наградой", fotoYok: "Завершить без фото", fotoYokOnay: "Завершить точку без фото?", kilitli: "Откроется после точки {n}",
     geri: "Назад", foto1: "Точка", foto2: "Награда", liderimBtn: "Я лидер",
@@ -108,7 +108,7 @@ const METIN = {
     yolaCik: "Sıradaki noktaya yola çıkma zamanı!", dBekle: "Erken bitirdi, sıradaki: {x}",
     toplam: "Toplam", nokta: "Nokta", konumaGit: "Konuma git", hikaye: "Hikâye", gorevB: "Görev",
     artefakt: "Artefakt", kosul: "Koşul",
-    adimFoto: "Noktaya varınca düğmeye basın — bu varış kaydınızdır.", varisBtn: "Noktaya vardık", varisOnay: "Noktaya vardınız mı?", varisUzak: "Konumunuz noktaya yaklaşık {m} m uzak görünüyor.",
+    adimFoto: "Noktaya varınca düğmeye basın — bu varış kaydınızdır.", varisBtn: "Noktaya vardık", gorselBuyut: "Büyütmek için fotoğrafa dokunun", gorselYakin: "yakınlaştırmak için fotoğrafa dokunun", varisOnay: "Noktaya vardınız mı?", varisUzak: "Konumunuz noktaya yaklaşık {m} m uzak görünüyor.",
     adim1Baslik: "Noktaya varış", adim2Baslik: "Ödül fotoğrafı", adim2Acik: "Görev bitti mi? Takımı ödülle birlikte fotoğraflayın — nokta bu fotoğrafla tamamlanır.",
     odulFoto: "Ödül fotoğrafını yükle", fotoYok: "Fotoğrafsız bitir", fotoYokOnay: "Nokta fotoğrafsız tamamlansın mı?", kilitli: "{n}. noktadan sonra açılır",
     geri: "Geri", foto1: "Nokta", foto2: "Ödül", liderimBtn: "Liderim",
@@ -201,6 +201,7 @@ function veriDenetle(v) {
   else for (const id in ist) {
     const n = ist[id] || {};
     if (!isFinite(n.lat) || !isFinite(n.lng)) h.push(id + ": konum (lat/lng) hatalı");
+    if (n.gorsel !== undefined && typeof n.gorsel !== "string") h.push(id + ": gorsel bir dosya yolu olmalı");
     for (const a of ["baslik", "gorev"]) for (const d of ["ru", "tr"]) if (!n[a] || !n[a][d] || !n[a][d].length) h.push(id + ": " + a + "." + d + " eksik");
   }
   const r = v.rotalar;
@@ -595,23 +596,35 @@ function dilDugmeleri(kutu, sonra) {
     kutu.appendChild(b);
   });
 }
-function fotoGoster(src, baslik) {
+// yakin: görev fotoğrafı gibi ayrıntı aranan resimlerde dokununca o noktaya yakınlaşır, parmakla gezilir
+function fotoGoster(src, baslik, yakin) {
   let k = $("lightbox");
   if (!k) {
     k = document.createElement("div");
     k.id = "lightbox";
     k.className = "lightbox";
     k.innerHTML = '<button type="button" class="lb-kapat" aria-label="×">×</button><img alt=""><p></p>';
-    k.onclick = (e) => { if (e.target === k || e.target.classList.contains("lb-kapat")) k.classList.remove("acik"); };
+    k.onclick = (e) => { if (e.target === k || e.target.classList.contains("lb-kapat")) k.classList.remove("acik", "yakin"); };
+    const img = k.querySelector("img");
+    img.onclick = (e) => {
+      if (!k.classList.contains("yakinlasir")) return;
+      const r = img.getBoundingClientRect(), ox = (e.clientX - r.left) / r.width, oy = (e.clientY - r.top) / r.height;
+      if (k.classList.toggle("yakin")) requestAnimationFrame(() => {
+        k.scrollLeft = ox * img.offsetWidth - k.clientWidth / 2;
+        k.scrollTop = oy * img.offsetHeight - k.clientHeight / 2;
+      });
+    };
     document.body.appendChild(k);
   }
   k.querySelector("img").src = src;
   k.querySelector("p").textContent = baslik || "";
+  k.classList.remove("yakin");
+  k.classList.toggle("yakinlasir", !!yakin);
   k.classList.add("acik");
   return k.querySelector("img");
 }
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") { const k = $("lightbox"); if (k) k.classList.remove("acik"); }
+  if (e.key === "Escape") { const k = $("lightbox"); if (k) k.classList.remove("acik", "yakin"); }
 });
 
 // ---------- Sesli anlatım (tarayıcının kendi sesi) ----------

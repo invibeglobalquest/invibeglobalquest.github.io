@@ -169,6 +169,12 @@ details.hikaye p { margin: 4px 0 8px; font-style: italic; }
 .gorev-liste { list-style: none; margin: 4px 0 8px; padding: 0; }
 .gorev-liste li { position: relative; padding: 5px 0 5px 22px; }
 .gorev-liste li::before { content: "◆"; position: absolute; left: 0; top: 6px; color: var(--altin); font-size: .75rem; }
+.gorev-gorsel { margin: 10px 0; }
+.gorsel-btn { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--cizgi); border-radius: 12px; overflow: hidden; background: var(--kart2); cursor: zoom-in; aspect-ratio: 4 / 3; }
+.gorsel-btn img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.gorsel-ikon { position: absolute; right: 8px; bottom: 8px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(10, 8, 14, .65); color: #fff; }
+.gorsel-ikon .ik { width: 20px; height: 20px; }
+.gorev-gorsel figcaption { font-size: .85rem; color: var(--soluk); margin-top: 6px; }
 .kosul { background: var(--kart2); border-left: 3px solid var(--altin); border-radius: 0 10px 10px 0; padding: 8px 12px; margin: 8px 0; font-size: .93rem; }
 .artefakt-kutu { display: flex; gap: 10px; align-items: flex-start; background: var(--koyu2); color: var(--krem); border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
 .artefakt-kutu > span:first-child { color: var(--altin); }
@@ -221,6 +227,11 @@ details.hikaye p { margin: 4px 0 8px; font-style: italic; }
 .lightbox.acik { display: flex; }
 .lightbox img { max-width: 96vw; max-height: 80vh; border-radius: 10px; }
 .lightbox p { color: var(--krem); margin: 0; text-align: center; }
+.lightbox.yakinlasir img { cursor: zoom-in; }
+.lightbox.acik.yakin { display: block; overflow: auto; padding: 0; overscroll-behavior: contain; }
+.lightbox.yakin img { max-width: none; max-height: none; width: max(1280px, 200vw); border-radius: 0; cursor: zoom-out; }
+.lightbox.yakin p { display: none; }
+.lightbox.yakin .lb-kapat { position: fixed; background: rgba(10, 8, 14, .7); }
 .lb-kapat { position: absolute; top: 10px; right: 12px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .15); color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; }
 .lb-kapat.koyu { position: static; background: var(--kart2); color: var(--yazi); flex: none; }
 

@@ -321,6 +321,10 @@ function noktaDetayHTML(id) {
   let h = '<a class="btn harita" target="_blank" rel="noopener" href="' + haritaLink(n.lat, n.lng) + '">' + etiketli("konum", t("konumaGit")) + "</a>";
   h += '<details class="hikaye"><summary>' + esc(t("hikaye")) + "</summary><p>" + esc(TL(n.hikaye)) + "</p>" + dinleBtn(TL(n.hikaye)) + "</details>";
   h += '<h3 class="kucuk-baslik">' + esc(t("gorevB")) + "</h3>" + gorevListesi(n);
+  // görev fotoğrafı (ör. Gülhane: 5 farklı fotoğraf); dokununca büyür
+  if (n.gorsel) h += '<figure class="gorev-gorsel"><button type="button" class="gorsel-btn" data-gorsel="' + esc(n.gorsel) + '" data-baslik="' + esc(TL(n.baslik)) + '" aria-label="' + esc(t("gorselBuyut")) + '">' +
+    '<img src="' + esc(n.gorsel) + '" alt="" loading="lazy" decoding="async"><span class="gorsel-ikon">' + ikon("goz") + "</span></button>" +
+    "<figcaption>" + esc(n.gorsel_not ? TL(n.gorsel_not) : t("gorselBuyut")) + "</figcaption></figure>";
   if (n.kosul) h += '<p class="kosul">' + esc(TL(n.kosul)) + "</p>";
   h += '<div class="artefakt-kutu">' + ikon("yildiz") + "<span><b>" + esc(t("artefakt")) + ":</b> " + esc(TL(n.artefakt)) + "</span></div>";
   return h;
@@ -407,6 +411,7 @@ function oyunCiz() {
   h += '<button type="button" class="btn ikincil kucuk" id="degistirBtn">' + esc(t(lider() ? "liderCikis" : "degistir")) + "</button>" + markaAlt();
   s.innerHTML = h;
   oyunBagla();
+  gorselleriIndir();
 }
 
 function bonusHTML() {
@@ -447,6 +452,17 @@ function fotoBagla(s) {
   s.querySelectorAll("img[data-foto]").forEach((img) => {
     img.onclick = () => fotoGoster(img.src, fotoBaslik(img.dataset.foto));
   });
+  s.querySelectorAll(".gorsel-btn").forEach((b) => {
+    b.onclick = () => fotoGoster(b.dataset.gorsel, b.dataset.baslik + " · " + t("gorselYakin"), true);
+  });
+}
+// Görev fotoğrafları oyun başlayınca arka planda iner (önbelleğe girer): noktada internet zayıf olsa da açılır
+let gorselIndi = false;
+function gorselleriIndir() {
+  if (gorselIndi) return;
+  gorselIndi = true;
+  const l = rota().map((id) => (VERI.istasyonlar[id] || {}).gorsel).filter(Boolean);
+  if (l.length) setTimeout(() => l.forEach((src) => { const i = new Image(); i.decoding = "async"; i.src = src; }), 5000);
 }
 function oyunBagla() {
   const s = $("oyun");

@@ -76,6 +76,8 @@
         ]
       },
       "kosul": { "ru": "За каждое найденное отличие — балл. Это задание на внимательность, а не на знания.", "tr": "Bulunan her fark 1 puan. Bu bilgi değil, dikkat görevi." },
+      "gorsel": "medya/gulhane-fark.jpg",
+      "gorsel_not": { "ru": "То же фото, что на карточке в конверте. Нажмите, чтобы увеличить; отличия обведите на бумажной карточке.", "tr": "Zarftaki kartla aynı fotoğraf. Büyütmek için dokunun; farkları kâğıttaki kartta daire içine alın." },
       "artefakt": { "ru": "Фрагмент воспоминания", "tr": "Hatıra parçası" }
     },
 
