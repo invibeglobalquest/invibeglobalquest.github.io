@@ -112,6 +112,8 @@ function ozetSayfasi() {
 
 function ciz() {
   document.documentElement.lang = DIL;
+  // dil değişince adres de değişsin: paylaşılan/yazdırılan link seçilen dilde açılır
+  try { const u = new URL(location.href); if (u.searchParams.get("dil") !== DIL) { u.searchParams.set("dil", DIL); history.replaceState(null, "", u); } } catch (e) {}
   document.title = t(TEK ? "raporBaslik" : "raporTum") + " · " + TL(VERI.etkinlik.ad);
   $("yazdirBtn").innerHTML = ikon("indir") + "<span>" + esc(t("raporYazdir")) + "</span>";
   $("panelLink").textContent = t("raporPanel");

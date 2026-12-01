@@ -60,7 +60,8 @@ body.rapor-sayfa { background: var(--bg); }
 .r-kapi .btn { width: auto; margin: 0; min-height: 52px; }
 .r-kapi .hata { width: 100%; }
 
-@media (max-width: 640px) {
+/* telefon düzeni yalnız ekranda: iPhone'da PDF alırken sayfa dar algılansa da baskı düzeni bozulmasın */
+@media screen and (max-width: 640px) {
   .r-icerik { padding: 10px; }
   .r-sayfa { padding: 16px 14px 12px; }
   .r-hero h1 { font-size: 2.05rem; }
@@ -89,4 +90,14 @@ body.rapor-sayfa { background: var(--bg); }
   .r-fotolar figure:nth-child(n+25) { display: none; }
   .r-fotolar.sik7 figcaption, .r-fotolar.sik8 figcaption { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .r-tablo th:nth-child(5), .r-tablo td:nth-child(5) { display: table-cell; }
+  /* fotoğraflar satır satır (inline-block): sayfa sonunda bir fotoğraf asla ikiye bölünmez (Safari ızgarada bölebiliyor) */
+  .r-fotolar { display: block; margin: 0 -3px; font-size: 0; }
+  .r-fotolar figure { display: inline-block; vertical-align: top; box-sizing: border-box; width: 20%; padding: 0 3px 5px; font-size: 10.5pt; }
+  .r-fotolar.sik figure { width: 16.6666%; }
+  .r-fotolar.sik7 figure { width: 14.2857%; }
+  .r-fotolar.sik8 figure { width: 12.5%; }
 }
+/* iPhone/Safari A4'ü daha dar ölçüyor (içerik ≈ 487×706 px): rapor oranlı küçülür, yine tek A4'e sığar */
+@media print and (max-width: 699px) { .r-sayfa { zoom: .88; } }
+@media print and (max-width: 639px) { .r-sayfa { zoom: .77; } }
+@media print and (max-width: 559px) { .r-sayfa { zoom: .66; } }
