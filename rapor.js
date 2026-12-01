@@ -125,7 +125,7 @@ function ciz() {
   if (TEK) h = VERI.rotalar[TEK] ? takimSayfasi(TEK) : '<p class="r-durum">' + esc(t("raporYok")) + "</p>";
   else h = ozetSayfasi() + takimNolari().filter((n) => kayit(n).baslangic).map(takimSayfasi).join("");
   $("rapor").innerHTML = h;
-  $("yazdirBtn").disabled = false;
+  $("yazdirBtn").disabled = !fotolarGeldi;
 }
 
 // fotoğrafa dokununca büyük hâli (foto/N/anahtar; yoksa küçük hâli)
@@ -140,21 +140,26 @@ document.addEventListener("click", async (e) => {
   if (src && img && $("lightbox").classList.contains("acik")) img.src = src;
 });
 
+// iki adım: önce küçük kayıtlar (takım + puan) → mektup, süre ve rota hemen görünür;
+// sonra fotoğraflar (asıl ağırlık) → yerlerine girer. Yazdır düğmesi fotoğraflar gelince açılır.
+let fotolarGeldi = false;
 async function yukle() {
   $("durumYazi").textContent = t("raporYukleniyor");
+  const yol = (k) => k + (TEK ? "/" + TEK : "");
+  const fotoIstegi = DB.get(yol("kucuk")).then((v) => ({ v }), (e) => ({ e }));
   try {
-    if (TEK) {
-      const [k, kc, y] = await Promise.all([DB.get("takimlar/" + TEK), DB.get("kucuk/" + TEK), DB.get("yonetim/" + TEK)]);
-      TAKIMLAR = { [TEK]: k || {} }; KUCUK = { [TEK]: kc || {} }; YONETIM = { [TEK]: y || {} };
-    } else {
-      const [k, kc, y] = await Promise.all([DB.get("takimlar"), DB.get("kucuk"), DB.get("yonetim")]);
-      TAKIMLAR = k || {}; KUCUK = kc || {}; YONETIM = y || {};
-    }
+    const [k, y] = await Promise.all([DB.get(yol("takimlar")), DB.get(yol("yonetim"))]);
+    if (TEK) { TAKIMLAR = { [TEK]: k || {} }; YONETIM = { [TEK]: y || {} }; }
+    else { TAKIMLAR = k || {}; YONETIM = y || {}; }
   } catch (e) {
     $("durumYazi").textContent = t("raporHata");
     return;
   }
   yuklendi = true;
+  ciz();
+  const f = await fotoIstegi;
+  if (!f.e) KUCUK = TEK ? { [TEK]: f.v || {} } : f.v || {};
+  fotolarGeldi = true;
   ciz();
 }
 
