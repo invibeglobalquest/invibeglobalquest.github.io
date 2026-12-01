@@ -266,7 +266,7 @@ function gulhane() { return yarimlar(takimNolari().map(gulhaneKart), "Gülhane f
 function gulhaneKart(n) {
   const s = ist("gulhane");
   return '<div class="cerceve">' + yarimBaslik(s.baslik.ru, ik("Парк Гюльхане", "Gülhane") + "<br>Команда " + E(n)) +
-    '<p style="font-size:9.5pt">Найдите это место у входа в парк. Время исказило воспоминание: на фото есть 5 деталей, которых в реальности нет. Обведите их на фото.</p>' +
+    '<p style="font-size:9.5pt">Найдите это место в парке, недалеко от входа. Время исказило воспоминание: на фото есть 5 деталей, которых в реальности нет. Обведите их на фото.</p>' +
     fotoAlan("gulhane", 80) +
     '<p style="margin-top:2mm;font-weight:800">' + ik("Найдено отличий", "Bulunan fark") + ": ____ / 5</p></div>";
 }

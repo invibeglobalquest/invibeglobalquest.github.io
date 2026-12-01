@@ -165,7 +165,7 @@
     ]
   },
 
-  "gulhane_farklar": ["жёлтое здание вдали стало голубым · uzaktaki sarı bina mavi olmuş", "красный знак «въезд запрещён» стал синим · kırmızı «girilmez» tabelası mavi olmuş", "синий знак камеры стал зелёным · mavi kamera tabelası yeşil olmuş", "золотое украшение внизу фонарного столба стало серебряным · direğin dibindeki altın süs gümüş olmuş", "жёлтая разметка на дороге стала белой · yoldaki sarı çizgiler beyaz olmuş"],
+  "gulhane_farklar": ["деревянная скамейка стала зелёной · ahşap bank yeşil olmuş", "два фонаря на столбе стали чёрными · direkteki iki fener siyah olmuş", "серый электрический шкаф стал синим · gri elektrik kutusu mavi olmuş", "урна справа стала красной · sağdaki çöp kutusu kırmızı olmuş", "исчезла решётка водостока на дорожке · yoldaki mazgal kaybolmuş"],
 
   "mektup": {
     "hitap": "Тому, кто нашёл это письмо.",

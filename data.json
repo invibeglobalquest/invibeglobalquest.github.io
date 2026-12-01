@@ -71,21 +71,21 @@
 
     "gulhane": {
       "emoji": "🌳",
-      "lat": 41.010537, "lng": 28.978664,
+      "lat": 41.011225, "lng": 28.978998,
       "baslik": { "ru": "Последнее воспоминание", "tr": "Son Hatıra" },
-      "yer": { "ru": "Вход в парк Гюльхане", "tr": "Gülhane Parkı girişi" },
+      "yer": { "ru": "Парк Гюльхане, у фонтана", "tr": "Gülhane Parkı, fıskiye yanı" },
       "hikaye": {
-        "ru": "Память духа угасает. Он оставил вам изображение места, где Гевхерли бывала незадолго до гибели, но время исказило его. Найдите это место у входа в парк и заметьте, что изменилось.",
-        "tr": "Ruhun hafızası soluyor. Gevherli'nin ölümünden kısa süre önce gittiği yerin resmini bıraktı ama zaman onu bozdu. O yeri parkın girişinde bulun ve neyin değiştiğini fark edin."
+        "ru": "Память духа угасает. Он оставил вам изображение места, где Гевхерли бывала незадолго до гибели, но время исказило его. Найдите это место в парке, недалеко от входа, и заметьте, что изменилось.",
+        "tr": "Ruhun hafızası soluyor. Gevherli'nin ölümünden kısa süre önce gittiği yerin resmini bıraktı ama zaman onu bozdu. O yeri parkın içinde, girişe yakın bulun ve neyin değiştiğini fark edin."
       },
       "gorev": {
         "ru": [
-          "Получите старинную фотографию места у входа в парк Гюльхане.",
+          "Получите старинную фотографию места в парке Гюльхане.",
           "Найдите это место в реальности и встаньте там, откуда сделан снимок.",
           "На фото 5 деталей, которых в реальности нет. Найдите их и обведите на фото."
         ],
         "tr": [
-          "Gülhane Parkı girişindeki bir yerin eski fotoğrafını alın.",
+          "Gülhane Parkı'ndaki bir yerin eski fotoğrafını alın.",
           "Bu yeri gerçekte bulun ve fotoğrafın çekildiği yerde durun.",
           "Fotoğrafta gerçekte olmayan 5 ayrıntı var. Bulun ve fotoğrafın üstünde daire içine alın."
         ]
