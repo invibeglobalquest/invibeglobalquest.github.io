@@ -30,6 +30,8 @@ body.rapor-sayfa { background: var(--bg); }
 .r-bolum small { margin-left: 6px; font-weight: 700; letter-spacing: .02em; text-transform: none; color: var(--soluk); }
 .r-fotolar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .r-fotolar.sik { grid-template-columns: repeat(6, 1fr); }
+.r-fotolar.sik7 { grid-template-columns: repeat(7, 1fr); }
+.r-fotolar.sik8 { grid-template-columns: repeat(8, 1fr); }
 .r-fotolar figure { margin: 0; min-width: 0; }
 .r-foto { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .r-foto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--kart2); }
@@ -63,7 +65,7 @@ body.rapor-sayfa { background: var(--bg); }
   .r-sayfa { padding: 16px 14px 12px; }
   .r-hero h1 { font-size: 2.05rem; }
   .r-ozet { grid-template-columns: repeat(3, 1fr); }
-  .r-fotolar, .r-fotolar.sik { grid-template-columns: repeat(3, 1fr); }
+  .r-fotolar, .r-fotolar.sik, .r-fotolar.sik7, .r-fotolar.sik8 { grid-template-columns: repeat(3, 1fr); }
   .r-rota { columns: 1; }
   .r-tablo { font-size: .85rem; }
   .r-tablo th:nth-child(5), .r-tablo td:nth-child(5) { display: none; }
@@ -84,5 +86,7 @@ body.rapor-sayfa { background: var(--bg); }
   .r-hero h1 { font-size: 27pt; }
   .mektup-kart { margin: 3mm 0; padding: 4mm 6mm 2mm; font-size: 11.5pt; box-shadow: none; break-inside: avoid; }
   .r-ozet, .r-fotolar figure, .r-tablo tr { break-inside: avoid; }
+  .r-fotolar figure:nth-child(n+25) { display: none; }
+  .r-fotolar.sik7 figcaption, .r-fotolar.sik8 figcaption { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .r-tablo th:nth-child(5), .r-tablo td:nth-child(5) { display: table-cell; }
 }

@@ -78,7 +78,9 @@ function takimSayfasi(n) {
     kutu(t("raporNokta"), o.d.tamam + "/" + o.r.length) + kutu(t("artefaktlar"), artYaz(o)) + kutu(t("puan"), String(o.puan)) + "</div>";
   const F = fotolar(n);
   if (F.length) {
-    h += '<h2 class="r-bolum">' + esc(t("raporFotolar")) + '</h2><div class="r-fotolar' + (F.length > 10 ? " sik" : "") + '">' +
+    // fotoğraf çoğaldıkça ızgara sıklaşır: sayfa her durumda tek A4'e sığsın (baskıda en çok 24 fotoğraf)
+    const sik = F.length > 14 ? " sik sik8" : F.length > 12 ? " sik sik7" : F.length > 10 ? " sik" : "";
+    h += '<h2 class="r-bolum">' + esc(t("raporFotolar")) + '</h2><div class="r-fotolar' + sik + '">' +
       F.map((f) => '<figure><button type="button" class="r-foto" data-takim="' + esc(n) + '" data-key="' + esc(f.key) + '" data-et="' + esc(f.et) + '"><img src="' + f.src + '" alt="" decoding="async"></button><figcaption>' + esc(f.et) + "</figcaption></figure>").join("") + "</div>";
   }
   const ad = k.adimlar || {};
