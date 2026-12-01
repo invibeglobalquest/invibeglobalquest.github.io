@@ -81,7 +81,7 @@ function takimSayfasi(n) {
     // fotoğraf çoğaldıkça ızgara sıklaşır: sayfa her durumda tek A4'e sığsın (baskıda en çok 24 fotoğraf)
     const sik = F.length > 14 ? " sik sik8" : F.length > 12 ? " sik sik7" : F.length > 10 ? " sik" : "";
     h += '<h2 class="r-bolum">' + esc(t("raporFotolar")) + '</h2><div class="r-fotolar' + sik + '">' +
-      F.map((f) => '<figure><button type="button" class="r-foto" data-takim="' + esc(n) + '" data-key="' + esc(f.key) + '" data-et="' + esc(f.et) + '"><img src="' + f.src + '" alt="" decoding="async"></button><figcaption>' + esc(f.et) + "</figcaption></figure>").join("") + "</div>";
+      F.map((f) => '<figure><button type="button" class="r-foto" data-takim="' + esc(n) + '" data-key="' + esc(f.key) + '" data-et="' + esc(f.et) + '" aria-label="' + esc(f.et) + '"><img src="' + f.src + '" alt="" decoding="async"></button><figcaption>' + esc(f.et) + "</figcaption></figure>").join("") + "</div>";
   }
   const ad = k.adimlar || {};
   h += '<h2 class="r-bolum">' + esc(t("raporRota")) + " <small>" + esc(t("raporVaris") + " / " + t("raporTamam")) + '</small></h2><ol class="r-rota">' + o.r.map((id) => {
@@ -116,6 +116,7 @@ function ciz() {
   try { const u = new URL(location.href); if (u.searchParams.get("dil") !== DIL) { u.searchParams.set("dil", DIL); history.replaceState(null, "", u); } } catch (e) {}
   document.title = t(TEK ? "raporBaslik" : "raporTum") + " · " + TL(VERI.etkinlik.ad);
   $("yazdirBtn").innerHTML = ikon("indir") + "<span>" + esc(t("raporYazdir")) + "</span>";
+  $("yazdirBtn").setAttribute("aria-label", t("raporYazdir")); // dar ekranda yazı gizli: ekran okuyucu yine adını okusun
   $("panelLink").textContent = t("raporPanel");
   $("kapiBaslik").textContent = t("raporTum");
   dilDugmeleri($("dilKutu"), ciz);

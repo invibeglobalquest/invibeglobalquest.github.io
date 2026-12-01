@@ -16,6 +16,7 @@ body.rapor-sayfa { background: var(--bg); }
 .r-ust b { display: block; font: 700 1.25rem/1.15 var(--serif); }
 .r-ust small { color: var(--soluk); font-weight: 700; font-size: .8rem; }
 .r-hero { text-align: center; margin: 14px 0 4px; }
+.r-hero .hero-ust { color: var(--altin-y); } /* açık zeminde okunur altın (uygulamadaki koyu zemin rengi burada soluk kalıyor) */
 .r-hero h1 { margin: 2px 0 6px; font: 600 2.5rem/1.05 var(--serif); }
 .r-takim { margin: 0; font-weight: 800; }
 .r-uyari { color: var(--amber); font-weight: 700; }
