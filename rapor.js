@@ -146,7 +146,6 @@ let fotolarGeldi = false;
 async function yukle() {
   $("durumYazi").textContent = t("raporYukleniyor");
   const yol = (k) => k + (TEK ? "/" + TEK : "");
-  const fotoIstegi = DB.get(yol("kucuk")).then((v) => ({ v }), (e) => ({ e }));
   try {
     const [k, y] = await Promise.all([DB.get(yol("takimlar")), DB.get(yol("yonetim"))]);
     if (TEK) { TAKIMLAR = { [TEK]: k || {} }; YONETIM = { [TEK]: y || {} }; }
@@ -157,7 +156,8 @@ async function yukle() {
   }
   yuklendi = true;
   ciz();
-  const f = await fotoIstegi;
+  // fotoğraflar metinden sonra iner: zayıf bağlantıda önce mektup ve süreler görünür
+  const f = await DB.get(yol("kucuk")).then((v) => ({ v }), (e) => ({ e }));
   if (!f.e) KUCUK = TEK ? { [TEK]: f.v || {} } : f.v || {};
   fotolarGeldi = true;
   ciz();
