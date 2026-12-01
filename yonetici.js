@@ -410,6 +410,8 @@ function detayCiz() {
       puanGirdi(n, b) + "</div></div>";
   }
   if (k.final) h += '<p class="t-durum">' + ikon("bayrak") + " " + esc(t("oFinal")) + " · " + saat(k.final) + " " + geriBtn("final") + "</p>";
+  // takımın oyun raporu (takıma gönderilebilir link; takım linki gibi herkese açık)
+  if (k.baslangic) h += '<a class="btn ikincil kucuk" target="_blank" rel="noopener" href="rapor.html?t=' + encodeURIComponent(n) + "&dil=" + DIL + '">' + ikon("rapor") + " " + esc(t("raporBtn")) + "</a>";
   h += '<button type="button" class="btn kirmizi kucuk" id="sifirlaBtn">' + esc(t("sifirla")) + "</button>";
   const ic = $("detayIc");
   ic.innerHTML = h;
@@ -492,6 +494,8 @@ function siralamaCiz() {
       '</td><td class="sayi">' + s.art + '</td><td class="sayi">' + s.puan + '</td><td class="sayi">' + s.d.tamam + "/" + s.r.length + '</td><td class="sayi">' + sure + "</td></tr>";
   });
   $("siraTablo").innerHTML = h + "</tbody>";
+  $("raporLink").innerHTML = ikon("rapor") + " " + esc(t("raporTum"));
+  $("raporLink").href = "rapor.html?dil=" + DIL;
   $("siraTablo").querySelectorAll("tr[data-takim]").forEach((tr) => (tr.onclick = () => detayAc(tr.dataset.takim)));
 }
 

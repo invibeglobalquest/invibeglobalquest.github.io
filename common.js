@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.11v";
+const UYGULAMA_SURUM = "24.11w";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -45,6 +45,11 @@ const METIN = {
     yolGorevAcik: "Можно выполнить в любой момент квеста.", fotoEkle: "Добавить фото", fotoSayisi: "Фото: {n}",
     finalBaslik: "Все точки пройдены!", finaleVardik: "Мы в цистерне", bitisteSiniz: "Ваша последняя точка была в цистерне — вы уже на финише.",
     bitti: "Квест завершён!", toplamSure: "Общее время", artefaktlar: "Артефакты", puan: "Баллы",
+    mektupBaslik: "Письмо от Гевхерли", raporBtn: "Отчёт об игре", raporBaslik: "Отчёт об игре", raporTum: "Отчёт по всем командам",
+    raporOzet: "Итоги игры", raporBaslangic: "Старт", raporBitis: "Финиш", raporNokta: "Точки", raporFotolar: "Фото на память",
+    raporRota: "Маршрут", raporVaris: "прибытие", raporTamam: "выполнено", raporYazdir: "Сохранить PDF / печать", raporBitmedi: "квест не завершён",
+    raporYok: "Эта команда ещё не начинала игру.", raporYukleniyor: "Загружаем отчёт…", raporHata: "Не удалось загрузить данные. Проверьте интернет и обновите страницу.",
+    raporTakimlar: "Команды", raporFotoSay: "Фото", raporTumu: "Все команды", raporPanel: "‹ Панель", raporBiten: "Завершили квест",
     snkTamam: "сохранено", snkBekliyor: "отправка… ({n})", snkYok: "только на телефоне",
     sureDoldu: "Время вышло!", uzak: "{m} м от точки",
     sifirlandi: "Организатор сбросил данные вашей команды. Выберите команду заново.",
@@ -120,6 +125,11 @@ const METIN = {
     yolGorevAcik: "Quest boyunca istediğiniz an yapabilirsiniz.", fotoEkle: "Fotoğraf ekle", fotoSayisi: "{n} fotoğraf",
     finalBaslik: "Tüm noktalar tamam!", finaleVardik: "Sarnıca vardık", bitisteSiniz: "Son noktanız Sarnıç'taydı; zaten bitiş noktasındasınız.",
     bitti: "Quest tamamlandı!", toplamSure: "Toplam süre", artefaktlar: "Artefaktlar", puan: "Puan",
+    mektupBaslik: "Gevherli'den mektup", raporBtn: "Oyun raporu", raporBaslik: "Oyun raporu", raporTum: "Tüm takımların raporu",
+    raporOzet: "Oyun özeti", raporBaslangic: "Başlangıç", raporBitis: "Bitiş", raporNokta: "Nokta", raporFotolar: "Hatıra fotoğrafları",
+    raporRota: "Rota", raporVaris: "varış", raporTamam: "tamamlandı", raporYazdir: "PDF kaydet / yazdır", raporBitmedi: "quest tamamlanmadı",
+    raporYok: "Bu takım henüz oyuna başlamadı.", raporYukleniyor: "Rapor yükleniyor…", raporHata: "Veriler yüklenemedi. İnternete bakıp sayfayı yenileyin.",
+    raporTakimlar: "Takımlar", raporFotoSay: "Fotoğraf", raporTumu: "Tüm takımlar", raporPanel: "‹ Panel", raporBiten: "Tamamlayan",
     snkTamam: "kaydedildi", snkBekliyor: "gönderiliyor… ({n})", snkYok: "yalnızca bu telefonda",
     sureDoldu: "Süre doldu!", uzak: "noktaya {m} m",
     sifirlandi: "Yönetici takımınızın verilerini sıfırladı. Takımı yeniden seçin.",
@@ -581,6 +591,20 @@ async function fotoHazirla(dosya) {
   } finally {
     URL.revokeObjectURL(url);
   }
+}
+
+// ---------- Oyun sonu: Gevherli'nin teşekkür mektubu (bitiş ekranı ve rapor sayfası) ----------
+function tesekkurMetni(n, ad) {
+  const m = VERI && VERI.tesekkur;
+  if (!m) return null;
+  const takim = String(n) + (ad ? " «" + ad + "»" : "");
+  return { hitap: TL(m.hitap || {}).replace("{n}", takim), paragraflar: m[DIL] || m.ru || [], imza: TL(m.imza || {}) };
+}
+function tesekkurHTML(n, ad) {
+  const m = tesekkurMetni(n, ad);
+  if (!m) return "";
+  return '<div class="mektup-kart"><p class="mk-ust">' + esc(t("mektupBaslik")) + '</p><p class="mk-hitap">' + esc(m.hitap) + "</p>" +
+    m.paragraflar.map((p) => "<p>" + esc(p) + "</p>").join("") + '<p class="mk-imza">' + esc(m.imza) + "</p></div>";
 }
 
 // ---------- Ortak arayüz ----------

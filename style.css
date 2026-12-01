@@ -475,6 +475,16 @@ body.yonetici main { max-width: none; }
 .ozet-koyu div { background: rgba(255, 255, 255, .05); border: 1px solid rgba(201, 163, 90, .35); border-radius: 12px; padding: 10px 6px; }
 .ozet-koyu small { display: block; color: #b9aec4; font-size: .72rem; font-weight: 700; }
 .ozet-koyu b { font-size: 1.35rem; color: var(--altin); font-variant-numeric: tabular-nums; }
+/* Gevherli'nin teşekkür mektubu (bitiş ekranı ve rapor) */
+.mektup-kart { position: relative; margin: 16px 0; padding: 22px 20px 18px; border-radius: var(--r); border: 1px solid var(--altin);
+  background: linear-gradient(180deg, var(--kart) 0%, var(--kart2) 100%); box-shadow: var(--golge); font: 1.14rem/1.5 var(--serif); }
+.mektup-kart::before { content: ""; position: absolute; inset: 5px; border: 1px solid var(--cizgi); border-radius: calc(var(--r) - 4px); pointer-events: none; }
+.mektup-kart > * { position: relative; }
+.mektup-kart p { margin: 0 0 .7em; }
+.mektup-kart .mk-ust { margin-bottom: .5em; font: 800 .78rem/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--altin-y); }
+.mektup-kart .mk-hitap { font-weight: 700; font-size: 1.28rem; }
+.mektup-kart .mk-imza { margin: 1em 0 .2em; text-align: right; font-style: italic; font-weight: 700; color: var(--altin-y); }
+.mektup-kart .dinle { margin-top: 6px; }
 .kolaj { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; border-radius: var(--r); overflow: hidden; margin: 8px 0 4px; }
 .kolaj img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; cursor: zoom-in; }
 

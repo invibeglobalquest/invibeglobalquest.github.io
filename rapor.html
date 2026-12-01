@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16121f">
+<title>Отчёт об игре · Проклятье 1001 колонны</title>
+<link rel="icon" type="image/png" href="medya/favicon.png">
+<link rel="stylesheet" href="vendor/fonts/fonts.css?v=24.11w">
+<link rel="stylesheet" href="style.css?v=24.11w">
+<link rel="stylesheet" href="rapor.css?v=24.11w">
+</head>
+<body class="rapor-sayfa">
+<header class="r-arac" id="arac">
+  <a href="yonetici.html" id="panelLink" class="r-arac-link gizli"></a>
+  <div class="dil" id="dilKutu"></div>
+  <button type="button" class="r-yazdir" id="yazdirBtn" disabled></button>
+</header>
+
+<section id="kapi" class="r-kapi gizli">
+  <img src="medya/logo-kucuk.png" alt="Invibe Global" width="120" height="113">
+  <h1 id="kapiBaslik"></h1>
+  <form id="pinForm" onsubmit="window.pinBekliyor=true;return false">
+    <input id="pinGir" type="password" inputmode="numeric" autocomplete="current-password" aria-label="PIN" placeholder="PIN">
+    <button type="submit" class="btn ana">OK</button>
+    <p id="pinHata" class="hata" role="alert"></p>
+  </form>
+</section>
+
+<main id="rapor" class="r-icerik"><p class="r-durum" id="durumYazi">…</p></main>
+<script src="ikonlar.js?v=24.11w"></script>
+<script src="common.js?v=24.11w"></script>
+<script src="rapor.js?v=24.11w"></script>
+</body>
+</html>

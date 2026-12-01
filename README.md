@@ -64,17 +64,24 @@ Lider telefon değiştirirse lider linkini yeni telefonda açar; takım kaldığ
 - **Canlı:** harita (noktalar + takımların GPS konumu; GPS yoksa bulunduğu/gittiği nokta, kesikli çerçeveyle), 10 takım kartı (durum, kalan süre/gecikme, ilerleme, artefakt, puan, son hareket), **olay akışı** (kim ne zaman başladı, hangi noktaya vardı + fotoğrafı, hangi görevi tamamladı).
 - **Geri al:** Lider yanlışlıkla ödül fotoğrafı yüklediyse (veya «Noktaya vardık», «Sarnıca vardık»'a bastıysa) takım detayındaki **Geri al** son işareti siler; liderin telefonu 20 sn içinde güncellenir.
 - Takım kartına basınca **detay**: her nokta için plan / varış / bitiş saatleri, yol ve görev süreleri (aşanlar kırmızı), fotoğraflar (basınca büyük hali), **★ artefakt** düzeltme ve **puan** girişi, bonus fotoğrafları, **Takımı sıfırla**.
-- **Sıralama:** artefakt → puan → bitiş süresi.
+- **Sıralama:** artefakt → puan → bitiş süresi. Altında **Tüm takımların raporu** (aşağıya bakın).
 - **Linkler:** ortak link + 10 lider linki, QR kodlarıyla; **🖨 Yazdır** ile 1. sayfa ortak link, sonraki sayfalar lider kartları.
 - **Ayarlar:** nokta konumlarını düzeltme (aşağıya bakın), tüm verileri silme.
 
 ## Deneyim ve görünüm
 - **Artefakt koleksiyonu:** Oyun ekranının üstünde 10 yuvalı şerit; her görevde biri altınla dolar. «Görev tamamlandı»ya basınca liderde ve takım üyelerinin telefonlarında «Artefakt kazanıldı» animasyonu açılır.
 - **Sesli anlatım:** Efsane ve nokta hikâyeleri «Hikâyeyi dinle» ile telefonun kendi sesiyle okunur (RU/TR).
-- **Lanet kaldırıldı ekranı:** Bitişte süre, artefakt, puan, fotoğraf kolajı ve paylaşılabilir **hatıra kartı** (1080×1350 görsel).
+- **Lanet kaldırıldı ekranı:** Bitişte **Gevherli'nin teşekkür mektubu** (takıma hitapla, sesli dinlenebilir), süre, artefakt, puan, fotoğraf kolajı, paylaşılabilir **hatıra kartı** (1080×1350 görsel) ve **Oyun raporu** düğmesi.
 - **Uygulama gibi:** Telefonda «Ana ekrana ekle» ile simgesiyle tam ekran açılır; sayfa önbelleğe alındığı için çekimin zayıf olduğu yerlerde (sarnıç) de açılır.
 - **Paylaşım önizlemesi:** Link WhatsApp/Telegram'da kapak görseli ve başlıkla görünür (`medya/og.jpg`).
 - İkonlar emoji yerine altın çizgi ikon seti (`ikonlar.js`); yazı tipleri depoda (`vendor/fonts`).
+
+## Oyun raporu (`rapor.html`)
+Oyun bitince her takım için bir sayfalık rapor: **«Проклятие снято»** başlığı, Gevherli'nin teşekkür mektubu, toplam süre, başlangıç/bitiş saati, tamamlanan nokta, artefakt (telefondaki gibi «8/10», yol görevi artefaktı «+1»), puan, **hatıra fotoğrafları** (her noktanın ödül fotoğrafı + yol görevi fotoğrafları, nokta adlarıyla; dokununca büyük hâli) ve rota saatleri (varış / tamamlandı, ★ artefakt).
+- **Takım:** bitiş ekranındaki **Oyun raporu** düğmesi ya da `rapor.html?t=3` (takım linki gibi herkese açık; takıma gönderilebilir). Yönetici panelinde takım detayında da **Oyun raporu** linki var.
+- **Tüm takımlar:** yönetici paneli → **Sıralama** → **Tüm takımların raporu** (`rapor.html`, PIN ister): ilk sayfa oyun özeti ve sıralama tablosu, ardından başlayan her takımın sayfası.
+- **PDF / yazdırma:** sayfadaki **PDF kaydet / yazdır** düğmesi; her takım tam bir A4 sayfası. Telefonda paylaş → «PDF olarak kaydet». RU/TR düğmesiyle dil değişir (`&dil=tr`).
+- Mektubun metni `data.json → tesekkur` içinde (`hitap` içindeki `{n}` takım numarası ve adıyla değişir).
 
 ## Final ekranı (`ekran.html`)
 Sarnıçtaki projeksiyon için: dizüstünü projektöre bağlayın → https://invibeglobalquest.github.io/ekran.html → PIN → **Gösterimi başlat** (tam ekran, sesli logo animasyonu; video yalnızca bu ekranda yüklenir, telefonları yavaşlatmaz). Ekranda canlı takım sıralaması, son fotoğrafların slayt gösterisi, olay şeridi ve her tamamlanan görevde büyük «artefakt kazandı» duyurusu çıkar. Yönetici panelinde **Linkler → Final ekranı** ile de açılır.
@@ -154,6 +161,7 @@ Depo → **Settings → Pages → Deploy from a branch → main / (root)**. `mai
 | `style.css` | Tasarım |
 | `data.json` | **Düzenlenecek dosya:** noktalar (metinler RU/TR, koordinat, artefakt), rotalar, süreler, PIN, veritabanı adresi |
 | `ekran.html`, `ekran.js`, `ekran.css` | Final projeksiyon ekranı |
+| `rapor.html`, `rapor.js`, `rapor.css` | Oyun raporu (takım başına A4; tüm takımlar + özet) |
 | `ikonlar.js`, `medya/`, `manifest.webmanifest`, `sw.js` | İkonlar, logo/video/görseller, uygulama bilgisi, çevrimdışı önbellek |
 | `vendor/leaflet/` | Harita kütüphanesi (Leaflet 1.9.4, BSD lisansı) |
 | `vendor/qrcode/` | QR kod üretici (qrcode-generator 1.4.4, MIT lisansı) |

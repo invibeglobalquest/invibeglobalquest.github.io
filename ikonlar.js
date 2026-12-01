@@ -15,6 +15,7 @@ const IKON = {
   oyun: '<path d="M7 3h10M7 21h10"/><path d="M8 3c0 5 8 5 8 9s-8 4-8 9"/><path d="M16 3c0 5-8 5-8 9s8 4 8 9"/>',
   sarnic: '<path d="M5 21V11a7 7 0 0 1 14 0v10"/><path d="M9 21v-9a3 3 0 0 1 6 0v9"/><path d="M3 21h18"/>',
   // yol görevleri
+  rapor: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/>',
   iz: '<path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   kubbe: '<path d="M6 20v-6a6 6 0 0 1 12 0v6"/><path d="M12 8V5"/><path d="M3 20V10M21 20V10"/><path d="M2 20h20"/>',
   kedi: '<path d="M5 20V9l3-4 2 3h4l2-3 3 4v11z"/><path d="M9.5 13h.01M14.5 13h.01"/><path d="M11 16h2"/>',

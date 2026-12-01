@@ -611,8 +611,10 @@ function bitisCiz() {
     '<div class="ozet-koyu"><div><small>' + esc(t("toplamSure")) + "</small><b>" + sureYaz(durum.final - durum.baslangic) + "</b></div>" +
     "<div><small>" + esc(t("artefaktlar")) + "</small><b>" + alinan.length + "/" + r.length + "</b></div>" +
     "<div><small>" + esc(t("puan")) + '</small><b id="bitisPuan">' + toplamPuan() + "</b></div></div></div>";
+  // lanet kalktı: finale gitme talimatı yerine Gevherli'nin teşekkür mektubu
+  const mk = tesekkurMetni(durum.takim, durum.ad);
+  if (mk) h += tesekkurHTML(durum.takim, durum.ad).replace(/<\/div>$/, dinleBtn([mk.hitap].concat(mk.paragraflar, mk.imza).join(" ")) + "</div>");
   h += koleksiyonHTML(true);
-  h += '<div class="kart"><p>' + esc(TL(VERI.final)) + "</p>" + dinleBtn(TL(VERI.final)) + "</div>";
   const fotolar = [];
   r.forEach((id) => { if (kucukler[id + "_tamam"]) fotolar.push(id + "_tamam"); if (kucukler[id]) fotolar.push(id); });
   if (fotolar.length) {
@@ -620,6 +622,7 @@ function bitisCiz() {
       fotolar.map((id) => '<img data-foto="' + esc(id) + '" src="' + kucukler[id] + '" alt="">').join("") + "</div>";
   }
   h += '<button type="button" class="btn ana" id="kartBtn">' + etiketli("paylas", t("kartKaydet")) + "</button>";
+  h += '<a class="btn ikincil" id="raporBtn" href="rapor.html?t=' + encodeURIComponent(durum.takim) + "&dil=" + DIL + '" target="_blank" rel="noopener">' + etiketli("rapor", t("raporBtn")) + "</a>";
   h += bonusHTML();
   h += '<button type="button" class="btn ikincil kucuk" id="degistirBtn">' + esc(t(lider() ? "liderCikis" : "degistir")) + "</button>" + markaAlt();
   s.innerHTML = h;
