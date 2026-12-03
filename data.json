@@ -159,15 +159,15 @@
       },
       "gorev": {
         "ru": [
-          "Команда получает карточку-рецепт: 10 специй и нужное количество каждой.",
-          "Отмерьте специи на весах и смешайте; общий вес должен составить ровно 70 граммов."
+          "Команда получает карточку-рецепт: 10 строк, в каждой специя и её количество.",
+          "Отмерьте специи на весах и смешайте; общий вес должен составить ровно 75 граммов."
         ],
         "tr": [
-          "Takım 10 baharatlık bir tarif kartı alır: her baharatın miktarı yazılı.",
-          "Baharatları terazide tartıp karıştırın; toplam ağırlık tam 70 gram olmalı."
+          "Takım 10 satırlık bir tarif kartı alır: her satırda baharat ve miktarı yazılı.",
+          "Baharatları terazide tartıp karıştırın; toplam ağırlık tam 75 gram olmalı."
         ]
       },
-      "kosul": { "ru": "Ровно 70 г — баночка специй и 1 бонусный алмаз. Ошибка до 10 г — только баночка. Больше 10 г — задание не засчитано.", "tr": "Tam 70 g — baharat kavanozu ve 1 bonus elmas. 10 g'a kadar sapma — yalnızca kavanoz. 10 g'dan fazla — görev başarısız." },
+      "kosul": { "ru": "Ровно 75 г — баночка специй и 1 бонусный алмаз. Ошибка до 10 г — только баночка. Больше 10 г — задание не засчитано.", "tr": "Tam 75 g — baharat kavanozu ve 1 bonus elmas. 10 g'a kadar sapma — yalnızca kavanoz. 10 g'dan fazla — görev başarısız." },
       "artefakt": { "ru": "Баночка со специями", "tr": "Baharat kavanozu" }
     },
 

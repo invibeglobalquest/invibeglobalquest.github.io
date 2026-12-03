@@ -65,8 +65,8 @@
       "puan": { "ru": "Верно расшифрованная фраза → карточка «Заклинание»: команда вписывает в неё фразу. Фраза понадобится в финале.", "tr": "Doğru çözülen cümle → «Büyü sözü» kartı: takım cümleyi karta yazar. Cümle finalde gerekecek." }
     },
     "baharat": {
-      "malzeme": { "ru": "Карточки-рецепты ×10, механические весы (шаг 1 г), ложечки, 10 специй, баночки ×12, алмазы", "tr": "Tarif kartı ×10, mekanik terazi (1 g), kaşıklar, 10 baharat, kavanoz ×12, elmas" },
-      "puan": { "ru": "Ровно 70 г → баночка специй и 1 алмаз. От 60 до 80 г → только баночка. Ошибка больше 10 г → задание не засчитано.", "tr": "Tam 70 g → baharat kavanozu ve 1 elmas. 60–80 g → yalnızca kavanoz. 10 g'dan fazla sapma → görev başarısız." }
+      "malzeme": { "ru": "Карточки-рецепты ×10, механические весы (шаг 1 г), ложечки, 7 видов специй (красный перец, сумах и зира в рецепте дважды), баночки ×12, алмазы", "tr": "Tarif kartı ×10, mekanik terazi (1 g), kaşıklar, 7 çeşit baharat (kırmızı toz biber, sumak ve kimyon tarifte iki kez geçer), kavanoz ×12, elmas" },
+      "puan": { "ru": "Ровно 75 г → баночка специй и 1 алмаз. От 65 до 85 г → только баночка. Ошибка больше 10 г → задание не засчитано.", "tr": "Tam 75 g → baharat kavanozu ve 1 elmas. 65–85 g → yalnızca kavanoz. 10 g'dan fazla sapma → görev başarısız." }
     },
     "canta": {
       "malzeme": { "ru": "Зеркальные ожерелья ×12, алмазы; после каждой команды ожерелье снова прячется в другую сумку", "tr": "Aynalı kolye ×12, elmas; her takımdan sonra kolye başka bir çantaya saklanır" },
@@ -148,9 +148,9 @@
     { "tr": "Köri", "ru": "Карри", "g": 10 },
     { "tr": "Pul biber", "ru": "Красный перец хлопьями", "g": 5 },
     { "tr": "Zerdeçal", "ru": "Куркума", "g": 10 },
-    { "tr": "Karabiber", "ru": "Чёрный перец", "g": 5 },
-    { "tr": "Tarçın", "ru": "Корица", "g": 5 },
-    { "tr": "Nane", "ru": "Сушёная мята", "g": 5 }
+    { "tr": "Kırmızı toz biber", "ru": "Молотый красный перец", "g": 5 },
+    { "tr": "Sumak", "ru": "Сумах", "g": 10 },
+    { "tr": "Kimyon", "ru": "Зира (кумин)", "g": 5 }
   ],
 
   "alisveris": {
