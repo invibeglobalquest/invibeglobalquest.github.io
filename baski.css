@@ -187,12 +187,6 @@ p { margin: 0 0 2mm; }
 .art .tr { font-size: 8.5pt; }
 .art .satir { width: 85%; border-bottom: .6pt solid #9c9282; height: 6mm; }
 
-/* mektup */
-.mektup { padding: 4mm 8mm; font-family: var(--serif); font-size: 13pt; line-height: 1.35; }
-.mektup .hitap { font-style: italic; font-size: 14pt; margin-bottom: 3mm; }
-.mektup p { margin: 0 0 2.5mm; text-align: justify; }
-.mektup .imza { text-align: right; font-size: 18pt; font-style: italic; margin-top: 3mm; }
-
 /* metin sayfaları (sunucu, final) */
 .metin h1 { font: 600 26pt var(--serif); margin-bottom: 2mm; }
 .metin .ru p { font-size: 12pt; margin-bottom: 2.4mm; }
@@ -213,107 +207,162 @@ p { margin: 0 0 2mm; }
 .yz .ze-liste { font-size: 9.5pt; }
 .yz .ze-liste li { padding: 1.1mm 0; }
 .yz h3 { margin-top: 4mm; }
-/* ---------- Tasarruflu baskı: A4'e 4 kart (A6), yarım A4 takım ve görevli kartları ---------- */
-.dortlu, .yarim-ceyrek { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 100%; }
-.yarim-ceyrek > .yc-ust { grid-column: 1 / -1; }
-.dortlu > div, .yarim-ceyrek > div { position: relative; min-width: 0; min-height: 0; padding: 2.5mm; }
-.dortlu > div:nth-child(odd), .yarim-ceyrek > div:nth-child(2) { border-right: .6pt dashed #b9ae9c; }
-.dortlu > div:nth-child(-n+2), .yarim-ceyrek > .yc-ust { border-bottom: .6pt dashed #b9ae9c; }
-.ceyrek .cerceve { padding: 4mm; border-radius: 3mm; }
-.ceyrek .cerceve::after { inset: 1mm; border-radius: 2.4mm; }
-.ceyrek .yarim-baslik { padding-bottom: 1mm; margin-bottom: 1.5mm; }
-.ceyrek .yarim-baslik h2 { font-size: 12.5pt; }
-.ceyrek .yarim-baslik .t { font-size: 6.6pt; }
-.ceyrek .cerceve p { font-size: 7.4pt !important; line-height: 1.3; }
-.ceyrek .tr { font-size: 6.6pt; }
-.ceyrek .ust-etiket { font-size: 6.2pt; }
-.ceyrek .foto-alan { font-size: 6.4pt; }
-.ceyrek .foto-yolfoto { height: 64mm !important; }
-.ceyrek .foto-gulhane { height: 82mm !important; }
-.ceyrek .alfabe { margin: 1.5mm 0; }
-.ceyrek .alfabe div { padding: .4mm 0; }
-.ceyrek .alfabe .h { font-size: 10.5pt; }
-.ceyrek .alfabe .l { font-size: 6.4pt; }
-.ceyrek .kutular { gap: 2mm; margin-top: 1mm; }
-.ceyrek .kutular .kelime { gap: .6mm; }
-.ceyrek .kutular .kelime span { width: 4.4mm; height: 5.6mm; }
-.ceyrek .liste-tablo { font-size: 7.2pt; margin-top: 1mm; }
-.ceyrek .liste-tablo th { font-size: 5.8pt; }
-.ceyrek .liste-tablo th, .ceyrek .liste-tablo td { padding: .9mm 1.2mm; }
-.ceyrek .liste-tablo.sik td, .ceyrek .liste-tablo.sik th { padding: .5mm 1.2mm; font-size: 6.9pt; }
-.ceyrek .liste-tablo .kare { width: 3mm; height: 3mm; }
-.ceyrek .mektup { padding: 1mm 2mm; font-size: 9pt; line-height: 1.3; }
-.ceyrek .mektup .hitap { font-size: 9.5pt; margin-bottom: 2mm; }
-.ceyrek .mektup .imza { font-size: 12pt; }
-.ceyrek .zarf-ust { padding: 3mm 4mm; gap: 3mm; border-radius: 2.5mm; }
-.ceyrek .zarf-ust .no { font-size: 20pt; }
-.ceyrek .zarf-ust h1 { font-size: 13pt; }
-.ceyrek .zarf-ust small { font-size: 7pt; }
-.ceyrek .zarf-etiket .ze-ad { font-size: 6.2pt; }
-.ceyrek .ze-liste { font-size: 7.3pt; }
-.ceyrek .ze-liste li { padding: 1mm 0; gap: 2mm; }
-.ceyrek .ze-liste .kare { width: 3mm; height: 3mm; }
-/* yarım A4 takım kartı */
-.tky { padding: 5mm; }
-.tky .zarf-ust { padding: 3mm 5mm; gap: 4mm; border-radius: 3mm; }
-.tky .zarf-ust .no { font-size: 22pt; }
-.tky .zarf-ust h1 { font-size: 15pt; }
-.tky .zarf-ust small { font-size: 7.5pt; }
-.tky-govde { display: grid; grid-template-columns: 40mm 1fr; gap: 5mm; margin-top: 3mm; }
-.tky .lider-qr .qr { width: 36mm; margin-bottom: 1mm; }
-.tky .lider-qr .kod { font-size: 13pt; letter-spacing: .12em; }
-.tky .lider-qr .tr { font-size: 6.5pt; }
-.tky .lider-qr .uyari { font-size: 6.2pt; margin-top: 1mm; }
-.tky .ust-etiket { font-size: 6.2pt; }
-.tky .rota-l { font-size: 7.4pt; }
-.tky .rota-l li { padding: .45mm 0; gap: 2mm; }
-.tky .rota-l .n { width: 4.2mm; height: 4.2mm; font-size: 6pt; }
-.tky .rota-l .uc .n { font-size: 7pt; }
-.tky .rota-l small { display: inline; margin-left: 1.5mm; font-size: 6.2pt; }
-.tky-alt { display: grid; grid-template-columns: 1fr 22mm; gap: 4mm; align-items: end; margin-top: 2mm; }
-.tky-alt ul { margin: 0; padding-left: 4mm; font-size: 6.8pt; }
-.tky-alt .uye-qr { text-align: center; font-size: 5.8pt; color: var(--soluk); }
-.tky .telefon { font-size: 8pt; margin-top: 1.5mm; }
-/* görevli kartı + puan çizelgesi aynı sayfada */
-.gk-yarim > div { overflow: hidden; }
-.gk-yarim .gk-ust { padding-bottom: 1.5mm; margin-bottom: 2mm; }
-.gk-yarim .gk-ust h1 { font-size: 15pt; }
-.gk-yarim .gk-ust h2 { font-size: 10pt; }
-.gk-yarim .gk-ust .yer { font-size: 7.5pt; }
-.gk-yarim .gk h3 { font-size: 6.6pt; margin: 2mm 0 .8mm; }
-.gk-yarim .gk ul { font-size: 7.6pt; }
-.gk-yarim .gk ul li { margin: .3mm 0; }
-.gk-yarim .gk p { font-size: 7.6pt; }
-.gk-yarim .gk .efsane { font-size: 7.8pt; }
-.gk-yarim .gk .tr-k, .gk-yarim .tr { font-size: 6.8pt; }
-.gk-yarim .kutu-not, .gk-yarim .cevap { font-size: 7.2pt; padding: 1.5mm 2.5mm; margin-top: 2mm !important; }
-.gk-yarim .cizgi-alan { height: 5mm; }
-.gk-yarim .gk-iki { gap: 4mm; }
-.gk-yarim .ust-etiket { font-size: 6.2pt; }
-.gk-yarim [style*="font-size:10pt"] { font-size: 7.5pt !important; padding-top: 2mm !important; }
-.gk-yarim .cizelge { font-size: 7.5pt; margin-top: 2mm; }
-.gk-yarim .cizelge th { font-size: 6.4pt; }
-.gk-yarim .cizelge th, .gk-yarim .cizelge td { padding: 1mm 1.5mm; }
-.gk-yarim .cizelge td { height: 7.2mm; }
-/* ödüller: A4'e 12 */
-.i3x4 { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); }
-.izgara.i3x4 > div { padding: 2.5mm 3mm; }
-.i3x4 .art .ic { padding: 2mm; }
-.i3x4 .art .sembol { font-size: 15pt; }
-.i3x4 .art h3 { font-size: 12pt; }
-.i3x4 .art .tr { font-size: 6.4pt; }
-.i3x4 .art .satir { height: 4.5mm; }
-.i3x4 .ust-etiket { font-size: 6pt; }
-.gk-yarim .satirlar { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5mm; }
-.gk-yarim .cizgi-alan { height: 4.5mm; }
-.gk-yarim { grid-template-rows: minmax(0, 1fr) auto; }
-.ceyrek .liste-tablo td.yaz[style*="width:46%"] { width: 34% !important; }
-.ceyrek .liste-tablo td.yaz[style*="width:16%"] { width: 14% !important; }
+/* ---------- A6 kartlar: A4'e 4 kart (105 × 148,5 mm), kesik çizgilerden kesilir ---------- */
+.a6-sayfa { padding: 0; display: grid; grid-template-columns: 105mm 105mm; grid-template-rows: 148.5mm 148.5mm; }
+.a6-sayfa::before, .a6-sayfa::after { content: ""; position: absolute; pointer-events: none; }
+.a6-sayfa::before { left: 105mm; top: 0; bottom: 0; border-left: .5pt dashed #b9ae9c; }
+.a6-sayfa::after { top: 148.5mm; left: 0; right: 0; border-top: .5pt dashed #b9ae9c; }
+.a6 { position: relative; padding: 6mm; min-width: 0; min-height: 0; overflow: hidden; }
+.a6-ic { height: 100%; }
+/* yatay kart: hücrede 90° döner, kesilince yatay A6 olur.
+   (mutlak konum + döndürme Chrome baskısında alt sıradaki hücrelerde bozuluyor; normal akışta sol üst köşeden döndürülür) */
+.a6.yatay > .a6-ic { width: 136.5mm; height: 93mm; transform-origin: 0 0; transform: translateY(136.5mm) rotate(-90deg); }
+/* zarf adı: kesim çizgisine bakan kenarda (yazıcı kenar boşluğuna düşmesin) */
+.a6-not { position: absolute; left: 6mm; right: 6mm; bottom: 1.8mm; text-align: right; font-size: 5.6pt; color: #9c9282; }
+.a6:nth-child(n+3) .a6-not { bottom: auto; top: 1.8mm; }
+.olcer { position: absolute; left: -10000px; top: 0; visibility: hidden; }
+@media print { .olcer { display: none; } }
+.giris { font-size: 9.5pt; }
+
+.a6 .cerceve { padding: 4mm; border-radius: 3mm; }
+.a6 .cerceve::after { inset: 1mm; border-radius: 2.4mm; }
+.a6 .cerceve p { font-size: 7.6pt; line-height: 1.3; }
+.a6 .yarim-baslik { padding-bottom: 1mm; margin-bottom: 1.5mm; }
+.a6 .yarim-baslik h2 { font-size: 13pt; }
+.a6 .yarim-baslik .t { font-size: 6.8pt; }
+.a6 .tr { font-size: 6.8pt; }
+.a6 .ust-etiket { font-size: 6.2pt; }
+.a6 .kutu-not, .a6 .cevap { padding: 1.5mm 2.5mm; margin-top: 1.5mm !important; }
+.a6 .cerceve .kutu-not, .a6 .cevap { font-size: 7.2pt; }
+.a6 .foto-alan { font-size: 6.4pt; }
+.a6 .alfabe { margin: 1.5mm 0; }
+.a6 .alfabe div { padding: .4mm 0; }
+.a6 .alfabe .h { font-size: 10.5pt; }
+.a6 .alfabe .l { font-size: 6.4pt; }
+.a6 .kutular { gap: 2mm; margin-top: 1mm; }
+.a6 .kutular .kelime { gap: .6mm; }
+.a6 .kutular .kelime span { width: 4.4mm; height: 5.6mm; }
+.a6 .liste-tablo { font-size: 7.4pt; margin-top: 1mm; }
+.a6 .liste-tablo th { font-size: 5.8pt; }
+.a6 .liste-tablo th, .a6 .liste-tablo td { padding: 1mm 1.2mm; }
+.a6 .liste-tablo.sik td, .a6 .liste-tablo.sik th { padding: .6mm 1.2mm; font-size: 7.1pt; }
+.a6 .liste-tablo .kare { width: 3mm; height: 3mm; }
+.a6 .liste-tablo td.yaz[style*="width:46%"] { width: 34% !important; }
+.a6 .liste-tablo td.yaz[style*="width:16%"] { width: 14% !important; }
+.a6 .zarf-ust { padding: 3mm 4mm; gap: 3mm; border-radius: 2.5mm; }
+.a6 .zarf-ust .no { font-size: 20pt; }
+.a6 .zarf-ust h1 { font-size: 14pt; }
+.a6 .zarf-ust small { font-size: 7pt; }
+.a6 .zarf-etiket .ze-ad { font-size: 6.2pt; }
+.a6 .ze-liste { font-size: 7.4pt; }
+.a6 .ze-liste li { padding: 1mm 0; gap: 2mm; }
+.a6 .ze-liste .kare { width: 3mm; height: 3mm; }
+.a6 .cizgi-alan { height: 5mm; }
+.a6 .cevaplar { font-size: 7.4pt; padding-left: 4mm; }
+
+/* takım: lider kartı ve rota kartı */
+.tk-lider, .tk-rota { display: flex; flex-direction: column; }
+.tk-lider .lider-qr { margin: 3mm 0 2.5mm; }
+.tk-lider .lider-qr .qr { width: 44mm; margin: 1.5mm auto 1.5mm; }
+.tk-lider .lider-qr .kod { font-size: 15pt; letter-spacing: .14em; }
+.tk-lider .lider-qr .uyari { font-size: 6.8pt; margin-top: 1mm; }
+.tk-lider .kurallar { margin: .8mm 0 0; padding-left: 4mm; font-size: 7.4pt; }
+.tk-lider .kurallar li { margin: .5mm 0; }
+.tk-lider .telefon { margin-top: auto; font-size: 8pt; }
+.tk-rota .zarf-ust { padding: 2mm 4mm; }
+.tk-rota .zarf-ust .no { font-size: 17pt; }
+.tk-rota .zarf-ust h1 { font-size: 12.5pt; }
+.tk-rota > .ust-etiket { margin: 2mm 0 .3mm; }
+.tk-rota .rota-l { font-size: 7.2pt; line-height: 1.25; }
+.tk-rota .rota-l li { padding: .35mm 0; gap: 2mm; align-items: center; }
+.tk-rota .rota-l .n { width: 4.4mm; height: 4.4mm; font-size: 6.2pt; }
+.tk-rota .rota-l .uc .n { font-size: 7.5pt; }
+.tk-rota .rota-l li > span:nth-child(2) { flex: 1; min-width: 0; }
+.tk-rota .rota-l small { font-size: 6pt; line-height: 1.15; }
+.tk-rota .rota-l .sure { flex: none; font-weight: 800; font-size: 7pt; color: var(--soluk); }
+.tk-rota .uye-qr { margin-top: auto; display: grid; grid-template-columns: 17mm 1fr; gap: 3mm; align-items: center; font-size: 6.8pt; color: var(--soluk); padding-top: 1.5mm; }
+.tk-rota .uye-qr b { color: var(--murdum); }
+
+/* fotoğraflı yatay kartlar */
+.a6 .fk { display: flex; flex-direction: column; padding: 3.5mm; }
+.fk .yarim-baslik { flex: none; }
+.fk .foto-alan { flex: 1; min-height: 0; position: relative; }
+.fk .foto-alan img { position: absolute; inset: 0; }
+.fk > p { flex: none; margin: 1.5mm 0 0; }
+.fk > p.tr { margin-top: .6mm; }
+.fk-govde { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 36mm; gap: 3mm; }
+.fk-govde .foto-alan { height: 100%; }
+.bulunan { font-weight: 800; margin-top: 2mm; }
+.a6 .fk .bulunan { font-size: 8.5pt; margin-top: 3mm; }
+
+/* görevli ve bonus kartları (akışlı) */
+.a6 .gk-ust { gap: 3mm; padding-bottom: 1.5mm; margin-bottom: 1mm; border-bottom-width: 1pt; }
+.a6 .gk-ust h1 { font-size: 14pt; }
+.a6 .gk-ust h2 { font-size: 9.5pt; }
+.a6 .gk-ust .yer { font-size: 7pt; }
+.a6 .gk-ust .art-k { flex: none; max-width: 30mm; text-align: right; font-size: 7.4pt; line-height: 1.2; }
+.a6 .gk h3 { font-size: 6.4pt; margin: 2mm 0 .6mm; }
+.a6 .gk ul { font-size: 7.6pt; padding-left: 3.6mm; line-height: 1.3; }
+.a6 .gk ul li { margin: .3mm 0; }
+.a6 .gk .efsane { font-size: 7.8pt; }
+.a6 .gk .tr-k { font-size: 7pt; }
+.a6 .gk p.tr-k { margin-top: -1mm; }
+
+/* yatay sonuç çizelgesi */
+.a6 .cz { padding: 3.5mm 4mm; }
+.cz-ust { display: flex; justify-content: space-between; align-items: flex-end; gap: 4mm; border-bottom: 1pt solid var(--altin); padding-bottom: 1mm; }
+.cz-ust h1 { font: 600 13pt/1.05 var(--serif); }
+.cz-ust h1 .tr { font-family: var(--sans); font-size: 7pt; }
+.cz-gorevli { flex: none; font-size: 7.4pt; }
+.a6 .cz .cizelge { font-size: 7.4pt; margin: 1.5mm 0 1mm; }
+.a6 .cz .cizelge th { font-size: 5.8pt; padding: .6mm 1.2mm; line-height: 1.15; }
+.a6 .cz .cizelge td { height: 5.6mm; padding: 0 1.2mm; }
+.a6 .cz .cizelge td:first-child { width: 26mm; }
+.a6 .cz .cizelge .renk { width: 3mm; height: 3mm; }
+.a6 .cz > p.tr { font-size: 6.4pt; margin: 0; }
+
+/* konuşma kartları (başlangıç, final) */
+.a6 .metin-k h1 { font: 600 15pt/1.1 var(--serif); margin: .5mm 0 2mm; }
+.a6 .metin-k p { font-size: 9.2pt; line-height: 1.38; margin-bottom: 1.8mm; }
+.a6 .metin-k p.trp { font-size: 8pt; color: var(--soluk); }
+.a6 .metin-k .sahne { font-style: italic; color: var(--soluk); }
+.a6 .metin-k > .ust-etiket { margin-bottom: 1mm; }
+
+/* tekerleme, atasözü, oyun, artefakt: A6'da büyük */
+.a6 .tk { height: 100%; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.a6 .tk .tr-metin { font: 700 15pt/1.3 var(--sans); margin: 4mm 0 3mm; }
+.a6 .tk.uzun-kelime .tr-metin { font-size: 12pt; }
+.a6 .tk.uzun-kelime .kiril { font-size: 10pt; }
+.a6 .tk .kiril { font-size: 11.5pt; line-height: 1.35; margin-bottom: 3mm; }
+.a6 .tk .anlam { position: static; font-size: 9pt; border-top: .6pt solid var(--altin-acik); padding-top: 3mm; }
+.a6 .as { height: 100%; display: flex; flex-direction: column; justify-content: center; position: static; }
+.a6 .as .no { right: 5mm; top: 4.5mm; font-size: 16pt; }
+.a6 .as .bas { font-size: 15pt; margin: 3mm 0 4mm; }
+.a6 .as .devam { font-size: 12.5pt; padding-top: 3mm; }
+.a6 .as .orj { font-size: 10.5pt; margin-top: 4mm; }
+.a6 .as .anlam { font-size: 10pt; margin-top: 2.5mm; }
+.a6 .oy h2 { font-size: 19pt; margin: 1mm 0 2mm; }
+.a6 .oy h2 small { display: block; margin: 0; font-size: 12pt; }
+.a6 .cerceve .oy p { font-size: 9.2pt; line-height: 1.35; }
+.a6 .cerceve .oy p.tr { font-size: 8pt; }
+.a6 .cerceve .oy p.mal { font-size: 8pt; }
+.a6 .oy .kibrit { font-size: 9pt; }
+.a6 .art { height: 100%; }
+.a6 .art .ic { padding: 5mm; }
+.a6 .art .sembol { font-size: 40pt; }
+.a6 .art h3 { font-size: 24pt; margin: 3mm 0 2mm; }
+.a6 .art .tr { font-size: 10pt; }
+.a6 .art .ust-etiket { font-size: 8pt; }
+.a6 .art .satir { height: 9mm; }
+.a6 .cerceve:has(> .tk, > .as, > .oy, > .art) { padding: 5mm; }
+
 .cevaplar { margin: 1mm 0 0; padding-left: 5mm; font-size: 9.5pt; }
 .cevaplar li { margin: .6mm 0; }
-.gk-yarim .cevaplar { font-size: 7.6pt; }
 .yz h1 { font-size: 22pt; margin-bottom: 1mm; }
-.yz .ze-liste li { padding: .9mm 0; }
+.yz h3 { margin-top: 3mm; }
+.yz .ze-liste { font-size: 9pt; }
+.yz .ze-liste li { padding: .6mm 0; }
+.yz .ze-liste .ru-alt { font-size: 8pt; }
 
 /* Simitçi cümlesi: her kelime ayrı kutuda, altında okunuşu (kişi başı bir kelime) */
 .cumle { display: flex; flex-wrap: wrap; gap: 2mm; margin-top: 2mm; }

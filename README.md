@@ -13,7 +13,7 @@ Lider linkleri ve QR kodları yönetici panelinde **Linkler** sekmesinde. Etkinl
 ## Baskı paketi (`baski.html`)
 A4, 76 sayfa; bölüm bölüm seçilip yazdırılır (Yazdır penceresi: kenar boşluğu «Yok», arka plan grafikleri açık, üstbilgi/altbilgi kapalı).
 
-**Kâğıt:** varsayılan **tasarruflu**: oyuncu kartları A4'e 4 (A6, kesik çizgilerden kesilir), takım kartı ve görevli kartı + sonuç çizelgesi yarım A4, ödül kartları A4'e 12. Zarf düzeninde toplam **50 sayfa** (takım zarfı 2: takım kartı + şifre + simitçi cümlesi / Görev 5 eski fotoğraf kartı (yarım sayfa, fotoğraf büyük kalsın) + baharat tarifi + alışveriş; yönetici zarfı 30). Takım zarflarının içeriği yönetici zarfının paketleme sayfasında yazılı. «Büyük (A4'e 2 kart)» seçeneği eski boyutlarla basar (83 sayfa; `baski.html?kagit=buyuk`).
+**Kâğıt:** varsayılan **A6 kartlar**: bütün kartlar A6 (105 × 148,5 mm), A4'e 4 kart, kesik çizgilerden kesilir. Yazılı kartlar dikey A6; fotoğraflı kartlar (Görev 5 eski fotoğraf, Gülhane fark kartı) ve sonuç çizelgesi yatay A6 (sayfada yan döner, kesilince yatay kart olur). Takım kartı iki A6'dır: lider kartı (kişisel link QR + kod, kurallar, organizatör telefonu) ve rota kartı (noktalar, planlanan süreler, takım üyeleri için oyun ekranı QR'ı). Görevli kartı yazının uzunluğuna göre 1–2 A6 (sığmayan kısım otomatik olarak ikinci karta geçer) + yatay sonuç çizelgesi; başlangıç ve final metinleri A6 konuşma kartları. A4 kalanlar yalnızca afişler (ortak link afişi, dikilitaş mesaj afişi) ve yönetici zarfının içindekiler sayfası. Zarf düzeninde toplam **58 sayfa** (takım zarfı 2: zarf etiketi, lider kartı, rota kartı, eski fotoğraf / şifre, simitçi cümlesi, baharat tarifi, alışveriş listesi; yönetici zarfı 38; Rusça + Türkçe sette 59). Yazdırırken ölçek %100 olmalı («sayfaya sığdır» kapalı), yoksa kartlar A6'dan küçük çıkar. «Büyük A5 (A4'e 2 kart)» seçeneği eski boyutlarla basar (83 sayfa; `baski.html?kagit=buyuk`).
 
 **Düzen:** varsayılan **zarf zarf**: her takıma bir zarf (kesilip zarfa yapıştırılacak etiket + içindekiler, Görev 5 eski fotoğraf kartı, şifre kartı, simitçi cümle kartı, baharat tarif kartı, alışveriş listesi, takım kartı) ve bir **yönetici zarfı** (içindekiler listesi, afiş, Sarnıcın Gölgesi'nin başlangıç metni ve final metni, ardından rota sırasıyla her noktanın görevlisine verilecekler: görevli kartı, sonuç çizelgesi, o noktanın kartları ve kâğıt ödülleri; en sonda bonus görevlerin görevli kartı (kurallar + cevaplar) ve Gülhane fark kartları). Her sayfanın sağ altında hangi zarfa ait olduğu yazar (✉ 1 … ✉ Yönetici). Eski «bölüm bölüm» düzeni de seçilebilir (`baski.html?duzen=bolum`).
 
@@ -22,11 +22,11 @@ A4, 76 sayfa; bölüm bölüm seçilip yazdırılır (Yazdır penceresi: kenar b
 | Bölüm | Adet | Kime |
 |---|---|---|
 | Ortak link afişi | 1 | Toplanma yeri |
-| Takım zarfı kartı (lider QR + kod, rota, kurallar, takım üyeleri için oyun ekranı QR'ı) | 10 | Liderler |
-| Görev 5 eski fotoğraf kartı (yarım sayfa) | 10 | Takım zarfları |
-| Başlangıç metni — Sarnıcın Gölgesi (RU + TR) | 1 | Gölge |
-| Görevli kartı + sonuç çizelgesi (takımlar beklenen varış sırasıyla) | 10 + 10 | Nokta görevlileri |
-| Bonus görevler görevli kartı (kurallar, elmas, Gülhane cevapları, kaptanın ölüm yılı) | 1 | Yönetici |
+| Takım kartları: lider kartı (lider QR + kod, kurallar) + rota kartı (takım üyeleri için oyun ekranı QR'ı) | 10 + 10 | Liderler |
+| Görev 5 eski fotoğraf kartı (yatay A6) | 10 | Takım zarfları |
+| Başlangıç metni — Sarnıcın Gölgesi (RU + TR, A6 konuşma kartları) | 2–4 kart | Gölge |
+| Görevli kartı (1–2 A6) + sonuç çizelgesi (yatay A6, takımlar beklenen varış sırasıyla) | 10 + 10 | Nokta görevlileri |
+| Bonus görevler görevli kartları (her bonus ayrı A6: kurallar, elmas, Gülhane cevapları, kaptanın ölüm yılı) | 4 | Yönetici |
 | Tekerleme kartları (Kiril okunuşu + Rusça anlam) | 2 takım | Amfitiyatro (bonus) |
 | Atasözü kartları (Rusça başı/devamı + anlamı) | 20 | Amfitiyatro |
 | Gölgeyle Oyun kartları (5 oyun, kibrit cevapları) | 5 | Sarnıç (Gölge) |
@@ -34,9 +34,9 @@ A4, 76 sayfa; bölüm bölüm seçilip yazdırılır (Yazdır penceresi: kenar b
 | Simitçi cümle kartı (kelime kelime, Kiril okunuşu) | 10 | Takım zarfları |
 | Baharat tarif kartı (10 satır, 7 çeşit baharat, toplam 75 g) | 10 | Baharatçı |
 | Alışveriş listesi (300 TL) | 10 | Pazarlık |
-| Gülhane fark kartı (bonus) | 10 | Yönetici (isteyen takıma) |
+| Gülhane fark kartı (bonus, yatay A6) | 10 | Yönetici (isteyen takıma) |
 | Kâğıt artefaktlar (büyü sözü, eski fotoğraf, artefakt parçası) | 12'şer | İlgili noktalar |
-| Final metni (RU + TR) | 1 | Gölge ve Gevherli oyuncuları |
+| Final metni (RU + TR, A6 konuşma kartları) | 2–3 kart | Gölge ve Gevherli oyuncuları |
 
 Metinler `materyal.json` dosyasındadır (tekerlemeler, atasözleri, oyunlar, şifre cümlesi ve alfabesi, baharatlar, alışveriş listesi, simitçi cümlesi, sunucu ve final metni, görevlilerin ödül/elmas kuralları). Görev 5 ve Gülhane fotoğrafları `data.json`'daki `gorsel` dosyalarından gelir; baskı sayfasında başka fotoğraf da seçilebilir; organizatör telefonu sayfadaki kutuya yazılınca takım zarflarına basılır.
 

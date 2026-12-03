@@ -11,16 +11,38 @@ let RU = false;
 function ik(ru, tr, ayrac) { return RU ? ru : ru + (ayrac === undefined ? " · " : ayrac) + tr; }
 function trY(html) { return RU ? "" : html; }
 function ruKisim(s) { return RU ? String(s).split(" · ")[0] : s; }
-// Kâğıt: tasarruflu (varsayılan) = oyuncu kartları A4'e 4 (A6), takım ve görevli kartları yarım A4, ödüller 12'li
+// Kâğıt: A6 (varsayılan) = bütün kartlar A6 (105 × 148,5 mm), A4'e 4 kart, kesik çizgilerden kesilir.
+// Yazılı kartlar dikey A6; fotoğraflı kartlar ve sonuç çizelgesi yatay A6 (hücrede 90° döndürülür, kesilince yatay kart olur).
+// Afişler ve yönetici kapağı A4 kalır. «Büyük» seçeneği eski A5 düzenidir (A4'e 2 kart).
 let KUCUK = true;
-function dortlu(kartlar, etiket) {
-  return parcala(kartlar, 4).map((p) => sayfa('<div class="dortlu">' + p.map((k) => '<div class="ceyrek">' + k + "</div>").join("") +
-    '<div class="ceyrek"></div>'.repeat(4 - p.length) + "</div>", etiket));
+function a6(h, yatay) { return { h: h, yatay: !!yatay }; }
+function a6Sayfalar(kartlar, etiket) {
+  const not = ZARF ? "✉ " + ik(ZARF.ru, ZARF.tr) : trY(etiket || "");
+  return parcala(kartlar, 4).map((p) => '<section class="sayfa a6-sayfa">' +
+    p.map((k) => '<div class="a6' + (k.yatay ? " yatay" : "") + '"><div class="a6-ic">' + k.h + "</div>" + (not ? '<div class="a6-not">' + E(not) + "</div>" : "") + "</div>").join("") +
+    '<div class="a6"></div>'.repeat(4 - p.length) + "</section>");
 }
-function kartSayfalari(kartlar, etiket) { return KUCUK ? dortlu(kartlar, etiket) : yarimlar(kartlar, etiket); }
-function yarimVeIkiCeyrek(yarim, c1, c2, etiket) {
-  return sayfa('<div class="yarim-ceyrek"><div class="yc-ust">' + yarim + '</div><div class="ceyrek">' + c1 + '</div><div class="ceyrek">' + (c2 || "") + "</div></div>", etiket);
+function kartSayfalari(kartlar, etiket) { return KUCUK ? a6Sayfalar(kartlar.map((h) => a6(h)), etiket) : yarimlar(kartlar, etiket); }
+// Uzun içerik (görevli kartı, bonus, konuşma metinleri) A6'ya sığdığı kadar bölünür: ölçüm gizli bir hücrede yapılır
+let OLCER = null;
+function sigarMi(h, yatay) {
+  if (!OLCER) { OLCER = document.createElement("div"); OLCER.className = "olcer"; OLCER.setAttribute("aria-hidden", "true"); document.body.appendChild(OLCER); }
+  OLCER.innerHTML = '<section class="sayfa a6-sayfa"><div class="a6' + (yatay ? " yatay" : "") + '"><div class="a6-ic">' + h + "</div></div></section>";
+  const k = OLCER.querySelector(".a6-ic").firstElementChild;
+  return k.scrollHeight <= k.clientHeight + 1;
 }
+// bas(i, n): i. kartın başlığı; bloklar sırayla doldurulur, sığmayan blok yeni karta geçer
+function akis(bas, bloklar, sinif) {
+  const kart = (i, n, b) => '<div class="cerceve akis ' + (sinif || "") + '">' + bas(i, n) + b.join("") + "</div>";
+  const gruplar = [];
+  let g = [];
+  bloklar.filter(Boolean).forEach((b) => {
+    if (g.length && !sigarMi(kart(gruplar.length + 1, 9, g.concat(b)))) { gruplar.push(g); g = [b]; } else g.push(b);
+  });
+  if (g.length) gruplar.push(g);
+  return gruplar.map((b, i) => a6(kart(i + 1, gruplar.length, b)));
+}
+function sira(i, n) { return n > 1 ? " · " + i + "/" + n : ""; }
 // Zarf düzeninde her sayfanın altında hangi zarfa ait olduğu yazar
 let ZARF = null;
 function zarfIle(z, f) { ZARF = z; try { return f(); } finally { ZARF = null; } }
@@ -60,7 +82,7 @@ function izgara(kartlar, sinif, adet, etiket) {
 function yarimBaslik(ru, sag) { return '<div class="yarim-baslik"><h2>' + E(ru) + '</h2><div class="t">' + sag + "</div></div>"; }
 function fotoAlan(tur, yukseklik) {
   const src = FOTO[tur];
-  return '<div class="foto-alan foto-' + tur + '" style="height:' + yukseklik + 'mm">' +
+  return '<div class="foto-alan foto-' + tur + '"' + (yukseklik ? ' style="height:' + yukseklik + 'mm"' : "") + ">" +
     (src ? '<img src="' + src + '" alt="">' : (RU ? "<div>Фото<br><small>(вклейте сюда распечатанную фотографию)</small></div>" : "<div>Фото · Fotoğraf<br><small>(baski.html sayfasında seçin ya da basılı fotoğrafı buraya yapıştırın)</small></div>")) + "</div>";
 }
 
@@ -77,28 +99,38 @@ function afis() {
   "Ortak link afişi")];
 }
 
-function zarflar() { return KUCUK ? yarimlar(takimNolari().map(zarfKartiYarim), "Takım kartları") : takimNolari().map(zarfKarti); }
-function zarfKartiYarim(n) {
-  const tel = telefon(), c = renk(n), r = VERI.rotalar[n], kod = (VERI.lider_kodlari || {})[n] || "";
-  const lider = SITE + "?t=" + n + "&k=" + kod, izle = SITE + "?t=" + n;
+function zarflar() { return KUCUK ? a6Sayfalar(takimNolari().reduce((a, n) => a.concat(a6(liderKart(n)), a6(rotaKart(n))), []), "Takım kartları") : takimNolari().map(zarfKarti); }
+function takimUst(n) {
+  const c = renk(n);
+  return '<div class="zarf-ust" style="background:' + c.hex + '"><div class="no">' + E(n) + '</div><div><h1>Команда <span class="sayi">' + E(n) + "</span></h1><small>" +
+    (RU ? E(c.ru) : "Takım " + E(n) + " · " + E(c.ru) + " / " + E(c.tr)) + "</small></div></div>";
+}
+function kurallar() {
+  return "<li>На каждую точку — " + noktaDk() + " минут: дорога и задание вместе.</li>" +
+    "<li>На точке лидер нажимает «Мы на точке» — это отметка о прибытии.</li>" +
+    "<li>После задания лидер загружает фото команды с наградой — точка завершена.</li>" +
+    "<li>Бонусные задания — в любой момент; за них и за успехи дают алмазы (1 алмаз = 1 000).</li>";
+}
+// A6 · lider kartı: kişisel link (QR + kod), kurallar, organizatör telefonu. Yalnız liderde kalır.
+function liderKart(n) {
+  const tel = telefon(), kod = (VERI.lider_kodlari || {})[n] || "";
+  return '<div class="cerceve tk-lider">' + takimUst(n) +
+    '<div class="lider-qr"><div class="ust-etiket">' + ik("Личная ссылка лидера", "Lider linki") + '</div><div class="qr">' + qr(SITE + "?t=" + n + "&k=" + kod) + '</div><div class="kod">' + E(kod) + "</div>" +
+    '<div class="tr">' + ik("Код лидера", "Lider kodu") + '</div><div class="uyari">Не передавайте эту ссылку никому: только лидер отмечает точки.</div></div>' +
+    '<div class="ust-etiket">Правила</div><ul class="kurallar">' + kurallar() + "</ul>" +
+    '<div class="telefon">Телефон организатора: ' + (tel ? E(tel) : "__________________") + "</div></div>";
+}
+// A6 · rota kartı: noktalar ve planlanan süreler + takım üyeleri için oyun ekranı QR'ı (herkese gösterilebilir)
+function rotaKart(n) {
+  const r = VERI.rotalar[n];
   let rota = '<li class="uc"><span class="n">◆</span><span><b>Старт:</b> ' + E(VERI.baslangic.ad.ru) + "</span></li>";
   r.forEach((id, i) => {
     const s = ist(id);
-    rota += '<li><span class="n">' + (i + 1) + "</span><span><b>" + E(s.baslik.ru) + "</b><small>" + E(s.yer.ru) + " · +" + dk(beklenen(i)) + "</small></span></li>";
+    rota += '<li><span class="n">' + (i + 1) + "</span><span><b>" + E(s.baslik.ru) + '</b><small>' + E(s.yer.ru) + '</small></span><span class="sure">+' + dk(beklenen(i)) + "</span></li>";
   });
-  rota += '<li class="uc"><span class="n">◆</span><span><b>Финал:</b> ' + E(VERI.baslangic.ad.ru) + "</span></li>";
-  return '<div class="cerceve tky"><div class="zarf-ust" style="background:' + c.hex + '"><div class="no">' + E(n) + '</div><div><h1>Команда <span class="sayi">' + E(n) + "</span></h1><small>" +
-    (RU ? E(c.ru) : "Takım " + E(n) + " · " + E(c.ru) + " / " + E(c.tr)) + "</small></div></div>" +
-    '<div class="tky-govde"><div class="lider-qr"><div class="ust-etiket">Личная ссылка лидера</div><div class="qr">' + qr(lider) + '</div><div class="kod">' + E(kod) + "</div>" +
-    '<div class="tr">' + ik("Код лидера", "Lider kodu") + '</div><div class="uyari">Не передавайте эту ссылку никому: только лидер отмечает точки.</div></div>' +
-    '<div><div class="ust-etiket">' + ik("Ваш маршрут", "Rotanız") + '</div><ol class="rota-l">' + rota + "</ol></div></div>" +
-    '<div class="tky-alt"><div><div class="ust-etiket">Правила</div><ul>' +
-    "<li>На каждую точку — " + noktaDk() + " минут: дорога и задание вместе.</li>" +
-    "<li>На точке лидер нажимает «Мы на точке» — это отметка о прибытии.</li>" +
-    "<li>После задания — фото команды с наградой: точка завершена.</li>" +
-    "<li>Бонусные задания — в любой момент; за них и за успехи дают алмазы.</li></ul>" +
-    '<div class="telefon">Телефон организатора: ' + (tel ? E(tel) : "__________________") + "</div></div>" +
-    '<div class="uye-qr"><div class="qr">' + qr(izle) + "</div>Участникам команды: ваш экран игры</div></div></div>";
+  rota += '<li class="uc"><span class="n">◆</span><span><b>Финал:</b> ' + E(VERI.baslangic.ad.ru) + '</span><span class="sure">+' + dk(beklenen(r.length)) + "</span></li>";
+  return '<div class="cerceve tk-rota">' + takimUst(n) + '<div class="ust-etiket">' + ik("Ваш маршрут · время от старта", "Rotanız · başlangıçtan süre") + '</div><ol class="rota-l">' + rota + "</ol>" +
+    '<div class="uye-qr"><div class="qr">' + qr(SITE + "?t=" + n) + "</div><div><b>Участникам команды: ваш экран игры</b><br>Отсканируйте — увидите маршрут, задания и таймер.</div></div></div>";
 }
 function zarfKarti(n) {
   const tel = telefon();
@@ -129,13 +161,16 @@ function zarfKarti(n) {
   }
 }
 
-function eskifoto() { return yarimlar(takimNolari().map(eskifotoKart), "Eski fotoğraf kartı"); } // fotoğraf görevi: hep yarım sayfa
+// fotoğraf görevi: A6'da yatay kart (büyük kâğıtta yarım sayfa)
+function eskifoto() { return KUCUK ? a6Sayfalar(takimNolari().map((n) => a6(eskifotoKart(n), true)), "Eski fotoğraf kartı") : yarimlar(takimNolari().map(eskifotoKart), "Eski fotoğraf kartı"); }
 function eskifotoKart(n) {
   const s = ist("iz");
+  const ru = "Найдите место с этой фотографии и воссоздайте снимок как можно точнее: та же точка, тот же ракурс, 10 человек на тех же местах и в тех же позах. Лидер загружает снимок как фото с наградой.";
+  const tr = "Yeri bulun ve fotoğrafı aynı noktadan, aynı açıyla, 10 kişi aynı yerlerde ve aynı pozlarda yeniden çekin; lider ödül fotoğrafı olarak yükler.";
+  if (KUCUK) return '<div class="cerceve fk">' + yarimBaslik(s.baslik.ru, ik("Старинная фотография", "Eski fotoğraf") + " · Команда " + E(n)) + fotoAlan("iz") +
+    "<p>" + ru + "</p>" + trY('<p class="tr">' + tr + "</p>") + "</div>";
   return '<div class="cerceve">' + yarimBaslik(s.baslik.ru, ik("Старинная фотография", "Eski fotoğraf") + "<br>Команда " + E(n)) +
-    '<p style="font-size:9.5pt">Найдите место с этой фотографии и воссоздайте снимок как можно точнее: та же точка, тот же ракурс, 10 человек на тех же местах и в тех же позах. Лидер загружает снимок как фото с наградой.</p>' +
-    fotoAlan("iz", 80) +
-    trY('<p class="tr" style="margin-top:2mm">Yeri bulun ve fotoğrafı aynı noktadan, aynı açıyla, 10 kişi aynı yerlerde ve aynı pozlarda yeniden çekin; lider ödül fotoğrafı olarak yükler.</p>') + "</div>";
+    '<p class="giris">' + ru + "</p>" + fotoAlan("iz", 80) + trY('<p class="tr" style="margin-top:2mm">' + tr + "</p>") + "</div>";
 }
 
 // Simitçi: Türkçe cümle, her kelimenin altında okunuşu (kişi başı en fazla bir kelime)
@@ -143,7 +178,7 @@ function simit() { return kartSayfalari(takimNolari().map(simitKart), "Simitçi 
 function simitKart(n) {
   const c = M.simit_cumle;
   return '<div class="cerceve">' + yarimBaslik(ist("simit").baslik.ru, ik("Продавец симитов", "Simitçi") + "<br>Команда " + E(n)) +
-    '<p style="font-size:9.5pt">Тайная фраза для продавца. Каждый говорит <b>не больше одного слова</b>: распределите слова и скажите фразу по цепочке, затем купите симиты. 3 попытки; с первой — алмаз.</p>' +
+    '<p class="giris">Тайная фраза для продавца. Каждый говорит <b>не больше одного слова</b>: распределите слова и скажите фразу по цепочке, затем купите симиты. 3 попытки; с первой — алмаз.</p>' +
     '<div class="cumle">' + c.kelimeler.map((k, i) => '<div><span class="no">' + (i + 1) + '</span><b>' + E(k[0]) + "</b><small>" + E(k[1]) + "</small></div>").join("") + "</div>" +
     '<p class="tr" style="margin-top:2mm">' + E(c.ru) + "</p>" +
     trY('<p class="tr">Her kişi en fazla bir kelime söyler; cümleden sonra simit alın ve vedalaşın.</p>') + "</div>";
@@ -154,8 +189,18 @@ function metinSayfasi(baslik, trBaslik, ruEtiket, ru, tr, etiket) {
   return sayfa('<div class="metin"><div class="ust-etiket">' + E(RU ? ruEtiket : trBaslik) + "</div><h1>" + E(baslik) + '</h1><div class="ru">' +
     ru.map(p).join("") + "</div>" + trY('<div class="tr-b"><div class="ust-etiket">Türkçesi</div>' + tr.map(p).join("") + "</div>") + "</div>", etiket);
 }
-function sunucu() { return [metinSayfasi("Тень Цистерны: слово на старте", "Başlangıç · Sarnıcın Gölgesi", "Тень Цистерны · старт", M.sunucu.ru, M.sunucu.tr, "Sunucu metni")]; }
-function final() { return [metinSayfasi("Финал: Тень и Гевхерли Ханым", "Final · Gölge ve Gevherli Hanım", "Финал · Тень Цистерны и Гевхерли Ханым", M.final.ru, M.final.tr, "Final metni")]; }
+function metinKartlari(baslik, trBaslik, ruEtiket, ru, tr) {
+  const p = (x, t) => '<p class="' + (/^\(/.test(x) ? "sahne" : "") + (t ? " trp" : "") + '">' + E(x) + "</p>";
+  const ruK = akis((i, n) => '<div class="ust-etiket">' + E(ruEtiket) + sira(i, n) + "</div>" + (i === 1 ? "<h1>" + E(baslik) + "</h1>" : ""), ru.map((x) => p(x)), "metin-k");
+  if (RU) return ruK;
+  return ruK.concat(akis((i, n) => '<div class="ust-etiket">' + E(trBaslik) + " · Türkçesi" + sira(i, n) + "</div>", tr.map((x) => p(x, true)), "metin-k"));
+}
+const SUNUCU = ["Тень Цистерны: слово на старте", "Başlangıç · Sarnıcın Gölgesi", "Тень Цистерны · старт"];
+const FINAL = ["Финал: Тень и Гевхерли Ханым", "Final · Gölge ve Gevherli Hanım", "Финал · Тень Цистерны и Гевхерли Ханым"];
+function sunucuKartlari() { return metinKartlari(SUNUCU[0], SUNUCU[1], SUNUCU[2], M.sunucu.ru, M.sunucu.tr); }
+function finalKartlari() { return metinKartlari(FINAL[0], FINAL[1], FINAL[2], M.final.ru, M.final.tr); }
+function sunucu() { return KUCUK ? a6Sayfalar(sunucuKartlari(), "Sunucu metni") : [metinSayfasi(SUNUCU[0], SUNUCU[1], SUNUCU[2], M.sunucu.ru, M.sunucu.tr, "Sunucu metni")]; }
+function final() { return KUCUK ? a6Sayfalar(finalKartlari(), "Final metni") : [metinSayfasi(FINAL[0], FINAL[1], FINAL[2], M.final.ru, M.final.tr, "Final metni")]; }
 
 function ozelBolum(id) {
   const satir = (et) => '<div style="display:flex;gap:3mm;align-items:end;margin-top:2mm"><span style="flex:none;font-size:9.5pt">' + et + '</span><div class="cizgi-alan" style="flex:1"></div></div>';
@@ -179,7 +224,43 @@ function gulhaneCevap() {
   return "<h3>" + ik("Ответы: 5 отличий на фото", "Cevaplar: fotoğraftaki 5 fark") + '</h3><ol class="cevaplar">' +
     M.gulhane_farklar.map((f) => "<li>" + (RU ? E(ruKisim(f)) : E(f.split(" · ")[0]) + ' <span class="tr">· ' + E(f.split(" · ")[1] || "") + "</span>") + "</li>").join("") + "</ol>";
 }
-function gorevliler() { return istIdleri().reduce((a, id) => a.concat(gorevliSayfalari(id)), []); }
+function gorevliler() { return istIdleri().reduce((a, id) => a.concat(KUCUK ? a6Sayfalar(gorevliKartlari(id), "Görevli kartı · " + ist(id).baslik.tr) : gorevliSayfalari(id)), []); }
+function cizelgeSatirlari(id) {
+  // takımlar beklenen varış sırasıyla
+  const sira = takimNolari().map((n) => ({ n, i: VERI.rotalar[n].indexOf(id) })).filter((x) => x.i >= 0).sort((a, b) => a.i - b.i || a.n - b.n);
+  return sira.map((x) => '<tr><td><span class="renk" style="background:' + renk(x.n).hex + '"></span><b>' + E(x.n) + "</b> <span class=\"tr\">" + E(renk(x.n).ru) +
+    "</span></td><td>≈ +" + dk(beklenen(x.i)) + "</td><td></td><td></td><td></td><td></td><td></td></tr>").join("");
+}
+function cizelgeBaslik() {
+  const th = (ru, tr) => "<th>" + ik(ru, tr, "<br>") + "</th>";
+  return "<thead><tr>" + th("Команда", "Takım") + th("Ожидается", "Beklenen") + th("Прибытие", "Varış") + th("Результат", "Sonuç") + th("Артефакт ✓", "Artefakt") + th("Алмазы", "Elmas") + th("Подпись", "İmza") + "</tr></thead>";
+}
+// A6 görevli kartı: başlık her kartta, içerik sığdığı kadar bölünür (Rusça setinde genellikle 2 kart)
+function gorevliKartlari(id) {
+  const s = ist(id), g = M.gorevli[id] || {};
+  const li = (a) => a.map((x) => "<li>" + E(x) + "</li>").join("");
+  const bas = (i, n) => '<div class="gk-ust"><div><div class="ust-etiket">' + ik("Карточка ведущего", "Görevli kartı") + sira(i, n) + "</div><h1>" + E(s.baslik.ru) + "</h1>" +
+    (i === 1 ? trY("<h2>" + E(s.baslik.tr) + "</h2>") + '<div class="yer">' + ik(E(s.yer.ru), E(s.yer.tr)) + "</div>" : "") + "</div>" +
+    (i === 1 ? '<div class="art-k"><div class="ust-etiket">Артефакт</div><b>' + E(s.artefakt.ru) + "</b>" + trY('<div class="tr">' + E(s.artefakt.tr) + "</div>") + "</div>" : "") + "</div>";
+  const bloklar = [
+    '<h3>Легенда — прочитайте команде</h3><p class="efsane">' + E(s.hikaye.ru) + "</p>",
+    "<h3>Задание</h3><ul>" + li(s.gorev.ru) + "</ul>" + (s.kosul ? '<p class="kutu-not">' + E(s.kosul.ru) + "</p>" : ""),
+    RU ? "" : '<h3>Görev</h3><ul class="tr-k">' + li(s.gorev.tr) + "</ul>" + (s.kosul ? '<p class="kutu-not tr-k">' + E(s.kosul.tr) + "</p>" : ""),
+    g.malzeme ? "<h3>Реквизит" + trY(" · Malzeme") + "</h3><p>" + E(g.malzeme.ru) + "</p>" + trY('<p class="tr-k">' + E(g.malzeme.tr) + "</p>") : "",
+    g.puan ? "<h3>Награды и алмазы" + trY(" · Ödül ve elmas") + "</h3><p>" + E(g.puan.ru) + "</p>" + trY('<p class="tr-k">' + E(g.puan.tr) + "</p>") : "",
+    ozelBolum(id)
+  ];
+  return akis(bas, bloklar, "gk").concat(a6(cizelgeKart(id), true));
+}
+// A6 yatay sonuç çizelgesi
+function cizelgeKart(id) {
+  const s = ist(id);
+  return '<div class="cerceve cz"><div class="cz-ust"><div><div class="ust-etiket">' + ik("Лист результатов", "Sonuç çizelgesi") + "</div><h1>" + E(s.baslik.ru) +
+    trY(' <span class="tr">· ' + E(s.baslik.tr) + "</span>") + '</h1></div><div class="cz-gorevli">' + ik("Ведущий", "Görevli") + ": ________________</div></div>" +
+    '<table class="cizelge">' + cizelgeBaslik() + "<tbody>" + cizelgeSatirlari(id) + "</tbody></table>" +
+    '<p class="tr">' + ik("Команды приходят примерно в этом порядке (время от общего старта). Результат сообщайте организатору сразу после каждой команды.",
+      "Takımlar yaklaşık bu sırayla gelir (süre ortak başlangıçtan). Her takımdan sonra sonucu yöneticiye iletin.") + "</p></div>";
+}
 function gorevliSayfalari(id) {
   const sayfalar = [];
   {
@@ -194,44 +275,50 @@ function gorevliSayfalari(id) {
       (g.malzeme ? ikiSutun("<h3>Реквизит</h3><p>" + E(g.malzeme.ru) + "</p>", '<h3>Malzeme</h3><p class="tr-k">' + E(g.malzeme.tr) + "</p>") : "") +
       (g.puan ? ikiSutun("<h3>Награды и алмазы</h3><p>" + E(g.puan.ru) + "</p>", '<h3>Ödül ve elmas</h3><p class="tr-k">' + E(g.puan.tr) + "</p>") : "") +
       ozelBolum(id) + "</div>");
-    // sonuç çizelgesi: takımlar beklenen varış sırasıyla
-    const sira = takimNolari().map((n) => ({ n, i: VERI.rotalar[n].indexOf(id) })).filter((x) => x.i >= 0).sort((a, b) => a.i - b.i || a.n - b.n);
-    const satirlar = sira.map((x) => '<tr><td><span class="renk" style="background:' + renk(x.n).hex + '"></span><b>' + E(x.n) + "</b> <span class=\"tr\">" + E(renk(x.n).ru) +
-      "</span></td><td>≈ +" + dk(beklenen(x.i)) + "</td><td></td><td></td><td></td><td></td><td></td></tr>").join("");
-    const th = (ru, tr) => "<th>" + ik(ru, tr, "<br>") + "</th>";
     const cizelgeIc = ('<div class="gk"><div class="gk-ust"><div><div class="ust-etiket">' + ik("Лист результатов", "Sonuç çizelgesi") + "</div><h1>" + E(s.baslik.ru) + "</h1>" + trY("<h2>" + E(s.baslik.tr) + "</h2>") +
       '</div><div style="font-size:10pt;padding-top:6mm">' + ik("Ведущий", "Görevli") + ": ____________________</div></div>" +
       '<p class="tr">' + ik("Команды приходят примерно в этом порядке; время — от общего старта.", "Takımlar yaklaşık bu sırayla gelir; süre ortak başlangıçtan itibaren.") + "</p>" +
-      '<table class="cizelge"><thead><tr>' + th("Команда", "Takım") + th("Ожидается", "Beklenen") + th("Прибытие", "Varış") + th("Результат", "Sonuç") + th("Артефакт ✓", "Artefakt") + th("Алмазы", "Elmas") + th("Подпись", "İmza") + "</tr></thead><tbody>" +
-      satirlar + '</tbody></table><p class="kutu-not" style="margin-top:4mm">' + ik("Сообщайте результат организатору сразу после каждой команды.", "Her takımdan sonra sonucu yöneticiye iletin.") + "</p></div>");
-    if (KUCUK) sayfalar.push(sayfa('<div class="iki-yarim gk-yarim"><div>' + kartIc + "</div><div>" + cizelgeIc + "</div></div>", "Görevli kartı · " + s.baslik.tr));
-    else sayfalar.push(sayfa(kartIc, "Görevli kartı · " + s.baslik.tr), sayfa(cizelgeIc, "Sonuç çizelgesi · " + s.baslik.tr));
+      '<table class="cizelge">' + cizelgeBaslik() + "<tbody>" +
+      cizelgeSatirlari(id) + '</tbody></table><p class="kutu-not" style="margin-top:4mm">' + ik("Сообщайте результат организатору сразу после каждой команды.", "Her takımdan sonra sonucu yöneticiye iletin.") + "</p></div>");
+    sayfalar.push(sayfa(kartIc, "Görevli kartı · " + s.baslik.tr), sayfa(cizelgeIc, "Sonuç çizelgesi · " + s.baslik.tr));
   }
   return sayfalar;
 }
 
+// A6 kartı: küçük ızgara kartını çerçeveye koyar
+function a6Kart(h) { return a6('<div class="cerceve">' + h + "</div>"); }
+function tekerlemeSeti() {
+  const uzunKelime = (k) => Math.max.apply(null, k.tr.split(/\s+/).map((w) => w.length)) > 22;
+  const kart = (k, i) => '<div class="tk' + (k.tr.length > 70 ? " uzun" : "") + (uzunKelime(k) ? " uzun-kelime" : "") + '"><div class="ust-etiket">' + ik("Скороговорка", "Tekerleme") + " " + (i + 1) + "</div>" +
+    '<div class="tr-metin"' + (!KUCUK && k.tr.length > 70 ? ' style="font-size:10.5pt"' : "") + ">" + E(k.tr) + "</div>" +
+    '<div class="kiril"' + (!KUCUK && k.kiril.length > 70 ? ' style="font-size:9pt"' : "") + ">" + E(k.kiril) + '</div><div class="anlam">' + E(k.ru) + "</div></div>";
+  return M.tekerlemeler.map(kart);
+}
+function tekerlemeKartlari() { const set = tekerlemeSeti().map(a6Kart); return set.concat(set); } // 2 takım
 function tekerleme() {
-  const kart = (k, i) => '<div class="tk' + (k.tr.length > 70 ? " uzun" : "") + '"><div class="ust-etiket">' + ik("Скороговорка", "Tekerleme") + " " + (i + 1) + "</div>" +
-    '<div class="tr-metin"' + (k.tr.length > 70 ? ' style="font-size:10.5pt"' : "") + ">" + E(k.tr) + "</div>" +
-    '<div class="kiril"' + (k.kiril.length > 70 ? ' style="font-size:9pt"' : "") + ">" + E(k.kiril) + '</div><div class="anlam">' + E(k.ru) + "</div></div>";
-  const set = M.tekerlemeler.map(kart);
+  if (KUCUK) return a6Sayfalar(tekerlemeKartlari(), "Tekerleme kartları (2 takım)");
+  const set = tekerlemeSeti();
   return izgara(set, "i2x5", 10, "Tekerleme kartları (1/2)").concat(izgara(set, "i2x5", 10, "Tekerleme kartları (2/2)"));
 }
 
-function atasozu() {
+function atasozuSeti() {
   const kart = (a, i) => '<div class="as"><div class="no">' + (i + 1) + '</div><div class="ust-etiket">' + ik("Пословица", "Atasözü") + "</div>" +
     '<div class="bas">' + E(a.bas) + '</div><div class="devam"><b>Ответ:</b> ' + E(a.devam) + "</div>" +
     '<div class="orj">' + (RU ? "<b>По-турецки:</b> " : "") + E(a.tr) + '</div><div class="anlam"><b>Смысл:</b> ' + E(a.anlam) + "</div></div>";
-  return izgara(M.atasozleri.map(kart), "i2x4", 8, "Atasözü kartları");
+  return M.atasozleri.map(kart);
 }
+function atasozuKartlari() { return atasozuSeti().map(a6Kart); }
+function atasozu() { return KUCUK ? a6Sayfalar(atasozuKartlari(), "Atasözü kartları") : izgara(atasozuSeti(), "i2x4", 8, "Atasözü kartları"); }
 
-function oyun() {
+function oyunSeti() {
   const kart = (o) => '<div class="oy"><div class="ust-etiket">' + ik("Игра с Тенью", "Gölgeyle Oyun") + "</div><h2>" + E(o.ru.ad) + trY("<small>" + E(o.tr.ad) + "</small>") + "</h2>" +
     "<p>" + E(o.ru.kural) + "</p>" + trY('<p class="tr">' + E(o.tr.kural) + "</p>") + '<p class="mal">Реквизит: ' + E(ruKisim(o.malzeme)) + " · до 60 секунд</p>" +
     (o.ipucu ? '<p class="kutu-not">' + E(o.ipucu.ru) + "</p>" : "") +
     (o.bulmaca ? '<div class="kibrit">' + o.bulmaca.map((b) => '<span class="s">' + E(b.soru) + '</span><span>→ <b>' + E(b.cevap) + "</b></span>").join("") + "</div>" : "") + "</div>";
-  return izgara(M.oyunlar.map(kart), "i2x3", 6, "Gölgeyle Oyun kartları");
+  return M.oyunlar.map(kart);
 }
+function oyunKartlari() { return oyunSeti().map(a6Kart); }
+function oyun() { return KUCUK ? a6Sayfalar(oyunKartlari(), "Gölgeyle Oyun kartları") : izgara(oyunSeti(), "i2x3", 6, "Gölgeyle Oyun kartları"); }
 
 function sifre() { return kartSayfalari(takimNolari().map(sifreKart), "Şifre zarfı").concat([sifreAfisi()]); }
 function sifreParca() {
@@ -245,7 +332,7 @@ function sifreParca() {
 function sifreKart(n) {
   const { alfabe, kutular } = sifreParca();
   return '<div class="cerceve">' + yarimBaslik("Послание из прошлого", "Египетский обелиск<br>Команда " + E(n)) +
-    '<p style="font-size:9.5pt">Перед смертью Гевхерли прошептала особую фразу, а доверенный человек зашифровал её древними символами. Найдите послание у обелиска и расшифруйте его по этому алфавиту. Фраза понадобится в финале.</p>' +
+    '<p class="giris">Перед смертью Гевхерли прошептала особую фразу, а доверенный человек зашифровал её древними символами. Найдите послание у обелиска и расшифруйте его по этому алфавиту. Фраза понадобится в финале.</p>' +
     alfabe + '<div class="ust-etiket">' + ik("Ваш ответ", "Cevabınız") + "</div>" + kutular +
     trY('<p class="tr" style="margin-top:2mm">Dikilitaştaki mesajı bu alfabeyle çözün; cümle finalde gerekecek.</p>') + "</div>";
 }
@@ -262,7 +349,7 @@ function baharatKart(n) {
   const satirlar = M.baharatlar.map((b, i) => "<tr><td>" + (i + 1) + "</td><td><b>" + E(b.ru) + '</b></td><td class="tr">' + E(b.tr) + '</td><td class="g">' + b.g + ' г</td><td><span class="kare"></span></td></tr>').join("");
   // Türkçe adlar Rusça sette de kalır: oyuncular baharatçıya bu adları söyler
   return '<div class="cerceve">' + yarimBaslik("Последний рецепт Гевхерли", ik("Лавка специй", "Baharatçı") + "<br>Команда " + E(n)) +
-    '<p style="font-size:9.5pt;margin-bottom:1mm">Отмерьте каждую специю на весах и смешайте. Общий вес — <b>ровно ' + baharatToplam() + ' граммов</b>: точно — баночка и алмаз, ошибка до 10 г — только баночка.</p>' +
+    '<p class="giris" style="margin-bottom:1mm">Отмерьте каждую специю на весах и смешайте. Общий вес — <b>ровно ' + baharatToplam() + ' граммов</b>: точно — баночка и алмаз, ошибка до 10 г — только баночка.</p>' +
     '<table class="liste-tablo sik"><thead><tr><th>№</th><th>Специя</th><th>' + (RU ? "По-турецки (для продавца)" : "Baharat") + '</th><th style="text-align:right">Вес</th><th>✓</th></tr></thead><tbody>' + satirlar +
     '<tr><td></td><td colspan="2"><b>' + ik("Итого", "Toplam") + "</b>" + trY(' <span class="tr">(her baharatı tartıp karıştırın; toplam tam ' + baharatToplam() + ' g)</span>') + '</td><td class="g">' + baharatToplam() + ' г</td><td></td></tr></tbody></table></div>';
 }
@@ -272,20 +359,41 @@ function alisverisKart(n) {
   const satirlar = M.alisveris.kalemler.map((k) => '<tr><td><span class="kare"></span></td><td><b>' + E(k.ru) + "</b>" + trY('<br><span class="tr">' + E(k.tr) + "</span>") +
     '</td><td class="yaz" style="width:46%"></td><td class="yaz" style="width:16%"></td></tr>').join("");
   return '<div class="cerceve">' + yarimBaslik("Торг с судьбой", ik("Базар Араста", "Arasta Çarşısı") + "<br>Команда " + E(n)) +
-    '<p style="font-size:10pt">Купите пять предметов-символов. Бюджет команды: <b>' + E(M.alisveris.butce) + "</b>. Торговаться можно и нужно, выходить за бюджет нельзя. Объясните ведущему, почему каждый предмет подходит. Быстрее 10 минут — алмаз.</p>" +
+    '<p class="giris">Купите пять предметов-символов. Бюджет команды: <b>' + E(M.alisveris.butce) + "</b>. Торговаться можно и нужно, выходить за бюджет нельзя. Объясните ведущему, почему каждый предмет подходит. Быстрее 10 минут — алмаз.</p>" +
     '<table class="liste-tablo"><thead><tr><th>✓</th><th>' + ik("Категория", "Kategori") + "</th><th>" + ik("Что купили", "Ne aldınız") + "</th><th>Цена, TL</th></tr></thead><tbody>" + satirlar + "</tbody></table>" +
     '<p style="margin-top:3mm;font-weight:800">' + ik("Итого потрачено", "Toplam") + ": ____________ TL</p></div>";
 }
 
-function gulhane() { return yarimlar(takimNolari().map(gulhaneKart), "Gülhane fark kartı (bonus)"); } // fotoğraf görevi: hep yarım sayfa
+// fotoğraf görevi: A6'da yatay kart (büyük kâğıtta yarım sayfa)
+function gulhaneKartlari() { return takimNolari().map((n) => a6(gulhaneKart(n), true)); }
+function gulhane() { return KUCUK ? a6Sayfalar(gulhaneKartlari(), "Gülhane fark kartı (bonus)") : yarimlar(takimNolari().map(gulhaneKart), "Gülhane fark kartı (bonus)"); }
 function gulhaneKart(n) {
   const s = VERI.yol_gorevleri.gulhane;
+  const metin = "Бонусное задание. Найдите это место в парке, недалеко от входа. Время исказило воспоминание: на фото есть 5 деталей, которых в реальности нет. Обведите их и назовите координатору: каждое отличие — балл, все 5 — алмаз.";
+  const bulunan = '<p class="bulunan">' + ik("Найдено отличий", "Bulunan fark") + ": ____ / 5</p>";
+  if (KUCUK) return '<div class="cerceve fk">' + yarimBaslik(s.baslik.ru, ik("Парк Гюльхане · бонус", "Gülhane · bonus") + " · Команда " + E(n)) +
+    '<div class="fk-govde">' + fotoAlan("gulhane") + "<div><p>" + metin + "</p>" + bulunan + "</div></div></div>";
   return '<div class="cerceve">' + yarimBaslik(s.baslik.ru, ik("Парк Гюльхане · бонус", "Gülhane · bonus") + "<br>Команда " + E(n)) +
-    '<p style="font-size:9.5pt">Бонусное задание. Найдите это место в парке, недалеко от входа. Время исказило воспоминание: на фото есть 5 деталей, которых в реальности нет. Обведите их и назовите координатору: каждое отличие — балл, все 5 — алмаз.</p>' +
-    fotoAlan("gulhane", 80) +
-    '<p style="margin-top:2mm;font-weight:800">' + ik("Найдено отличий", "Bulunan fark") + ": ____ / 5</p></div>";
+    '<p class="giris">' + metin + "</p>" + fotoAlan("gulhane", 80) + bulunan + "</div>";
 }
 
+function bonusKartlari() {
+  const satir = (et) => '<div style="display:flex;gap:3mm;align-items:end;margin-top:1.5mm"><span style="flex:none;font-size:7pt">' + et + '</span><div class="cizgi-alan" style="flex:1"></div></div>';
+  return Object.keys(VERI.yol_gorevleri).reduce((a, id) => {
+    const g = VERI.yol_gorevleri[id];
+    const bas = (i, n) => '<div class="gk-ust"><div><div class="ust-etiket">' + ik("Бонус · карточка ведущего", "Bonus · görevli kartı") + sira(i, n) + "</div><h1>" + E(g.baslik.ru) + "</h1>" +
+      (i === 1 ? trY("<h2>" + E(g.baslik.tr) + "</h2>") : "") + "</div></div>";
+    return a.concat(akis(bas, [
+      "<p>" + E(g.aciklama.ru) + "</p>" + trY('<p class="tr-k">' + E(g.aciklama.tr) + "</p>"),
+      '<p class="kutu-not"><b>' + ik("Награда", "Ödül") + ":</b> " + E(g.artefakt.ru) + trY(' <span class="tr">· ' + E(g.artefakt.tr) + "</span>") + "</p>",
+      id === "gulhane" ? gulhaneCevap() : "",
+      id === "kaptan" ? satir(ik("Ответ: год смерти капитана (заполните заранее)", "Cevap: kaptanın ölüm yılı")) : "",
+      '<p class="tr">' + ik("Бонусы выполняют в любой момент квеста. Выданные алмазы сразу сообщайте организатору (1 алмаз = 1 000 в игре).",
+        "Bonuslar quest boyunca istenen an yapılır. Verilen elmasları hemen yöneticiye bildirin (1 elmas = oyunda 1.000).") + "</p>"
+    ], "gk"));
+  }, []);
+}
+function bonus() { return KUCUK ? a6Sayfalar(bonusKartlari(), "Bonus görevler · görevli kartı") : bonusSayfasi(); }
 function bonusSayfasi() {
   const satir = (et) => '<div style="display:flex;gap:3mm;align-items:end;margin-top:1.5mm"><span style="flex:none;font-size:9.5pt">' + et + '</span><div class="cizgi-alan" style="flex:1"></div></div>';
   let h = '<div class="gk sik"><div class="gk-ust"><div><div class="ust-etiket">' + ik("Карточка ведущего", "Görevli kartı") + "</div><h1>" + ik("Бонусные задания", "Bonus görevler", "<br>") + "</h1></div>" +
@@ -308,8 +416,12 @@ const ARTEFAKTLAR = [
   { id: "foto", s: "❖", ru: "Старинная фотография", tr: "Eski fotoğraf" },
   { id: "parca", s: "◈", ru: "Фрагмент артефакта", tr: "Artefakt parçası" }
 ];
-function artefakt() { return izgara(ARTEFAKTLAR.reduce((a, t) => a.concat(artefaktKartlari(t)), []), KUCUK ? "i3x4" : "i2x4", KUCUK ? 12 : 8, "Kâğıt artefaktlar"); }
-function artefaktSayfalari(id) { return izgara(artefaktKartlari(ARTEFAKTLAR.find((t) => t.id === id)), KUCUK ? "i3x4" : "i2x4", KUCUK ? 12 : 8, "Kâğıt artefaktlar"); }
+function artefakt() {
+  const hepsi = ARTEFAKTLAR.reduce((a, t) => a.concat(artefaktKartlari(t)), []);
+  return KUCUK ? a6Sayfalar(hepsi.map(a6Kart), "Kâğıt artefaktlar") : izgara(hepsi, "i2x4", 8, "Kâğıt artefaktlar");
+}
+function artefaktA6(id) { return artefaktKartlari(ARTEFAKTLAR.find((t) => t.id === id)).map(a6Kart); }
+function artefaktSayfalari(id) { return izgara(artefaktKartlari(ARTEFAKTLAR.find((t) => t.id === id)), "i2x4", 8, "Kâğıt artefaktlar"); }
 function artefaktKartlari(t) {
   const kartlar = [];
   {
@@ -327,7 +439,7 @@ const BOLUMLER = [
   { id: "eskifoto", ad: "Eski fotoğraf kartı (Görev 5)", f: eskifoto },
   { id: "sunucu", ad: "Başlangıç metni (Sarnıcın Gölgesi)", f: sunucu },
   { id: "gorevli", ad: "Görevli kartları + sonuç çizelgeleri", f: gorevliler },
-  { id: "bonus", ad: "Bonus görevler · görevli kartı", f: bonusSayfasi },
+  { id: "bonus", ad: "Bonus görevler · görevli kartı", f: bonus },
   { id: "tekerleme", ad: "Tekerleme kartları (2 takım)", f: tekerleme },
   { id: "atasozu", ad: "Atasözü kartları", f: atasozu },
   { id: "oyun", ad: "Gölgeyle Oyun kartları", f: oyun },
@@ -347,7 +459,8 @@ function zarfEtiketi(n) {
   return '<div class="cerceve zarf-etiket"><div class="zarf-ust" style="background:' + c.hex + '"><div class="no">' + E(n) + "</div><div>" +
     '<div class="ze-ad">' + ik("Конверт команды", "Takım zarfı") + "</div><h1>Команда " + E(n) + trY(" · Takım " + E(n)) + "</h1><small>" + (RU ? E(c.ru) : E(c.ru) + " / " + E(c.tr)) + "</small></div></div>" +
     '<div class="ust-etiket" style="margin-top:5mm">' + ik("Содержимое конверта", "İçindekiler") + '</div><ul class="ze-liste">' +
-    sat("Карточка команды: ссылка лидера, маршрут, правила", "Takım kartı: lider linki, rota, kurallar") +
+    (KUCUK ? sat("Карточка лидера: личная ссылка, правила", "Lider kartı: kişisel link, kurallar") + sat("Карточка маршрута + экран игры для участников", "Rota kartı + takım üyeleri için oyun ekranı")
+      : sat("Карточка команды: ссылка лидера, маршрут, правила", "Takım kartı: lider linki, rota, kurallar")) +
     sat("Старинная фотография (задание 5)", "Eski fotoğraf kartı (Görev 5)") +
     sat("Шифр-карточка (обелиск)", "Şifre kartı (Dikilitaş)") +
     sat("Фраза для продавца симитов", "Simitçi cümle kartı") +
@@ -357,16 +470,17 @@ function zarfEtiketi(n) {
       "Zarf başlangıçta takım liderine verilir. Bu etiket kesilip zarfın üstüne yapıştırılabilir.") + "</p></div>";
 }
 function takimZarfi(n) {
-  // tasarruflu: 2 sayfa. Eski fotoğraf kartı fotoğraf görevi olduğu için yarım sayfa (fotoğraf küçük kalmasın)
-  if (KUCUK) return [yarimVeIkiCeyrek(zarfKartiYarim(n), sifreKart(n), simitKart(n), ""), yarimVeIkiCeyrek(eskifotoKart(n), baharatKart(n), alisverisKart(n), "")];
+  // A6: 8 kart = 2 sayfa (zarf etiketi, lider kartı, rota kartı, Görev 5 eski fotoğraf (yatay) / şifre, simitçi cümlesi, baharat tarifi, alışveriş listesi)
+  if (KUCUK) return a6Sayfalar([a6(zarfEtiketi(n)), a6(liderKart(n)), a6(rotaKart(n)), a6(eskifotoKart(n), true),
+    a6(sifreKart(n)), a6(simitKart(n)), a6(baharatKart(n)), a6(alisverisKart(n))]);
   return yarimlar([zarfEtiketi(n), eskifotoKart(n), sifreKart(n), simitKart(n), baharatKart(n), alisverisKart(n)], "").concat([zarfKarti(n)]);
 }
 // Yönetici zarfında her noktanın görevlisine verilecek ek kartlar
 const NOKTA_EKLERI = {
-  amfi: { f: () => atasozu().concat(tekerleme(), artefaktSayfalari("parca")), ru: "карточки пословиц ({a}) и скороговорок (2 набора), фрагменты артефакта (12)", tr: "atasözü ({a}) ve tekerleme kartları (2 takım), artefakt parçası (12)" },
-  iz: { f: () => artefaktSayfalari("foto"), ru: "карточки «Старинная фотография» (12)", tr: "«Eski fotoğraf» kartı (12)" },
-  dikilitas: { f: () => [sifreAfisi()].concat(artefaktSayfalari("buyu")), ru: "плакат «Послание обелиска», карточки «Заклинание» (12)", tr: "Dikilitaş mesaj afişi, büyü sözü kartı (12)" },
-  oyun: { f: () => oyun(), ru: "карточки игр ({o})", tr: "Gölgeyle Oyun kartları ({o})" }
+  amfi: { k: () => atasozuKartlari().concat(tekerlemeKartlari(), artefaktA6("parca")), f: () => atasozu().concat(tekerleme(), artefaktSayfalari("parca")), ru: "карточки пословиц ({a}) и скороговорок (2 набора), фрагменты артефакта (12)", tr: "atasözü ({a}) ve tekerleme kartları (2 takım), artefakt parçası (12)" },
+  iz: { k: () => artefaktA6("foto"), f: () => artefaktSayfalari("foto"), ru: "карточки «Старинная фотография» (12)", tr: "«Eski fotoğraf» kartı (12)" },
+  dikilitas: { a4: () => [sifreAfisi()], k: () => artefaktA6("buyu"), f: () => [sifreAfisi()].concat(artefaktSayfalari("buyu")), ru: "плакат «Послание обелиска», карточки «Заклинание» (12)", tr: "Dikilitaş mesaj afişi, büyü sözü kartı (12)" },
+  oyun: { k: () => oyunKartlari(), f: () => oyun(), ru: "карточки игр ({o})", tr: "Gölgeyle Oyun kartları ({o})" }
 };
 function halkaSirasi() { return VERI.rotalar[takimNolari()[0]] || istIdleri(); }
 function ekMetin(x) { return x.replace("{a}", M.atasozleri.length).replace("{o}", M.oyunlar.length); }
@@ -375,7 +489,8 @@ function yoneticiKapak() {
   const sat = (ru, tr) => '<li><span class="kare"></span><span><b>' + E(tr) + '</b><span class="ru-alt">' + E(ru) + "</span></span></li>";
   let h = '<div class="yz"><div class="ust-etiket">Yönetici zarfı · Конверт организатора</div><h1>İçindekiler <span>· Содержимое</span></h1>' +
     '<p class="tr">Sayfalar bu sırayla basılır; her sayfanın sağ altında ✉ işaretiyle zarfın adı yazar. · Страницы напечатаны в этом порядке; внизу справа — ✉ и название конверта.</p>' +
-    '<h3>Takım zarfları (10) · Конверты команд</h3><p class="tr" style="margin:1mm 0 0">Her birinde: takım kartı (lider QR + rota), eski fotoğraf kartı (Görev 5), şifre kartı, simitçi cümle kartı, baharat tarif kartı, alışveriş listesi. · В каждом: карточка команды, старинная фотография, шифр, фраза для симитчи, рецепт специй, список покупок.</p>' +
+    '<h3>Takım zarfları (10) · Конверты команд</h3><p class="tr" style="margin:1mm 0 0">' + (KUCUK ? "Her birinde (A6 kartlar): zarf etiketi, lider kartı (QR + kod), rota kartı, eski fotoğraf kartı (Görev 5), şifre kartı, simitçi cümle kartı, baharat tarif kartı, alışveriş listesi. · В каждом: этикетка, карточка лидера, карточка маршрута, старинная фотография, шифр, фраза для симитчи, рецепт специй, список покупок."
+      : "Her birinde: takım kartı (lider QR + rota), eski fotoğraf kartı (Görev 5), şifre kartı, simitçi cümle kartı, baharat tarif kartı, alışveriş listesi. · В каждом: карточка команды, старинная фотография, шифр, фраза для симитчи, рецепт специй, список покупок.") + '</p>' +
     '<h3>Genel · Общее</h3><ul class="ze-liste">' +
     sat("Афиша с общей ссылкой — место сбора", "Ortak link afişi — toplanma yeri") +
     sat("Слово Тени Цистерны на старте", "Başlangıç metni — Sarnıcın Gölgesi") +
@@ -392,6 +507,15 @@ function yoneticiKapak() {
   return sayfa(h, "");
 }
 function yoneticiZarfi() {
+  if (KUCUK) {
+    // A4: kapak ve afişler; her noktanın kartları kendi sayfalarında (görevli kartı, yatay sonuç çizelgesi, o noktanın kartları)
+    let s = [yoneticiKapak()].concat(afis(), a6Sayfalar(sunucuKartlari().concat(finalKartlari())));
+    halkaSirasi().forEach((id) => {
+      const ek = NOKTA_EKLERI[id] || {};
+      s = s.concat(ek.a4 ? ek.a4() : [], a6Sayfalar(gorevliKartlari(id).concat(ek.k ? ek.k() : [])));
+    });
+    return s.concat(a6Sayfalar(bonusKartlari().concat(gulhaneKartlari())));
+  }
   let s = [yoneticiKapak()].concat(afis(), sunucu(), final());
   halkaSirasi().forEach((id) => { s = s.concat(gorevliSayfalari(id), NOKTA_EKLERI[id] ? NOKTA_EKLERI[id].f() : []); });
   return s.concat(bonusSayfasi(), gulhane());
@@ -414,6 +538,7 @@ function ciz() {
     h += '<div class="bolum' + (secili.has(b.id) ? "" : " gizli") + '" data-bolum="' + b.id + '">' + sayfalar.join("") + "</div>";
   });
   $("sayfalar").innerHTML = h;
+  if (OLCER) OLCER.innerHTML = ""; // ölçüm hücresi baskıya girmesin
   const toplam = B.filter((b) => secili.has(b.id)).reduce((s, b) => s + sayilar[b.id], 0);
   $("secim").innerHTML = B.map((b) => '<label><input type="checkbox" data-id="' + b.id + '"' + (secili.has(b.id) ? " checked" : "") + "> " +
     E(b.ad) + " <small>(" + sayilar[b.id] + ")</small></label>").join("") + '<label><b>Seçili: ' + toplam + " sayfa</b></label>";
@@ -460,6 +585,12 @@ function baslat() {
   ciz();
   document.body.dataset.hazir = "1";
 }
+function yaziTipleri() {
+  if (!document.fonts || !document.fonts.load) return Promise.resolve();
+  const ornek = "Aa Яя Şş 𓂀";
+  return Promise.all(["400 10pt Nunito", "600 10pt Nunito", "700 10pt Nunito", "800 10pt Nunito", "600 10pt 'Cormorant Garamond'", "700 10pt 'Cormorant Garamond'",
+    "10pt 'Noto Sans Egyptian Hieroglyphs'"].map((f) => document.fonts.load(f, ornek).catch(() => null)));
+}
 
 (async function () {
   try {
@@ -467,6 +598,7 @@ function baslat() {
     await KONUM_TAZE; // baskıdaki harita QR'ları panelin son konumlarını kullansın
     const r = await fetch("materyal.json?t=" + Date.now());
     M = await r.json();
+    await yaziTipleri();
   } catch (e) {
     document.body.innerHTML = "<p style='padding:24px'>data.json / materyal.json yüklenemedi.</p>";
     return;
