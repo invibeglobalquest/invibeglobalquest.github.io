@@ -60,6 +60,10 @@
       "malzeme": { "ru": "Карточка со старинной фотографией — в конверте команды; карточки «Старинная фотография» ×12", "tr": "Eski fotoğraf kartı takım zarfında; «Eski fotoğraf» kartı ×12" },
       "puan": { "ru": "Та же точка, тот же ракурс, люди стоят на тех же местах и в тех же позах. Лидер загружает снимок как фото с наградой → старинная фотография.", "tr": "Aynı nokta, aynı açı, insanlar aynı yerlerde ve aynı pozlarda. Lider fotoğrafı ödül fotoğrafı olarak yükler → eski fotoğraf." }
     },
+    "dikilitas": {
+      "malzeme": { "ru": "Конверты с алфавитом ×10, плакат «Послание обелиска», ручки, карточки «Заклинание» ×12", "tr": "Alfabe zarfı ×10, «Dikilitaşın mesajı» afişi, kalem, «Büyü sözü» kartı ×12" },
+      "puan": { "ru": "Верно расшифрованная фраза → карточка «Заклинание»: команда вписывает в неё фразу. Фраза понадобится в финале.", "tr": "Doğru çözülen cümle → «Büyü sözü» kartı: takım cümleyi karta yazar. Cümle finalde gerekecek." }
+    },
     "baharat": {
       "malzeme": { "ru": "Карточки-рецепты ×10, механические весы (шаг 1 г), ложечки, 10 специй, баночки ×12, алмазы", "tr": "Tarif kartı ×10, mekanik terazi (1 g), kaşıklar, 10 baharat, kavanoz ×12, elmas" },
       "puan": { "ru": "Ровно 70 г → баночка специй и 1 алмаз. От 60 до 80 г → только баночка. Ошибка больше 10 г → задание не засчитано.", "tr": "Tam 70 g → baharat kavanozu ve 1 elmas. 60–80 g → yalnızca kavanoz. 10 g'dan fazla sapma → görev başarısız." }
