@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12c";
+const UYGULAMA_SURUM = "24.12d";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -41,10 +41,10 @@ const METIN = {
     fotoHata: "Не удалось прочитать фото. Попробуйте ещё раз.",
     varis: "Прибытие {s}", tamamla: "Задание выполнено", tamamlaOnce: "Сначала отметьте прибытие на точку",
     artefaktAldik: "Мы получили артефакт: {a}", tamamlandi: "Выполнено · {s}", plan: "План",
-    tumNoktalar: "Все точки маршрута", yolGorevleri: "Задания в пути (бонус)",
-    yolGorevAcik: "Можно выполнить в любой момент квеста.", fotoEkle: "Добавить фото", fotoSayisi: "Фото: {n}",
+    tumNoktalar: "Все точки маршрута", yolGorevleri: "Бонусные задания",
+    yolGorevAcik: "Можно выполнить в любой момент квеста — за них дают алмазы.", fotoEkle: "Добавить фото", fotoSayisi: "Фото: {n}",
     finalBaslik: "Все точки пройдены!", finaleVardik: "Мы в цистерне", bitisteSiniz: "Ваша последняя точка была в цистерне — вы уже на финише.",
-    bitti: "Квест завершён!", toplamSure: "Общее время", artefaktlar: "Артефакты", puan: "Баллы",
+    bitti: "Квест завершён!", toplamSure: "Общее время", artefaktlar: "Артефакты", puan: "Алмазы", elmasGir: "Алмазы (физ.)",
     mektupBaslik: "Письмо от Гевхерли", raporBtn: "Отчёт об игре", raporBaslik: "Отчёт об игре", raporTum: "Отчёт по всем командам",
     raporOzet: "Итоги игры", raporBaslangic: "Старт", raporBitis: "Финиш", raporNokta: "Точки", raporFotolar: "Фото на память",
     raporRota: "Маршрут", raporVaris: "прибытие", raporTamam: "выполнено", raporYazdir: "Сохранить PDF / печать", raporBitmedi: "квест не завершён",
@@ -121,10 +121,10 @@ const METIN = {
     fotoHata: "Fotoğraf okunamadı. Tekrar deneyin.",
     varis: "Varış {s}", tamamla: "Görev tamamlandı", tamamlaOnce: "Önce noktaya vardığınızı işaretleyin",
     artefaktAldik: "Artefaktı aldık: {a}", tamamlandi: "Tamamlandı · {s}", plan: "Plan",
-    tumNoktalar: "Rotadaki tüm noktalar", yolGorevleri: "Yol görevleri (bonus)",
-    yolGorevAcik: "Quest boyunca istediğiniz an yapabilirsiniz.", fotoEkle: "Fotoğraf ekle", fotoSayisi: "{n} fotoğraf",
+    tumNoktalar: "Rotadaki tüm noktalar", yolGorevleri: "Bonus görevler",
+    yolGorevAcik: "Quest boyunca istediğiniz an yapabilirsiniz; elmas kazandırır.", fotoEkle: "Fotoğraf ekle", fotoSayisi: "{n} fotoğraf",
     finalBaslik: "Tüm noktalar tamam!", finaleVardik: "Sarnıca vardık", bitisteSiniz: "Son noktanız Sarnıç'taydı; zaten bitiş noktasındasınız.",
-    bitti: "Quest tamamlandı!", toplamSure: "Toplam süre", artefaktlar: "Artefaktlar", puan: "Puan",
+    bitti: "Quest tamamlandı!", toplamSure: "Toplam süre", artefaktlar: "Artefaktlar", puan: "Elmas", elmasGir: "Elmas (fiziksel)",
     mektupBaslik: "Gevherli'den mektup", raporBtn: "Oyun raporu", raporBaslik: "Oyun raporu", raporTum: "Tüm takımların raporu",
     raporOzet: "Oyun özeti", raporBaslangic: "Başlangıç", raporBitis: "Bitiş", raporNokta: "Nokta", raporFotolar: "Hatıra fotoğrafları",
     raporRota: "Rota", raporVaris: "varış", raporTamam: "tamamlandı", raporYazdir: "PDF kaydet / yazdır", raporBitmedi: "quest tamamlanmadı",
@@ -506,6 +506,12 @@ function agacKoy(kok, p, v) {
 function saat(ts) {
   if (!ts) return "—";
   return new Date(ts).toLocaleTimeString(DIL === "tr" ? "tr-TR" : "ru-RU", { hour: "2-digit", minute: "2-digit" });
+}
+// Elmas: görevli fiziksel elmas sayısını girer; ekranlarda dijital karşılığı gösterilir (1 elmas = 1.000)
+const ELMAS_KAT = 1000;
+function elmasYaz(n) {
+  const v = Math.round((+n || 0) * ELMAS_KAT);
+  return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, DIL === "ru" ? "\u00a0" : ".");
 }
 function sureYaz(ms) {
   const neg = ms < 0;

@@ -13,10 +13,11 @@ const IKON = {
   dikilitas: '<path d="M10 20l1-14 1-2 1 2 1 14z"/><path d="M7 20h10"/><path d="M11.4 9h1.2M11.2 13h1.6"/>',
   ziyafet: '<circle cx="12" cy="13" r="6"/><circle cx="12" cy="13" r="2.8"/><path d="M3 4v5a1.5 1.5 0 0 0 3 0V4M4.5 10v10"/><path d="M21 4c-1.5 1-2 3-2 6h2v10"/>',
   oyun: '<path d="M7 3h10M7 21h10"/><path d="M8 3c0 5 8 5 8 9s-8 4-8 9"/><path d="M16 3c0 5-8 5-8 9s8 4 8 9"/>',
-  sarnic: '<path d="M5 21V11a7 7 0 0 1 14 0v10"/><path d="M9 21v-9a3 3 0 0 1 6 0v9"/><path d="M3 21h18"/>',
-  // yol görevleri
-  rapor: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/>',
   iz: '<path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  sarnic: '<path d="M5 21V11a7 7 0 0 1 14 0v10"/><path d="M9 21v-9a3 3 0 0 1 6 0v9"/><path d="M3 21h18"/>',
+  rapor: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/>',
+  // yol görevleri
+  kaptan: '<circle cx="12" cy="5" r="2"/><path d="M12 7v14"/><path d="M8 11h8"/><path d="M5 14a7 7 0 0 0 14 0"/><path d="M3.5 15.5L5 14l1.5 1.5M17.5 15.5L19 14l1.5 1.5"/>',
   kubbe: '<path d="M6 20v-6a6 6 0 0 1 12 0v6"/><path d="M12 8V5"/><path d="M3 20V10M21 20V10"/><path d="M2 20h20"/>',
   kedi: '<path d="M5 20V9l3-4 2 3h4l2-3 3 4v11z"/><path d="M9.5 13h.01M14.5 13h.01"/><path d="M11 16h2"/>',
   // arayüz

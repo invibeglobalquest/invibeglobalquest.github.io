@@ -121,6 +121,10 @@ p { margin: 0 0 2mm; }
 .gk ul li { margin: .8mm 0; }
 .gk .efsane { font-style: italic; font-size: 10.5pt; }
 .gk .tr-k { font-size: 9.5pt; color: var(--soluk); }
+.gk.sik p { font-size: 9pt; margin: 0 0 1mm; }
+.gk.sik .tr-k { font-size: 8.5pt; }
+.gk.sik h3 { margin: 3mm 0 1mm; }
+.gk.sik .cevaplar { font-size: 9pt; }
 
 /* puan çizelgesi */
 .cizelge { width: 100%; border-collapse: collapse; font-size: 10pt; margin-top: 4mm; }
@@ -310,3 +314,10 @@ p { margin: 0 0 2mm; }
 .gk-yarim .cevaplar { font-size: 7.6pt; }
 .yz h1 { font-size: 22pt; margin-bottom: 1mm; }
 .yz .ze-liste li { padding: .9mm 0; }
+
+/* Simitçi cümlesi: her kelime ayrı kutuda, altında okunuşu (kişi başı bir kelime) */
+.cumle { display: flex; flex-wrap: wrap; gap: 2mm; margin-top: 2mm; }
+.cumle > div { flex: 1 1 22mm; border: .8pt solid var(--altin); border-radius: 2mm; background: var(--krem); padding: 1.5mm 2mm; text-align: center; position: relative; }
+.cumle .no { position: absolute; top: .6mm; left: 1.2mm; font-size: 6.5pt; font-weight: 800; color: var(--altin); }
+.cumle b { display: block; font: 700 13pt var(--serif); }
+.cumle small { display: block; font-size: 7.5pt; color: #5c5346; }

@@ -317,15 +317,19 @@ function ustCiz() {
 function gorevListesi(n) {
   return '<ul class="gorev-liste">' + TL(n.gorev).map((g) => "<li>" + esc(g) + "</li>").join("") + "</ul>";
 }
+// görev fotoğrafı (ör. eski fotoğraf, Gülhane farkları); dokununca büyür
+function gorselHTML(n) {
+  if (!n.gorsel) return "";
+  return '<figure class="gorev-gorsel"><button type="button" class="gorsel-btn" data-gorsel="' + esc(n.gorsel) + '" data-baslik="' + esc(TL(n.baslik)) + '" aria-label="' + esc(t("gorselBuyut")) + '">' +
+    '<img src="' + esc(n.gorsel) + '" alt="" loading="lazy" decoding="async"><span class="gorsel-ikon">' + ikon("goz") + "</span></button>" +
+    "<figcaption>" + esc(n.gorsel_not ? TL(n.gorsel_not) : t("gorselBuyut")) + "</figcaption></figure>";
+}
 function noktaDetayHTML(id) {
   const n = VERI.istasyonlar[id];
   let h = '<a class="btn harita" target="_blank" rel="noopener" href="' + haritaLink(n.lat, n.lng) + '">' + etiketli("konum", t("konumaGit")) + "</a>";
   h += '<details class="hikaye"><summary>' + esc(t("hikaye")) + "</summary><p>" + esc(TL(n.hikaye)) + "</p>" + dinleBtn(TL(n.hikaye)) + "</details>";
   h += '<h3 class="kucuk-baslik">' + esc(t("gorevB")) + "</h3>" + gorevListesi(n);
-  // görev fotoğrafı (ör. Gülhane: 5 farklı fotoğraf); dokununca büyür
-  if (n.gorsel) h += '<figure class="gorev-gorsel"><button type="button" class="gorsel-btn" data-gorsel="' + esc(n.gorsel) + '" data-baslik="' + esc(TL(n.baslik)) + '" aria-label="' + esc(t("gorselBuyut")) + '">' +
-    '<img src="' + esc(n.gorsel) + '" alt="" loading="lazy" decoding="async"><span class="gorsel-ikon">' + ikon("goz") + "</span></button>" +
-    "<figcaption>" + esc(n.gorsel_not ? TL(n.gorsel_not) : t("gorselBuyut")) + "</figcaption></figure>";
+  h += gorselHTML(n);
   if (n.kosul) h += '<p class="kosul">' + esc(TL(n.kosul)) + "</p>";
   h += '<div class="artefakt-kutu">' + ikon("yildiz") + "<span><b>" + esc(t("artefakt")) + ":</b> " + esc(TL(n.artefakt)) + "</span></div>";
   return h;
@@ -426,6 +430,7 @@ function bonusHTML() {
       if (g.yer) h += '<p class="yer">' + ikon("konum") + " " + esc(TL(g.yer)) + "</p>";
       h += '<a class="btn harita" target="_blank" rel="noopener" href="' + haritaLink(g.lat, g.lng) + '">' + etiketli("konum", t("konumaGit")) + "</a>";
     }
+    h += gorselHTML(g);
     h += '<div class="artefakt-kutu kucuk">' + ikon("yildiz") + "<span>" + esc(TL(g.artefakt)) + "</span></div>";
     if (ts.length) {
       h += '<div class="foto-izgara">';
@@ -462,7 +467,7 @@ let gorselIndi = false;
 function gorselleriIndir() {
   if (gorselIndi) return;
   gorselIndi = true;
-  const l = rota().map((id) => (VERI.istasyonlar[id] || {}).gorsel).filter(Boolean);
+  const l = rota().map((id) => (VERI.istasyonlar[id] || {}).gorsel).concat(Object.values(VERI.yol_gorevleri).map((g) => g.gorsel)).filter(Boolean);
   if (l.length) setTimeout(() => l.forEach((src) => { const i = new Image(); i.decoding = "async"; i.src = src; }), 5000);
 }
 function oyunBagla() {
@@ -610,7 +615,7 @@ function bitisCiz() {
     '<p class="fh-takim">' + esc(t("takim")) + ' <span class="sayi">' + esc(durum.takim) + "</span>" + (durum.ad ? " · " + esc(durum.ad) : "") + "</p>" +
     '<div class="ozet-koyu"><div><small>' + esc(t("toplamSure")) + "</small><b>" + sureYaz(durum.final - durum.baslangic) + "</b></div>" +
     "<div><small>" + esc(t("artefaktlar")) + "</small><b>" + alinan.length + "/" + r.length + "</b></div>" +
-    "<div><small>" + esc(t("puan")) + '</small><b id="bitisPuan">' + toplamPuan() + "</b></div></div></div>";
+    "<div><small>" + esc(t("puan")) + '</small><b id="bitisPuan">' + elmasYaz(toplamPuan()) + "</b></div></div></div>";
   // lanet kalktı: finale gitme talimatı yerine Gevherli'nin teşekkür mektubu
   const mk = tesekkurMetni(durum.takim, durum.ad);
   if (mk) h += tesekkurHTML(durum.takim, durum.ad).replace(/<\/div>$/, dinleBtn([mk.hitap].concat(mk.paragraflar, mk.imza).join(" ")) + "</div>");
@@ -747,7 +752,7 @@ async function hatiraKarti() {
     const kutu = (et, de, cx) => { x.fillStyle = "#b9aec4"; x.font = '700 28px "Nunito", sans-serif'; x.fillText(et, cx, oy); x.fillStyle = "#c9a35a"; x.font = '800 58px "Nunito", sans-serif'; x.fillText(de, cx, oy + 66); };
     kutu(t("toplamSure"), sureYaz(durum.final - durum.baslangic), W / 2 - 330);
     kutu(t("artefaktlar"), alinan + "/" + r.length, W / 2);
-    kutu(t("puan"), String(toplamPuan()), W / 2 + 330);
+    kutu(t("puan"), elmasYaz(toplamPuan()), W / 2 + 330);
     try { const logo = await resimYukle("medya/logo-kucuk.png"); const lw = 150, lh = logo.height * lw / logo.width; x.drawImage(logo, W / 2 - lw / 2, H - lh - 50, lw, lh); } catch (e) {}
     const blob = await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.9));
     const ad = "1001-" + t("takim").toLowerCase() + "-" + durum.takim + ".jpg";

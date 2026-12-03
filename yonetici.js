@@ -199,7 +199,7 @@ function kartlarCiz() {
       (k.ad ? "<small>" + esc(k.ad) + "</small>" : "") + "</span>" + sayac + "</div>" +
       '<div class="t-durum">' + durumMetni(n, d, true) + "</div>" +
       '<div class="bar"><i style="width:' + (100 * d.tamam / (r.length || 1)) + '%"></i></div>' +
-      '<div class="t-alt"><span>' + d.tamam + "/" + r.length + "</span><span>★ " + artefaktSay(n) + "</span><span>" + puanTop(n) + " " + esc(t("puan").toLowerCase()) + "</span>" +
+      '<div class="t-alt"><span>' + d.tamam + "/" + r.length + "</span><span>★ " + artefaktSay(n) + "</span><span>◆ " + elmasYaz(puanTop(n)) + "</span>" +
       (gps ? "<span>" + ikon("konum") + " " + esc(gps.replace(/^📍\s*/, "")) + "</span>" : "") +
       (k.baslangic ? '<span class="sag">' + esc(onceYaz(sonHareket(k), simdi)) + "</span>" : "") + "</div></button>";
   });
@@ -349,7 +349,7 @@ function detayKapat() {
 }
 function puanGirdi(n, k) {
   const p = yon(n, k).puan || 0;
-  return '<label class="puan-girdi"><span>' + esc(t("puan")) + '</span><input type="number" inputmode="numeric" step="1" data-n="' + esc(n) + '" data-k="' + esc(k) + '" value="' + p + '"></label>';
+  return '<label class="puan-girdi"><span>' + esc(t("elmasGir")) + '</span><input type="number" inputmode="numeric" step="1" data-n="' + esc(n) + '" data-k="' + esc(k) + '" value="' + p + '"></label>';
 }
 function detayCiz() {
   const n = acikTakim;
@@ -367,7 +367,7 @@ function detayCiz() {
   h += '<div class="ozet-kart kart"><div><small>' + esc(t("baslangicN")) + "</small><b>" + saat(k.baslangic) + "</b></div>" +
     "<div><small>" + esc(t("sure")) + "</small><b>" + (k.baslangic ? sureYaz((k.final || simdi) - k.baslangic) : "—") + "</b></div>" +
     "<div><small>★</small><b>" + artefaktSay(n) + "/" + artefaktToplam(n) + "</b></div>" +
-    "<div><small>" + esc(t("puan")) + "</small><b>" + puanTop(n) + "</b></div></div>";
+    "<div><small>" + esc(t("puan")) + "</small><b>" + elmasYaz(puanTop(n)) + "</b></div></div>";
   if (k.konum && k.konum.ts) {
     h += '<p class="soluk">📍 GPS ' + saat(k.konum.ts) + " (" + esc(onceYaz(k.konum.ts, simdi)) + "), ±" + (k.konum.acc ?? "?") + ' m · <a target="_blank" rel="noopener" href="https://www.google.com/maps?q=' + k.konum.lat + "," + k.konum.lng + '">' + esc(t("haritadaAc")) + "</a></p>";
   }
@@ -491,7 +491,7 @@ function siralamaCiz() {
   satir.forEach((s, i) => {
     const sure = s.d.faz === "bitti" ? sureYaz(s.d.toplam) + " " + ikon("bayrak") : s.k.baslangic ? sureYaz(simdi - s.k.baslangic) : "—";
     h += '<tr data-takim="' + esc(s.n) + '"><td>' + (i + 1) + '</td><td><span class="t-no kucuk" style="--renk:' + renk(s.n) + '">' + esc(s.n) + "</span> " + esc(t("takim")) + " " + esc(s.n) + (s.k.ad ? " · " + esc(s.k.ad) : "") +
-      '</td><td class="sayi">' + s.art + '</td><td class="sayi">' + s.puan + '</td><td class="sayi">' + s.d.tamam + "/" + s.r.length + '</td><td class="sayi">' + sure + "</td></tr>";
+      '</td><td class="sayi">' + s.art + '</td><td class="sayi">' + elmasYaz(s.puan) + '</td><td class="sayi">' + s.d.tamam + "/" + s.r.length + '</td><td class="sayi">' + sure + "</td></tr>";
   });
   $("siraTablo").innerHTML = h + "</tbody>";
   $("raporLink").innerHTML = ikon("rapor") + " " + esc(t("raporTum"));

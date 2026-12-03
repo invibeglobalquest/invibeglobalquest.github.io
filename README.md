@@ -13,31 +13,32 @@ Lider linkleri ve QR kodları yönetici panelinde **Linkler** sekmesinde. Etkinl
 ## Baskı paketi (`baski.html`)
 A4, 76 sayfa; bölüm bölüm seçilip yazdırılır (Yazdır penceresi: kenar boşluğu «Yok», arka plan grafikleri açık, üstbilgi/altbilgi kapalı).
 
-**Kâğıt:** varsayılan **tasarruflu**: oyuncu kartları A4'e 4 (A6, kesik çizgilerden kesilir), takım kartı ve görevli kartı + puan çizelgesi yarım A4, ödül kartları A4'e 12. Zarf düzeninde toplam **48 sayfa** (takım zarfı 2: takım kartı + yol görevi + şifre / Gülhane kartı (yarım sayfa, fotoğraf büyük kalsın) + baharat + alışveriş; yönetici zarfı 28). Takım zarflarının içeriği yönetici zarfının paketleme sayfasında yazılı. «Büyük (A4'e 2 kart)» seçeneği eski boyutlarla basar (84 sayfa; `baski.html?kagit=buyuk`).
+**Kâğıt:** varsayılan **tasarruflu**: oyuncu kartları A4'e 4 (A6, kesik çizgilerden kesilir), takım kartı ve görevli kartı + sonuç çizelgesi yarım A4, ödül kartları A4'e 12. Zarf düzeninde toplam **50 sayfa** (takım zarfı 2: takım kartı + şifre + simitçi cümlesi / Görev 5 eski fotoğraf kartı (yarım sayfa, fotoğraf büyük kalsın) + baharat tarifi + alışveriş; yönetici zarfı 30). Takım zarflarının içeriği yönetici zarfının paketleme sayfasında yazılı. «Büyük (A4'e 2 kart)» seçeneği eski boyutlarla basar (83 sayfa; `baski.html?kagit=buyuk`).
 
-**Düzen:** varsayılan **zarf zarf**: her takıma bir zarf (4 sayfa: kesilip zarfa yapıştırılacak etiket + içindekiler, yol görevi fotoğrafı, şifre kartı, baharat listesi, alışveriş listesi, Gülhane kartı, takım kartı) ve bir **yönetici zarfı** (44 sayfa: içindekiler listesi, afiş, sunucu ve final metni, ardından rota sırasıyla her noktanın görevlisine verilecekler: görevli kartı, puan çizelgesi, o noktanın kartları ve kâğıt ödülleri; en sonda yol görevi ödülü harita parçaları). Her sayfanın sağ altında hangi zarfa ait olduğu yazar (✉ 1 … ✉ Yönetici). Eski «bölüm bölüm» düzeni de seçilebilir (`baski.html?duzen=bolum`).
+**Düzen:** varsayılan **zarf zarf**: her takıma bir zarf (kesilip zarfa yapıştırılacak etiket + içindekiler, Görev 5 eski fotoğraf kartı, şifre kartı, simitçi cümle kartı, baharat tarif kartı, alışveriş listesi, takım kartı) ve bir **yönetici zarfı** (içindekiler listesi, afiş, Sarnıcın Gölgesi'nin başlangıç metni ve final metni, ardından rota sırasıyla her noktanın görevlisine verilecekler: görevli kartı, sonuç çizelgesi, o noktanın kartları ve kâğıt ödülleri; en sonda bonus görevlerin görevli kartı (kurallar + cevaplar) ve Gülhane fark kartları). Her sayfanın sağ altında hangi zarfa ait olduğu yazar (✉ 1 … ✉ Yönetici). Eski «bölüm bölüm» düzeni de seçilebilir (`baski.html?duzen=bolum`).
 
-**Dil:** üstteki seçimle iki set var. **Rusça + Türkçe** organizatörün anlaması için; **Sadece Rusça** oyunculara ve görevlilere basılacak set (`baski.html?dil=ru`). Rusça sette Türkçe yalnızca oyunun kendisi olan yerlerde kalır: tekerlemeler (Kiril okunuşu ve Rusça anlamıyla), atasözlerinin aslı ve baharatçıya söylenecek baharat adları.
+**Dil:** üstteki seçimle iki set var. **Rusça + Türkçe** organizatörün anlaması için; **Sadece Rusça** oyunculara ve görevlilere basılacak set (`baski.html?dil=ru`). Rusça sette Türkçe yalnızca oyunun kendisi olan yerlerde kalır: tekerlemeler (Kiril okunuşu ve Rusça anlamıyla), atasözlerinin aslı, simitçiye söylenecek cümle (Kiril okunuşuyla), baharatçıya söylenecek baharat adları ve yer adları.
 
 | Bölüm | Adet | Kime |
 |---|---|---|
 | Ortak link afişi | 1 | Toplanma yeri |
 | Takım zarfı kartı (lider QR + kod, rota, kurallar, takım üyeleri için oyun ekranı QR'ı) | 10 | Liderler |
-| Yol görevi fotoğrafı | 10 | Takım zarfları |
-| Başlangıç sunucusu metni (RU + TR) | 1 | Sunucu |
-| Görevli kartı + puan çizelgesi (takımlar beklenen varış sırasıyla) | 10 + 10 | Nokta görevlileri |
-| Tekerleme kartları (Kiril okunuşu + Rusça anlam) | 2 takım | Simitçi |
+| Görev 5 eski fotoğraf kartı (yarım sayfa) | 10 | Takım zarfları |
+| Başlangıç metni — Sarnıcın Gölgesi (RU + TR) | 1 | Gölge |
+| Görevli kartı + sonuç çizelgesi (takımlar beklenen varış sırasıyla) | 10 + 10 | Nokta görevlileri |
+| Bonus görevler görevli kartı (kurallar, elmas, Gülhane cevapları, kaptanın ölüm yılı) | 1 | Yönetici |
+| Tekerleme kartları (Kiril okunuşu + Rusça anlam) | 2 takım | Amfitiyatro (bonus) |
 | Atasözü kartları (Rusça başı/devamı + anlamı) | 20 | Amfitiyatro |
-| Hanımın Oyunu kartları (6 oyun, kibrit cevapları) | 6 | Usta |
+| Gölgeyle Oyun kartları (5 oyun, kibrit cevapları) | 5 | Sarnıç (Gölge) |
 | Şifre zarfı (hiyeroglif alfabe + cevap kutuları) + dikilitaş afişi | 10 + 1 | Dikilitaş |
-| Baharat listesi (10 baharat, toplam 30 g) | 10 | Baharatçı |
-| Alışveriş listesi | 10 | Pazarlık |
-| Gülhane fark kartı | 10 | Gülhane |
-| Kâğıt artefaktlar (büyü sözü, hatıra, artefakt ve harita parçası) | 12'şer | İlgili noktalar |
-| Gevherli'nin mühürlü mektubu | 10 | Simitçi |
-| Final metni (RU + TR) | 1 | Gevherli oyuncusu |
+| Simitçi cümle kartı (kelime kelime, Kiril okunuşu) | 10 | Takım zarfları |
+| Baharat tarif kartı (10 baharat, toplam 70 g) | 10 | Baharatçı |
+| Alışveriş listesi (300 TL) | 10 | Pazarlık |
+| Gülhane fark kartı (bonus) | 10 | Yönetici (isteyen takıma) |
+| Kâğıt artefaktlar (büyü sözü, eski fotoğraf, artefakt parçası) | 12'şer | İlgili noktalar |
+| Final metni (RU + TR) | 1 | Gölge ve Gevherli oyuncuları |
 
-Metinler `materyal.json` dosyasındadır (tekerlemeler, atasözleri, oyunlar, şifre cümlesi ve alfabesi, baharatlar, alışveriş listesi, mektup, sunucu ve final metni, görevlilerin puanlama kuralları). Gülhane ve yol görevi fotoğrafları sayfada seçilir; organizatör telefonu sayfadaki kutuya yazılınca takım zarflarına basılır.
+Metinler `materyal.json` dosyasındadır (tekerlemeler, atasözleri, oyunlar, şifre cümlesi ve alfabesi, baharatlar, alışveriş listesi, simitçi cümlesi, sunucu ve final metni, görevlilerin ödül/elmas kuralları). Görev 5 ve Gülhane fotoğrafları `data.json`'daki `gorsel` dosyalarından gelir; baskı sayfasında başka fotoğraf da seçilebilir; organizatör telefonu sayfadaki kutuya yazılınca takım zarflarına basılır.
 
 Site Rusça ve Türkçe çalışır (sağ üstteki RU / TR). Derleme gerekmez; HTML/CSS/JS ve `data.json`'dan oluşur.
 
@@ -48,7 +49,7 @@ Site Rusça ve Türkçe çalışır (sağ üstteki RU / TR). Derleme gerekmez; H
 4. **Adım 1 — Noktaya vardık:** Noktaya varınca lider düğmeye basar (onay sorar); varış kaydıdır, fotoğraf gerekmez. GPS açıksa noktaya uzaklık da kaydedilir ve 150 m'den uzaksa onay kutusunda uyarı çıkar; uzaklık yönetici panelinde görünür. Her noktada **tek fotoğraf** vardır: ödül fotoğrafı.
 5. **Adım 2 — ödül fotoğrafı:** Görev bitince takım ödülle (artefaktla) birlikte fotoğraflanır; bu fotoğraf yüklenince nokta **tamamlanır**, saat kaydedilir ve sıradaki nokta açılır. Fotoğraf çekilemezse küçük «Fotoğrafsız bitir» bağlantısı var.
 6. "Rotadaki tüm noktalar" listesinde her noktaya basınca konuma git + görev açılır; sırası gelmeyen noktalarda kilit ve «N. noktadan sonra açılır» yazar; biten noktalarda ödül fotoğrafı görünür; her noktanın **plan saat dilimi** (ör. `Plan 12:10–12:20`) ve gerçek saatleri görünür.
-7. **Yol görevleri (bonus):** «Следы исчезнувшей хозяйки» (harita parçası), «Взгляд сверху», «Стражи квартала» — istenen an fotoğraf eklenir.
+7. **Bonus görevler:** «Yukarıdan Bakış» (cami minyatürü), «Mahallenin Koruyucuları» (10 kedi), «Kaptanın Mezarı» (3 dakikada ölüm yılı) ve şimdilik bonusa alınan Gülhane «Son Hatıra» (fotoğraflı, 5 fark) — istenen an fotoğraf eklenir; ödülleri elmas.
 8. 10 nokta bitince final kartı: Sarnıç'a git → **🏁 Sarnıca vardık**.
 
 Her ekranın sol üstünde **Geri** düğmesi vardır. Geri'ye basan lider liderliği kaybetmez: aynı takımı tekrar seçince kaldığı yerden lider olarak devam eder. Liderliği bırakmak için en alttaki «Lider modundan çık» kullanılır.
@@ -141,6 +142,9 @@ Depo → **Settings → Pages → Deploy from a branch → main / (root)**. `mai
 - Kod dosyası (`.js`, `.css`, `.html`) değişince `common.js` içindeki `UYGULAMA_SURUM`, HTML'lerdeki `?v=` ve `sw.js` içindeki `SURUM` artırılır (telefonlar yeni sürümü alsın). Yalnızca `data.json` değişirse gerekmez.
 
 ## Etkinlik öncesi kontrol listesi
+- [x] **Yeni senaryo belgesi işlendi (3 Aralık):** Gülhane yerine **Görev 5 «Kaybolan Ev Sahibinin İzleri»** (Soğukçeşme Sokağı, 41.0091368, 28.9805476; eski fotoğrafı aynı insan yerleşimiyle yeniden çekme; ödül eski fotoğraf). Gülhane «Son Hatıra» şimdilik bonus. Yeni bonus «Kaptanın Mezarı». Ödüller belgeye göre: ziyafet 5/8/10 doğru, Gölgeyle Oyun 5 oyun (Terazi çıktı) ve küpeler, dondurma 10 denemede 6 (30 sn), simitçi kelime kelime cümle + eski altın paralar (tekerlemeler amfitiyatro bonusuna geçti, mühürlü mektup kalktı), baharat 70 g + kavanoz, çanta ilk denemede elmas, pazar 300 TL ve 10 dakikada elmas. **Puan yerine elmas:** görevli fiziksel elmas sayısını girer, ekranlarda ×1.000 görünür. Dikilitaş'a dokunulmadı (yeni şifreler bekleniyor).
+- [ ] **Görev 5 eski fotoğrafı** (`medya/` + `data.json → istasyonlar.iz.gorsel`): 100 yıl önceki hâli, poz veren insanlarla. Hazır olunca baskıdaki kart ve uygulama kendiliğinden gösterir.
+- [ ] **Açık kararlar:** simitçi cümlesi (şimdilik «Merhaba usta, beş simit lütfen. İyi günler!», `materyal.json → simit_cumle`), baharat tarifi (belgede 75 g / hedef 70 g; şimdilik 10 farklı baharat = 70 g), Kaptanın Mezarı'nın yeri ve ölüm yılı, Dikilitaş şifreleri.
 - [x] **PIN değiştirildi** (güvenli mod; PIN Firebase'de).
 - [x] **Gülhane fotoğrafı uygulamada da (30 Kasım):** nokta sayfasında 5 farklı fotoğraf (`medya/gulhane-fark.jpg`, zarftaki kartla aynı; cevap anahtarı uygulamada yok). Dokununca büyür, ikinci dokunuşta dokunulan yere yakınlaşır, parmakla gezilir. Oyun başlayınca arka planda telefona iner (noktada internet zayıf olsa da açılır). Başka bir noktaya görev fotoğrafı eklemek için `data.json`'da noktaya `"gorsel": "medya/dosya.jpg"` ve isteğe bağlı `"gorsel_not": { "ru": "…", "tr": "…" }` yazmak yeter. Fotoğraf değişirse aynı dosyanın üstüne yazın: baskı ve uygulama birlikte güncellenir.
 - [x] **Varışta fotoğraf yok (30 Kasım):** noktaya varınca lider **«Noktaya vardık»** düğmesine basar; her noktada tek fotoğraf kalır (ödülle takım fotoğrafı). Kanıt olarak GPS uzaklığı kaydedilir; 150 m'den uzaksa liderin onay kutusunda uyarı çıkar, panel detayında kırmızı görünür. Eski kayıtlardaki varış fotoğrafları gösterilmeye devam eder.

@@ -17,8 +17,8 @@
   },
 
   "final": {
-    "ru": "В финале команды собираются в Цистерне. Там вас встречает Гевхерли Ханым со старинным сундуком. Верните найденные артефакты в сундук — и дух навсегда покинет Стамбул.",
-    "tr": "Finalde takımlar Sarnıç'ta toplanır. Gevherli Hanım sizi eski bir sandıkla karşılar. Bulduğunuz artefaktları sandığa koyun; ruh İstanbul'u sonsuza dek terk etsin."
+    "ru": "В финале все команды собираются у входа в Цистерну и по сигналу координаторов входят вместе. Тень Цистерны ждёт вас у сундука: положите в него все найденные артефакты — Тень передаст сундук Гевхерли Ханым, и проклятие будет снято навсегда.",
+    "tr": "Finalde bütün takımlar sarnıcın girişinde toplanır ve koordinatörlerin işaretiyle birlikte içeri girer. Sarnıcın Gölgesi sizi hazine sandığının başında bekler: bulduğunuz bütün eserleri sandığa koyun — Gölge sandığı Gevherli Hanım'a teslim edecek ve lanet sonsuza dek kalkacak."
   },
 
   "tesekkur": {
@@ -50,74 +50,76 @@
       "baslik": { "ru": "Мудрость старого Стамбула", "tr": "Eski İstanbul'un Bilgeliği" },
       "yer": { "ru": "Амфитеатр недалеко от цистерны", "tr": "Sarnıç yakınındaki amfitiyatro" },
       "hikaye": {
-        "ru": "Гевхерли любила турецкую народную мудрость и часто отвечала на вопросы пословицами. Докажите, что понимаете не только слова, но и скрытый смысл.",
-        "tr": "Gevherli Türk halk bilgeliğini severdi; sorulara çoğu zaman atasözleriyle cevap verirdi. Sadece kelimeleri değil, gizli anlamı da anladığınızı kanıtlayın."
+        "ru": "Гевхерли всю жизнь слышала истории, споры и меткие народные слова. Она любила турецкую народную мудрость и часто отвечала на вопросы пословицами — и даже после смерти её дух говорит загадками. Чтобы получить следующий фрагмент артефакта, докажите, что понимаете не только слова, но и скрытый смысл: порой короткая турецкая пословица расскажет о людях больше, чем целая книга.",
+        "tr": "Gevherli hayatı boyunca pek çok hikâye, tartışma ve halk arasında söylenen özlü söz duymuştu. Türk halk bilgeliğini sever, sorulara çoğu zaman atasözleriyle cevap verirdi; ölümünden sonra bile ruhu bilmecelerle konuşuyor. Bir sonraki eser parçasını almak için yalnızca kelimeleri değil, arkalarındaki gizli anlamı da anladığınızı kanıtlayın: bazen kısa bir Türk atasözü insanlar hakkında koca bir kitaptan fazlasını anlatır."
       },
       "gorev": {
         "ru": [
           "Ведущий зачитывает начало турецкой пословицы — продолжите её и, если сможете, объясните смысл.",
-          "На обсуждение каждой пословицы — 15 секунд.",
-          "Правильное продолжение — 1 балл, верное объяснение смысла — ещё 1 балл."
+          "На обдумывание и обсуждение каждой пословицы — 15 секунд.",
+          "Верное или близкое по смыслу продолжение — 1 балл. Не менее 5 верных — задание выполнено.",
+          "Бонус: произнесите 3 турецкие скороговорки на выбор — 1 алмаз."
         ],
         "tr": [
-          "Sunucu bir Türk atasözünün başını okur — devamını getirin ve yapabilirseniz anlamını açıklayın.",
-          "Her atasözü için 15 saniye düşünme süresi.",
-          "Doğru devam 1 puan, doğru anlam ek 1 puan."
+          "Sunucu bir Türk atasözünün başını okur — devamını getirin, yapabilirseniz anlamını açıklayın.",
+          "Her atasözü için 15 saniye düşünme ve tartışma süresi.",
+          "Doğru ya da anlamca yakın devam 1 puan. En az 5 doğru — görev tamam.",
+          "Bonus: seçtiğiniz 3 Türkçe tekerlemeyi söyleyin — 1 elmas."
         ]
       },
       "kosul": { "ru": "Например: «Aç ayı…» — «oynamaz» (голодный медведь не танцует).", "tr": "Örnek: «Aç ayı…» — «oynamaz»." },
       "artefakt": { "ru": "Фрагмент артефакта", "tr": "Artefakt parçası" }
     },
 
-    "gulhane": {
-      "emoji": "🌳",
-      "lat": 41.011225, "lng": 28.978998,
-      "baslik": { "ru": "Последнее воспоминание", "tr": "Son Hatıra" },
-      "yer": { "ru": "Парк Гюльхане, у фонтана", "tr": "Gülhane Parkı, fıskiye yanı" },
+    "iz": {
+      "emoji": "📸",
+      "lat": 41.0091368, "lng": 28.9805476,
+      "baslik": { "ru": "Следы исчезнувшей хозяйки", "tr": "Kaybolan Ev Sahibinin İzleri" },
+      "yer": { "ru": "Улица Согукчешме (Soğukçeşme Sokağı), у ворот Топкапы", "tr": "Soğukçeşme Sokağı, Topkapı Sarayı kapısının yanı" },
       "hikaye": {
-        "ru": "Память духа угасает. Он оставил вам изображение места, где Гевхерли бывала незадолго до гибели, но время исказило его. Найдите это место в парке, недалеко от входа, и заметьте, что изменилось.",
-        "tr": "Ruhun hafızası soluyor. Gevherli'nin ölümünden kısa süre önce gittiği yerin resmini bıraktı ama zaman onu bozdu. O yeri parkın içinde, girişe yakın bulun ve neyin değiştiğini fark edin."
+        "ru": "Гевхерли любила смотреть на город из окон своего особняка. У неё были любимые места, маршруты и тайные уголки, куда она ходила одна. Среди её вещей нашли старинную фотографию места, где она побывала незадолго до смерти. Найдите это место и воссоздайте дорогой ей снимок как можно точнее: прежде чем обрести вечный покой, она хочет увидеть, как эти места выглядят сегодня.",
+        "tr": "Gevherli konağının pencerelerinden şehri izlemeyi severdi. En sevdiği yerler, yollar ve kimse olmadan gittiği gizli köşeleri vardı. Kişisel eşyalarının arasında, ölümünden kısa süre önce gittiği bir yerin eski bir fotoğrafı bulundu. Bu yeri bulun ve Gevherli için değerli olan fotoğrafı olabildiğince aynı şekilde yeniden canlandırın: ebedî istirahatine çekilmeden önce bu yerlerin bugün nasıl göründüğünü görmek istiyor."
       },
       "gorev": {
         "ru": [
-          "Получите старинную фотографию места в парке Гюльхане.",
-          "Найдите это место в реальности и встаньте там, откуда сделан снимок.",
-          "На фото 5 деталей, которых в реальности нет. Найдите их и обведите на фото."
+          "Возьмите старинную фотографию из конверта команды.",
+          "Найдите это место и встаньте там, откуда сделан снимок: та же точка, тот же ракурс.",
+          "Займите места людей на фото, повторите их позы и сфотографируйте сцену.",
+          "Лидер загружает получившийся снимок как фото с наградой."
         ],
         "tr": [
-          "Gülhane Parkı'ndaki bir yerin eski fotoğrafını alın.",
-          "Bu yeri gerçekte bulun ve fotoğrafın çekildiği yerde durun.",
-          "Fotoğrafta gerçekte olmayan 5 ayrıntı var. Bulun ve fotoğrafın üstünde daire içine alın."
+          "Takım zarfındaki eski fotoğrafı alın.",
+          "Yeri bulun ve fotoğrafın çekildiği noktada durun: aynı yer, aynı açı.",
+          "Fotoğraftaki insanların yerine geçin, aynı pozları verin ve sahneyi fotoğraflayın.",
+          "Lider bu fotoğrafı ödül fotoğrafı olarak yükler."
         ]
       },
-      "kosul": { "ru": "За каждое найденное отличие — балл. Это задание на внимательность, а не на знания.", "tr": "Bulunan her fark 1 puan. Bu bilgi değil, dikkat görevi." },
-      "gorsel": "medya/gulhane-fark.jpg",
-      "gorsel_not": { "ru": "То же фото, что на карточке в конверте. Нажмите, чтобы увеличить; отличия обведите на бумажной карточке.", "tr": "Zarftaki kartla aynı fotoğraf. Büyütmek için dokunun; farkları kâğıttaki kartta daire içine alın." },
-      "artefakt": { "ru": "Фрагмент воспоминания", "tr": "Hatıra parçası" }
+      "kosul": { "ru": "Чем точнее совпадут место, ракурс и позы, тем лучше. Воссоздали снимок — старинная фотография ваша.", "tr": "Yer, açı ve pozlar ne kadar tutarsa o kadar iyi. Fotoğrafı yeniden canlandıran takım eski fotoğrafı kazanır." },
+      "artefakt": { "ru": "Старинная фотография", "tr": "Eski fotoğraf" }
     },
 
     "dondurma": {
       "emoji": "🍦",
       "lat": 41.0067819, "lng": 28.9766967,
-      "baslik": { "ru": "Украденное украшение", "tr": "Çalınan Mücevher" },
+      "baslik": { "ru": "Перстень хозяйки", "tr": "Ev Sahibinin Yüzüğü" },
       "yer": { "ru": "Мороженщик", "tr": "Dondurmacı" },
       "hikaye": {
-        "ru": "После разрушения особняка вещи Гевхерли попали на рынки и в лавки. Мороженщик хранит старинный золотой перстень, но просто так его не отдаст — придётся его перехитрить.",
-        "tr": "Konak yıkılınca Gevherli'nin eşyaları pazarlara ve dükkânlara dağıldı. Dondurmacı eski bir altın yüzük saklıyor ama kolay kolay vermez — onu alt etmeniz gerekecek."
+        "ru": "После разрушения особняка многие вещи Гевхерли разошлись по рынкам и лавкам Стамбула, и торговцы не всегда знали, чьи сокровища им достались. Мороженщик уверяет, что однажды купил у незнакомца старинный золотой перстень. Но расставаться с находкой он не спешит: любит подшучивать над покупателями и испытывать их терпение. Хотите перстень — перехитрите его.",
+        "tr": "Konak yıkılınca Gevherli'nin pek çok eşyası İstanbul'un pazarlarına ve dükkânlarına dağıldı; tüccarlar buldukları hazinelerin kime ait olduğunu her zaman bilmiyordu. Dondurmacı bir gün tanımadığı birinden eski bir altın yüzük aldığını söylüyor. Ama bu buluntudan kolay kolay vazgeçmeyecek: müşterilerle şakalaşmayı ve sabırlarını sınamayı seviyor. Yüzüğü istiyorsanız onu zekânızla alt etmeniz gerek."
       },
       "gorev": {
         "ru": [
-          "Получите мороженое у мастера — он ускользает с рожком, меняет его местами и делает вид, что отдаёт.",
-          "За 60 секунд мороженое должно оказаться у вас в руках.",
-          "У команды 5 попыток. Минимум 3 успешные — перстень ваш."
+          "Получите мороженое у мастера — он уводит рожок, меняет его местами и делает вид, что отдаёт.",
+          "На каждую попытку — 30 секунд: за это время мороженое должно оказаться у вас в руке.",
+          "Играет вся команда, всего 10 попыток. Минимум 6 успешных — перстень ваш."
         ],
         "tr": [
-          "Ustadan dondurmayı alın — külahı kaçırır, yer değiştirir, veriyormuş gibi yapar.",
-          "60 saniye içinde dondurma elinizde olmalı.",
-          "Takımın 5 denemesi var. En az 3 başarı — yüzük sizin."
+          "Ustadan dondurmayı almaya çalışın — külahı kaçırır, yer değiştirir, veriyormuş gibi yapar.",
+          "Her deneme 30 saniye: dondurma bu sürede elinizde olmalı.",
+          "Takımdaki herkes oynar, toplam 10 deneme. En az 6 başarı — yüzük sizin."
         ]
       },
-      "kosul": { "ru": "Доп. баллы: повторите три движения мороженщика в правильной последовательности.", "tr": "Ek puan: dondurmacının üç hareketini doğru sırayla tekrarlayın." },
+      "kosul": { "ru": "Все 10 попыток успешны — 1 бонусный алмаз. Если в команде больше 10 человек, остальные получают мороженое вне игры.", "tr": "10 denemenin hepsi başarılıysa 1 bonus elmas. Takım 10 kişiden kalabalıksa diğerlerine oyun dışında dondurma verilir." },
       "artefakt": { "ru": "Золотой перстень", "tr": "Altın yüzük" }
     },
 
@@ -127,21 +129,23 @@
       "baslik": { "ru": "Язык Гевхерли", "tr": "Gevherli'nin Dili" },
       "yer": { "ru": "Продавец симитов", "tr": "Simitçi" },
       "hikaye": {
-        "ru": "Старый продавец симитов хранит одно из писем хозяйки. Он отдаст его только тем, у кого язык не заплетается даже в самых сложных обстоятельствах.",
-        "tr": "Yaşlı simitçi, hanımın mektuplarından birini saklıyor. Onu yalnızca en zor durumda bile dili dolaşmayanlara verecek."
+        "ru": "Гевхерли прекрасно умела влиять на людей словами. А продавцы симитов замечали каждого прохожего и любую мелочь на улицах. Во времена Гевхерли они тоже были частью её тёмной сети: передавали слугам вести о богатых гостях квартала и получали за это золото. Теперь Гевхерли хочет вернуть свои монеты. Продавец до сих пор хранит золото предков, но отдаст его, только услышав тайную фразу, которая передаётся из поколения в поколение. И помните: жадность симитчи никуда не делась — кроме фразы, нужно ещё и купить у него симиты.",
+        "tr": "Gevherli insanları sözleriyle etkilemeyi çok iyi bilirdi. Simitçiler ise sokaktan geçenleri gözler, en küçük ayrıntıyı fark ederdi. Gevherli'nin zamanında onlar da bu karanlık düzenin parçasıydı: bölgeye gelen zengin erkeklerin haberini hizmetkârlarına taşır, karşılığında altın alırlardı. Şimdi Gevherli altınlarını geri istiyor. Simitçi atalarından kalan altınları hâlâ saklıyor, ama onları yalnızca nesilden nesile aktarılan şifreli cümleyi duyarsa verecek. Unutmayın, simitçinin açgözlülüğü hâlâ sürüyor: cümlenin yanında ondan simit de almalısınız."
       },
       "gorev": {
         "ru": [
-          "Каждый участник произносит турецкую скороговорку (минимум 5 на команду).",
-          "На каждую скороговорку — три попытки."
+          "В конверте — фраза на турецком. Каждый участник может произнести не больше одного слова.",
+          "Распределите слова, договоритесь о порядке и скажите фразу продавцу по цепочке; затем купите симиты и вежливо попрощайтесь.",
+          "У команды 3 попытки."
         ],
         "tr": [
-          "Her katılımcı bir Türkçe tekerleme söyler (takım başına en az 5).",
-          "Her tekerleme için üç deneme hakkı var."
+          "Zarfta Türkçe bir cümle var. Her katılımcı en fazla bir kelime söyleyebilir.",
+          "Kelimeleri paylaşın, sırayı belirleyin ve cümleyi simitçiye zincirleme söyleyin; ardından simit alın ve kibarca vedalaşın.",
+          "Takımın 3 deneme hakkı var."
         ]
       },
-      "kosul": { "ru": "Каждая дополнительная скороговорка — балл.", "tr": "Her ek tekerleme 1 puan." },
-      "artefakt": { "ru": "Запечатанное письмо", "tr": "Mühürlü mektup" }
+      "kosul": { "ru": "Получилось с первой попытки — 1 бонусный алмаз.", "tr": "İlk denemede başarırsanız 1 bonus elmas." },
+      "artefakt": { "ru": "Старинные золотые монеты", "tr": "Eski altın paralar" }
     },
 
     "baharat": {
@@ -150,46 +154,46 @@
       "baslik": { "ru": "Последний рецепт Гевхерли", "tr": "Gevherli'nin Son Tarifi" },
       "yer": { "ru": "Лавка специй", "tr": "Baharatçı" },
       "hikaye": {
-        "ru": "Гевхерли пользовалась особыми ароматическими смесями. Рецепт нашли в её покоях, но лист повреждён. Возможно, именно по этому аромату её дух узнает свои вещи.",
-        "tr": "Gevherli kendine özel baharat karışımları kullanırdı. Tarif odasında bulundu ama sayfa hasarlı. Ruhu eşyalarını belki de bu kokudan tanıyacak."
+        "ru": "Красоте Гевхерли завидовал весь город. Говорят, она пользовалась собственными ароматными смесями, которые для неё готовили лучшие торговцы специями. В её покоях нашли рецепт особой смеси, но бумага повреждена: часть ингредиентов и их количество стёрлись. Считается, что этот аромат сопровождал Гевхерли всю жизнь — возможно, по нему её дух узнает свои вещи. Воссоздайте рецепт со знанием и точностью старых стамбульских мастеров специй.",
+        "tr": "Gevherli'nin güzelliğini bütün şehir kıskanırdı. Anlatılanlara göre en iyi baharatçılara özel olarak hazırlattığı kendi aromatik karışımlarını kullanırdı. Odalarında özel bir karışımın tarifi bulundu, ama kâğıt zarar görmüş; bazı malzemeler ve miktarları silinmiş. Bu kokunun Gevherli'ye ömrü boyunca eşlik ettiği düşünülüyor — belki ruhu eşyalarını bu kokudan tanıyacak. Eski İstanbul baharatçılarının bilgisi ve titizliğiyle tarifi yeniden oluşturun."
       },
       "gorev": {
         "ru": [
-          "Команда получает список из десяти специй и нужное количество каждой.",
-          "Отмерьте их на механических весах так, чтобы общий вес составил ровно 30 граммов."
+          "Команда получает карточку-рецепт: 10 специй и нужное количество каждой.",
+          "Отмерьте специи на весах и смешайте; общий вес должен составить ровно 70 граммов."
         ],
         "tr": [
-          "Takım on baharatlık bir liste ve her birinin miktarını alır.",
-          "Baharatları mekanik terazide tartın; toplam ağırlık tam 30 gram olmalı."
+          "Takım 10 baharatlık bir tarif kartı alır: her baharatın miktarı yazılı.",
+          "Baharatları terazide tartıp karıştırın; toplam ağırlık tam 70 gram olmalı."
         ]
       },
-      "kosul": { "ru": "Точный вес — мешочек с ароматической смесью ваш.", "tr": "Tam ağırlık tutarsa baharat kesesi sizin." },
-      "artefakt": { "ru": "Мешочек с ароматической смесью", "tr": "Baharat kesesi" }
+      "kosul": { "ru": "Ровно 70 г — баночка специй и 1 бонусный алмаз. Ошибка до 10 г — только баночка. Больше 10 г — задание не засчитано.", "tr": "Tam 70 g — baharat kavanozu ve 1 bonus elmas. 10 g'a kadar sapma — yalnızca kavanoz. 10 g'dan fazla — görev başarısız." },
+      "artefakt": { "ru": "Баночка со специями", "tr": "Baharat kavanozu" }
     },
 
     "canta": {
       "emoji": "👜",
       "lat": 41.0053349, "lng": 28.9734759,
-      "baslik": { "ru": "Сумка с тайной", "tr": "Sırlı Çanta" },
+      "baslik": { "ru": "Сумка, полная тайн", "tr": "Sırlarla Dolu Çanta" },
       "yer": { "ru": "Лавка продавца сумок", "tr": "Çantacı dükkânı" },
       "hikaye": {
-        "ru": "Зеркальный кулон Гевхерли выкупил на блошином рынке галантерейщик. Он верит, что кулон приносит удачу, и прячет его в одной из сумок своей лавки.",
-        "tr": "Gevherli'nin aynalı kolyesini bitpazarında bir tuhafiyeci satın aldı. Kolyenin şans getirdiğine inanıyor ve dükkânındaki çantalardan birine saklıyor."
+        "ru": "Гевхерли никогда не расставалась с одной вещью — своим знаменитым зеркальным ожерельем. После её смерти многие пытались его найти, но ожерелье словно затерялось среди сотен других вещей. Говорят, эту необычную вещь купил на блошином рынке антиквар и спрятал в одной из сумок своей лавки: он верил, что ожерелье приносит ему удачу и новых покупателей. Ожерелье, которое вы ищете, — в одной из сумок этой лавки.",
+        "tr": "Gevherli yanından hiç ayırmadığı bir eşyadan asla vazgeçmezdi: meşhur aynalı kolyesinden. Ölümünden sonra pek çok kişi onu aradı, ama kolye yüzlerce eşyanın arasında kaybolmuş gibiydi. Anlatılanlara göre bu sıra dışı eşyayı bir antikacı bitpazarından satın aldı ve dükkânındaki çantalardan birine sakladı; kolyenin ona şans ve yeni müşteriler getirdiğine inanıyordu. Aradığınız kolye bu dükkândaki çantalardan birinde."
       },
       "gorev": {
         "ru": [
-          "Перед вами ряды сумок — только в одной спрятан кулон.",
-          "У вас три попытки, чтобы найти нужную сумку.",
-          "После каждой неудачи координатор даёт подсказку: общая характеристика → конкретная деталь → почти прямое указание."
+          "Перед вами ряды сумок — ожерелье спрятано только в одной.",
+          "У команды три попытки, чтобы найти нужную сумку.",
+          "Сначала координатор даёт общую подсказку, после каждой неудачи — более точную: общая характеристика → конкретная деталь → почти прямое указание."
         ],
         "tr": [
           "Önünüzde sıra sıra çanta var — kolye yalnızca birinde.",
           "Doğru çantayı bulmak için üç hakkınız var.",
-          "Her başarısız denemede koordinatör ipucu verir: genel özellik → belirgin detay → neredeyse doğrudan işaret."
+          "Koordinatör önce genel bir ipucu verir, her başarısız denemeden sonra daha belirgin bir ipucu gelir: genel özellik → belirgin detay → neredeyse doğrudan işaret."
         ]
       },
-      "kosul": { "ru": "Нашли сумку с первой подсказки — дополнительный балл.", "tr": "Çantayı ilk ipucuyla bulursanız ek puan." },
-      "artefakt": { "ru": "Зеркальный кулон", "tr": "Aynalı kolye" }
+      "kosul": { "ru": "Рискнули и нашли с первой попытки — ожерелье и 1 бонусный алмаз. Со второй или третьей — только ожерелье.", "tr": "Risk alıp ilk denemede bulursanız kolye ve 1 bonus elmas. İkinci ya da üçüncü denemede — yalnızca kolye." },
+      "artefakt": { "ru": "Зеркальное ожерелье", "tr": "Aynalı kolye" }
     },
 
     "pazar": {
@@ -198,22 +202,22 @@
       "baslik": { "ru": "Торг с судьбой", "tr": "Kaderle Pazarlık" },
       "yer": { "ru": "Базар Араста (Arasta Çarşısı)", "tr": "Arasta Çarşısı" },
       "hikaye": {
-        "ru": "Чтобы успокоить дух, нужно собрать пять небольших, но важных предметов-символов. Денег и времени мало — без умения договариваться с торговцами не обойтись.",
-        "tr": "Ruhu yatıştırmak için beş küçük ama önemli sembol eşya toplanmalı. Para ve zaman kısıtlı — esnafla pazarlık etmeden olmaz."
+        "ru": "По старым преданиям, чтобы успокоить неупокоенный дух, нужно собрать несколько небольших, но важных предметов, и каждый должен что-то значить: сладость жизни, красоту, защиту от сглаза, удачу и память о дорогих людях. От преданий остались только пять символов, но как именно они выглядели, давно забыто. Соберите эти пять символов заново — денег и времени мало. Кто не умеет торговаться с местными купцами, не справится.",
+        "tr": "Eski rivayetlere göre huzursuz bir ruhu yatıştırmak için birkaç küçük ama önemli eşya bir araya getirilmeli ve her biri bir anlam taşımalı: hayatın tatlılığı, güzellik, nazardan korunma, şans ve değer verdiği insanların hatırası. Rivayetlerden geriye yalnızca beş sembol kaldı, ama nasıl göründükleri unutuldu. Bu beş sembolü yeniden bir araya getirin — para ve süre sınırlı. Esnafla pazarlık etmeyi bilmeyen bu görevi bitiremez."
       },
       "gorev": {
         "ru": [
-          "Купите 5 предметов: что-нибудь сладкое, красивое, от сглаза, с изображением котиков и приятное на ощупь.",
-          "Бюджет команды: 500–1000 TL. Торговаться можно и нужно.",
-          "После покупки объясните, почему каждый предмет подходит под категорию."
+          "Купите 5 предметов: что-нибудь сладкое, красивое, от сглаза, с изображением кошки и приятное на ощупь.",
+          "Бюджет команды: 300 TL. Торговаться можно и нужно, но выходить за бюджет нельзя.",
+          "После покупки объясните, почему каждый предмет подходит под категорию. Единственно верного ответа нет: даже мягкий помидор может быть «приятным на ощупь»."
         ],
         "tr": [
-          "5 eşya alın: tatlı bir şey, güzel bir şey, nazarlık, kedi resimli bir şey ve dokunması hoş bir şey.",
-          "Takım bütçesi: 500–1000 TL. Pazarlık serbest, hatta teşvik edilir.",
-          "Satın aldıktan sonra her eşyanın kategoriye neden uyduğunu açıklayın."
+          "5 eşya alın: tatlı bir şey, güzel bir şey, nazardan koruyan bir şey, üzerinde kedi resmi olan bir şey ve dokunması hoş bir şey.",
+          "Takım bütçesi: 300 TL. Pazarlık serbest, hatta teşvik edilir; ama bütçe aşılamaz.",
+          "Satın aldıktan sonra her eşyanın kategoriye neden uyduğunu açıklayın. Tek doğru cevap yok: yumuşak bir domates bile «dokunması hoş» olabilir."
         ]
       },
-      "kosul": { "ru": "Пять символов участвуют в финальном ритуале и оцениваются вместе.", "tr": "Beş sembol final ritüelinde birlikte değerlendirilir." },
+      "kosul": { "ru": "Уложились меньше чем в 10 минут — 1 бонусный алмаз. Пять символов участвуют в финальном ритуале.", "tr": "Görevi 10 dakikadan kısa sürede bitirirseniz 1 bonus elmas. Beş sembol final ritüelinde kullanılır." },
       "artefakt": { "ru": "Пять символов", "tr": "Beş sembol" }
     },
 
@@ -248,94 +252,106 @@
       "baslik": { "ru": "Последний пир Гевхерли", "tr": "Gevherli'nin Son Ziyafeti" },
       "yer": { "ru": "Ресторан Palude", "tr": "Palude Restoran" },
       "hikaye": {
-        "ru": "Гевхерли Ханым славилась роскошными приёмами. Однажды на пиру она потеряла жемчужину со своего браслета. Чтобы получить её, докажите, что узнаёте изысканные угощения с закрытыми глазами.",
-        "tr": "Gevherli Hanım görkemli sofralarıyla ünlüydü. Bir ziyafette bileziğindeki inciyi kaybetti. İnciyi almak için en seçkin lezzetleri gözü kapalı tanıyabildiğinizi kanıtlayın."
+        "ru": "Гевхерли Ханым славилась не только красотой, но и роскошными приёмами. На её столе всегда были лучшие угощения: редкие сладости, ароматные сыры, оливки, мёд и пряности… Говорят, однажды на пиру она потеряла одну из жемчужин, украшавших её браслет; слуги обыскали всё, но так и не нашли. Спустя годы жемчужина обнаружилась среди старинных вещей из её особняка. Чтобы получить её, докажите, что узнаёте изысканные угощения даже с закрытыми глазами.",
+        "tr": "Gevherli Hanım yalnızca güzelliğiyle değil, görkemli davetleriyle de tanınırdı. Sofrasında hep en seçkin lezzetler olurdu: nadir tatlılar, kokulu peynirler, zeytin, bal ve baharatlar… Anlatılanlara göre bir ziyafette bileziğini süsleyen incilerden birini kaybetti; hizmetkârları her yeri aradı ama bulamadı. Yıllar sonra inci, konakla bağlantılı eski eşyaların arasında ortaya çıktı. İnciyi almak için en seçkin lezzetleri gözleriniz kapalıyken de tanıyabildiğinizi kanıtlayın."
       },
       "gorev": {
         "ru": [
-          "Участникам завязывают глаза.",
-          "Ведущий по очереди даёт попробовать 8–10 продуктов турецкого завтрака (серпме кахвалты).",
-          "Назовите продукт или ингредиент — 30 секунд на человека. Аллергикам лучше воздержаться."
+          "Сначала координатор спрашивает про пищевую аллергию: участники с аллергией не пробуют.",
+          "На втором этаже ресторана, у длинного стола без стульев, — дегустация стоя в формате MasterChef; дегустаторам завязывают глаза.",
+          "Официант приносит 8–10 продуктов традиционного турецкого завтрака. Пробуйте по очереди и называйте продукт или ингредиент — 30 секунд на человека."
         ],
         "tr": [
-          "Katılımcıların gözleri bağlanır.",
-          "Sunucu sırayla serpme kahvaltıdan 8–10 ürün tattırır.",
-          "Ürünün veya malzemenin adını söyleyin — kişi başı 30 saniye. Alerjisi olanlar katılmasın."
+          "Önce koordinatör gıda alerjisi olup olmadığını sorar; alerjisi olanlar tatmaz.",
+          "Restoranın 2. katında, sandalyesiz uzun masada MasterChef usulü ayakta yarışılır; tadanların gözleri bağlanır.",
+          "Garson geleneksel Türk kahvaltısından 8–10 ürün getirir. Sırayla tadın, ürünün ya da malzemenin adını söyleyin — kişi başı 30 saniye."
         ]
       },
-      "kosul": { "ru": "Не менее 5 верных ответов — жемчужина ваша. За каждое блюдо после пятого — доп. баллы.", "tr": "En az 5 doğru cevap — inci sizin. Beşinciden sonraki her doğru cevap ek puan." },
-      "artefakt": { "ru": "Жемчужина из ожерелья", "tr": "Kolyeden inci" }
+      "kosul": { "ru": "Не менее 5 верных ответов — жемчужина ваша (её вручает официант). 8 верных — 1 бонусный алмаз, 10 верных — 2 алмаза.", "tr": "En az 5 doğru — inci sizin (garson teslim eder). 8 doğru — 1 bonus elmas, 10 doğru — 2 elmas." },
+      "artefakt": { "ru": "Жемчужина из ожерелья", "tr": "Gerdanlıktan inci" }
     },
 
     "oyun": {
       "emoji": "⏳",
       "lat": 41.0075421, "lng": 28.974461,
-      "baslik": { "ru": "Игра хозяйки", "tr": "Hanımın Oyunu" },
+      "baslik": { "ru": "Игра с Тенью", "tr": "Gölgeyle Oyun" },
       "yer": { "ru": "Цистерна 1001 колонны (Binbirdirek)", "tr": "Binbirdirek Sarnıcı" },
       "hikaye": {
-        "ru": "Гевхерли обожала игры: ни один гость не покидал её дом, не сыграв хотя бы в одну. Серебряную шкатулку с её символом откроет лишь тот, кто пройдёт испытание хозяйки.",
-        "tr": "Gevherli oyunlara bayılırdı; hiçbir misafir en az bir oyun oynamadan evinden ayrılamazdı. Üzerinde onun simgesi olan gümüş kutuyu yalnızca hanımın sınavını geçen açabilir."
+        "ru": "Гевхерли обожала игры. Она приглашала гостей к своему столу, предлагала им испытания на ловкость, память и смекалку — и наблюдала, как их уверенность сменяется растерянностью; ни один гость не уходил из её дома, не сыграв хотя бы раз. Среди вещей, пропавших после разрушения особняка, были пять пар драгоценных серёг — подарки пяти богатейших купцов Османской империи. По слухам, серьги украл один из её слуг ещё при её жизни; в наказание его тень навсегда заточили в цистерне. Чтобы получить серьги, сыграйте с Тенью и победите её.",
+        "tr": "Gevherli oyunlara bayılırdı. Misafirlerini masasına çağırır, el becerisi, hafıza ve zekâ isteyen sınavlar sunar, sonra özgüvenlerinin yerini şaşkınlığın almasını izlerdi; evinden en az bir oyun oynamadan ayrılan olmazdı. Konak yıkıldıktan sonra kaybolan eşyalar arasında, Osmanlı'nın en zengin beş tüccarının hediye ettiği beş çift değerli küpe de vardı. Söylentiye göre küpeleri, Gevherli daha hayattayken hizmetkârlarından biri çaldı; cezası olarak gölgesi sonsuza dek sarnıca hapsedildi. Küpeleri almak için Gölge ile oynayın ve onu yenin."
       },
       "gorev": {
         "ru": [
-          "За столом сидит Мастер с песочными часами. К нему подходит один представитель команды.",
-          "Мастер предлагает случайную игру: палочки, напёрстки, башня, весы, спички или память.",
-          "На каждую игру — до 60 секунд; на каждую новую игру выходит новый игрок."
+          "За столом с песочными часами сидит слуга — Тень Цистерны. На каждую новую игру к нему садится новый представитель команды.",
+          "Мастер игры выбирает случайную игру: последняя палочка, стаканчики, спички, память или башня.",
+          "На каждую игру — не больше 60 секунд."
         ],
         "tr": [
-          "Masada kum saatiyle Usta oturur. Takımdan bir kişi yanına gelir.",
-          "Usta rastgele bir oyun seçer: çubuklar, bardak oyunu, kule, terazi, kibrit veya hafıza.",
-          "Her oyun en fazla 60 saniye; her yeni oyuna takımdan yeni bir kişi çıkar."
+          "Masada kum saatiyle hizmetkâr — Sarnıcın Gölgesi — oturur. Her yeni oyun için karşısına takımdan yeni bir temsilci geçer.",
+          "Oyun Ustası rastgele bir oyun seçer: son çubuk, bardaklar, kibritler, hafıza veya kule.",
+          "Her oyun en fazla 60 saniye."
         ]
       },
-      "kosul": { "ru": "Больше 5 побед — дополнительные баллы.", "tr": "5'ten fazla galibiyet ek puan getirir." },
-      "artefakt": { "ru": "Серебряная шкатулка", "tr": "Gümüş kutu" }
+      "kosul": { "ru": "Не менее 3 побед — серьги ваши. Все 5 игр выиграны вовремя — 1 бонусный алмаз.", "tr": "En az 3 oyun kazanılırsa küpeler sizin. 5 oyunun hepsi süresinde kazanılırsa 1 bonus elmas." },
+      "artefakt": { "ru": "Серьги Гевхерли", "tr": "Gevherli'nin küpeleri" }
     }
   },
 
   "yol_gorevleri": {
-    "iz": {
-      "emoji": "📸",
-      "artefakt_var": true,
-      "baslik": { "ru": "Следы исчезнувшей хозяйки", "tr": "Kaybolan Hanımın İzleri" },
-      "aciklama": {
-        "ru": "Повторите заранее подготовленную фотографию максимально точно и загрузите её сюда.",
-        "tr": "Önceden hazırlanmış fotoğrafı olabildiğince aynı şekilde yeniden çekin ve buraya yükleyin."
-      },
-      "artefakt": { "ru": "Фрагмент старинной карты", "tr": "Eski harita parçası" }
-    },
     "kubbe": {
       "emoji": "🕌",
       "lat": 41.0055820, "lng": 28.9765358,
       "yer": { "ru": "Kuşbakışı Sultanahmet (Кушбакышы)", "tr": "Kuşbakışı Sultanahmet" },
       "baslik": { "ru": "Взгляд сверху", "tr": "Yukarıdan Bakış" },
       "aciklama": {
-        "ru": "Сфотографируйте Голубую мечеть с высоты птичьего полёта — с высокой точки, террасы или необычного ракурса.",
-        "tr": "Sultanahmet Camii'ni kuş bakışı fotoğraflayın — yüksek bir noktadan, terastan ya da ilginç bir açıdan."
+        "ru": "Сфотографируйте Голубую мечеть с высоты птичьего полёта. Подсказка: чтобы увидеть великое целиком, иногда сначала нужно найти его маленькую копию — во дворе мечети есть её миниатюрная модель. Найдите её и снимите сверху. Выполняется после загадки обелиска.",
+        "tr": "Sultanahmet Camii'ni kuş bakışı fotoğraflayın. İpucu: görkemli bir yapıyı bütün hâliyle görmek için bazen önce küçük bir modelini bulmak gerekir — caminin avlusunda onun minyatürü var. Minyatürü bulup yukarıdan fotoğraflayın. Dikilitaş bilmecesinden sonra yapılır."
       },
-      "artefakt": { "ru": "Бонусные баллы", "tr": "Bonus puan" }
+      "artefakt": { "ru": "Фото миниатюры — 1 алмаз", "tr": "Minyatürün fotoğrafı — 1 elmas" }
     },
     "kedi": {
       "emoji": "🐈",
-      "baslik": { "ru": "Стражи квартала", "tr": "Mahallenin Bekçileri" },
+      "baslik": { "ru": "Хранители квартала", "tr": "Mahallenin Koruyucuları" },
       "aciklama": {
-        "ru": "Сфотографируйте как можно больше стамбульских котиков. Каждый котик — отдельное фото.",
-        "tr": "Olabildiğince çok İstanbul kedisi fotoğraflayın. Her kedi ayrı bir fotoğraf."
+        "ru": "Говорят, в Стамбуле нет улицы без кошки, которая знает больше, чем кажется: с давних времён они хранят тайны города. Сфотографируйте 10 разных стамбульских кошек — каждую отдельным снимком — и после последнего основного задания покажите фото координатору.",
+        "tr": "İstanbul'da, göründüğünden fazlasını bilen bir kedinin yaşamadığı tek sokak yoktur; bu tüylü sakinler eskiden beri şehrin sırlarını korur. 10 farklı İstanbul kedisini ayrı ayrı fotoğraflayın ve son ana görevden sonra fotoğrafları koordinatöre gösterin."
       },
-      "artefakt": { "ru": "Бонусные баллы", "tr": "Bonus puan" }
+      "artefakt": { "ru": "10 фото кошек — 1 алмаз", "tr": "10 kedi fotoğrafı — 1 elmas" }
+    },
+    "kaptan": {
+      "emoji": "⚓",
+      "baslik": { "ru": "Могила капитана", "tr": "Kaptanın Mezarı" },
+      "aciklama": {
+        "ru": "Немногим удалось вырваться из-под власти Гевхерли — одним из них был старый капитан, унёсший её тайны с собой в могилу. Самый смелый участник команды за 3 минуты должен найти на кладбище могилу капитана и узнать по надгробию год его смерти. Можно выполнить до или после задания у продавца симитов.",
+        "tr": "Kurnaz Gevherli'den kurtulabilen çok az kişi oldu; bunlardan biri yaşlı bir kaptandı ve onun sırlarını kendisiyle birlikte mezara götürdü. Takımın en cesur üyesi 3 dakika içinde mezarlıkta kaptanın mezarını bulmalı ve mezar taşından ölüm yılını öğrenmeli. Simitçi görevinden önce ya da sonra yapılabilir."
+      },
+      "artefakt": { "ru": "Верный год смерти — 1 алмаз", "tr": "Doğru ölüm yılı — 1 elmas" }
+    },
+    "gulhane": {
+      "emoji": "🌳",
+      "lat": 41.011225, "lng": 28.978998,
+      "yer": { "ru": "Парк Гюльхане, у фонтана", "tr": "Gülhane Parkı, fıskiye yanı" },
+      "baslik": { "ru": "Последнее воспоминание", "tr": "Son Hatıra" },
+      "aciklama": {
+        "ru": "Память духа угасает: он оставил изображение места в парке Гюльхане, но время исказило его. Найдите это место недалеко от входа, встаньте там, откуда сделан снимок, и найдите 5 деталей, которых в реальности нет. Назовите отличия координатору.",
+        "tr": "Ruhun hafızası soluyor: Gülhane Parkı'ndaki bir yerin resmini bıraktı ama zaman onu bozdu. Yeri girişe yakın bulun, fotoğrafın çekildiği yerde durun ve gerçekte olmayan 5 ayrıntıyı bulun. Farkları koordinatöre söyleyin."
+      },
+      "gorsel": "medya/gulhane-fark.jpg",
+      "gorsel_not": { "ru": "Нажмите, чтобы увеличить.", "tr": "Büyütmek için dokunun." },
+      "artefakt": { "ru": "Каждое отличие — 1 балл, все 5 — 1 алмаз", "tr": "Her fark 1 puan, 5'i birden — 1 elmas" }
     }
   },
 
   "rotalar": {
-    "1":  ["amfi", "gulhane", "dondurma", "pazar", "ziyafet", "baharat", "dikilitas", "canta", "simit", "oyun"],
-    "2":  ["gulhane", "dondurma", "pazar", "ziyafet", "baharat", "dikilitas", "canta", "simit", "oyun", "amfi"],
-    "3":  ["dondurma", "pazar", "ziyafet", "baharat", "dikilitas", "canta", "simit", "oyun", "amfi", "gulhane"],
-    "4":  ["pazar", "ziyafet", "baharat", "dikilitas", "canta", "simit", "oyun", "amfi", "gulhane", "dondurma"],
-    "5":  ["ziyafet", "baharat", "dikilitas", "canta", "simit", "oyun", "amfi", "gulhane", "dondurma", "pazar"],
-    "6":  ["baharat", "dikilitas", "canta", "simit", "oyun", "amfi", "gulhane", "dondurma", "pazar", "ziyafet"],
-    "7":  ["dikilitas", "canta", "simit", "oyun", "amfi", "gulhane", "dondurma", "pazar", "ziyafet", "baharat"],
-    "8":  ["canta", "simit", "oyun", "amfi", "gulhane", "dondurma", "pazar", "ziyafet", "baharat", "dikilitas"],
-    "9":  ["simit", "oyun", "amfi", "gulhane", "dondurma", "pazar", "ziyafet", "baharat", "dikilitas", "canta"],
-    "10": ["oyun", "amfi", "gulhane", "dondurma", "pazar", "ziyafet", "baharat", "dikilitas", "canta", "simit"]
+    "1":  ["amfi", "iz", "dondurma", "pazar", "ziyafet", "baharat", "dikilitas", "canta", "simit", "oyun"],
+    "2":  ["iz", "dondurma", "pazar", "ziyafet", "baharat", "dikilitas", "canta", "simit", "oyun", "amfi"],
+    "3":  ["dondurma", "pazar", "ziyafet", "baharat", "dikilitas", "canta", "simit", "oyun", "amfi", "iz"],
+    "4":  ["pazar", "ziyafet", "baharat", "dikilitas", "canta", "simit", "oyun", "amfi", "iz", "dondurma"],
+    "5":  ["ziyafet", "baharat", "dikilitas", "canta", "simit", "oyun", "amfi", "iz", "dondurma", "pazar"],
+    "6":  ["baharat", "dikilitas", "canta", "simit", "oyun", "amfi", "iz", "dondurma", "pazar", "ziyafet"],
+    "7":  ["dikilitas", "canta", "simit", "oyun", "amfi", "iz", "dondurma", "pazar", "ziyafet", "baharat"],
+    "8":  ["canta", "simit", "oyun", "amfi", "iz", "dondurma", "pazar", "ziyafet", "baharat", "dikilitas"],
+    "9":  ["simit", "oyun", "amfi", "iz", "dondurma", "pazar", "ziyafet", "baharat", "dikilitas", "canta"],
+    "10": ["oyun", "amfi", "iz", "dondurma", "pazar", "ziyafet", "baharat", "dikilitas", "canta", "simit"]
   }
 }

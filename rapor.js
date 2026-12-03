@@ -75,7 +75,7 @@ function takimSayfasi(n) {
   if (bitti) h += tesekkurHTML(n, k.ad);
   const kutu = (et, de) => "<div><small>" + esc(et) + "</small><b>" + esc(de) + "</b></div>";
   h += '<div class="r-ozet">' + kutu(t("toplamSure"), o.sure != null ? sureYaz(o.sure) : "—") + kutu(t("raporBaslangic"), saat(k.baslangic)) + kutu(t("raporBitis"), saat(k.final)) +
-    kutu(t("raporNokta"), o.d.tamam + "/" + o.r.length) + kutu(t("artefaktlar"), artYaz(o)) + kutu(t("puan"), String(o.puan)) + "</div>";
+    kutu(t("raporNokta"), o.d.tamam + "/" + o.r.length) + kutu(t("artefaktlar"), artYaz(o)) + kutu(t("puan"), elmasYaz(o.puan)) + "</div>";
   const F = fotolar(n);
   if (F.length) {
     // fotoğraf çoğaldıkça ızgara sıklaşır: sayfa her durumda tek A4'e sığsın (baskıda en çok 24 fotoğraf)
@@ -104,7 +104,7 @@ function ozetSayfasi() {
     '<div class="r-ozet">' + ["raporTakimlar", "raporBiten", "raporFotoSay"].map((x, i) => "<div><small>" + esc(t(x)) + "</small><b>" + [basla.length + "/" + S.length, bitenler + "/" + S.length, fotoTop][i] + "</b></div>").join("") + "</div>" +
     '<table class="r-tablo"><thead><tr><th>' + esc(t("sira")) + "</th><th>" + esc(t("takim")) + "</th><th>" + esc(t("artefaktlar")) + "</th><th>" + esc(t("puan")) + "</th><th>" + esc(t("raporNokta")) + "</th><th>" + esc(t("toplamSure")) + "</th></tr></thead><tbody>";
   S.forEach((s, i) => {
-    h += "<tr><td>" + (i + 1) + '</td><td><a href="#takim-' + esc(s.n) + '">' + rozet(s.n) + " " + takimAdi(s.n) + "</a></td><td>" + artYaz(s) + "</td><td>" + s.puan + "</td><td>" + s.d.tamam + "/" + s.r.length +
+    h += "<tr><td>" + (i + 1) + '</td><td><a href="#takim-' + esc(s.n) + '">' + rozet(s.n) + " " + takimAdi(s.n) + "</a></td><td>" + artYaz(s) + "</td><td>" + elmasYaz(s.puan) + "</td><td>" + s.d.tamam + "/" + s.r.length +
       "</td><td>" + (s.sure != null ? sureYaz(s.sure) : s.k.baslangic ? esc(t("raporBitmedi")) : "—") + "</td></tr>";
   });
   return h + "</tbody></table>" + altBilgi() + "</article>";

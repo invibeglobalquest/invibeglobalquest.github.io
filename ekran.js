@@ -51,7 +51,7 @@ function siraCiz() {
     const bar = s.r.map((id) => { const a = (s.k.adimlar || {})[id] || {}; return "<i class=\"" + (a.bitis ? (artVar(s.n, id) ? "art" : "tamam") : "") + "\"></i>"; }).join("");
     return '<li class="e-satir' + (i === 0 && s.d.faz !== "baslamadi" ? " ilk" : "") + (eski[s.n] ? " parla" : "") + '" data-n="' + esc(s.n) + '" style="--renk:' + renk(s.n) + '">' +
       '<span class="e-sira-no">' + (i + 1) + '</span><span class="e-no">' + esc(s.n) + '</span><span class="e-ad"><b>' + ad + "</b><small>" + durumYazi(s) + "</small></span>" +
-      '<span class="e-ilerleme">' + bar + '</span><span class="e-sayi"><b>' + s.art + "</b><small>" + esc(t("artefaktlar")) + '</small></span><span class="e-sayi"><b>' + s.puan + "</b><small>" + esc(t("puan")) + "</small></span></li>";
+      '<span class="e-ilerleme">' + bar + '</span><span class="e-sayi"><b>' + s.art + "</b><small>" + esc(t("artefaktlar")) + '</small></span><span class="e-sayi"><b>' + elmasYaz(s.puan) + "</b><small>" + esc(t("puan")) + "</small></span></li>";
   }).join("");
 }
 function parlat(n) {

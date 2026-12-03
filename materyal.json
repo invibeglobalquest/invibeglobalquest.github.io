@@ -14,71 +14,67 @@
 
   "sunucu": {
     "ru": [
+      "(Говорит Тень Цистерны — персонаж в чёрном плаще и маске.)",
       "Добро пожаловать под своды Цистерны 1001 колонны!",
-      "Здесь, в холодной тишине, исчезали гости Гевхерли Ханым. Её зеркальное ожерелье утрачено, вещи разбросаны по Султанахмету, а дух до сих пор не находит покоя. Сегодня у вас есть последняя возможность остановить её.",
+      "Здесь, в холодной тишине, исчезали гости Гевхерли Ханым. После её смерти вещи разошлись по Султанахмету, а зеркальное ожерелье пропало — и вместе с ним на свободу вырвалось проклятие. Пока её вещи не вернутся туда, где началась её история, дух не оставит Стамбул в покое. Сегодня — ваша последняя возможность её остановить.",
       "Как играем:",
-      "• У каждой команды есть лидер с личной ссылкой. Только он отмечает точки на телефоне.",
-      "• Остальные открывают общую ссылку и выбирают свою команду: там маршрут, задания и таймер.",
-      "• На каждую точку — 15 минут: дорога и задание вместе. Таймер покажет, если вы опаздываете.",
-      "• На точке лидер нажимает «Мы на точке», а после задания фотографирует команду с наградой — так точка завершается.",
-      "• За каждое задание — артефакт, за успехи — бонусные баллы. Побеждает команда, которая соберёт больше всех артефактов и баллов.",
-      "• Финал — здесь, в цистерне. Гевхерли будет ждать вас.",
-      "Лидеры, откройте свои ссылки. По команде — нажимаем «Начать квест»!"
+      "• Цвет вашего дождевика — это ваша команда. Координатор пойдёт с вами, объяснит задания и подскажет.",
+      "• Точки отмечает только лидер по личной ссылке; остальные открывают общую ссылку и выбирают свою команду.",
+      "• 10 основных заданий, на каждую точку — 15 минут вместе с дорогой. На точке лидер нажимает «Мы на точке», а после задания фотографирует команду с наградой.",
+      "• За задание — артефакт, за особые успехи и бонусы — алмазы (1 настоящий алмаз = 1 000 в игре). Побеждает команда, собравшая больше всех артефактов и алмазов. Финал — здесь, в цистерне.",
+      "Лидеры, откройте свои ссылки. Считаем вместе: три… два… один — «Начать квест»!",
+      "(Тень поднимается на балкон и приглашает первую команду на испытание Мастера игры.)"
     ],
     "tr": [
+      "(Siyah pelerinli ve maskeli Sarnıcın Gölgesi konuşur.)",
       "Binbirdirek Sarnıcı'na hoş geldiniz!",
-      "Gevherli Hanım'ın misafirleri bu soğuk sessizlikte kaybolurdu. Aynalı kolyesi kayıp, eşyaları Sultanahmet'e dağılmış ve ruhu hâlâ huzur bulamıyor. Bugün onu durdurmak için son şansınız.",
+      "Gevherli Hanım'ın misafirleri bu soğuk sessizlikte kaybolurdu. Ölümünden sonra eşyaları Sultanahmet'e dağıldı, aynalı kolyesi kayboldu ve kolyeyle birlikte lanet serbest kaldı. Eşyaları hikâyesinin başladığı yere dönmedikçe ruhu İstanbul'un peşini bırakmayacak. Bugün onu durdurmak için son şansınız.",
       "Nasıl oynuyoruz:",
-      "• Her takımın kişisel linki olan bir lideri var. Noktaları telefonda yalnızca o işaretler.",
-      "• Diğerleri ortak linki açıp takımını seçer: rota, görevler ve sayaç oradadır.",
-      "• Her nokta için 15 dakika: yol ve görev birlikte. Geç kalırsanız sayaç gösterir.",
-      "• Noktaya varınca lider «Noktaya vardık» düğmesine basar, görev bitince ödülle takım fotoğrafını yükler — nokta böyle tamamlanır.",
-      "• Her görev bir artefakt, başarılar bonus puan kazandırır. En çok artefakt ve puanı toplayan takım kazanır.",
-      "• Final burada, sarnıçta. Gevherli sizi bekliyor olacak.",
-      "Liderler linklerinizi açın. İşaretle birlikte «Questi başlat»a basıyoruz!"
+      "• Yağmurluğunuzun rengi takımınızdır. Koordinatörünüz sizinle gelir, görevleri açıklar ve ipucu verir.",
+      "• Noktaları yalnızca lider kişisel linkiyle işaretler; diğerleri ortak linki açıp takımını seçer.",
+      "• 10 ana görev; her nokta için yol dahil 15 dakika. Noktada lider «Noktaya vardık»a basar, görevden sonra ödülle takım fotoğrafını yükler.",
+      "• Her görev bir eser, özel başarılar ve bonuslar elmas kazandırır (1 fiziksel elmas = oyunda 1.000). En çok eser ve elması toplayan takım kazanır. Final burada, sarnıçta.",
+      "Liderler linklerinizi açın. Hep birlikte: üç… iki… bir — «Questi başlat»!",
+      "(Gölge balkona çıkar ve ilk takımı Oyun Ustası sınavına davet eder.)"
     ]
   },
 
   "gorevli": {
     "ziyafet": {
-      "malzeme": { "ru": "Повязки на глаза ×15, 8–10 тарелочек серпме кахвалты на команду, зубочистки, салфетки, секундомер, жемчужины ×12", "tr": "Göz bağı ×15, takım başı 8–10 tabak serpme kahvaltı, kürdan, peçete, kronometre, inci ×12" },
-      "puan": { "ru": "Не менее 5 верных ответов → жемчужина. Каждый верный ответ после пятого: +1 балл. 30 секунд на человека.", "tr": "En az 5 doğru → inci. Beşinciden sonraki her doğru: +1 puan. Kişi başı 30 saniye." }
+      "malzeme": { "ru": "Повязки на глаза ×15, длинный стол без стульев (2-й этаж), 8–10 продуктов турецкого завтрака на команду, зубочистки, салфетки, секундомер, лист ответов, жемчужины ×12, алмазы", "tr": "Göz bağı ×15, sandalyesiz uzun masa (2. kat), takım başı 8–10 kahvaltı ürünü, kürdan, peçete, kronometre, cevap listesi, inci ×12, elmas" },
+      "puan": { "ru": "Сначала спросите про аллергию. 30 секунд на человека. Не менее 5 верных → жемчужина (вручает официант). 8 верных → 1 алмаз, 10 верных → 2 алмаза.", "tr": "Önce alerjiyi sorun. Kişi başı 30 saniye. En az 5 doğru → inci (garson teslim eder). 8 doğru → 1 elmas, 10 doğru → 2 elmas." }
     },
     "oyun": {
-      "malzeme": { "ru": "Песочные часы 60 с, 20 палочек, 3 стаканчика и шарик, дженга, весы с грузиками, крупные спички, 8–10 цветных фишек и ткань, карточки игр, шкатулки ×12", "tr": "60 sn kum saati, 20 çubuk, 3 bardak ve top, jenga, terazi ve ağırlıklar, iri kibrit, 8–10 renkli fiş ve bez, oyun kartları, gümüş kutu ×12" },
-      "puan": { "ru": "Каждую игру играет новый участник, до 60 секунд. Минимум 3 победы → шкатулка. Каждая победа сверх пяти: +1 балл.", "tr": "Her oyuna yeni bir kişi çıkar, en fazla 60 saniye. En az 3 galibiyet → gümüş kutu. Beşten sonraki her galibiyet: +1 puan." }
+      "malzeme": { "ru": "Песочные часы 60 с, 20 палочек, 3 непрозрачных стаканчика и шарик, крупные спички, 8–10 цветных фишек и ткань, дженга, карточки игр, серьги ×12, алмазы", "tr": "60 sn kum saati, 20 çubuk, 3 opak bardak ve top, iri kibrit, 8–10 renkli fiş ve bez, jenga, oyun kartları, küpe ×12, elmas" },
+      "puan": { "ru": "На каждую игру — новый представитель команды, до 60 секунд. Минимум 3 победы → серьги. Все 5 игр выиграны вовремя → 1 алмаз.", "tr": "Her oyuna yeni bir temsilci, en fazla 60 saniye. En az 3 galibiyet → küpeler. 5 oyunun hepsi süresinde → 1 elmas." }
     },
     "dondurma": {
-      "malzeme": { "ru": "Секундомер, золотые перстни ×12; договорённость с мороженщиком (около 50 порций)", "tr": "Kronometre, altın yüzük ×12; dondurmacıyla anlaşma (yaklaşık 50 porsiyon)" },
-      "puan": { "ru": "5 попыток по 60 секунд. Минимум 3 успешные → золотой перстень. Повторили 3 движения мороженщика в правильном порядке: +1 балл.", "tr": "60 saniyelik 5 deneme. En az 3 başarı → altın yüzük. Dondurmacının 3 hareketini doğru sırayla tekrarlarsa: +1 puan." }
+      "malzeme": { "ru": "Секундомер, золотые перстни ×12, алмазы; договорённость с мороженщиком (10 попыток на команду и мороженое для остальных — около 120 порций)", "tr": "Kronometre, altın yüzük ×12, elmas; dondurmacıyla anlaşma (takım başı 10 deneme ve kalanlara dondurma — yaklaşık 120 porsiyon)" },
+      "puan": { "ru": "10 попыток по 30 секунд, играет вся команда. Минимум 6 успешных → золотой перстень. 10 из 10 → 1 алмаз.", "tr": "30 saniyelik 10 deneme, takımdaki herkes oynar. En az 6 başarı → altın yüzük. 10'da 10 → 1 elmas." }
     },
     "simit": {
-      "malzeme": { "ru": "Карточки скороговорок (2 набора), запечатанные письма ×12", "tr": "Tekerleme kartları (2 takım), mühürlü mektup ×12" },
-      "puan": { "ru": "Каждый участник тянет карточку, на каждую скороговорку 3 попытки. Минимум 5 скороговорок без ошибок → запечатанное письмо. Каждая дополнительная: +1 балл.", "tr": "Her katılımcı bir kart çeker, her tekerleme için 3 hak. En az 5 tekerleme hatasız → mühürlü mektup. Her ek tekerleme: +1 puan." }
+      "malzeme": { "ru": "Конверты с фразой ×10, старинные золотые монеты (по горсти на команду), алмазы. Симиты команда покупает сама.", "tr": "Cümle zarfı ×10, eski altın para (takım başı bir avuç), elmas. Simidi takım kendisi satın alır." },
+      "puan": { "ru": "Каждый говорит не больше одного слова, 3 попытки. Фраза сказана и симиты куплены → золотые монеты. С первой попытки → 1 алмаз.", "tr": "Herkes en fazla bir kelime söyler, 3 deneme. Cümle söylendi ve simit alındı → altın paralar. İlk denemede → 1 elmas." }
     },
-    "dikilitas": {
-      "malzeme": { "ru": "Конверты с алфавитом ×10, плакат «Послание обелиска», ручки, карточки «Заклинание» ×12", "tr": "Alfabe zarfı ×10, «Dikilitaşın mesajı» afişi, kalem, «Büyü sözü» kartı ×12" },
-      "puan": { "ru": "Верно расшифрованная фраза → карточка «Заклинание»: команда вписывает в неё фразу. Фраза понадобится в финале.", "tr": "Doğru çözülen cümle → «Büyü sözü» kartı: takım cümleyi karta yazar. Cümle finalde gerekecek." }
+    "iz": {
+      "malzeme": { "ru": "Карточка со старинной фотографией — в конверте команды; карточки «Старинная фотография» ×12", "tr": "Eski fotoğraf kartı takım zarfında; «Eski fotoğraf» kartı ×12" },
+      "puan": { "ru": "Та же точка, тот же ракурс, люди стоят на тех же местах и в тех же позах. Лидер загружает снимок как фото с наградой → старинная фотография.", "tr": "Aynı nokta, aynı açı, insanlar aynı yerlerde ve aynı pozlarda. Lider fotoğrafı ödül fotoğrafı olarak yükler → eski fotoğraf." }
     },
     "baharat": {
-      "malzeme": { "ru": "Списки специй ×10, механические весы (шаг 1 г), ложечки, 10 специй, мешочки ×12", "tr": "Baharat listesi ×10, mekanik terazi (1 g), kaşıklar, 10 baharat, kese ×12" },
-      "puan": { "ru": "Общий вес ровно 30 г (допуск ±1 г) → мешочек с ароматической смесью. Смесь команда забирает в мешочке.", "tr": "Toplam tam 30 g (±1 g) → baharat kesesi. Takım karışımı keseyle alır." }
+      "malzeme": { "ru": "Карточки-рецепты ×10, механические весы (шаг 1 г), ложечки, 10 специй, баночки ×12, алмазы", "tr": "Tarif kartı ×10, mekanik terazi (1 g), kaşıklar, 10 baharat, kavanoz ×12, elmas" },
+      "puan": { "ru": "Ровно 70 г → баночка специй и 1 алмаз. От 60 до 80 г → только баночка. Ошибка больше 10 г → задание не засчитано.", "tr": "Tam 70 g → baharat kavanozu ve 1 elmas. 60–80 g → yalnızca kavanoz. 10 g'dan fazla sapma → görev başarısız." }
     },
     "canta": {
-      "malzeme": { "ru": "Зеркальные кулоны ×12; после каждой команды кулон снова прячется в другую сумку", "tr": "Aynalı kolye ×12; her takımdan sonra kolye başka bir çantaya saklanır" },
-      "puan": { "ru": "Три попытки. После каждой неудачной — подсказка. Нашли не позднее третьей попытки → зеркальный кулон. Нашли с первой подсказки: +1 балл.", "tr": "Üç hak. Her başarısız denemeden sonra bir ipucu. En geç üçüncü denemede bulursa → aynalı kolye. İlk ipucuyla bulursa: +1 puan." }
+      "malzeme": { "ru": "Зеркальные ожерелья ×12, алмазы; после каждой команды ожерелье снова прячется в другую сумку", "tr": "Aynalı kolye ×12, elmas; her takımdan sonra kolye başka bir çantaya saklanır" },
+      "puan": { "ru": "Три попытки; сначала общая подсказка, после каждой неудачи — более точная. Нашли с первой попытки → ожерелье и 1 алмаз. Со второй или третьей → только ожерелье.", "tr": "Üç hak; önce genel ipucu, her başarısız denemeden sonra daha belirgin ipucu. İlk denemede → kolye ve 1 elmas. İkinci ya da üçüncü denemede → yalnızca kolye." }
     },
     "pazar": {
-      "malzeme": { "ru": "Списки покупок ×10, конверты с деньгами ×10 (500–1000 TL)", "tr": "Alışveriş listesi ×10, nakit zarfı ×10 (500–1000 TL)" },
-      "puan": { "ru": "Все 5 предметов куплены в рамках бюджета, чеки собраны, выбор объяснён → пять символов. Символы оцениваются в финале: до 5 баллов.", "tr": "5 eşya bütçe içinde alındı, fişler toplandı, seçim açıklandı → beş sembol. Semboller finalde değerlendirilir: en fazla 5 puan." }
-    },
-    "gulhane": {
-      "malzeme": { "ru": "Карточки с фото ×10, ручки, карточки «Фрагмент воспоминания» ×12", "tr": "Fotoğraflı kart ×10, kalem, «Hatıra parçası» kartı ×12" },
-      "puan": { "ru": "Каждое найденное отличие: +1 балл. Все 5 отличий → фрагмент воспоминания.", "tr": "Bulunan her fark: +1 puan. 5 farkın hepsi → hatıra parçası." }
+      "malzeme": { "ru": "Списки покупок ×10, конверты с деньгами ×10 (по 300 TL), секундомер, алмазы", "tr": "Alışveriş listesi ×10, nakit zarfı ×10 (300'er TL), kronometre, elmas" },
+      "puan": { "ru": "Все 5 предметов куплены в рамках бюджета, выбор объяснён → пять символов. Быстрее 10 минут → 1 алмаз. Символы участвуют в финальном ритуале.", "tr": "5 eşya bütçe içinde alındı, seçim açıklandı → beş sembol. 10 dakikadan kısa → 1 elmas. Semboller final ritüelinde kullanılır." }
     },
     "amfi": {
-      "malzeme": { "ru": "Карточки пословиц (20 шт.), секундомер, карточки «Фрагмент артефакта» ×12", "tr": "Atasözü kartları (20 adet), kronometre, «Artefakt parçası» kartı ×12" },
-      "puan": { "ru": "8 пословиц на команду, 15 секунд на обсуждение. Верное продолжение: +1 балл, верный смысл: +1 балл. Минимум 4 балла → фрагмент артефакта.", "tr": "Takım başına 8 atasözü, 15 saniye düşünme. Doğru devam: +1, doğru anlam: +1 puan. En az 4 puan → artefakt parçası." }
+      "malzeme": { "ru": "Карточки пословиц (20 шт.), карточки скороговорок, секундомер, карточки «Фрагмент артефакта» ×12, алмазы", "tr": "Atasözü kartları (20 adet), tekerleme kartları, kronometre, «Artefakt parçası» kartı ×12, elmas" },
+      "puan": { "ru": "15 секунд на каждую пословицу; верное или близкое по смыслу продолжение — 1 балл. Не менее 5 верных → фрагмент артефакта. Бонус: 3 скороговорки на выбор команды → 1 алмаз.", "tr": "Her atasözü 15 saniye; doğru ya da anlamca yakın devam 1 puan. En az 5 doğru → artefakt parçası. Bonus: takımın seçtiği 3 tekerleme → 1 elmas." }
     }
   },
 
@@ -120,15 +116,14 @@
 
   "oyunlar": [
     { "ru": { "ad": "Последняя палочка", "kural": "Между Мастером и игроком лежат 20 палочек. По очереди каждый забирает 1, 2 или 3. Тот, кому достанется последняя палочка, проигрывает." }, "tr": { "ad": "Son çubuk", "kural": "Usta ile oyuncu arasında 20 çubuk var. Sırayla her biri 1, 2 ya da 3 çubuk alır. Son çubuğu almak zorunda kalan kaybeder." }, "malzeme": "20 палочек · 20 çubuk", "ipucu": { "ru": "Совет Мастеру: оставляйте сопернику 17, 13, 9, 5 или 1 палочку — тогда победа ваша.", "tr": "Ustaya ipucu: rakibe 17, 13, 9, 5 veya 1 çubuk bırakırsanız kazanırsınız." } },
-    { "ru": { "ad": "Напёрстки", "kural": "Под одним из трёх стаканчиков спрятан шарик. Мастер быстро перемещает стаканчики, игрок должен угадать, где шарик. Три попытки." }, "tr": { "ad": "Bardak oyunu", "kural": "Üç bardaktan birinin altında top var. Usta bardakları hızla karıştırır, oyuncu topun yerini tahmin eder. Üç deneme." }, "malzeme": "3 непрозрачных стаканчика и шарик · 3 opak bardak ve top" },
-    { "ru": { "ad": "Башня", "kural": "Игрок и Мастер по очереди вынимают по одному бруску и кладут его наверх. Кто уронит башню — проиграл. Можно играть на скорость или одной рукой." }, "tr": { "ad": "Kule", "kural": "Oyuncu ve Usta sırayla birer tahta çıkarıp kulenin üstüne koyar. Kuleyi deviren kaybeder. Hızlı ya da tek elle de oynanabilir." }, "malzeme": "Деревянные бруски (дженга) · jenga" },
-    { "ru": { "ad": "Весы", "kural": "Мастер и игрок по очереди кладут грузики на чаши весов. Задача — добиться равновесия или не допустить перевеса своей чаши." }, "tr": { "ad": "Terazi", "kural": "Usta ve oyuncu sırayla terazinin kefelerine ağırlık koyar. Amaç dengeyi kurmak ya da kendi kefesinin ağır basmasını önlemek." }, "malzeme": "Маленькие весы и грузики · terazi ve ağırlıklar" },
-    { "ru": { "ad": "Спички", "kural": "Мастер выкладывает равенство из спичек. Игрок должен переложить одну спичку, чтобы равенство стало верным." }, "tr": { "ad": "Kibrit", "kural": "Usta kibritlerle bir işlem dizer. Oyuncu tek bir kibriti yer değiştirerek işlemi doğru yapmalı." }, "malzeme": "Крупные спички · iri kibrit", "bulmaca": [
+    { "ru": { "ad": "Стаканчики", "kural": "Под одним из трёх стаканчиков спрятан шарик. Мастер быстро меняет стаканчики местами, игрок должен угадать, где шарик. Три попытки; играть могут до трёх участников." }, "tr": { "ad": "Bardaklar", "kural": "Üç bardaktan birinin altında top var. Usta bardakları hızla yer değiştirir, oyuncu topun yerini bulur. Üç deneme; üç oyuncuya kadar katılabilir." }, "malzeme": "3 непрозрачных стаканчика и шарик · 3 opak bardak ve top" },
+    { "ru": { "ad": "Спички", "kural": "Мастер выкладывает из спичек фигуру или равенство. Игрок должен переложить одну или две спички, чтобы получилась нужная фигура или верное равенство." }, "tr": { "ad": "Kibritler", "kural": "Usta kibritlerle bir şekil ya da işlem dizer. Oyuncu bir veya iki kibritin yerini değiştirerek istenen şekli kurmalı ya da işlemi düzeltmeli." }, "malzeme": "Крупные спички · iri kibrit", "bulmaca": [
       { "soru": "6 + 4 = 4", "cevap": "0 + 4 = 4", "not": { "ru": "среднюю спичку шестёрки перекладываем вправо вверх", "tr": "6'nın ortadaki çubuğu sağ üste taşınır" } },
       { "soru": "5 + 7 = 2", "cevap": "9 − 7 = 2", "not": { "ru": "вертикальную спичку плюса добавляем к пятёрке", "tr": "artının dik çubuğu 5'e eklenir" } },
       { "soru": "3 + 3 = 8", "cevap": "3 + 5 = 8", "not": { "ru": "во второй тройке правую верхнюю спичку переносим влево вверх", "tr": "ikinci 3'ün sağ üst çubuğu sol üste taşınır" } }
     ] },
-    { "ru": { "ad": "Память", "kural": "Мастер выкладывает 8–10 разноцветных фишек, даёт посмотреть 10 секунд и накрывает тканью. Игрок должен восстановить последовательность." }, "tr": { "ad": "Hafıza", "kural": "Usta 8–10 renkli fişi dizer, 10 saniye gösterir ve bezle örter. Oyuncu sırayı aynen kurmalı." }, "malzeme": "Цветные фишки и ткань · renkli fiş ve bez" }
+    { "ru": { "ad": "Память", "kural": "Мастер выкладывает 8–10 разноцветных фишек, даёт посмотреть 10 секунд и накрывает тканью. Игрок должен восстановить последовательность. Играть могут двое." }, "tr": { "ad": "Hafıza", "kural": "Usta 8–10 renkli nesneyi dizer, 10 saniye gösterir ve bezle örter. Oyuncu sırayı aynen kurmalı. İki oyuncu katılabilir." }, "malzeme": "Цветные фишки и ткань · renkli fiş ve bez" },
+    { "ru": { "ad": "Башня", "kural": "Игрок и Мастер по очереди ставят по одному деревянному бруску. Кто уронит башню — проиграл. Можно играть на скорость или одной рукой; играть могут до трёх участников." }, "tr": { "ad": "Kule", "kural": "Oyuncu ve Usta sırayla birer tahta blok yerleştirir. Kuleyi deviren kaybeder. Hızlı ya da tek elle oynanabilir; üç oyuncuya kadar katılabilir." }, "malzeme": "Деревянные бруски (дженга) · jenga" }
   ],
 
   "sifre": {
@@ -142,63 +137,62 @@
   },
 
   "baharatlar": [
+    { "tr": "Kırmızı toz biber", "ru": "Молотый красный перец", "g": 5 },
+    { "tr": "Kekik", "ru": "Чабрец", "g": 10 },
+    { "tr": "Sumak", "ru": "Сумах", "g": 10 },
+    { "tr": "Kimyon", "ru": "Зира (кумин)", "g": 5 },
+    { "tr": "Köri", "ru": "Карри", "g": 10 },
     { "tr": "Pul biber", "ru": "Красный перец хлопьями", "g": 5 },
-    { "tr": "Kimyon", "ru": "Зира (кумин)", "g": 4 },
-    { "tr": "Sumak", "ru": "Сумах", "g": 4 },
-    { "tr": "Kekik", "ru": "Чабрец", "g": 3 },
-    { "tr": "Nane", "ru": "Сушёная мята", "g": 3 },
-    { "tr": "Karabiber", "ru": "Чёрный перец", "g": 3 },
-    { "tr": "Tarçın", "ru": "Корица", "g": 2 },
-    { "tr": "Zerdeçal", "ru": "Куркума", "g": 2 },
-    { "tr": "Kişniş", "ru": "Кориандр", "g": 2 },
-    { "tr": "Yenibahar", "ru": "Душистый перец", "g": 2 }
+    { "tr": "Zerdeçal", "ru": "Куркума", "g": 10 },
+    { "tr": "Karabiber", "ru": "Чёрный перец", "g": 5 },
+    { "tr": "Tarçın", "ru": "Корица", "g": 5 },
+    { "tr": "Nane", "ru": "Сушёная мята", "g": 5 }
   ],
 
   "alisveris": {
-    "butce": "500–1000 TL",
+    "butce": "300 TL",
     "kalemler": [
       { "ru": "Что-нибудь сладкое", "tr": "Tatlı bir şey" },
       { "ru": "Что-нибудь красивое", "tr": "Güzel bir şey" },
-      { "ru": "Что-нибудь от сглаза", "tr": "Nazarlık" },
-      { "ru": "Что-нибудь с изображением котиков", "tr": "Kedi resimli bir şey" },
+      { "ru": "Что-нибудь от сглаза", "tr": "Nazardan koruyan bir şey" },
+      { "ru": "Что-нибудь с изображением кошки", "tr": "Üzerinde kedi resmi olan bir şey" },
       { "ru": "Что-нибудь приятное на ощупь", "tr": "Dokunması hoş bir şey" }
     ]
   },
 
   "gulhane_farklar": ["деревянная скамейка стала зелёной · ahşap bank yeşil olmuş", "два фонаря на столбе стали чёрными · direkteki iki fener siyah olmuş", "серый электрический шкаф стал синим · gri elektrik kutusu mavi olmuş", "урна справа стала красной · sağdaki çöp kutusu kırmızı olmuş", "исчезла решётка водостока на дорожке · yoldaki mazgal kaybolmuş"],
 
-  "mektup": {
-    "hitap": "Тому, кто нашёл это письмо.",
-    "paragraflar": [
-      "Если ты читаешь эти строки, значит, ты уже идёшь по моим следам. После моей смерти всё, что я любила, разошлось по рукам: жемчужина с моего браслета, золотой перстень, серебряная шкатулка… и моё зеркальное ожерелье. Без них я не могу обрести покой.",
-      "Собери мои вещи и верни их туда, где началась моя история, — под своды Цистерны 1001 колонны. А когда придёшь, произнеси слова, оставленные на древнем камне.",
-      "Зеркало видит всё. Не пытайся его обмануть."
-    ],
-    "imza": "Гевхерли"
+  "simit_cumle": {
+    "kelimeler": [["Merhaba", "Мерхаба"], ["usta,", "уста,"], ["beş", "беш"], ["simit", "симит"], ["lütfen.", "лютфен."], ["İyi", "Ийи"], ["günler!", "гюнлер!"]],
+    "ru": "Здравствуйте, мастер, пять симитов, пожалуйста. Хорошего дня!"
   },
 
   "final": {
     "ru": [
-      "(Гевхерли стоит у старинного сундука. Команда подходит.)",
-      "«Вы пришли… Сколько лет я ждала шагов под сводами моей цистерны. Покажите, что вы принесли».",
-      "(Команда по одному кладёт артефакты в сундук. Гевхерли называет каждый.)",
-      "«Жемчужина с моего последнего пира… Перстень… Шкатулка… Моё письмо… И зеркало. Моё зеркало».",
-      "«Остались только слова — те, что я оставила на древнем камне. Произнесите их все вместе».",
-      "(Команда хором: «ЗЕРКАЛО ВЕРНУЛОСЬ ДОМОЙ!»)",
-      "«Зеркало вернулось домой… Теперь я свободна. А вместе со мной свободен и Стамбул. Больше никто не увидит меня в витринах и не услышит в переулках».",
-      "(Закрывает сундук и берёт его.) «Прощайте. И помните: зеркало видит всё».",
-      "(Уходит в глубину цистерны.)"
+      "(Все команды собираются у входа в цистерну и по сигналу координаторов входят вместе. На столе — сундук с сокровищами, рядом стоит Тень Цистерны.)",
+      "Тень: «Вы вернулись… Вещи Гевхерли долгие годы были разбросаны по городу. Положите в этот сундук всё, что вы нашли».",
+      "(Команды по очереди кладут артефакты в сундук: жемчужину, серьги, перстень, золотые монеты, старинную фотографию, баночку специй, зеркальное ожерелье и листок с разгаданным словом.)",
+      "Тень: «Осталось лишь слово, оставленное на древнем камне. Произнесите его все вместе».",
+      "(Все хором: «ЗЕРКАЛО ВЕРНУЛОСЬ ДОМОЙ!»)",
+      "(Тень закрывает сундук и несёт его к лестнице. На ступенях появляется Гевхерли Ханым.)",
+      "Тень: «Госпожа, ваши вещи вернулись домой».",
+      "Гевхерли: «Зеркало вернулось домой… Теперь я свободна. А вместе со мной свободен и Стамбул. Больше никто не увидит меня в витринах и не услышит в переулках».",
+      "(Гевхерли принимает сундук и исчезает в глубине цистерны.)",
+      "(Звучит музыка — проклятие снято. Выходят дервиши-семазены и 5 минут кружатся: город начинает новую жизнь.)",
+      "(Все аплодируют друг другу; гостей провожают на вечернюю программу на яхте.)"
     ],
     "tr": [
-      "(Gevherli eski sandığın başında durur. Takım yaklaşır.)",
-      "«Geldiniz… Sarnıcımın kemerleri altında ayak seslerini yıllarca bekledim. Ne getirdiğinizi gösterin».",
-      "(Takım artefaktları tek tek sandığa koyar. Gevherli her birinin adını söyler.)",
-      "«Son ziyafetimin incisi… Yüzük… Kutu… Mektubum… Ve ayna. Benim aynam».",
-      "«Geriye yalnızca sözler kaldı — eski taşa bıraktığım sözler. Hep birlikte söyleyin».",
-      "(Takım hep birlikte: «ZERKALO VERNULOS DOMOY!» — «Ayna evine döndü!»)",
-      "«Ayna evine döndü… Artık özgürüm. Benimle birlikte İstanbul da özgür. Artık kimse beni vitrinlerde görmeyecek, sokaklarda sesimi duymayacak».",
-      "(Sandığı kapatıp alır.) «Hoşça kalın. Ve unutmayın: ayna her şeyi görür».",
-      "(Sarnıcın derinliklerine yürür.)"
+      "(Bütün takımlar sarnıcın girişinde toplanır ve koordinatörlerin işaretiyle birlikte içeri girer. Masada hazine sandığı, yanında Sarnıcın Gölgesi durur.)",
+      "Gölge: «Geri döndünüz… Gevherli'nin eşyaları yıllarca şehre dağılmış hâlde bekledi. Bulduğunuz her şeyi bu sandığa koyun».",
+      "(Takımlar eserleri sırayla sandığa koyar: inci, küpeler, yüzük, altın paralar, eski fotoğraf, baharat kavanozu, aynalı kolye ve çözülen kelimenin yazılı olduğu kâğıt.)",
+      "Gölge: «Geriye yalnızca eski taşa bırakılan söz kaldı. Hep birlikte söyleyin».",
+      "(Hep birlikte: «ZERKALO VERNULOS DOMOY!» — «Ayna evine döndü!»)",
+      "(Gölge sandığı kapatır ve merdivenlere doğru yürür. Merdivenlerde Gevherli Hanım belirir.)",
+      "Gölge: «Hanımım, eşyalarınız evine döndü».",
+      "Gevherli: «Ayna evine döndü… Artık özgürüm. Benimle birlikte İstanbul da özgür. Artık kimse beni vitrinlerde görmeyecek, sokaklarda sesimi duymayacak».",
+      "(Gevherli sandığı alır ve sarnıcın derinliklerinde gözden kaybolur.)",
+      "(Müzik başlar — lanet kalktı. Semazenler sahneye çıkar ve 5 dakika boyunca döner: şehir yeni bir hayata başlar.)",
+      "(Herkes birbirini alkışlar; katılımcılar yat etkinliğine uğurlanır.)"
     ]
   }
 }
