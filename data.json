@@ -82,20 +82,22 @@
       },
       "gorev": {
         "ru": [
-          "Возьмите старинную фотографию из конверта команды.",
+          "Возьмите старинную фотографию из конверта команды (она есть и ниже, в приложении).",
           "Найдите это место и встаньте там, откуда сделан снимок: та же точка, тот же ракурс.",
-          "На фото 10 человек: займите их места, повторите позы и сфотографируйте сцену.",
+          "Займите места людей на фото, повторите их позы и сфотографируйте сцену.",
           "Лидер загружает получившийся снимок как фото с наградой."
         ],
         "tr": [
-          "Takım zarfındaki eski fotoğrafı alın.",
+          "Takım zarfındaki eski fotoğrafı alın (aşağıda uygulamada da var).",
           "Yeri bulun ve fotoğrafın çekildiği noktada durun: aynı yer, aynı açı.",
-          "Fotoğrafta 10 kişi var: onların yerine geçin, aynı pozları verin ve sahneyi fotoğraflayın.",
+          "Fotoğraftaki insanların yerine geçin, aynı pozları verin ve sahneyi fotoğraflayın.",
           "Lider bu fotoğrafı ödül fotoğrafı olarak yükler."
         ]
       },
       "kosul": { "ru": "Чем точнее совпадут место, ракурс и позы, тем лучше. Воссоздали снимок — старинная фотография ваша.", "tr": "Yer, açı ve pozlar ne kadar tutarsa o kadar iyi. Fotoğrafı yeniden canlandıran takım eski fotoğrafı kazanır." },
-      "artefakt": { "ru": "Старинная фотография", "tr": "Eski fotoğraf" }
+      "artefakt": { "ru": "Старинная фотография", "tr": "Eski fotoğraf" },
+      "gorsel": "medya/eski-sokak.jpg",
+      "gorsel_not": { "ru": "Старинная фотография этой улицы — нажмите, чтобы увеличить.", "tr": "Bu sokağın eski fotoğrafı — büyütmek için dokunun." }
     },
 
     "dondurma": {

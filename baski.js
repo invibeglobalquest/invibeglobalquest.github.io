@@ -133,9 +133,9 @@ function eskifoto() { return yarimlar(takimNolari().map(eskifotoKart), "Eski fot
 function eskifotoKart(n) {
   const s = ist("iz");
   return '<div class="cerceve">' + yarimBaslik(s.baslik.ru, ik("Старинная фотография", "Eski fotoğraf") + "<br>Команда " + E(n)) +
-    '<p style="font-size:9.5pt">Найдите место с этой фотографии и воссоздайте снимок как можно точнее: та же точка, тот же ракурс, 10 человек на тех же местах и в тех же позах. Лидер загружает снимок как фото с наградой.</p>' +
+    '<p style="font-size:9.5pt">Найдите место с этой фотографии и воссоздайте снимок как можно точнее: та же точка, тот же ракурс, люди на тех же местах и в тех же позах. Лидер загружает снимок как фото с наградой.</p>' +
     fotoAlan("iz", 80) +
-    trY('<p class="tr" style="margin-top:2mm">Yeri bulun ve fotoğrafı aynı noktadan, aynı açıyla, 10 kişi aynı yerlerde ve aynı pozlarda yeniden çekin; lider ödül fotoğrafı olarak yükler.</p>') + "</div>";
+    trY('<p class="tr" style="margin-top:2mm">Yeri bulun ve fotoğrafı aynı noktadan, aynı açıyla, insanlar aynı yerlerde ve aynı pozlarda yeniden çekin; lider ödül fotoğrafı olarak yükler.</p>') + "</div>";
 }
 
 // Simitçi: Türkçe cümle, her kelimenin altında okunuşu (kişi başı en fazla bir kelime)
@@ -169,7 +169,7 @@ function ozelBolum(id) {
       return '<div class="cevap" style="margin-top:4mm"><b>' + ik("Рецепт", "Tarif") + ":</b> " + M.baharatlar.map((b) => E(b.ru) + " " + b.g + " г").join(", ") + " = " + baharatToplam() + " г</div>";
     case "amfi": return '<p class="kutu-not" style="margin-top:4mm">' + ik("Карточки пословиц — отдельный набор (20 шт.): читайте начало, команда продолжает и объясняет смысл. Бонус: 3 скороговорки на выбор команды (карточки скороговорок) — 1 алмаз.", "Atasözü kartları ayrı bir takımdır. Bonus: takımın seçtiği 3 tekerleme (tekerleme kartları) — 1 elmas.") + "</p>";
     case "simit": return '<div class="cevap" style="margin-top:4mm"><b>' + ik("Фраза", "Cümle") + ":</b> " + E(M.simit_cumle.kelimeler.map((k) => k[0]).join(" ")) + '<br><span class="tr">' + E(M.simit_cumle.ru) + "</span></div>";
-    case "iz": return '<p class="kutu-not" style="margin-top:4mm">' + ik("Сверьте с карточкой: та же точка, тот же ракурс, 10 человек на тех же местах и в тех же позах.", "Kartla karşılaştırın: aynı nokta, aynı açı, 10 kişi aynı yerlerde ve aynı pozlarda.") + "</p>";
+    case "iz": return '<p class="kutu-not" style="margin-top:4mm">' + ik("Сверьте с карточкой: та же точка, тот же ракурс, люди на тех же местах и в тех же позах.", "Kartla karşılaştırın: aynı nokta, aynı açı, insanlar aynı yerlerde ve aynı pozlarda.") + "</p>";
     case "oyun": return '<p class="kutu-not" style="margin-top:4mm">' + ik("Карточки игр — отдельный набор; ответы к «Спичкам» на карточке игры.", "Oyun kartları ayrı bir takımdır; kibrit cevapları kartın üstünde.") + "</p>";
     default: return "";
   }
