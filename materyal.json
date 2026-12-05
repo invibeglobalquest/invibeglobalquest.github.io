@@ -53,7 +53,7 @@
       "puan": { "ru": "10 попыток по 30 секунд, играет вся команда. Минимум 6 успешных → золотой перстень. 10 из 10 → 1 алмаз.", "tr": "30 saniyelik 10 deneme, takımdaki herkes oynar. En az 6 başarı → altın yüzük. 10'da 10 → 1 elmas." }
     },
     "simit": {
-      "malzeme": { "ru": "Конверты с фразой ×10, старинные золотые монеты (по горсти на команду), алмазы. Симиты команда покупает сама.", "tr": "Cümle zarfı ×10, eski altın para (takım başı bir avuç), elmas. Simidi takım kendisi satın alır." },
+      "malzeme": { "ru": "Карточка с фразой — в конверте команды; старинные золотые монеты (по горсти на команду), алмазы. Симиты команда покупает сама.", "tr": "Cümle kartı takım zarfında; eski altın para (takım başı bir avuç), elmas. Simidi takım kendisi satın alır." },
       "puan": { "ru": "Каждый говорит не больше одного слова, 3 попытки. Фраза сказана и симиты куплены → золотые монеты. С первой попытки → 1 алмаз.", "tr": "Herkes en fazla bir kelime söyler, 3 deneme. Cümle söylendi ve simit alındı → altın paralar. İlk denemede → 1 elmas." }
     },
     "iz": {
@@ -61,11 +61,11 @@
       "puan": { "ru": "Та же точка, тот же ракурс, 10 человек стоят на тех же местах и в тех же позах. Лидер загружает снимок как фото с наградой → старинная фотография.", "tr": "Aynı nokta, aynı açı, 10 kişi aynı yerlerde ve aynı pozlarda. Lider fotoğrafı ödül fotoğrafı olarak yükler → eski fotoğraf." }
     },
     "dikilitas": {
-      "malzeme": { "ru": "Конверты с алфавитом ×10, плакат «Послание обелиска», ручки, карточки «Заклинание» ×12", "tr": "Alfabe zarfı ×10, «Dikilitaşın mesajı» afişi, kalem, «Büyü sözü» kartı ×12" },
+      "malzeme": { "ru": "Шифр-карточка с алфавитом — в конверте команды; плакат «Послание обелиска», ручки, карточки «Заклинание» ×12", "tr": "Şifre kartı (alfabe) takım zarfında; «Dikilitaşın mesajı» afişi, kalem, «Büyü sözü» kartı ×12" },
       "puan": { "ru": "Верно расшифрованное слово → карточка «Заклинание»: команда вписывает в неё слово. Слово понадобится в финале.", "tr": "Doğru çözülen kelime → «Büyü sözü» kartı: takım kelimeyi karta yazar. Kelime finalde gerekecek." }
     },
     "baharat": {
-      "malzeme": { "ru": "Карточки-рецепты ×10, механические весы (шаг 1 г), ложечки, 7 видов специй (красный перец, сумах и зира в рецепте дважды), баночки ×12, алмазы", "tr": "Tarif kartı ×10, mekanik terazi (1 g), kaşıklar, 7 çeşit baharat (kırmızı toz biber, sumak ve kimyon tarifte iki kez geçer), kavanoz ×12, elmas" },
+      "malzeme": { "ru": "Карточка-рецепт — в конверте команды; механические весы (шаг 1 г), ложечки, 7 видов специй (красный перец, сумах и зира в рецепте дважды), баночки ×12, алмазы", "tr": "Tarif kartı takım zarfında; mekanik terazi (1 g), kaşıklar, 7 çeşit baharat (kırmızı toz biber, sumak ve kimyon tarifte iki kez geçer), kavanoz ×12, elmas" },
       "puan": { "ru": "Ровно 75 г → баночка специй и 1 алмаз. От 65 до 85 г → только баночка. Ошибка больше 10 г → задание не засчитано.", "tr": "Tam 75 g → baharat kavanozu ve 1 elmas. 65–85 g → yalnızca kavanoz. 10 g'dan fazla sapma → görev başarısız." }
     },
     "canta": {
@@ -73,7 +73,7 @@
       "puan": { "ru": "Три попытки; сначала общая подсказка, после каждой неудачи — более точная. Нашли с первой попытки → ожерелье и 1 алмаз. Со второй или третьей → только ожерелье.", "tr": "Üç hak; önce genel ipucu, her başarısız denemeden sonra daha belirgin ipucu. İlk denemede → kolye ve 1 elmas. İkinci ya da üçüncü denemede → yalnızca kolye." }
     },
     "pazar": {
-      "malzeme": { "ru": "Списки покупок ×10, конверты с деньгами ×10 (по 300 TL), секундомер, алмазы", "tr": "Alışveriş listesi ×10, nakit zarfı ×10 (300'er TL), kronometre, elmas" },
+      "malzeme": { "ru": "Список покупок — в конверте команды; конверты с деньгами ×10 (по 300 TL), секундомер, алмазы", "tr": "Alışveriş listesi takım zarfında; nakit zarfı ×10 (300'er TL), kronometre, elmas" },
       "puan": { "ru": "Все 5 предметов куплены в рамках бюджета, выбор объяснён → пять символов. Быстрее 10 минут → 1 алмаз. Символы участвуют в финальном ритуале.", "tr": "5 eşya bütçe içinde alındı, seçim açıklandı → beş sembol. 10 dakikadan kısa → 1 elmas. Semboller final ritüelinde kullanılır." }
     },
     "amfi": {

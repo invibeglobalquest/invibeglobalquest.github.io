@@ -234,12 +234,12 @@
       },
       "gorev": {
         "ru": [
-          "Найдите конверт с условным алфавитом.",
+          "Достаньте из конверта команды шифр-карточку: на ней алфавит символов.",
           "Сопоставьте загадочные символы с буквами русского алфавита.",
           "Найдите те же символы на обелиске и расшифруйте слово."
         ],
         "tr": [
-          "Şifre alfabesinin bulunduğu zarfı bulun.",
+          "Takım zarfındaki şifre kartını çıkarın: üzerinde simge alfabesi var.",
           "Gizemli simgeleri Rus alfabesindeki harflerle eşleştirin.",
           "Aynı simgeleri dikilitaşın üzerinde bulun ve kelimeyi çözün."
         ]
