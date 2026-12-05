@@ -215,14 +215,29 @@ function ozelBolum(id) {
     case "amfi": return '<p class="kutu-not" style="margin-top:4mm">' + ik("Карточки пословиц — отдельный набор (20 шт.): читайте начало, команда продолжает и объясняет смысл. Бонус: 3 скороговорки на выбор команды (карточки скороговорок) — 1 алмаз.", "Atasözü kartları ayrı bir takımdır. Bonus: takımın seçtiği 3 tekerleme (tekerleme kartları) — 1 elmas.") + "</p>";
     case "simit": return '<div class="cevap" style="margin-top:4mm"><b>' + ik("Фраза", "Cümle") + ":</b> " + E(M.simit_cumle.kelimeler.map((k) => k[0]).join(" ")) + '<br><span class="tr">' + E(M.simit_cumle.ru) + "</span></div>";
     case "iz": return '<p class="kutu-not" style="margin-top:4mm">' + ik("Сверьте с карточкой: та же точка, тот же ракурс, 10 человек на тех же местах и в тех же позах.", "Kartla karşılaştırın: aynı nokta, aynı açı, 10 kişi aynı yerlerde ve aynı pozlarda.") + "</p>";
-    case "oyun": {
-      // Oyunlar masada; ayrı oyun kartı basılmaz. Ustaya ipucu ve kibrit cevapları görevli kartında.
-      const ip = M.oyunlar.find((o) => o.ipucu), kb = M.oyunlar.find((o) => o.bulmaca);
-      return (ip ? '<p class="kutu-not" style="margin-top:3mm">' + E(ip.ipucu.ru) + trY(' <span class="tr">' + E(ip.ipucu.tr) + "</span>") + "</p>" : "") +
-        (kb ? "<h3>" + ik("Спички — ответы", "Kibrit cevapları") + '</h3><div class="kibrit">' + kb.bulmaca.map((b) => '<span class="s">' + E(b.soru) + "</span><span>→ <b>" + E(b.cevap) + "</b></span>").join("") + "</div>" : "");
-    }
+    case "oyun": return ""; // oyunlar: A6'da oyunBloklari(), büyük baskıda ayrı sayfa (oyunlarSayfasi)
     default: return "";
   }
+}
+// Gölgeyle Oyun: oyunlar masada, ayrı kart basılmaz; oynanacak oyunlar kurallarıyla görevli kartında
+function oyunBloklari() {
+  return ["<h3>" + ik("Игры", "Oyunlar") + "</h3>"].concat(M.oyunlar.map((o, i) =>
+    '<div class="oyn"><b>' + (i + 1) + ". " + E(o.ru.ad) + "</b>" + trY(' <span class="tr">· ' + E(o.tr.ad) + "</span>") + " — " + E(o.ru.kural) +
+    trY('<div class="tr-k">' + E(o.tr.kural) + "</div>") +
+    (o.ipucu ? '<div class="ipucu">' + E(o.ipucu.ru) + trY(' <span class="tr">' + E(o.ipucu.tr) + "</span>") + "</div>" : "") +
+    (o.bulmaca ? '<div class="kibrit">' + o.bulmaca.map((b) => '<span class="s">' + E(b.soru) + "</span><span>→ <b>" + E(b.cevap) + "</b></span>").join("") + "</div>" : "") + "</div>"));
+}
+// Büyük baskı: oyunlar ayrı sayfada, iki sütun (RU | TR)
+function oyunlarSayfasi() {
+  const s = ist("oyun");
+  const kibrit = (o) => o.bulmaca ? '<div class="kibrit">' + o.bulmaca.map((b) => '<span class="s">' + E(b.soru) + "</span><span>→ <b>" + E(b.cevap) + "</b></span>").join("") + "</div>" : "";
+  const dil = (d) => M.oyunlar.map((o, i) => '<div class="oyn"><b>' + (i + 1) + ". " + E(o[d].ad) + "</b> — " + E(o[d].kural) +
+    (o.ipucu ? '<div class="ipucu">' + E(o.ipucu[d]) + "</div>" : "") + kibrit(o) + "</div>").join("");
+  const g = M.gorevli.oyun || {};
+  return sayfa('<div class="gk"><div class="gk-ust"><div><div class="ust-etiket">' + ik("Карточка ведущего · игры", "Görevli kartı · oyunlar") + "</div><h1>" + E(s.baslik.ru) + "</h1>" + trY("<h2>" + E(s.baslik.tr) + "</h2>") + "</div></div>" +
+    ikiSutun("<h3>Игры</h3>" + dil("ru"), '<h3>Oyunlar</h3><div class="tr-k">' + dil("tr") + "</div>") +
+    (g.puan ? ikiSutun("<h3>Награды и алмазы</h3><p>" + E(g.puan.ru) + "</p>", '<h3>Ödül ve elmas</h3><p class="tr-k">' + E(g.puan.tr) + "</p>") : "") + "</div>",
+    "Görevli kartı · " + s.baslik.tr + " · oyunlar");
 }
 // görevlinin kontrolü için cevabın simgeleri (afişteki sırayla)
 function cevapSimgeleri() {
@@ -256,9 +271,10 @@ function gorevliKartlari(id) {
     '<h3>Легенда — прочитайте команде</h3><p class="efsane">' + E(s.hikaye.ru) + "</p>",
     "<h3>Задание</h3><ul>" + li(s.gorev.ru) + "</ul>" + (s.kosul ? '<p class="kutu-not">' + E(s.kosul.ru) + "</p>" : ""),
     RU ? "" : '<h3>Görev</h3><ul class="tr-k">' + li(s.gorev.tr) + "</ul>" + (s.kosul ? '<p class="kutu-not tr-k">' + E(s.kosul.tr) + "</p>" : ""),
+    ...(id === "oyun" ? oyunBloklari() : []),
     g.malzeme ? "<h3>Реквизит" + trY(" · Malzeme") + "</h3><p>" + E(g.malzeme.ru) + "</p>" + trY('<p class="tr-k">' + E(g.malzeme.tr) + "</p>") : "",
     g.puan ? "<h3>Награды и алмазы" + trY(" · Ödül ve elmas") + "</h3><p>" + E(g.puan.ru) + "</p>" + trY('<p class="tr-k">' + E(g.puan.tr) + "</p>") : "",
-    ozelBolum(id)
+    id === "oyun" ? "" : ozelBolum(id)
   ];
   return akis(bas, bloklar, "gk").concat(a6(cizelgeKart(id), true));
 }
@@ -290,7 +306,9 @@ function gorevliSayfalari(id) {
       '<p class="tr">' + ik("Команды приходят примерно в этом порядке; время — от общего старта.", "Takımlar yaklaşık bu sırayla gelir; süre ortak başlangıçtan itibaren.") + "</p>" +
       '<table class="cizelge">' + cizelgeBaslik() + "<tbody>" +
       cizelgeSatirlari(id) + '</tbody></table><p class="kutu-not" style="margin-top:4mm">' + ik("Сообщайте результат организатору сразу после каждой команды.", "Her takımdan sonra sonucu yöneticiye iletin.") + "</p></div>");
-    sayfalar.push(sayfa(kartIc, "Görevli kartı · " + s.baslik.tr), sayfa(cizelgeIc, "Sonuç çizelgesi · " + s.baslik.tr));
+    sayfalar.push(sayfa(kartIc, "Görevli kartı · " + s.baslik.tr));
+    if (id === "oyun") sayfalar.push(oyunlarSayfasi());
+    sayfalar.push(sayfa(cizelgeIc, "Sonuç çizelgesi · " + s.baslik.tr));
   }
   return sayfalar;
 }
