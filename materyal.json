@@ -57,12 +57,12 @@
       "puan": { "ru": "Каждый говорит не больше одного слова, 3 попытки. Фраза сказана и симиты куплены → золотые монеты. С первой попытки → 1 алмаз.", "tr": "Herkes en fazla bir kelime söyler, 3 deneme. Cümle söylendi ve simit alındı → altın paralar. İlk denemede → 1 elmas." }
     },
     "iz": {
-      "malzeme": { "ru": "Карточка со старинной фотографией — в конверте команды; карточки «Старинная фотография» ×12", "tr": "Eski fotoğraf kartı takım zarfında; «Eski fotoğraf» kartı ×12" },
+      "malzeme": { "ru": "Карточка со старинной фотографией — в конверте команды", "tr": "Eski fotoğraf kartı takım zarfında" },
       "puan": { "ru": "Та же точка, тот же ракурс, 10 человек стоят на тех же местах и в тех же позах. Лидер загружает снимок как фото с наградой → старинная фотография.", "tr": "Aynı nokta, aynı açı, 10 kişi aynı yerlerde ve aynı pozlarda. Lider fotoğrafı ödül fotoğrafı olarak yükler → eski fotoğraf." }
     },
     "dikilitas": {
-      "malzeme": { "ru": "Шифр-карточка с алфавитом — в конверте команды; плакат «Послание обелиска», ручки, карточки «Заклинание» ×12", "tr": "Şifre kartı (alfabe) takım zarfında; «Dikilitaşın mesajı» afişi, kalem, «Büyü sözü» kartı ×12" },
-      "puan": { "ru": "Верно расшифрованное слово → карточка «Заклинание»: команда вписывает в неё слово. Слово понадобится в финале.", "tr": "Doğru çözülen kelime → «Büyü sözü» kartı: takım kelimeyi karta yazar. Kelime finalde gerekecek." }
+      "malzeme": { "ru": "Шифр-карточка с алфавитом — в конверте команды; плакат «Послание обелиска», ручки", "tr": "Şifre kartı (alfabe) takım zarfında; «Dikilitaşın mesajı» afişi, kalem" },
+      "puan": { "ru": "Верно расшифрованное слово → заклинание: команда вписывает слово в клеточки шифр-карточки. Слово понадобится в финале.", "tr": "Doğru çözülen kelime → büyü sözü: takım kelimeyi şifre kartındaki kutulara yazar. Kelime finalde gerekecek." }
     },
     "baharat": {
       "malzeme": { "ru": "Карточка-рецепт — в конверте команды; механические весы (шаг 1 г), ложечки, 7 видов специй (красный перец, сумах и зира в рецепте дважды), баночки ×12, алмазы", "tr": "Tarif kartı takım zarfında; mekanik terazi (1 g), kaşıklar, 7 çeşit baharat (kırmızı toz biber, sumak ve kimyon tarifte iki kez geçer), kavanoz ×12, elmas" },
@@ -77,7 +77,7 @@
       "puan": { "ru": "Все 5 предметов куплены в рамках бюджета, выбор объяснён → пять символов. Быстрее 10 минут → 1 алмаз. Символы участвуют в финальном ритуале.", "tr": "5 eşya bütçe içinde alındı, seçim açıklandı → beş sembol. 10 dakikadan kısa → 1 elmas. Semboller final ritüelinde kullanılır." }
     },
     "amfi": {
-      "malzeme": { "ru": "Карточки пословиц (20 шт.), карточки скороговорок, секундомер, карточки «Фрагмент артефакта» ×12, алмазы", "tr": "Atasözü kartları (20 adet), tekerleme kartları, kronometre, «Artefakt parçası» kartı ×12, elmas" },
+      "malzeme": { "ru": "Карточки пословиц (20 шт.), карточки скороговорок, секундомер, алмазы", "tr": "Atasözü kartları (20 adet), tekerleme kartları, kronometre, elmas" },
       "puan": { "ru": "15 секунд на каждую пословицу; верное или близкое по смыслу продолжение — 1 балл. Не менее 5 верных → фрагмент артефакта. Бонус: 3 скороговорки на выбор команды → 1 алмаз.", "tr": "Her atasözü 15 saniye; doğru ya da anlamca yakın devam 1 puan. En az 5 doğru → artefakt parçası. Bonus: takımın seçtiği 3 tekerleme → 1 elmas." }
     }
   },

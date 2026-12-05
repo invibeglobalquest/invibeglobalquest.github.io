@@ -187,13 +187,6 @@ p { margin: 0 0 2mm; }
 .foto-alan { border: .8pt dashed #9c9282; border-radius: 2mm; display: flex; align-items: center; justify-content: center; overflow: hidden; color: var(--soluk); font-size: 9pt; text-align: center; background: var(--krem); }
 .foto-alan img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
 
-/* artefaktlar */
-.art { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.art .ic { border: 1pt solid var(--altin); border-radius: 3mm; padding: 3mm; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--krem); }
-.art .sembol { font-size: 22pt; color: var(--altin); line-height: 1; }
-.art h3 { font: 600 17pt var(--serif); margin: 1.5mm 0 1mm; }
-.art .tr { font-size: 8.5pt; }
-.art .satir { width: 85%; border-bottom: .6pt solid #9c9282; height: 6mm; }
 
 /* metin sayfaları (sunucu, final) */
 .metin h1 { font: 600 26pt var(--serif); margin-bottom: 2mm; }
@@ -336,7 +329,7 @@ p { margin: 0 0 2mm; }
 .a6 .metin-k .sahne { font-style: italic; color: var(--soluk); }
 .a6 .metin-k > .ust-etiket { margin-bottom: 1mm; }
 
-/* tekerleme, atasözü, artefakt: A6'da büyük */
+/* tekerleme, atasözü: A6'da büyük */
 .a6 .tk { height: 100%; display: flex; flex-direction: column; justify-content: center; text-align: center; }
 .a6 .tk .tr-metin { font: 700 15pt/1.3 var(--sans); margin: 4mm 0 3mm; }
 .a6 .tk.uzun-kelime .tr-metin { font-size: 12pt; }
@@ -349,14 +342,7 @@ p { margin: 0 0 2mm; }
 .a6 .as .devam { font-size: 12.5pt; padding-top: 3mm; }
 .a6 .as .orj { font-size: 10.5pt; margin-top: 4mm; }
 .a6 .as .anlam { font-size: 10pt; margin-top: 2.5mm; }
-.a6 .art { height: 100%; }
-.a6 .art .ic { padding: 5mm; }
-.a6 .art .sembol { font-size: 40pt; }
-.a6 .art h3 { font-size: 24pt; margin: 3mm 0 2mm; }
-.a6 .art .tr { font-size: 10pt; }
-.a6 .art .ust-etiket { font-size: 8pt; }
-.a6 .art .satir { height: 9mm; }
-.a6 .cerceve:has(> .tk, > .as, > .art) { padding: 5mm; }
+.a6 .cerceve:has(> .tk, > .as) { padding: 5mm; }
 
 .cevaplar { margin: 1mm 0 0; padding-left: 5mm; font-size: 9.5pt; }
 .cevaplar li { margin: .6mm 0; }

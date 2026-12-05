@@ -432,30 +432,6 @@ function bonusSayfasi() {
   return [sayfa(h + "</div>", "Bonus görevler · görevli kartı")];
 }
 
-// Kâğıt artefaktlar ve onları veren yer: büyü sözü → Dikilitaş, eski fotoğraf → Görev 5,
-// artefakt parçası → Amfitiyatro
-const ARTEFAKTLAR = [
-  { id: "buyu", s: "✦", ru: "Заклинание", tr: "Büyü sözü", satir: 1, alt: "Впишите расшифрованное слово" },
-  { id: "foto", s: "❖", ru: "Старинная фотография", tr: "Eski fotoğraf" },
-  { id: "parca", s: "◈", ru: "Фрагмент артефакта", tr: "Artefakt parçası" }
-];
-function artefakt() {
-  const hepsi = ARTEFAKTLAR.reduce((a, t) => a.concat(artefaktKartlari(t)), []);
-  return KUCUK ? a6Sayfalar(hepsi.map(a6Kart), "Kâğıt artefaktlar") : izgara(hepsi, "i2x4", 8, "Kâğıt artefaktlar");
-}
-function artefaktA6(id) { return artefaktKartlari(ARTEFAKTLAR.find((t) => t.id === id)).map(a6Kart); }
-function artefaktSayfalari(id) { return izgara(artefaktKartlari(ARTEFAKTLAR.find((t) => t.id === id)), "i2x4", 8, "Kâğıt artefaktlar"); }
-function artefaktKartlari(t) {
-  const kartlar = [];
-  {
-    for (let i = 0; i < 12; i++) {
-      kartlar.push('<div class="art"><div class="ic"><div class="sembol">' + t.s + '</div><div class="ust-etiket">' + ik("Артефакт", "Artefakt") + "</div><h3>" + E(t.ru) +
-        "</h3>" + trY('<div class="tr">' + E(t.tr) + "</div>") + (t.satir ? '<div class="tr" style="margin-top:2mm">' + E(t.alt) + "</div>" + '<div class="satir"></div>'.repeat(t.satir) : "") + "</div></div>");
-    }
-  }
-  return kartlar;
-}
-
 const BOLUMLER = [
   { id: "afis", ad: "Ortak link afişi", f: afis },
   { id: "zarf", ad: "Takım zarfı kartları", f: zarflar },
@@ -470,7 +446,6 @@ const BOLUMLER = [
   { id: "baharat", ad: "Baharat tarif kartı", f: baharat },
   { id: "alisveris", ad: "Alışveriş listesi", f: alisveris },
   { id: "gulhane", ad: "Gülhane fark kartı (bonus)", f: gulhane },
-  { id: "artefakt", ad: "Kâğıt artefaktlar", f: artefakt },
   { id: "final", ad: "Final metni", f: final }
 ];
 
@@ -499,9 +474,8 @@ function takimZarfi(n) {
 }
 // Yönetici zarfında her noktanın görevlisine verilecek ek kartlar
 const NOKTA_EKLERI = {
-  amfi: { k: () => atasozuKartlari().concat(tekerlemeKartlari(), artefaktA6("parca")), f: () => atasozu().concat(tekerleme(), artefaktSayfalari("parca")), ru: "карточки пословиц ({a}) и скороговорок (2 набора), фрагменты артефакта (12)", tr: "atasözü ({a}) ve tekerleme kartları (2 takım), artefakt parçası (12)" },
-  iz: { k: () => artefaktA6("foto"), f: () => artefaktSayfalari("foto"), ru: "карточки «Старинная фотография» (12)", tr: "«Eski fotoğraf» kartı (12)" },
-  dikilitas: { a4: () => [sifreAfisi()], k: () => artefaktA6("buyu"), f: () => [sifreAfisi()].concat(artefaktSayfalari("buyu")), ru: "плакат «Послание обелиска», карточки «Заклинание» (12)", tr: "Dikilitaş mesaj afişi, büyü sözü kartı (12)" }
+  amfi: { k: () => atasozuKartlari().concat(tekerlemeKartlari()), f: () => atasozu().concat(tekerleme()), ru: "карточки пословиц ({a}) и скороговорок (2 набора)", tr: "atasözü ({a}) ve tekerleme kartları (2 takım)" },
+  dikilitas: { a4: () => [sifreAfisi()], f: () => [sifreAfisi()], ru: "плакат «Послание обелиска»", tr: "Dikilitaş mesaj afişi" }
 };
 function halkaSirasi() { return VERI.rotalar[takimNolari()[0]] || istIdleri(); }
 function ekMetin(x) { return x.replace("{a}", M.atasozleri.length); }
