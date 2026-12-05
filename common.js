@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12o";
+const UYGULAMA_SURUM = "24.12p";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -82,6 +82,7 @@ const METIN = {
     linkHata: "Ссылка лидера недействительна. Попросите у организатора новую.",
     yukleBaslik: "Квест как приложение", yukleAcik: "Иконка на главном экране, открывается на весь экран — без адресной строки.", yukleBtn: "Установить приложение",
     yukleIos: "В Safari нажмите «Поделиться» (квадрат со стрелкой) и выберите «На экран „Домой“».",
+    yukleApk: "Скачать APK для Android", yukleApkNot: "Нет кнопки установки? Скачайте APK-файл и разрешите установку из этого источника.",
     izleyiciBant: "Вы участник команды · фото на точках загружает лидер", liderBant: "Вы лидер: только вы отмечаете точки этой команды.",
     bekleniyor: "Ждём старта — лидер команды нажмёт «Начать квест». Экран обновится сам.",
     liderFotoBekle: "Когда команда придёт, лидер отметит прибытие.", liderBitirecek: "Лидер отметит выполнение задания.",
@@ -163,6 +164,7 @@ const METIN = {
     linkHata: "Lider linki geçersiz. Organizatörden yenisini isteyin.",
     yukleBaslik: "Uygulama olarak yükle", yukleAcik: "Ana ekranda simge olur, adres çubuğu olmadan tam ekran açılır.", yukleBtn: "Uygulamayı yükle",
     yukleIos: "Safari'de «Paylaş» düğmesine (oklu kare) basıp «Ana Ekrana Ekle»yi seçin.",
+    yukleApk: "Android için APK indir", yukleApkNot: "Yükle düğmesi yok mu? APK dosyasını indirip bu kaynaktan yüklemeye izin verin.",
     izleyiciBant: "Takım üyesisiniz · noktalarda fotoğrafı lider yükler", liderBant: "Liderisiniz: bu takımın noktalarını yalnızca siz işaretlersiniz.",
     bekleniyor: "Başlangıç bekleniyor — takım lideri «Questi başlat»a basacak. Ekran kendiliğinden güncellenir.",
     liderFotoBekle: "Takım noktaya varınca lider işaretleyecek.", liderBitirecek: "Görev bitince lider işaretleyecek.",

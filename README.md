@@ -81,6 +81,14 @@ Site bir PWA'dır; mağaza gerekmez. Ana ekranda simge olur, adres çubuğu olma
 - **iPhone (Safari):** açılış ekranındaki kart yolu gösterir: Paylaş (oklu kare) → **Ana Ekrana Ekle**. iPhone'da ana ekrandaki uygulamanın verileri Safari'den ayrıdır: lider uygulamayı ana ekrandan açınca **«Lider kodunu gir»** ile kodunu bir kez daha girer.
 - Uygulama zaten yüklüyse kart görünmez. Manifest: `manifest.webmanifest` (ikonlar, ekran görüntüleri `medya/ekran-1…3.webp`).
 
+### Android APK (ücretsiz, Play Store'suz)
+Chrome'un «Yükle» düğmesi çıkmayan telefonlar için hazır bir Android uygulaması da var: https://invibeglobalquest.github.io/android/1001-kolonna.apk (1,7 MB). Android'de açılış ekranındaki kartta **«Android için APK indir»** linki görünür.
+- **Kurulum:** APK'yı indir → aç → telefon «bilinmeyen kaynaklar» uyarısı verirse **Ayarlar → Bu kaynaktan izin ver** (Chrome ya da Dosyalar için) → **Yükle**. Play Protect «tanınmayan uygulama» derse **Yine de yükle**. Uygulama adı «1001 колонна».
+- **Nasıl çalışır:** bir TWA'dır (Trusted Web Activity): siteyi telefondaki **Chrome** ile adres çubuğu olmadan tam ekran açar; içerik her zaman sitedeki güncel sürümdür, siteyi güncelleyince APK'yı yeniden kurmak gerekmez. Telefonda Chrome olmalı. Verileri Chrome ile ortaktır: lider linkiyle girmiş lider uygulamada da lider kalır.
+- **Adres çubuğunun gizlenmesi** `/.well-known/assetlinks.json` dosyasına bağlıdır (paket `io.github.invibeglobalquest.twa` + imza parmak izi). Bu dosya silinir ya da değişirse uygulama yine açılır ama üstte ince bir adres çubuğu görünür. `.nojekyll` dosyası GitHub Pages'in `.well-known` klasörünü yayınlaması için gereklidir; silmeyin.
+- **İmza anahtarı** (`quest-1001.keystore` + şifresi) depoda **yoktur** (depo herkese açık); organizatörde saklanır. APK'yı ileride güncellemek (ad, simge, paket) için aynı anahtar gerekir; anahtar kaybolursa yeni APK eski uygulamanın üstüne kurulamaz (önce eskisi silinir) ve `assetlinks.json` yeni parmak iziyle güncellenir.
+- Play Store'a koymak 25 $ tek seferlik geliştirici hesabı ister; bu yüzden şimdilik yalnızca site üzerinden dağıtılıyor.
+
 ## Oyun raporu (`rapor.html`)
 Oyun bitince her takım için bir sayfalık rapor: **«Проклятие снято»** başlığı, Gevherli'nin teşekkür mektubu, toplam süre, başlangıç/bitiş saati, tamamlanan nokta, artefakt (telefondaki gibi «8/10», yol görevi artefaktı «+1»), puan, **hatıra fotoğrafları** (her noktanın ödül fotoğrafı + yol görevi fotoğrafları, nokta adlarıyla; dokununca büyük hâli) ve rota saatleri (varış / tamamlandı, ★ artefakt).
 - **Takım:** bitiş ekranındaki **Oyun raporu** düğmesi ya da `rapor.html?t=3` (takım linki gibi herkese açık; takıma gönderilebilir). Yönetici panelinde takım detayında da **Oyun raporu** linki var.

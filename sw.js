@@ -1,9 +1,9 @@
 // Çevrimdışı destek: önce ağ (her zaman güncel), ağ yavaş/yoksa önbellek.
 // Firebase ve diğer sitelere giden isteklere dokunmaz.
-const SURUM = "kv-42";
+const SURUM = "kv-43";
 const KABUK = [
-  "./", "index.html", "style.css?v=24.12o", "ikonlar.js?v=24.12o", "common.js?v=24.12o", "app.js?v=24.12o", "data.json", "manifest.webmanifest",
-  "medya/logo-kucuk.png", "medya/logo-mini.webp", "medya/favicon.png", "vendor/fonts/fonts.css?v=24.12o",
+  "./", "index.html", "style.css?v=24.12p", "ikonlar.js?v=24.12p", "common.js?v=24.12p", "app.js?v=24.12p", "data.json", "manifest.webmanifest",
+  "medya/logo-kucuk.png", "medya/logo-mini.webp", "medya/favicon.png", "vendor/fonts/fonts.css?v=24.12p",
   "vendor/fonts/cormorant-garamond-cyrillic-600-normal.woff2",  "vendor/fonts/cormorant-garamond-cyrillic-700-normal.woff2",  "vendor/fonts/cormorant-garamond-latin-600-normal.woff2",  "vendor/fonts/cormorant-garamond-latin-700-normal.woff2",  "vendor/fonts/cormorant-garamond-latin-ext-600-normal.woff2",  "vendor/fonts/cormorant-garamond-latin-ext-700-normal.woff2",  "vendor/fonts/nunito-cyrillic-400-normal.woff2",  "vendor/fonts/nunito-cyrillic-600-normal.woff2",  "vendor/fonts/nunito-cyrillic-700-normal.woff2",  "vendor/fonts/nunito-cyrillic-800-normal.woff2",  "vendor/fonts/nunito-latin-400-normal.woff2",  "vendor/fonts/nunito-latin-600-normal.woff2",  "vendor/fonts/nunito-latin-700-normal.woff2",  "vendor/fonts/nunito-latin-800-normal.woff2",  "vendor/fonts/nunito-latin-ext-400-normal.woff2",  "vendor/fonts/nunito-latin-ext-600-normal.woff2",  "vendor/fonts/nunito-latin-ext-700-normal.woff2",  "vendor/fonts/nunito-latin-ext-800-normal.woff2",
 ];
 self.addEventListener("install", (e) => {
@@ -14,7 +14,7 @@ self.addEventListener("activate", (e) => {
 });
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
-  if (e.request.method !== "GET" || u.origin !== location.origin || u.pathname.endsWith(".mp4")) return;
+  if (e.request.method !== "GET" || u.origin !== location.origin || u.pathname.endsWith(".mp4") || u.pathname.endsWith(".apk")) return;
   // sürümlü dosyalar tam adresiyle saklanır (eski/yeni sürüm karışmaz); data.json tek kayıt
   const anahtar = u.pathname.endsWith("data.json") ? u.origin + u.pathname : u.href;
   e.respondWith(new Promise((sonuc) => {

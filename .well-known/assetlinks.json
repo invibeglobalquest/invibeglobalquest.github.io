@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.invibeglobalquest.twa",
+      "sha256_cert_fingerprints": [
+        "10:5F:72:48:71:BE:98:51:2E:EB:33:41:8C:FF:AE:77:4D:AD:AA:D0:96:B5:D8:F9:84:F8:C5:DC:5D:A8:30:10"
+      ]
+    }
+  }
+]

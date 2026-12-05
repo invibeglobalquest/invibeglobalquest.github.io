@@ -157,15 +157,18 @@ function girisCiz() {
 let yuklemeIstegi = null;
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); yuklemeIstegi = e; yuklemeKartiGuncelle(); });
 window.addEventListener("appinstalled", () => { yuklemeIstegi = null; yuklemeKartiGuncelle(); });
-function uygulamaModu() { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; }
+const APK_YOLU = "android/1001-kolonna.apk";
+function uygulamaModu() { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true || /^android-app:/.test(document.referrer); }
+function androidCihaz() { return /Android/i.test(navigator.userAgent); }
 function iosCihaz() { return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
 function yuklemeKartiGuncelle() {
   const k = $("yuklemeKart");
   if (!k) return;
   const kart = (ic) => '<div class="kart yukle-kart"><h3>' + ikon("indir") + " " + esc(t("yukleBaslik")) + "</h3>" + ic + "</div>";
+  const apk = androidCihaz() ? '<p class="apk-link"><a href="' + APK_YOLU + '" download>' + esc(t("yukleApk")) + "</a></p>" : "";
   if (uygulamaModu()) k.innerHTML = "";
   else if (yuklemeIstegi) {
-    k.innerHTML = kart('<p class="soluk">' + esc(t("yukleAcik")) + '</p><button type="button" class="btn ikincil kucuk" id="yukleBtn">' + esc(t("yukleBtn")) + "</button>");
+    k.innerHTML = kart('<p class="soluk">' + esc(t("yukleAcik")) + '</p><button type="button" class="btn ikincil kucuk" id="yukleBtn">' + esc(t("yukleBtn")) + "</button>" + apk);
     $("yukleBtn").onclick = async () => {
       const e = yuklemeIstegi;
       yuklemeIstegi = null;
@@ -173,6 +176,7 @@ function yuklemeKartiGuncelle() {
       yuklemeKartiGuncelle();
     };
   } else if (iosCihaz()) k.innerHTML = kart('<p class="soluk">' + esc(t("yukleIos")) + "</p>");
+  else if (androidCihaz()) k.innerHTML = kart('<p class="soluk">' + esc(t("yukleApkNot")) + "</p>" + apk);
   else k.innerHTML = "";
 }
 

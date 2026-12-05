@@ -109,6 +109,8 @@ button { font: inherit; color: inherit; }
 .yukle-kart { margin-top: 14px; }
 .yukle-kart h3 { font-family: var(--serif); font-size: 1.25rem; display: flex; align-items: center; gap: 8px; }
 .yukle-kart .btn { margin-bottom: 0; }
+.yukle-kart .apk-link { margin: 10px 0 0; font-size: .92rem; }
+.yukle-kart .apk-link a { color: var(--altin-y); font-weight: 700; }
 .izle-bant { margin: 14px 0 0; padding: 9px 14px; border-radius: 12px; background: var(--koyu2); color: var(--krem); font-weight: 700; font-size: .92rem; }
 .izle-bant.lider { background: var(--kart2); color: var(--altin-y); border: 1px solid var(--altin); }
 .bekle-kart { font-weight: 700; border-color: var(--altin); }
