@@ -62,7 +62,7 @@
     },
     "dikilitas": {
       "malzeme": { "ru": "Конверты с алфавитом ×10, плакат «Послание обелиска», ручки, карточки «Заклинание» ×12", "tr": "Alfabe zarfı ×10, «Dikilitaşın mesajı» afişi, kalem, «Büyü sözü» kartı ×12" },
-      "puan": { "ru": "Верно расшифрованная фраза → карточка «Заклинание»: команда вписывает в неё фразу. Фраза понадобится в финале.", "tr": "Doğru çözülen cümle → «Büyü sözü» kartı: takım cümleyi karta yazar. Cümle finalde gerekecek." }
+      "puan": { "ru": "Верно расшифрованное слово → карточка «Заклинание»: команда вписывает в неё слово. Слово понадобится в финале.", "tr": "Doğru çözülen kelime → «Büyü sözü» kartı: takım kelimeyi karta yazar. Kelime finalde gerekecek." }
     },
     "baharat": {
       "malzeme": { "ru": "Карточки-рецепты ×10, механические весы (шаг 1 г), ложечки, 7 видов специй (красный перец, сумах и зира в рецепте дважды), баночки ×12, алмазы", "tr": "Tarif kartı ×10, mekanik terazi (1 g), kaşıklar, 7 çeşit baharat (kırmızı toz biber, sumak ve kimyon tarifte iki kez geçer), kavanoz ×12, elmas" },
@@ -131,12 +131,15 @@
   ],
 
   "sifre": {
-    "mesaj": "ЗЕРКАЛО ВЕРНУЛОСЬ ДОМОЙ",
+    "mesaj": "ПОКОЙ",
+    "anlam": "Покой — «huzur, dinginlik»",
+    "alfabe_not": "[harf, simge dosyası, kaynak genişlik px, kaynak yükseklik px] — organizatörün çizdiği alfabe",
     "alfabe": [
-      ["А", "𓄿"], ["Б", "𓃀"], ["В", "𓆑"], ["Г", "𓎼"], ["Д", "𓂧"], ["Е", "𓇋"], ["Ё", "𓇌"], ["Ж", "𓆓"],
-      ["З", "𓊃"], ["И", "𓂝"], ["Й", "𓏭"], ["К", "𓎡"], ["Л", "𓃭"], ["М", "𓅓"], ["Н", "𓈖"], ["О", "𓅱"],
-      ["П", "𓊪"], ["Р", "𓂋"], ["С", "𓋴"], ["Т", "𓏏"], ["У", "𓆛"], ["Ф", "𓆣"], ["Х", "𓉔"], ["Ц", "𓋹"],
-      ["Ч", "𓍿"], ["Ш", "𓈙"], ["Щ", "𓐍"], ["Ъ", "𓇳"], ["Ы", "𓅃"], ["Ь", "𓂀"], ["Э", "𓉐"], ["Ю", "𓇯"], ["Я", "𓃒"]
+      ["А", "medya/sifre/01.svg", 119, 55], ["Б", "medya/sifre/02.svg", 90, 102], ["В", "medya/sifre/03.svg", 78, 76], ["Г", "medya/sifre/04.svg", 73, 93], ["Д", "medya/sifre/05.svg", 54, 102], ["Е", "medya/sifre/06.svg", 58, 107], ["Ё", "medya/sifre/07.svg", 53, 108],
+      ["Ж", "medya/sifre/08.svg", 95, 105], ["З", "medya/sifre/09.svg", 75, 94], ["И", "medya/sifre/10.svg", 88, 106], ["Й", "medya/sifre/11.svg", 86, 109], ["К", "medya/sifre/12.svg", 94, 121], ["Л", "medya/sifre/13.svg", 56, 112], ["М", "medya/sifre/14.svg", 129, 61],
+      ["Н", "medya/sifre/15.svg", 58, 98], ["О", "medya/sifre/16.svg", 123, 53], ["П", "medya/sifre/17.svg", 80, 197], ["Р", "medya/sifre/18.svg", 66, 107], ["С", "medya/sifre/19.svg", 97, 83], ["Т", "medya/sifre/20.svg", 64, 94], ["У", "medya/sifre/21.svg", 90, 116],
+      ["Ф", "medya/sifre/22.svg", 117, 88], ["Х", "medya/sifre/23.svg", 84, 127], ["Ц", "medya/sifre/24.svg", 61, 122], ["Ч", "medya/sifre/25.svg", 90, 116], ["Ш", "medya/sifre/26.svg", 77, 102], ["Щ", "medya/sifre/27.svg", 52, 126], ["Ъ", "medya/sifre/28.svg", 50, 111],
+      ["Ы", "medya/sifre/29.svg", 53, 75], ["Ь", "medya/sifre/30.svg", 77, 47], ["Э", "medya/sifre/31.svg", 102, 89], ["Ю", "medya/sifre/32.svg", 101, 117], ["Я", "medya/sifre/33.svg", 33, 104]
     ]
   },
 
@@ -177,7 +180,7 @@
       "Тень: «Вы вернулись… Вещи Гевхерли долгие годы были разбросаны по городу. Положите в этот сундук всё, что вы нашли».",
       "(Команды по очереди кладут артефакты в сундук: жемчужину, серьги, перстень, золотые монеты, старинную фотографию, баночку специй, зеркальное ожерелье и листок с разгаданным словом.)",
       "Тень: «Осталось лишь слово, оставленное на древнем камне. Произнесите его все вместе».",
-      "(Все хором: «ЗЕРКАЛО ВЕРНУЛОСЬ ДОМОЙ!»)",
+      "(Все хором: «ПОКОЙ!»)",
       "(Тень закрывает сундук и несёт его к лестнице. На ступенях появляется Гевхерли Ханым.)",
       "Тень: «Госпожа, ваши вещи вернулись домой».",
       "Гевхерли: «Зеркало вернулось домой… Теперь я свободна. А вместе со мной свободен и Стамбул. Больше никто не увидит меня в витринах и не услышит в переулках».",
@@ -190,7 +193,7 @@
       "Gölge: «Geri döndünüz… Gevherli'nin eşyaları yıllarca şehre dağılmış hâlde bekledi. Bulduğunuz her şeyi bu sandığa koyun».",
       "(Takımlar eserleri sırayla sandığa koyar: inci, küpeler, yüzük, altın paralar, eski fotoğraf, baharat kavanozu, aynalı kolye ve çözülen kelimenin yazılı olduğu kâğıt.)",
       "Gölge: «Geriye yalnızca eski taşa bırakılan söz kaldı. Hep birlikte söyleyin».",
-      "(Hep birlikte: «ZERKALO VERNULOS DOMOY!» — «Ayna evine döndü!»)",
+      "(Hep birlikte: «POKOY!» — «Huzur!»)",
       "(Gölge sandığı kapatır ve merdivenlere doğru yürür. Merdivenlerde Gevherli Hanım belirir.)",
       "Gölge: «Hanımım, eşyalarınız evine döndü».",
       "Gevherli: «Ayna evine döndü… Artık özgürüm. Benimle birlikte İstanbul da özgür. Artık kimse beni vitrinlerde görmeyecek, sokaklarda sesimi duymayacak».",

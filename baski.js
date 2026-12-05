@@ -206,7 +206,7 @@ function ozelBolum(id) {
   const satir = (et) => '<div style="display:flex;gap:3mm;align-items:end;margin-top:2mm"><span style="flex:none;font-size:9.5pt">' + et + '</span><div class="cizgi-alan" style="flex:1"></div></div>';
   switch (id) {
     case "dikilitas":
-      return '<div class="cevap" style="margin-top:4mm"><b>' + ik("Ответ", "Cevap") + ":</b> " + E(M.sifre.mesaj) + trY(' <span class="tr">(«Ayna evine döndü»)</span>') + '<br><span class="tr">' + ik("Плакат «Послание обелиска» держите у ограды, не прикрепляйте к памятнику.", "Afişi parmaklığın yanında tutun, anıta yapıştırmayın.") + "</span></div>";
+      return '<div class="cevap" style="margin-top:4mm"><b>' + ik("Ответ", "Cevap") + ":</b> " + E(M.sifre.mesaj) + trY(' <span class="tr">(' + E(M.sifre.anlam || "") + ")</span>") + cevapSimgeleri() + '<span class="tr">' + ik("Плакат «Послание обелиска» держите у ограды, не прикрепляйте к памятнику.", "Afişi parmaklığın yanında tutun, anıta yapıştırmayın.") + "</span></div>";
     case "canta":
       return "<h3>" + ik("Подсказки (заполните заранее)", "İpuçları") + "</h3>" + satir(ik("1 — общая характеристика", "genel özellik")) + satir(ik("2 — конкретная деталь", "belirgin detay")) + satir(ik("3 — почти прямое указание", "neredeyse doğrudan"));
     case "gulhane": return gulhaneCevap();
@@ -218,6 +218,11 @@ function ozelBolum(id) {
     case "oyun": return '<p class="kutu-not" style="margin-top:4mm">' + ik("Карточки игр — отдельный набор; ответы к «Спичкам» на карточке игры.", "Oyun kartları ayrı bir takımdır; kibrit cevapları kartın üstünde.") + "</p>";
     default: return "";
   }
+}
+// görevlinin kontrolü için cevabın simgeleri (afişteki sırayla)
+function cevapSimgeleri() {
+  const { harita } = sifreParca();
+  return '<div class="cevap-simge">' + Array.from(M.sifre.mesaj.replace(/\s+/g, "")).map((h) => "<span>" + (harita[h] ? simge(harita[h], 0.06, 9) : "") + "<b>" + E(h) + "</b></span>").join("") + "</div>";
 }
 function baharatToplam() { return M.baharatlar.reduce((t, b) => t + b.g, 0); }
 function gulhaneCevap() {
@@ -321,10 +326,15 @@ function oyunKartlari() { return oyunSeti().map(a6Kart); }
 function oyun() { return KUCUK ? a6Sayfalar(oyunKartlari(), "Gölgeyle Oyun kartları") : izgara(oyunSeti(), "i2x3", 6, "Gölgeyle Oyun kartları"); }
 
 function sifre() { return kartSayfalari(takimNolari().map(sifreKart), "Şifre zarfı").concat([sifreAfisi()]); }
+// Şifre simgesi: x = [harf, svg dosyası, kaynak genişlik px, kaynak yükseklik px]; simgeler kaynaktaki boy oranlarıyla basılır
+function simge(x, mmPx, enFazla) {
+  const y = Math.min(x[3] * mmPx, enFazla || 999);
+  return '<img src="' + E(x[1]) + '" alt="" style="height:' + y.toFixed(1) + 'mm">';
+}
 function sifreParca() {
   const harita = {};
-  M.sifre.alfabe.forEach((x) => (harita[x[0]] = x[1]));
-  const alfabe = '<div class="alfabe">' + M.sifre.alfabe.map((x) => '<div><span class="h">' + x[1] + '</span><span class="l">' + E(x[0]) + "</span></div>").join("") + "</div>";
+  M.sifre.alfabe.forEach((x) => (harita[x[0]] = x));
+  const alfabe = '<div class="alfabe">' + M.sifre.alfabe.map((x) => '<div><span class="h">' + simge(x, KUCUK ? 0.072 : 0.085, KUCUK ? 9.6 : 11) + '</span><span class="l">' + E(x[0]) + "</span></div>").join("") + "</div>";
   const kelimeler = M.sifre.mesaj.split(/\s+/);
   const kutular = '<div class="kutular">' + kelimeler.map((k) => '<div class="kelime">' + "<span></span>".repeat(Array.from(k).length) + "</div>").join("") + "</div>";
   return { harita, alfabe, kutular, kelimeler };
@@ -332,15 +342,15 @@ function sifreParca() {
 function sifreKart(n) {
   const { alfabe, kutular } = sifreParca();
   return '<div class="cerceve">' + yarimBaslik("Послание из прошлого", "Египетский обелиск<br>Команда " + E(n)) +
-    '<p class="giris">Перед смертью Гевхерли прошептала особую фразу, а доверенный человек зашифровал её древними символами. Найдите послание у обелиска и расшифруйте его по этому алфавиту. Фраза понадобится в финале.</p>' +
+    '<p class="giris">Перед смертью Гевхерли прошептала одно-единственное слово, а доверенный человек зашифровал его древними символами. Найдите послание у обелиска и расшифруйте его по этому алфавиту. Слово понадобится в финале.</p>' +
     alfabe + '<div class="ust-etiket">' + ik("Ваш ответ", "Cevabınız") + "</div>" + kutular +
-    trY('<p class="tr" style="margin-top:2mm">Dikilitaştaki mesajı bu alfabeyle çözün; cümle finalde gerekecek.</p>') + "</div>";
+    trY('<p class="tr" style="margin-top:2mm">Dikilitaştaki mesajı bu alfabeyle çözün; kelime finalde gerekecek.</p>') + "</div>";
 }
 function sifreAfisi() {
   const { harita, kelimeler } = sifreParca();
   return sayfa('<div class="mesaj-afis cerceve"><div class="ust-etiket">' + ik("Египетский обелиск", "Dikilitaş") + "</div><h1>Послание обелиска</h1>" +
     trY('<div class="tr">Dikilitaşın mesajı</div>') + '<div class="kelimeler">' +
-    kelimeler.map((k) => "<div>" + Array.from(k).map((h) => harita[h] || h).join("") + "</div>").join("") + "</div>" +
+    kelimeler.map((k) => "<div>" + Array.from(k).map((h) => (harita[h] ? simge(harita[h], 0.29) : E(h))).join("") + "</div>").join("") + "</div>" +
     "<p>Расшифруйте послание с помощью алфавита из вашего конверта.</p>" + trY('<p class="tr">Zarfınızdaki alfabeyle mesajı çözün.</p>') + "</div>", "Dikilitaş mesajı (afiş)");
 }
 
@@ -412,7 +422,7 @@ function bonusSayfasi() {
 // Kâğıt artefaktlar ve onları veren yer: büyü sözü → Dikilitaş, eski fotoğraf → Görev 5,
 // artefakt parçası → Amfitiyatro
 const ARTEFAKTLAR = [
-  { id: "buyu", s: "✦", ru: "Заклинание", tr: "Büyü sözü", satir: 2, alt: "Впишите расшифрованную фразу" },
+  { id: "buyu", s: "✦", ru: "Заклинание", tr: "Büyü sözü", satir: 1, alt: "Впишите расшифрованное слово" },
   { id: "foto", s: "❖", ru: "Старинная фотография", tr: "Eski fotoğraf" },
   { id: "parca", s: "◈", ru: "Фрагмент артефакта", tr: "Artefakt parçası" }
 ];
@@ -587,9 +597,8 @@ function baslat() {
 }
 function yaziTipleri() {
   if (!document.fonts || !document.fonts.load) return Promise.resolve();
-  const ornek = "Aa Яя Şş 𓂀";
-  return Promise.all(["400 10pt Nunito", "600 10pt Nunito", "700 10pt Nunito", "800 10pt Nunito", "600 10pt 'Cormorant Garamond'", "700 10pt 'Cormorant Garamond'",
-    "10pt 'Noto Sans Egyptian Hieroglyphs'"].map((f) => document.fonts.load(f, ornek).catch(() => null)));
+  const ornek = "Aa Яя Şş";
+  return Promise.all(["400 10pt Nunito", "600 10pt Nunito", "700 10pt Nunito", "800 10pt Nunito", "600 10pt 'Cormorant Garamond'", "700 10pt 'Cormorant Garamond'"].map((f) => document.fonts.load(f, ornek).catch(() => null)));
 }
 
 (async function () {

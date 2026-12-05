@@ -229,22 +229,22 @@
       "baslik": { "ru": "Послание из прошлого", "tr": "Geçmişten Mesaj" },
       "yer": { "ru": "Египетский обелиск (Ипподром)", "tr": "Dikilitaş (Sultanahmet Meydanı)" },
       "hikaye": {
-        "ru": "Гевхерли оставляла важные сообщения в виде загадок и шифров. Её последнюю фразу доверенный человек зашифровал древними символами. Разгадайте её — она понадобится в финале.",
+        "ru": "Гевхерли оставляла важные сообщения в виде загадок и шифров. Её последнее слово доверенный человек зашифровал древними символами. Разгадайте его — оно понадобится в финале.",
         "tr": "Gevherli önemli mesajlarını bilmece ve şifrelerle bırakırdı. Son sözünü güvendiği biri eski simgelerle şifreledi. Çözün — finalde gerekecek."
       },
       "gorev": {
         "ru": [
           "Найдите конверт с условным алфавитом.",
           "Сопоставьте загадочные символы с буквами русского алфавита.",
-          "Найдите те же символы на обелиске и расшифруйте слово или фразу."
+          "Найдите те же символы на обелиске и расшифруйте слово."
         ],
         "tr": [
           "Şifre alfabesinin bulunduğu zarfı bulun.",
           "Gizemli simgeleri Rus alfabesindeki harflerle eşleştirin.",
-          "Aynı simgeleri dikilitaşın üzerinde bulun ve kelimeyi veya cümleyi çözün."
+          "Aynı simgeleri dikilitaşın üzerinde bulun ve kelimeyi çözün."
         ]
       },
-      "kosul": { "ru": "Расшифрованная фраза — это артефакт, она потребуется в финале.", "tr": "Çözülen cümle artefakttır; finalde gerekecek." },
+      "kosul": { "ru": "Расшифрованное слово — это артефакт, оно потребуется в финале.", "tr": "Çözülen kelime artefakttır; finalde gerekecek." },
       "artefakt": { "ru": "Заклинание", "tr": "Büyü sözü" }
     },
 

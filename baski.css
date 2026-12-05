@@ -8,7 +8,6 @@
   --cizgi: #d9c9a8;
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "Nunito", "DejaVu Sans", Arial, sans-serif;
-  --hiyero: "Noto Sans Egyptian Hieroglyphs", sans-serif;
 }
 * { box-sizing: border-box; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -66,6 +65,9 @@ p { margin: 0 0 2mm; }
 .kutu-not { background: var(--krem); border-left: 2pt solid var(--altin); padding: 2.5mm 3.5mm; border-radius: 0 2mm 2mm 0; font-size: 9.5pt; }
 .cevap { border: 1.2pt solid #b3261e; border-radius: 2mm; padding: 2.5mm 3.5mm; font-size: 9.5pt; }
 .cevap b { color: #b3261e; }
+.cevap-simge { display: flex; gap: 3mm; align-items: flex-end; margin: 1.5mm 0; }
+.cevap-simge span { display: flex; flex-direction: column; align-items: center; gap: .5mm; }
+.cevap-simge b { color: var(--murdum) !important; font-size: 8pt; }
 
 /* yarım sayfa (A5) */
 .iki-yarim { display: grid; grid-template-rows: 1fr 1fr; height: 100%; gap: 8mm; }
@@ -153,15 +155,17 @@ p { margin: 0 0 2mm; }
 /* şifre */
 .alfabe { display: grid; grid-template-columns: repeat(11, 1fr); border: .8pt solid var(--altin); border-radius: 2mm; overflow: hidden; margin: 3mm 0; }
 .alfabe div { text-align: center; border-right: .4pt solid var(--altin-acik); border-bottom: .4pt solid var(--altin-acik); padding: 1mm 0; }
-.alfabe .h { font: 17pt/1.2 var(--hiyero); display: block; }
+.alfabe .h { display: flex; align-items: center; justify-content: center; height: 12mm; }
+.alfabe .h img { display: block; max-width: 92%; }
 .alfabe .l { font: 800 10pt var(--sans); }
-.kutular { display: flex; flex-wrap: wrap; gap: 4mm; margin-top: 2mm; }
-.kutular .kelime { display: flex; gap: 1mm; }
-.kutular .kelime span { width: 7.5mm; height: 9mm; border: .8pt solid #9c9282; border-radius: 1mm; }
+.kutular { display: flex; flex-wrap: wrap; justify-content: center; gap: 4mm; margin-top: 2mm; }
+.kutular .kelime { display: flex; gap: 1.5mm; }
+.kutular .kelime span { width: 10mm; height: 12mm; border: .8pt solid #9c9282; border-radius: 1mm; }
 .mesaj-afis { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; text-align: center; }
 .mesaj-afis h1 { font: 600 34pt var(--serif); margin-bottom: 3mm; }
 .mesaj-afis .kelimeler { display: flex; flex-direction: column; gap: 10mm; margin: 14mm 0; }
-.mesaj-afis .kelimeler div { font: 34pt/1 var(--hiyero); letter-spacing: 4mm; }
+.mesaj-afis .kelimeler div { display: flex; align-items: center; justify-content: center; gap: 5mm; }
+.mesaj-afis .kelimeler img { display: block; }
 
 /* listeler (baharat, alışveriş) */
 .liste-tablo { width: 100%; border-collapse: collapse; font-size: 10pt; margin-top: 2mm; }
@@ -235,13 +239,13 @@ p { margin: 0 0 2mm; }
 .a6 .kutu-not, .a6 .cevap { padding: 1.5mm 2.5mm; margin-top: 1.5mm !important; }
 .a6 .cerceve .kutu-not, .a6 .cevap { font-size: 7.2pt; }
 .a6 .foto-alan { font-size: 6.4pt; }
-.a6 .alfabe { margin: 1.5mm 0; }
-.a6 .alfabe div { padding: .4mm 0; }
-.a6 .alfabe .h { font-size: 10.5pt; }
-.a6 .alfabe .l { font-size: 6.4pt; }
-.a6 .kutular { gap: 2mm; margin-top: 1mm; }
-.a6 .kutular .kelime { gap: .6mm; }
-.a6 .kutular .kelime span { width: 4.4mm; height: 5.6mm; }
+.a6 .alfabe { margin: 1.2mm 0 1.5mm; grid-template-columns: repeat(7, 1fr); }
+.a6 .alfabe div { padding: .5mm 0 .3mm; }
+.a6 .alfabe .h { height: 9.9mm; }
+.a6 .alfabe .l { font-size: 7pt; }
+.a6 .kutular { gap: 2mm; margin-top: 1.5mm; }
+.a6 .kutular .kelime { gap: 1.2mm; }
+.a6 .kutular .kelime span { width: 9mm; height: 10.5mm; }
 .a6 .liste-tablo { font-size: 7.4pt; margin-top: 1mm; }
 .a6 .liste-tablo th { font-size: 5.8pt; }
 .a6 .liste-tablo th, .a6 .liste-tablo td { padding: 1mm 1.2mm; }
