@@ -397,7 +397,7 @@ function bonusKartlari() {
       "<p>" + E(g.aciklama.ru) + "</p>" + trY('<p class="tr-k">' + E(g.aciklama.tr) + "</p>"),
       '<p class="kutu-not"><b>' + ik("Награда", "Ödül") + ":</b> " + E(g.artefakt.ru) + trY(' <span class="tr">· ' + E(g.artefakt.tr) + "</span>") + "</p>",
       id === "gulhane" ? gulhaneCevap() : "",
-      id === "kaptan" ? satir(ik("Ответ: год смерти капитана (заполните заранее)", "Cevap: kaptanın ölüm yılı")) : "",
+      id === "kaptan" ? satir(ik("Год смерти с надгробия (нашла команда)", "Takımın mezar taşında bulduğu yıl")) : "",
       '<p class="tr">' + ik("Бонусы выполняют в любой момент квеста. Выданные алмазы сразу сообщайте организатору (1 алмаз = 1 000 в игре).",
         "Bonuslar quest boyunca istenen an yapılır. Verilen elmasları hemen yöneticiye bildirin (1 elmas = oyunda 1.000).") + "</p>"
     ], "gk"));
@@ -414,7 +414,7 @@ function bonusSayfasi() {
     h += "<h3>" + E(g.baslik.ru) + trY(' <span class="tr">· ' + E(g.baslik.tr) + "</span>") + "</h3>" +
       ikiSutun("<p>" + E(g.aciklama.ru) + "</p><p><b>" + E(g.artefakt.ru) + "</b></p>", '<p class="tr-k">' + E(g.aciklama.tr) + '</p><p class="tr-k"><b>' + E(g.artefakt.tr) + "</b></p>");
     if (id === "gulhane") h += gulhaneCevap();
-    if (id === "kaptan") h += satir(ik("Ответ: год смерти капитана (заполните заранее)", "Cevap: kaptanın ölüm yılı"));
+    if (id === "kaptan") h += satir(ik("Год смерти с надгробия (нашла команда)", "Takımın mezar taşında bulduğu yıl"));
   }
   return [sayfa(h + "</div>", "Bonus görevler · görevli kartı")];
 }
