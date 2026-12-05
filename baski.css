@@ -135,7 +135,7 @@ p { margin: 0 0 2mm; }
 .cizelge td { height: 17mm; }
 .cizelge .renk { display: inline-block; width: 4mm; height: 4mm; border-radius: 50%; vertical-align: -0.5mm; margin-right: 1.5mm; }
 
-/* tekerleme, atasözü, oyun kartları */
+/* tekerleme, atasözü kartları */
 .tk .tr-metin { font: 700 12.5pt/1.25 var(--sans); margin: 1.5mm 0 1.5mm; }
 .tk .kiril { font-style: italic; font-size: 10pt; margin-bottom: 1.5mm; }
 .tk .anlam { font-size: 8.5pt; color: var(--soluk); position: absolute; left: 5mm; right: 5mm; bottom: 3mm; }
@@ -145,10 +145,6 @@ p { margin: 0 0 2mm; }
 .as .devam b { color: #b3261e; }
 .as .orj { font-style: italic; font-size: 9.5pt; color: var(--soluk); margin-top: 2mm; }
 .as .anlam { font-size: 9pt; margin-top: 1.5mm; }
-.oy h2 { font: 600 17pt var(--serif); }
-.oy h2 small { font: 600 11pt var(--serif); color: var(--soluk); margin-left: 2mm; }
-.oy p { font-size: 9.5pt; }
-.oy .mal { font-size: 8.5pt; color: var(--soluk); }
 .kibrit { display: grid; grid-template-columns: auto auto; gap: .5mm 5mm; font-size: 9.5pt; margin-top: 1mm; }
 .kibrit .s { font: 800 12pt ui-monospace, "DejaVu Sans Mono", monospace; }
 
@@ -332,7 +328,7 @@ p { margin: 0 0 2mm; }
 .a6 .metin-k .sahne { font-style: italic; color: var(--soluk); }
 .a6 .metin-k > .ust-etiket { margin-bottom: 1mm; }
 
-/* tekerleme, atasözü, oyun, artefakt: A6'da büyük */
+/* tekerleme, atasözü, artefakt: A6'da büyük */
 .a6 .tk { height: 100%; display: flex; flex-direction: column; justify-content: center; text-align: center; }
 .a6 .tk .tr-metin { font: 700 15pt/1.3 var(--sans); margin: 4mm 0 3mm; }
 .a6 .tk.uzun-kelime .tr-metin { font-size: 12pt; }
@@ -345,12 +341,6 @@ p { margin: 0 0 2mm; }
 .a6 .as .devam { font-size: 12.5pt; padding-top: 3mm; }
 .a6 .as .orj { font-size: 10.5pt; margin-top: 4mm; }
 .a6 .as .anlam { font-size: 10pt; margin-top: 2.5mm; }
-.a6 .oy h2 { font-size: 19pt; margin: 1mm 0 2mm; }
-.a6 .oy h2 small { display: block; margin: 0; font-size: 12pt; }
-.a6 .cerceve .oy p { font-size: 9.2pt; line-height: 1.35; }
-.a6 .cerceve .oy p.tr { font-size: 8pt; }
-.a6 .cerceve .oy p.mal { font-size: 8pt; }
-.a6 .oy .kibrit { font-size: 9pt; }
 .a6 .art { height: 100%; }
 .a6 .art .ic { padding: 5mm; }
 .a6 .art .sembol { font-size: 40pt; }
@@ -358,7 +348,7 @@ p { margin: 0 0 2mm; }
 .a6 .art .tr { font-size: 10pt; }
 .a6 .art .ust-etiket { font-size: 8pt; }
 .a6 .art .satir { height: 9mm; }
-.a6 .cerceve:has(> .tk, > .as, > .oy, > .art) { padding: 5mm; }
+.a6 .cerceve:has(> .tk, > .as, > .art) { padding: 5mm; }
 
 .cevaplar { margin: 1mm 0 0; padding-left: 5mm; font-size: 9.5pt; }
 .cevaplar li { margin: .6mm 0; }

@@ -45,7 +45,7 @@
       "puan": { "ru": "Сначала спросите про аллергию. 30 секунд на человека. Не менее 5 верных → жемчужина (вручает официант). 8 верных → 1 алмаз, 10 верных → 2 алмаза.", "tr": "Önce alerjiyi sorun. Kişi başı 30 saniye. En az 5 doğru → inci (garson teslim eder). 8 doğru → 1 elmas, 10 doğru → 2 elmas." }
     },
     "oyun": {
-      "malzeme": { "ru": "Песочные часы 60 с, 20 палочек, 3 непрозрачных стаканчика и шарик, крупные спички, 8–10 цветных фишек и ткань, дженга, карточки игр, серьги ×12, алмазы", "tr": "60 sn kum saati, 20 çubuk, 3 opak bardak ve top, iri kibrit, 8–10 renkli fiş ve bez, jenga, oyun kartları, küpe ×12, elmas" },
+      "malzeme": { "ru": "Песочные часы 60 с, 20 палочек, 3 непрозрачных стаканчика и шарик, крупные спички, 8–10 цветных фишек и ткань, дженга, серьги ×12, алмазы", "tr": "60 sn kum saati, 20 çubuk, 3 opak bardak ve top, iri kibrit, 8–10 renkli fiş ve bez, jenga, küpe ×12, elmas" },
       "puan": { "ru": "На каждую игру — новый представитель команды, до 60 секунд. Минимум 3 победы → серьги. Все 5 игр выиграны вовремя → 1 алмаз.", "tr": "Her oyuna yeni bir temsilci, en fazla 60 saniye. En az 3 galibiyet → küpeler. 5 oyunun hepsi süresinde → 1 elmas." }
     },
     "dondurma": {

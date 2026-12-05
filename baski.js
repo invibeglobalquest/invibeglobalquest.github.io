@@ -215,7 +215,12 @@ function ozelBolum(id) {
     case "amfi": return '<p class="kutu-not" style="margin-top:4mm">' + ik("Карточки пословиц — отдельный набор (20 шт.): читайте начало, команда продолжает и объясняет смысл. Бонус: 3 скороговорки на выбор команды (карточки скороговорок) — 1 алмаз.", "Atasözü kartları ayrı bir takımdır. Bonus: takımın seçtiği 3 tekerleme (tekerleme kartları) — 1 elmas.") + "</p>";
     case "simit": return '<div class="cevap" style="margin-top:4mm"><b>' + ik("Фраза", "Cümle") + ":</b> " + E(M.simit_cumle.kelimeler.map((k) => k[0]).join(" ")) + '<br><span class="tr">' + E(M.simit_cumle.ru) + "</span></div>";
     case "iz": return '<p class="kutu-not" style="margin-top:4mm">' + ik("Сверьте с карточкой: та же точка, тот же ракурс, 10 человек на тех же местах и в тех же позах.", "Kartla karşılaştırın: aynı nokta, aynı açı, 10 kişi aynı yerlerde ve aynı pozlarda.") + "</p>";
-    case "oyun": return '<p class="kutu-not" style="margin-top:4mm">' + ik("Карточки игр — отдельный набор; ответы к «Спичкам» на карточке игры.", "Oyun kartları ayrı bir takımdır; kibrit cevapları kartın üstünde.") + "</p>";
+    case "oyun": {
+      // Oyunlar masada; ayrı oyun kartı basılmaz. Ustaya ipucu ve kibrit cevapları görevli kartında.
+      const ip = M.oyunlar.find((o) => o.ipucu), kb = M.oyunlar.find((o) => o.bulmaca);
+      return (ip ? '<p class="kutu-not" style="margin-top:3mm">' + E(ip.ipucu.ru) + trY(' <span class="tr">' + E(ip.ipucu.tr) + "</span>") + "</p>" : "") +
+        (kb ? "<h3>" + ik("Спички — ответы", "Kibrit cevapları") + '</h3><div class="kibrit">' + kb.bulmaca.map((b) => '<span class="s">' + E(b.soru) + "</span><span>→ <b>" + E(b.cevap) + "</b></span>").join("") + "</div>" : "");
+    }
     default: return "";
   }
 }
@@ -314,16 +319,6 @@ function atasozuSeti() {
 }
 function atasozuKartlari() { return atasozuSeti().map(a6Kart); }
 function atasozu() { return KUCUK ? a6Sayfalar(atasozuKartlari(), "Atasözü kartları") : izgara(atasozuSeti(), "i2x4", 8, "Atasözü kartları"); }
-
-function oyunSeti() {
-  const kart = (o) => '<div class="oy"><div class="ust-etiket">' + ik("Игра с Тенью", "Gölgeyle Oyun") + "</div><h2>" + E(o.ru.ad) + trY("<small>" + E(o.tr.ad) + "</small>") + "</h2>" +
-    "<p>" + E(o.ru.kural) + "</p>" + trY('<p class="tr">' + E(o.tr.kural) + "</p>") + '<p class="mal">Реквизит: ' + E(ruKisim(o.malzeme)) + " · до 60 секунд</p>" +
-    (o.ipucu ? '<p class="kutu-not">' + E(o.ipucu.ru) + "</p>" : "") +
-    (o.bulmaca ? '<div class="kibrit">' + o.bulmaca.map((b) => '<span class="s">' + E(b.soru) + '</span><span>→ <b>' + E(b.cevap) + "</b></span>").join("") + "</div>" : "") + "</div>";
-  return M.oyunlar.map(kart);
-}
-function oyunKartlari() { return oyunSeti().map(a6Kart); }
-function oyun() { return KUCUK ? a6Sayfalar(oyunKartlari(), "Gölgeyle Oyun kartları") : izgara(oyunSeti(), "i2x3", 6, "Gölgeyle Oyun kartları"); }
 
 function sifre() { return kartSayfalari(takimNolari().map(sifreKart), "Şifre zarfı").concat([sifreAfisi()]); }
 // Şifre simgesi: x = [harf, svg dosyası, kaynak genişlik px, kaynak yükseklik px]; simgeler kaynaktaki boy oranlarıyla basılır
@@ -452,7 +447,6 @@ const BOLUMLER = [
   { id: "bonus", ad: "Bonus görevler · görevli kartı", f: bonus },
   { id: "tekerleme", ad: "Tekerleme kartları (2 takım)", f: tekerleme },
   { id: "atasozu", ad: "Atasözü kartları", f: atasozu },
-  { id: "oyun", ad: "Gölgeyle Oyun kartları", f: oyun },
   { id: "sifre", ad: "Şifre zarfı + dikilitaş afişi", f: sifre },
   { id: "simit", ad: "Simitçi cümle kartı", f: simit },
   { id: "baharat", ad: "Baharat tarif kartı", f: baharat },
@@ -489,11 +483,10 @@ function takimZarfi(n) {
 const NOKTA_EKLERI = {
   amfi: { k: () => atasozuKartlari().concat(tekerlemeKartlari(), artefaktA6("parca")), f: () => atasozu().concat(tekerleme(), artefaktSayfalari("parca")), ru: "карточки пословиц ({a}) и скороговорок (2 набора), фрагменты артефакта (12)", tr: "atasözü ({a}) ve tekerleme kartları (2 takım), artefakt parçası (12)" },
   iz: { k: () => artefaktA6("foto"), f: () => artefaktSayfalari("foto"), ru: "карточки «Старинная фотография» (12)", tr: "«Eski fotoğraf» kartı (12)" },
-  dikilitas: { a4: () => [sifreAfisi()], k: () => artefaktA6("buyu"), f: () => [sifreAfisi()].concat(artefaktSayfalari("buyu")), ru: "плакат «Послание обелиска», карточки «Заклинание» (12)", tr: "Dikilitaş mesaj afişi, büyü sözü kartı (12)" },
-  oyun: { k: () => oyunKartlari(), f: () => oyun(), ru: "карточки игр ({o})", tr: "Gölgeyle Oyun kartları ({o})" }
+  dikilitas: { a4: () => [sifreAfisi()], k: () => artefaktA6("buyu"), f: () => [sifreAfisi()].concat(artefaktSayfalari("buyu")), ru: "плакат «Послание обелиска», карточки «Заклинание» (12)", tr: "Dikilitaş mesaj afişi, büyü sözü kartı (12)" }
 };
 function halkaSirasi() { return VERI.rotalar[takimNolari()[0]] || istIdleri(); }
-function ekMetin(x) { return x.replace("{a}", M.atasozleri.length).replace("{o}", M.oyunlar.length); }
+function ekMetin(x) { return x.replace("{a}", M.atasozleri.length); }
 function yoneticiKapak() {
   // Organizatörün paketleme listesi: her iki dilde (oyunculara gitmez)
   const sat = (ru, tr) => '<li><span class="kare"></span><span><b>' + E(tr) + '</b><span class="ru-alt">' + E(ru) + "</span></span></li>";
