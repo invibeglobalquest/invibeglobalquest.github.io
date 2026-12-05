@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12n";
+const UYGULAMA_SURUM = "24.12o";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -80,6 +80,8 @@ const METIN = {
     liderMisin: "Вы лидер команды?", liderAcik: "Откройте личную ссылку лидера, которую дал организатор, или введите код.",
     kodGir: "Ввести код лидера", kod: "Код лидера", liderOl: "Войти как лидер", kodHata: "Неверный код для этой команды.",
     linkHata: "Ссылка лидера недействительна. Попросите у организатора новую.",
+    yukleBaslik: "Квест как приложение", yukleAcik: "Иконка на главном экране, открывается на весь экран — без адресной строки.", yukleBtn: "Установить приложение",
+    yukleIos: "В Safari нажмите «Поделиться» (квадрат со стрелкой) и выберите «На экран „Домой“».",
     izleyiciBant: "Вы участник команды · фото на точках загружает лидер", liderBant: "Вы лидер: только вы отмечаете точки этой команды.",
     bekleniyor: "Ждём старта — лидер команды нажмёт «Начать квест». Экран обновится сам.",
     liderFotoBekle: "Когда команда придёт, лидер отметит прибытие.", liderBitirecek: "Лидер отметит выполнение задания.",
@@ -159,6 +161,8 @@ const METIN = {
     liderMisin: "Takım lideri misiniz?", liderAcik: "Organizatörün verdiği lider linkini açın veya kodu girin.",
     kodGir: "Lider kodunu gir", kod: "Lider kodu", liderOl: "Lider olarak gir", kodHata: "Bu takım için kod yanlış.",
     linkHata: "Lider linki geçersiz. Organizatörden yenisini isteyin.",
+    yukleBaslik: "Uygulama olarak yükle", yukleAcik: "Ana ekranda simge olur, adres çubuğu olmadan tam ekran açılır.", yukleBtn: "Uygulamayı yükle",
+    yukleIos: "Safari'de «Paylaş» düğmesine (oklu kare) basıp «Ana Ekrana Ekle»yi seçin.",
     izleyiciBant: "Takım üyesisiniz · noktalarda fotoğrafı lider yükler", liderBant: "Liderisiniz: bu takımın noktalarını yalnızca siz işaretlersiniz.",
     bekleniyor: "Başlangıç bekleniyor — takım lideri «Questi başlat»a basacak. Ekran kendiliğinden güncellenir.",
     liderFotoBekle: "Takım noktaya varınca lider işaretleyecek.", liderBitirecek: "Görev bitince lider işaretleyecek.",

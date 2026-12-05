@@ -136,8 +136,10 @@ function girisCiz() {
     takimNolari().map((n) => '<option value="' + esc(n) + '">' + esc(t("takim")) + " " + esc(n) + "</option>").join("") + "</select></label>" +
     '<label class="alan">' + esc(t("kod")) + '<input id="liderKod" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>' +
     '<p class="hata" id="liderHata" role="alert"></p><button type="submit" class="btn ana">' + esc(t("liderOl")) + "</button></form></div>";
+  h += '<div id="yuklemeKart"></div>';
   h += '<p class="alt-link"><a href="yonetici.html">' + ikon("kilit") + " " + esc(t("yoneticiLink")) + "</a></p>" + markaAlt();
   s.innerHTML = h;
+  yuklemeKartiGuncelle();
   dilDugmeleri($("dilKutu"), yenidenCiz);
   s.querySelectorAll(".takim-btn").forEach((b) => (b.onclick = () => izleyiciSec(b.dataset.takim)));
   $("liderAcBtn").onclick = () => { $("liderForm").hidden = false; $("liderAcBtn").hidden = true; $("liderKod").focus(); };
@@ -149,6 +151,29 @@ function girisCiz() {
     if (!ok) { $("liderHata").textContent = t("kodHata"); return; }
     liderGiris(n);
   };
+}
+
+// ---------- Uygulama olarak yükleme (PWA): Android Chrome'da düğme, iPhone Safari'de ipucu ----------
+let yuklemeIstegi = null;
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); yuklemeIstegi = e; yuklemeKartiGuncelle(); });
+window.addEventListener("appinstalled", () => { yuklemeIstegi = null; yuklemeKartiGuncelle(); });
+function uygulamaModu() { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; }
+function iosCihaz() { return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
+function yuklemeKartiGuncelle() {
+  const k = $("yuklemeKart");
+  if (!k) return;
+  const kart = (ic) => '<div class="kart yukle-kart"><h3>' + ikon("indir") + " " + esc(t("yukleBaslik")) + "</h3>" + ic + "</div>";
+  if (uygulamaModu()) k.innerHTML = "";
+  else if (yuklemeIstegi) {
+    k.innerHTML = kart('<p class="soluk">' + esc(t("yukleAcik")) + '</p><button type="button" class="btn ikincil kucuk" id="yukleBtn">' + esc(t("yukleBtn")) + "</button>");
+    $("yukleBtn").onclick = async () => {
+      const e = yuklemeIstegi;
+      yuklemeIstegi = null;
+      try { await e.prompt(); await e.userChoice; } catch (x) {}
+      yuklemeKartiGuncelle();
+    };
+  } else if (iosCihaz()) k.innerHTML = kart('<p class="soluk">' + esc(t("yukleIos")) + "</p>");
+  else k.innerHTML = "";
 }
 
 // Takım üyesi: yalnızca izler (sunucudan okur)

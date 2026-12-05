@@ -75,6 +75,12 @@ Lider telefon değiştirirse lider linkini yeni telefonda açar; takım kaldığ
 - **Paylaşım önizlemesi:** Link WhatsApp/Telegram'da kapak görseli ve başlıkla görünür (`medya/og.jpg`).
 - İkonlar emoji yerine altın çizgi ikon seti (`ikonlar.js`); yazı tipleri depoda (`vendor/fonts`).
 
+## Telefona uygulama olarak yükleme (PWA, ücretsiz)
+Site bir PWA'dır; mağaza gerekmez. Ana ekranda simge olur, adres çubuğu olmadan tam ekran açılır.
+- **Android (Chrome):** ortak linkin açılış ekranında **«Uygulamayı yükle»** kartı çıkar → **Yükle**. Ya da Chrome menüsü ⋮ → «Uygulamayı yükle / Ana ekrana ekle». Yüklenen uygulama Chrome ile aynı verileri kullanır: lider linkiyle girmiş lider uygulamada da lider kalır.
+- **iPhone (Safari):** açılış ekranındaki kart yolu gösterir: Paylaş (oklu kare) → **Ana Ekrana Ekle**. iPhone'da ana ekrandaki uygulamanın verileri Safari'den ayrıdır: lider uygulamayı ana ekrandan açınca **«Lider kodunu gir»** ile kodunu bir kez daha girer.
+- Uygulama zaten yüklüyse kart görünmez. Manifest: `manifest.webmanifest` (ikonlar, ekran görüntüleri `medya/ekran-1…3.webp`).
+
 ## Oyun raporu (`rapor.html`)
 Oyun bitince her takım için bir sayfalık rapor: **«Проклятие снято»** başlığı, Gevherli'nin teşekkür mektubu, toplam süre, başlangıç/bitiş saati, tamamlanan nokta, artefakt (telefondaki gibi «8/10», yol görevi artefaktı «+1»), puan, **hatıra fotoğrafları** (her noktanın ödül fotoğrafı + yol görevi fotoğrafları, nokta adlarıyla; dokununca büyük hâli) ve rota saatleri (varış / tamamlandı, ★ artefakt).
 - **Takım:** bitiş ekranındaki **Oyun raporu** düğmesi ya da `rapor.html?t=3` (takım linki gibi herkese açık; takıma gönderilebilir). Yönetici panelinde takım detayında da **Oyun raporu** linki var.
