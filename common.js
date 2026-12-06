@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12p";
+const UYGULAMA_SURUM = "24.12q";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -42,6 +42,7 @@ const METIN = {
     varis: "Прибытие {s}", tamamla: "Задание выполнено", tamamlaOnce: "Сначала отметьте прибытие на точку",
     artefaktAldik: "Мы получили артефакт: {a}", tamamlandi: "Выполнено · {s}", plan: "План",
     tumNoktalar: "Все точки маршрута", yolGorevleri: "Бонусные задания",
+    onizlemeNot: "Нажмите на точку, чтобы прочитать её историю и задание. Ссылки на карту откроются после старта.",
     yolGorevAcik: "Можно выполнить в любой момент квеста — за них дают алмазы.", fotoEkle: "Добавить фото", fotoSayisi: "Фото: {n}",
     finalBaslik: "Все точки пройдены!", finaleVardik: "Мы в цистерне", bitisteSiniz: "Ваша последняя точка была в цистерне — вы уже на финише.",
     bitti: "Квест завершён!", toplamSure: "Общее время", artefaktlar: "Артефакты", puan: "Алмазы", elmasGir: "Алмазы (физ.)",
@@ -125,6 +126,7 @@ const METIN = {
     varis: "Varış {s}", tamamla: "Görev tamamlandı", tamamlaOnce: "Önce noktaya vardığınızı işaretleyin",
     artefaktAldik: "Artefaktı aldık: {a}", tamamlandi: "Tamamlandı · {s}", plan: "Plan",
     tumNoktalar: "Rotadaki tüm noktalar", yolGorevleri: "Bonus görevler",
+    onizlemeNot: "Bir noktaya dokunup hikâyesini ve görevini inceleyebilirsiniz. Konum bağlantıları oyun başlayınca açılır.",
     yolGorevAcik: "Quest boyunca istediğiniz an yapabilirsiniz; elmas kazandırır.", fotoEkle: "Fotoğraf ekle", fotoSayisi: "{n} fotoğraf",
     finalBaslik: "Tüm noktalar tamam!", finaleVardik: "Sarnıca vardık", bitisteSiniz: "Son noktanız Sarnıç'taydı; zaten bitiş noktasındasınız.",
     bitti: "Quest tamamlandı!", toplamSure: "Toplam süre", artefaktlar: "Artefaktlar", puan: "Elmas", elmasGir: "Elmas (fiziksel)",

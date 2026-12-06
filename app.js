@@ -253,21 +253,23 @@ function hazirCiz() {
   const s = $("hazir"), r = rota();
   let h = heroHTML(t("takim"), durum.takim, true);
   h += '<div class="kart hikaye-kart"><p>' + esc(TL(VERI.giris_hikaye)) + "</p>" + dinleBtn(TL(VERI.giris_hikaye)) + "</div>";
-  h += '<h2 class="bolum-baslik">' + esc(t("rota")) + '</h2><ol class="rota-liste">';
-  h += '<li class="uc"><span class="no">◆</span><span>' + esc(t("baslangicN")) + ": " + esc(TL(VERI.baslangic.ad)) + "</span></li>";
-  r.forEach((id, i) => {
-    const n = VERI.istasyonlar[id];
-    h += '<li><span class="no">' + (i + 1) + '</span><span class="r-ikon">' + noktaIkon(id) + "</span><span>" + esc(TL(n.baslik)) +
-      "<small>" + esc(TL(n.yer)) + "</small></span></li>";
-  });
-  h += '<li class="uc"><span class="no">◆</span><span>' + esc(t("finalN")) + ": " + esc(TL(VERI.baslangic.ad)) + "</span></li></ol>";
+  // Başlamadan önce önizleme: noktaya dokununca hikâyesi ve görevi açılır (konum bağlantısı oyun başlayınca)
+  h += '<h2 class="bolum-baslik">' + esc(t("rota")) + '</h2><p class="soluk onizleme-not">' + esc(t("onizlemeNot")) + '</p><div class="rota-liste">';
+  h += '<p class="rota-uc"><span class="no">◆</span><span>' + esc(t("baslangicN")) + ": " + esc(TL(VERI.baslangic.ad)) + "</span></p>";
+  r.forEach((id, i) => { h += onizlemeSatir(id, i + 1, VERI.istasyonlar[id], noktaDetayHTML(id, true)); });
+  h += '<p class="rota-uc"><span class="no">◆</span><span>' + esc(t("finalN")) + ": " + esc(TL(VERI.baslangic.ad)) + "</span></p></div>";
   h += '<p class="not ikonlu">' + ikon("saat") + "<span>" + esc(t("kurallar", { d: noktaDk() })) + "</span></p>";
+  let bonusOn = '<h2 class="bolum-baslik">' + esc(t("yolGorevleri")) + '</h2><p class="soluk">' + esc(t("yolGorevAcik")) + '</p><div class="rota-liste">';
+  for (const bid in VERI.yol_gorevleri) bonusOn += onizlemeSatir(bid, "", VERI.yol_gorevleri[bid], yolGorevOnizleme(VERI.yol_gorevleri[bid]));
+  bonusOn += "</div>";
   if (!lider()) {
     h += '<div class="kart bekle-kart ikonlu">' + ikon("oyun") + "<span>" + esc(t("bekleniyor")) + "</span></div>" + izleBantHTML();
-    h += '<button type="button" class="btn ikincil kucuk" id="degistirBtn">' + esc(t("degistir")) + "</button>";
+    h += bonusOn + '<button type="button" class="btn ikincil kucuk" id="degistirBtn">' + esc(t("degistir")) + "</button>";
     s.innerHTML = h;
-    dilDugmeleri($("dilKutu"), yenidenCiz);
+    dilDugmeleri($("dilKutu"), yerindeCiz);
     dinleBagla(s);
+    satirlariBagla(s);
+    fotoBagla(s);
     $("degistirBtn").onclick = takimDegistir;
     return;
   }
@@ -275,10 +277,12 @@ function hazirCiz() {
   h += '<label class="alan">' + esc(t("takimAdi")) + '<input id="takimAdi" maxlength="40" autocomplete="off" value="' + esc(durum.ad || "") + '"></label>';
   h += '<label class="onay"><input type="checkbox" id="konumPaylas"' + (durum.konumPaylas !== false ? " checked" : "") + "> " + esc(t("konumPaylas")) + "</label>";
   h += '<button type="button" class="btn ana" id="baslaBtn">' + etiketli("baslat", t("basla")) + "</button>";
-  h += '<button type="button" class="btn ikincil kucuk" id="degistirBtn">' + esc(t("liderCikis")) + "</button>";
+  h += bonusOn + '<button type="button" class="btn ikincil kucuk" id="degistirBtn">' + esc(t("liderCikis")) + "</button>";
   s.innerHTML = h;
-  dilDugmeleri($("dilKutu"), () => { durum.ad = $("takimAdi").value; yenidenCiz(); });
+  dilDugmeleri($("dilKutu"), () => { durum.ad = $("takimAdi").value; yerindeCiz(); });
   dinleBagla(s);
+  satirlariBagla(s);
+  fotoBagla(s);
   $("baslaBtn").onclick = baslat;
   $("degistirBtn").onclick = takimDegistir;
 }
@@ -353,15 +357,36 @@ function gorselHTML(n) {
     '<img src="' + esc(n.gorsel) + '" alt="" loading="lazy" decoding="async"><span class="gorsel-ikon">' + ikon("goz") + "</span></button>" +
     "<figcaption>" + esc(n.gorsel_not ? TL(n.gorsel_not) : t("gorselBuyut")) + "</figcaption></figure>";
 }
-function noktaDetayHTML(id) {
+// onizleme: oyun başlamadan inceleme (konum bağlantısı yok)
+function noktaDetayHTML(id, onizleme) {
   const n = VERI.istasyonlar[id];
-  let h = '<a class="btn harita" target="_blank" rel="noopener" href="' + haritaLink(n.lat, n.lng) + '">' + etiketli("konum", t("konumaGit")) + "</a>";
+  let h = onizleme ? "" : '<a class="btn harita" target="_blank" rel="noopener" href="' + haritaLink(n.lat, n.lng) + '">' + etiketli("konum", t("konumaGit")) + "</a>";
   h += '<details class="hikaye"><summary>' + esc(t("hikaye")) + "</summary><p>" + esc(TL(n.hikaye)) + "</p>" + dinleBtn(TL(n.hikaye)) + "</details>";
   h += '<h3 class="kucuk-baslik">' + esc(t("gorevB")) + "</h3>" + gorevListesi(n);
   h += gorselHTML(n);
   if (n.kosul) h += '<p class="kosul">' + esc(TL(n.kosul)) + "</p>";
   h += '<div class="artefakt-kutu">' + ikon("yildiz") + "<span><b>" + esc(t("artefakt")) + ":</b> " + esc(TL(n.artefakt)) + "</span></div>";
   return h;
+}
+
+// açılır satır: başlıkta numara/ikon/ad, altında gizli ayrıntı (oyundaki nokta listesiyle aynı yapı)
+function onizlemeSatir(id, no, n, detay) {
+  return '<div class="nokta-satir" data-id="' + esc(id) + '"><button type="button" class="nokta-bas" aria-expanded="false">' +
+    (no ? '<span class="no">' + no + "</span>" : "") + '<span class="nokta-ikon">' + noktaIkon(id) + '</span><span class="nokta-ad">' + esc(TL(n.baslik)) +
+    (n.yer ? "<small>" + esc(TL(n.yer)) + "</small>" : "") + '</span><span class="nokta-sag ac-ok">' + ikon("asagi") + "</span></button>" +
+    '<div class="nokta-detay" hidden>' + detay + "</div></div>";
+}
+function yolGorevOnizleme(g) {
+  return "<p>" + esc(TL(g.aciklama)) + "</p>" + gorselHTML(g) + '<div class="artefakt-kutu kucuk">' + ikon("yildiz") + "<span>" + esc(TL(g.artefakt)) + "</span></div>";
+}
+function satirlariBagla(s) {
+  s.querySelectorAll(".nokta-bas").forEach((b) => {
+    b.onclick = () => {
+      const det = b.nextElementSibling, ac = det.hidden;
+      det.hidden = !ac;
+      b.setAttribute("aria-expanded", ac);
+    };
+  });
 }
 
 function oyunCiz() {
@@ -502,13 +527,7 @@ function gorselleriIndir() {
 function oyunBagla() {
   const s = $("oyun");
   fotoBagla(s);
-  s.querySelectorAll(".nokta-bas").forEach((b) => {
-    b.onclick = () => {
-      const det = b.nextElementSibling, ac = det.hidden;
-      det.hidden = !ac;
-      b.setAttribute("aria-expanded", ac);
-    };
-  });
+  satirlariBagla(s);
   const vb = $("varisBtn");
   if (vb) vb.onclick = noktayaVar;
   const tb = $("tamamBtn");

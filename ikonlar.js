@@ -31,6 +31,7 @@ const IKON = {
   ses: '<path d="M4 10h4l5-4v12l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>',
   dur: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
   ok: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  asagi: '<path d="M6 9l6 6 6-6"/>',
   bayrak: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
   paylas: '<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/>',
   indir: '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>',

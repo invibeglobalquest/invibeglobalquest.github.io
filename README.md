@@ -42,6 +42,7 @@ Site Rusça ve Türkçe çalışır (sağ üstteki RU / TR). Derleme gerekmez; H
 
 ## Takım ekranı nasıl işler? (lider)
 1. Lider kendi linkini açar → efsane, rota (Başlangıç: Binbirdirek Sarnıcı → 10 nokta → Final: Sarnıç) ve kurallar görünür → **Questi başlat**.
+   - **Başlamadan önce inceleme:** lider başlatmayı beklerken herkes (üyeler de) rotadaki noktalara ve bonus görevlere dokunup hikâyesini, görev maddelerini, görev fotoğrafını ve artefaktı okuyabilir. Bu önizlemede **Konuma git** yoktur; konum bağlantıları lider **Questi başlat**'a basınca açılır, oyun ekranı eskisi gibidir.
 2. Üstte büyük sayaç: **her nokta için 15 dk (yol + görev birlikte)**; önceki nokta bitince başlar (`data.json → nokta_dk`). Süre aşılırsa sayaç kırmızıya döner, `+02:15 gecikme` gösterir; telefon titrer, kısa bir uyarı sesi çalar ve üstte uyarı çıkar. Oyun sırasında lider telefonunun ekranı kendiliğinden kapanmaz (GPS ve uyarılar çalışmaya devam eder).
 3. Sıradaki nokta kartında: **📍 Konuma git** (Google Maps yürüyüş yol tarifi), hikâye, görev maddeleri, koşul ve kazanılacak artefakt.
 4. **Adım 1 — Noktaya vardık:** Noktaya varınca lider düğmeye basar (onay sorar); varış kaydıdır, fotoğraf gerekmez. GPS açıksa noktaya uzaklık da kaydedilir ve 150 m'den uzaksa onay kutusunda uyarı çıkar; uzaklık yönetici panelinde görünür. Her noktada **tek fotoğraf** vardır: ödül fotoğrafı.
