@@ -99,8 +99,8 @@ function ekranAc() {
   if (!durum.takim) { girisCiz(); goster("giris"); return; }
   if (!durum.baslangic) { hazirCiz(); goster("hazir"); return; }
   const d = durumHesapla(durum, rota());
-  if (d.faz === "bitti") { bitisCiz(); goster("bitis"); }
-  else { oyunCiz(); goster("oyun"); }
+  if (d.faz === "bitti") { bitisCiz(); goster("bitis"); fvOtomatik(); }
+  else { oyunCiz(); goster("oyun"); if (d.faz === "final") fvOnYukle(); }
   ustCiz();
   tik();
   zamanlayici = setInterval(tik, 1000);
@@ -666,6 +666,7 @@ function bitisCiz() {
     "<div><small>" + esc(t("puan")) + '</small><b id="bitisPuan">' + elmasYaz(toplamPuan()) + "</b></div></div></div>";
   // lanet kalktı: finale gitme talimatı yerine Gevherli'nin teşekkür mektubu
   const mk = tesekkurMetni(durum.takim, durum.ad);
+  h += '<button type="button" class="btn ikincil fv-btn" id="fvBtn">' + etiketli("baslat", t("fvTekrar")) + "</button>";
   if (mk) h += tesekkurHTML(durum.takim, durum.ad).replace(/<\/div>$/, dinleBtn([mk.hitap].concat(mk.paragraflar, mk.imza).join(" ")) + "</div>");
   h += koleksiyonHTML(true);
   const fotolar = [];
@@ -683,7 +684,76 @@ function bitisCiz() {
   fotoBagla(s);
   dinleBagla(s);
   $("kartBtn").onclick = hatiraKarti;
+  $("fvBtn").onclick = () => finalVideoGoster(false);
   $("degistirBtn").onclick = takimDegistir;
+}
+
+// ---------- Final videosu (dikey): oyun bitince, mektuptan önce Gevherli Hanım'ın teşekkürü ----------
+// Lider "Finale vardık"a dokununca sesli başlar; izleyicilerde tarayıcı sesli otomatik oynatmaya izin vermezse
+// tek dokunuşluk "Sesli izle" düğmesi çıkar. Cihaz başına bir kez kendiliğinden açılır; bitiş ekranından yeniden izlenir.
+const A_FVIDEO = "kv_final_video";
+let fvBlobUrl = null, fvBlobDil = null, fvIndiriliyor = false, fvOtoDenendi = false;
+const fvDil = () => (DIL === "tr" ? "tr" : "ru");
+const fvAdres = () => "medya/final-dik-" + fvDil() + ".mp4", FV_AFIS = "medya/final-dik.jpg";   // afiş yazısız, iki dilde ortak
+const fvAnahtar = () => durum.takim + "/" + (durum.final || "");
+// final yürüyüşünde videoyu belleğe indir: sarnıçta sinyal zayıf olabilir
+function fvOnYukle() {
+  const dil = fvDil();
+  if (fvIndiriliyor || fvBlobDil === dil || !window.fetch || !window.URL || !URL.createObjectURL) return;
+  fvIndiriliyor = true;
+  new Image().src = FV_AFIS;   // afiş (dokun-oynat ekranının arka planı) de hazır olsun
+  fetch(fvAdres()).then((c) => { if (!c.ok) throw new Error(c.status); return c.blob(); })
+    .then((b) => { if (fvBlobUrl) URL.revokeObjectURL(fvBlobUrl); fvBlobUrl = URL.createObjectURL(b); fvBlobDil = dil; })
+    .catch(() => {}).then(() => { fvIndiriliyor = false; });
+}
+function fvOtomatik() {
+  if (fvOtoDenendi || $("fvKat") || oku(A_FVIDEO, "") === fvAnahtar()) return;
+  fvOtoDenendi = true;
+  finalVideoGoster(true);
+}
+function finalVideoGoster(oto) {
+  if ($("fvKat")) return;
+  const k = document.createElement("div");
+  k.id = "fvKat";
+  k.className = "fv-kat";
+  k.setAttribute("role", "dialog");
+  k.setAttribute("aria-modal", "true");
+  k.setAttribute("aria-label", t("fvBaslik"));
+  k.innerHTML = '<video playsinline webkit-playsinline preload="auto" poster="' + FV_AFIS + '"></video>' +
+    '<button type="button" class="fv-gec">' + esc(t("atla")) + " ›</button>" +
+    '<button type="button" class="fv-oynat" hidden><span class="fv-daire">' + ikon("baslat") + "</span><b>" + esc(t("fvBaslik")) + "</b><small>" + esc(t("fvOynat")) + "</small></button>";
+  document.body.appendChild(k);
+  const v = k.querySelector("video"), ob = k.querySelector(".fv-oynat");
+  v.src = fvBlobUrl && fvBlobDil === fvDil() ? fvBlobUrl : fvAdres();
+  let kapandi = false;
+  const tus = (e) => { if (e.key === "Escape") kapat(true); };
+  function kapat(izlendi) {
+    if (kapandi) return;
+    kapandi = true;
+    if (izlendi) yaz(A_FVIDEO, fvAnahtar());
+    document.removeEventListener("keydown", tus);
+    try { v.pause(); } catch (e) {}
+    k.classList.add("kapaniyor");
+    setTimeout(() => { k.remove(); v.removeAttribute("src"); try { v.load(); } catch (e) {} }, 300);
+  }
+  // sesli dene; tarayıcı izin vermezse dokun-oynat düğmesi
+  const oynat = () => {
+    ob.hidden = true;
+    const p = v.play();
+    if (p && p.catch) p.catch((e) => { if (!kapandi && e && e.name !== "AbortError") { ob.hidden = false; ob.focus(); } });
+  };
+  document.addEventListener("keydown", tus);
+  ob.onclick = () => { v.muted = false; oynat(); };
+  v.onclick = () => { if (v.paused) oynat(); else v.pause(); };
+  v.onpause = () => { if (!kapandi && !v.ended) ob.hidden = false; };
+  v.onplay = () => { ob.hidden = true; };
+  v.onended = () => kapat(true);
+  v.onerror = () => kapat(false);   // indirilemedi: kapanır, bitiş ekranındaki düğmeyle yeniden denenir
+  const gec = k.querySelector(".fv-gec");
+  gec.onclick = () => kapat(true);
+  gec.focus({ preventScroll: true });
+  if (oto && document.hidden) ob.hidden = false; else oynat();
+  if (oto && !lider() && navigator.vibrate) navigator.vibrate([60, 40, 120]);
 }
 
 // ---------- Artefakt koleksiyonu ve kutlama ----------

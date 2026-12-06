@@ -558,3 +558,23 @@ body.yonetici main { max-width: none; }
 .ust-sol { gap: 6px; }
 .ust-sol b { font-size: .88rem; }
 .ust-orta small { font-size: .64rem; letter-spacing: .03em; white-space: nowrap; }
+
+/* Final videosu (dikey): oyun bitince Gevherli Hanım'ın teşekkürü */
+.fv-btn { margin-top: 14px; }
+.fv-kat { position: fixed; inset: 0; z-index: 95; background: #000; display: grid; place-items: center; animation: kutGir .35s ease-out; }
+.fv-kat.kapaniyor { opacity: 0; transition: opacity .3s; }
+.fv-kat video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+.fv-gec { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); z-index: 2;
+  min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(233, 207, 143, .45); background: rgba(10, 8, 14, .55);
+  color: #f3ead8; font: 700 .95rem/1 var(--sans, system-ui, sans-serif); cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+/* düğme grubu aynanın altında (afişte ayna üst yarıda) */
+.fv-oynat { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px;
+  border: 0; padding: 24px 24px calc(13vh + env(safe-area-inset-bottom)); color: #f3ead8; cursor: pointer; text-align: center;
+  background: linear-gradient(to bottom, rgba(8, 6, 12, .2), rgba(8, 6, 12, .3) 45%, rgba(8, 6, 12, .85)); }
+.fv-oynat[hidden] { display: none; }
+.fv-daire { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; color: #1a1218;
+  background: radial-gradient(circle at 50% 35%, #f1d896, #c9a35a); box-shadow: 0 0 0 8px rgba(233, 207, 143, .18), 0 0 48px rgba(233, 190, 110, .65); }
+.fv-daire svg { width: 44px; height: 44px; margin-left: 6px; fill: currentColor; stroke: currentColor; }
+.fv-oynat b { max-width: 340px; font-family: var(--serif); font-size: 1.75rem; line-height: 1.15; font-weight: 600; text-shadow: 0 2px 16px #000; }
+.fv-oynat small { color: #e9cf8f; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; }
+@media (prefers-reduced-motion: reduce) { .fv-kat { animation: none; } }
