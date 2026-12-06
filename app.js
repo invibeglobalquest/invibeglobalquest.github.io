@@ -751,7 +751,6 @@ function finalVideoGoster(oto) {
   v.onerror = () => kapat(false);   // indirilemedi: kapanır, bitiş ekranındaki düğmeyle yeniden denenir
   const gec = k.querySelector(".fv-gec");
   gec.onclick = () => kapat(true);
-  gec.focus({ preventScroll: true });
   if (oto && document.hidden) ob.hidden = false; else oynat();
   if (oto && !lider() && navigator.vibrate) navigator.vibrate([60, 40, 120]);
 }
