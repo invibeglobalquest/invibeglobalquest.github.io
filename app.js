@@ -113,10 +113,12 @@ function aktifeKaydir(yumusak) {
 document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-geri]"); if (b) geriGit(); });
 
 function geriDugme() { return '<button type="button" class="hero-geri" data-geri="1">' + ikon("ok", "ters") + "<span>" + esc(t("geri")) + "</span></button>"; }
+// Geri ve RU/TR kapağın altında: iPhone'da tam ekranda üst köşeler saat/pil satırının altında kalıp dokunulamıyordu
 function heroHTML(baslik, sayi, geri) {
-  return '<div class="hero">' + (geri ? geriDugme() : '<div class="marka"><img src="medya/logo-mini.webp" alt="Invibe Global" width="64" height="60"></div>') + '<div class="dil" id="dilKutu"></div>' + kemerSVG() +
+  return '<div class="hero"><div class="marka"><img src="medya/logo-mini.webp" alt="Invibe Global" width="64" height="60"></div>' + kemerSVG() +
     '<p class="hero-ust">' + esc(TL(VERI.etkinlik.alt)) + "</p>" +
-    '<h1 class="hero-baslik">' + esc(baslik) + (sayi ? ' <span class="sayi">' + esc(sayi) + "</span>" : "") + '</h1><div class="altin-cizgi"></div></div>';
+    '<h1 class="hero-baslik">' + esc(baslik) + (sayi ? ' <span class="sayi">' + esc(sayi) + "</span>" : "") + '</h1><div class="altin-cizgi"></div>' +
+    '<div class="hero-alt">' + (geri ? geriDugme() : "<span></span>") + '<div class="dil" id="dilKutu"></div></div></div>';
 }
 
 function girisCiz() {

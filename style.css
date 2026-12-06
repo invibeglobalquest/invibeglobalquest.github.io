@@ -582,8 +582,10 @@ body.yonetici main { max-width: none; }
 /* iPhone'da ana ekrandan (tam ekran) açılınca: köşedeki düğmeler saat / pil göstergesinin altında kalmasın */
 .hero { padding-top: calc(66px + env(safe-area-inset-top)); }
 .hero > .marka { top: calc(10px + env(safe-area-inset-top)); left: calc(14px + env(safe-area-inset-left)); }
-.hero > .hero-geri { top: calc(14px + env(safe-area-inset-top)); left: calc(14px + env(safe-area-inset-left)); }
-.hero > .dil { top: calc(14px + env(safe-area-inset-top)); right: calc(16px + env(safe-area-inset-right)); }
+/* kapak: Geri (solda) ve RU/TR (sağda) altın çizginin altında, başlığın altında bir satırda */
+.hero { padding-bottom: 18px; }
+.hero > .hero-alt { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; min-height: 40px; }
+.hero .hero-alt .hero-geri, .hero .hero-alt .dil { position: static; }
 .lb-kapat { top: calc(10px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); }
 .y-ust { padding-top: max(10px, env(safe-area-inset-top)); }
 .cekmece-ust { padding-top: max(14px, env(safe-area-inset-top)); }
