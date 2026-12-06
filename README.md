@@ -98,7 +98,9 @@ Oyun bitince her takım için bir sayfalık rapor: **«Проклятие сня
 - Mektubun metni `data.json → tesekkur` içinde (`hitap` içindeki `{n}` takım numarası ve adıyla değişir).
 
 ## Final ekranı (`ekran.html`)
-Sarnıçtaki projeksiyon için: dizüstünü projektöre bağlayın → https://invibeglobalquest.github.io/ekran.html → PIN → **Gösterimi başlat** (tam ekran, sesli logo animasyonu; video yalnızca bu ekranda yüklenir, telefonları yavaşlatmaz). Ekranda canlı takım sıralaması, son fotoğrafların slayt gösterisi, olay şeridi ve her tamamlanan görevde büyük «artefakt kazandı» duyurusu çıkar. Yönetici panelinde **Linkler → Final ekranı** ile de açılır.
+Sarnıçtaki projeksiyon için: dizüstünü projektöre bağlayın → https://invibeglobalquest.github.io/ekran.html → PIN → **Gösterimi başlat** (tam ekran, doğrudan sıralama ekranı açılır). Ekranda canlı takım sıralaması, son fotoğrafların slayt gösterisi, olay şeridi ve her tamamlanan görevde büyük «artefakt kazandı» duyurusu çıkar. Yönetici panelinde **Linkler → Final ekranı** ile de açılır.
+
+**Final videosu (Gevherli Hanım'ın teşekkürü, ~70 sn, sesli):** tören anında, lanet kaldırıldığında oynatın. Ekranın sağ üstündeki **▶ Final videosu** düğmesine basın ya da klavyede **V** tuşuna basın (tam ekranda düğme soluk görünür, üzerine gelince belirginleşir). Video bitince sıralama ekranına kendiliğinden döner; erken kapatmak için **Esc** ya da sağ üstteki **×**. Dil ekranın diline göre seçilir: `ekran.html` Rusça (`medya/final-ru.mp4`), `ekran.html?dil=tr` Türkçe (`medya/final-tr.mp4`). Video **Gösterimi başlat**'a basıldığında arka planda yüklenmeye başlar (≈10 MB), böylece törende takılmadan oynar; telefonlarda hiç yüklenmez. Dizüstünün sesini projektör/hoparlöre vermeyi unutmayın.
 
 ## Davet girişi (`davet.html`) — quest'ten bağımsız
 150 kişilik davet gibi etkinliklerde kapıda kâğıt-kalem yerine: misafir linki açar, adını soyadını yazar, giriş kaydedilir.

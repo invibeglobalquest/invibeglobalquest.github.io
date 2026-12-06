@@ -195,6 +195,7 @@ function metinler() {
   $("kapiBaslik").textContent = TL(VERI.etkinlik.ad);
   $("baslatBtn").textContent = t("ekBaslat");
   $("tamEkranBtn").textContent = t("ekTamEkran");
+  $("finalBtn").textContent = "▶ " + t("ekFinalVideo");
   $("eAlt").textContent = TL(VERI.etkinlik.alt);
   $("eBaslik").textContent = TL(VERI.etkinlik.ad);
   $("eSiraBaslik").textContent = t("ekSiralama");
@@ -203,18 +204,34 @@ function metinler() {
   $("eAkisBaslik").textContent = t("ekOlaylar");
 }
 function tamEkran() { const e = document.documentElement; if (e.requestFullscreen) e.requestFullscreen().catch(() => {}); }
+// Gevherli Hanım'ın teşekkür finali: lanet kalktı. Ekran diline göre RU/TR dosyası; bitince sıralamaya döner
+function finalVideoHazirla() {
+  const v = $("finalVideo"), src = "medya/final-" + (DIL === "tr" ? "tr" : "ru") + ".mp4";
+  if (v.getAttribute("src") !== src) { v.src = src; v.preload = "auto"; v.load(); }
+  return v;
+}
+let finalKapat = null;
+function finalVideo() {
+  const k = $("final"), v = finalVideoHazirla();
+  if (!k.classList.contains("gizli") && !k.classList.contains("bitti")) return;
+  k.classList.remove("gizli", "bitti"); k.classList.add("giris");
+  requestAnimationFrame(() => requestAnimationFrame(() => k.classList.remove("giris")));
+  finalKapat = () => {
+    if (k.classList.contains("bitti")) return;
+    k.classList.add("bitti"); v.pause(); finalKapat = null;
+    setTimeout(() => { if (k.classList.contains("bitti")) { k.classList.add("gizli"); v.currentTime = 0; } }, 900);
+  };
+  v.onended = finalKapat; v.onerror = finalKapat; $("finalKapat").onclick = finalKapat;
+  v.muted = false;
+  try { v.currentTime = 0; } catch (e) { /* henüz yüklenmedi */ }
+  const p = v.play();
+  if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => finalKapat && finalKapat()); });
+}
 function gosterimiBaslat() {
   tamEkran();
   $("kapi").classList.add("gizli");
-  const intro = $("intro"), v = $("introVideo");
-  intro.classList.remove("gizli");
-  const bitir = () => { if (intro.classList.contains("bitti")) return; intro.classList.add("bitti"); $("ekran").classList.remove("gizli"); setTimeout(() => intro.classList.add("gizli"), 900); };
-  v.addEventListener("ended", bitir);
-  v.addEventListener("error", bitir);
-  intro.onclick = bitir;
-  setTimeout(bitir, 10000);
-  const p = v.play();
-  if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(bitir); });
+  $("ekran").classList.remove("gizli");
+  finalVideoHazirla();   // törende anında oynasın diye arka planda yüklenir
   veriBaslat();
 }
 function hazir() {
@@ -222,6 +239,12 @@ function hazir() {
   $("baslatBtn").classList.remove("gizli");
   $("baslatBtn").onclick = gosterimiBaslat;
   $("tamEkranBtn").onclick = tamEkran;
+  $("finalBtn").onclick = finalVideo;
+  document.addEventListener("keydown", (e) => {
+    if ($("ekran").classList.contains("gizli") || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "v" || e.key === "V" || e.key === "м" || e.key === "М") finalVideo();
+    else if (e.key === "Escape" && finalKapat) finalKapat();
+  });
 }
 
 (async function () {

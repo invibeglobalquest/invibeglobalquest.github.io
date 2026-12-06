@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12q";
+const UYGULAMA_SURUM = "24.12r";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -101,7 +101,7 @@ const METIN = {
     guvenlik: "Безопасность", acikMod: "Открытый режим: коды и PIN проверяются на телефоне.", guvenliMod: "Защищённый режим: коды и PIN проверяет Firebase.",
     kurulumBtn: "Настроить защищённый режим", kurulumTamam: "Аккаунты созданы. Теперь вставьте правила ниже в Firebase и сообщите, что готово.",
     kurallarKopyala: "Скопировать правила", girisHata: "Не удалось войти. Проверьте интернет.",
-    ekBaslat: "Начать показ", ekTamEkran: "Полный экран", ekSiralama: "Таблица команд", ekFotolar: "Фото квеста", ekFotoYok: "Ждём первые фото…",
+    ekBaslat: "Начать показ", ekTamEkran: "Полный экран", ekFinalVideo: "Финальное видео", ekSiralama: "Таблица команд", ekFotolar: "Фото квеста", ekFotoYok: "Ждём первые фото…",
     ekOlaylar: "Последние события", ekArtefakt: "Команда {n} получила артефакт", ekFinal: "Команда {n} вернулась в цистерну!", ekBasladi: "с начала квеста"
   },
   tr: {
@@ -184,7 +184,7 @@ const METIN = {
     guvenlik: "Güvenlik", acikMod: "Açık mod: kodlar ve PIN telefonda kontrol edilir.", guvenliMod: "Güvenli mod: kodları ve PIN'i Firebase kontrol eder.",
     kurulumBtn: "Güvenli modu kur", kurulumTamam: "Hesaplar oluşturuldu. Şimdi aşağıdaki kuralları Firebase'e yapıştırın ve bana haber verin.",
     kurallarKopyala: "Kuralları kopyala", girisHata: "Giriş yapılamadı. İnterneti kontrol edin.",
-    ekBaslat: "Gösterimi başlat", ekTamEkran: "Tam ekran", ekSiralama: "Takım sıralaması", ekFotolar: "Quest fotoğrafları", ekFotoYok: "İlk fotoğraflar bekleniyor…",
+    ekBaslat: "Gösterimi başlat", ekTamEkran: "Tam ekran", ekFinalVideo: "Final videosu", ekSiralama: "Takım sıralaması", ekFotolar: "Quest fotoğrafları", ekFotoYok: "İlk fotoğraflar bekleniyor…",
     ekOlaylar: "Son olaylar", ekArtefakt: "Takım {n} artefakt kazandı", ekFinal: "Takım {n} sarnıca döndü!", ekBasladi: "başlangıçtan beri"
   }
 };

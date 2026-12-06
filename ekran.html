@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0d0a12">
 <title>Финал · Проклятье 1001 колонны</title>
 <link rel="icon" type="image/png" href="medya/favicon.png">
-<link rel="stylesheet" href="vendor/fonts/fonts.css?v=24.12q">
-<link rel="stylesheet" href="ekran.css?v=24.12q">
+<link rel="stylesheet" href="vendor/fonts/fonts.css?v=24.12r">
+<link rel="stylesheet" href="ekran.css?v=24.12r">
 </head>
 <body>
 <section id="kapi" class="kapi">
@@ -24,13 +24,14 @@
   <a href="yonetici.html" class="geri-link">‹ Panel</a>
 </section>
 
-<div id="intro" class="intro gizli"><video id="introVideo" src="medya/intro.mp4" playsinline preload="auto"></video></div>
+<div id="final" class="final-video gizli"><video id="finalVideo" playsinline preload="none"></video><button type="button" id="finalKapat" class="final-kapat" aria-label="×">×</button></div>
 
 <main id="ekran" class="ekran gizli">
   <header class="e-ust">
     <img src="medya/logo.png" alt="Invibe Global" class="e-logo" width="80" height="75">
     <div class="e-baslik"><small id="eAlt"></small><h1 id="eBaslik"></h1></div>
     <div class="e-saat"><b id="eSaat">--:--</b><small id="eGecen"></small></div>
+    <button type="button" id="finalBtn" class="kucuk-btn final-btn"></button>
     <button type="button" id="tamEkranBtn" class="kucuk-btn"></button>
   </header>
   <section class="e-sira">
@@ -45,8 +46,8 @@
   <div id="eDuyuru" class="e-duyuru" aria-live="polite"></div>
 </main>
 
-<script src="ikonlar.js?v=24.12q"></script>
-<script src="common.js?v=24.12q"></script>
-<script src="ekran.js?v=24.12q"></script>
+<script src="ikonlar.js?v=24.12r"></script>
+<script src="common.js?v=24.12r"></script>
+<script src="ekran.js?v=24.12r"></script>
 </body>
 </html>
