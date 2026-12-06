@@ -578,3 +578,12 @@ body.yonetici main { max-width: none; }
 .fv-oynat b { max-width: 340px; font-family: var(--serif); font-size: 1.75rem; line-height: 1.15; font-weight: 600; text-shadow: 0 2px 16px #000; }
 .fv-oynat small { color: #e9cf8f; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; }
 @media (prefers-reduced-motion: reduce) { .fv-kat { animation: none; } }
+
+/* iPhone'da ana ekrandan (tam ekran) açılınca: köşedeki düğmeler saat / pil göstergesinin altında kalmasın */
+.hero { padding-top: calc(66px + env(safe-area-inset-top)); }
+.hero > .marka { top: calc(10px + env(safe-area-inset-top)); left: calc(14px + env(safe-area-inset-left)); }
+.hero > .hero-geri { top: calc(14px + env(safe-area-inset-top)); left: calc(14px + env(safe-area-inset-left)); }
+.hero > .dil { top: calc(14px + env(safe-area-inset-top)); right: calc(16px + env(safe-area-inset-right)); }
+.lb-kapat { top: calc(10px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); }
+.y-ust { padding-top: max(10px, env(safe-area-inset-top)); }
+.cekmece-ust { padding-top: max(14px, env(safe-area-inset-top)); }
