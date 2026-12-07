@@ -274,7 +274,7 @@
       "kosul": { "ru": "Не менее 5 верных ответов — жемчужина ваша (её вручает официант). 8 верных — 1 бонусный алмаз, 10 верных — 2 алмаза.", "tr": "En az 5 doğru — inci sizin (garson teslim eder). 8 doğru — 1 bonus elmas, 10 doğru — 2 elmas." },
       "artefakt": { "ru": "Жемчужина из ожерелья", "tr": "Gerdanlıktan inci" },
       "menu": [
-        { "ad": { "ru": "Шемсек", "tr": "Şemsek" }, "icerik": { "ru": "зелёный лук, сыр антеп, свежая мята, свежая петрушка, сушёная мята, сладкий перец (пул бибер)", "tr": "yeşil soğan, Antep peyniri, taze nane, taze maydanoz, kuru nane, tatlı pul biber" } },
+        { "ad": { "ru": "Семсек", "tr": "Semsek" }, "icerik": { "ru": "зелёный лук, сыр антеп, свежая мята, свежая петрушка, сушёная мята, сладкий перец (пул бибер)", "tr": "yeşil soğan, Antep peyniri, taze nane, taze maydanoz, kuru nane, tatlı pul biber" } },
         { "ad": { "ru": "Клубничное варенье", "tr": "Çilek reçeli" }, "icerik": { "ru": "клубника, мёд", "tr": "çilek, bal" } },
         { "ad": { "ru": "Айвовое варенье", "tr": "Ayva reçeli" }, "icerik": { "ru": "айва, мёд", "tr": "ayva, bal" } },
         { "ad": { "ru": "Закуска с перечной пастой", "tr": "Salçalı başlangıç" }, "icerik": { "ru": "перечная паста, маринованный заатар, грецкий орех, оливковое масло, гранатовый соус (нар экшиси)", "tr": "biber salçası, salamura zahter, ceviz, zeytinyağı, nar ekşisi" } },
