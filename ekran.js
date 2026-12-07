@@ -205,6 +205,8 @@ function metinler() {
 }
 function tamEkran() { const e = document.documentElement; if (e.requestFullscreen) e.requestFullscreen().catch(() => {}); }
 // Gevherli Hanım'ın teşekkür finali: lanet kalktı. Ekran diline göre RU/TR dosyası; bitince sıralamaya döner
+// data.json → etkinlik.final_video: false → final videosu yok (düğmesi gizli, V tuşu çalışmaz)
+const videoVar = () => VERI.etkinlik.final_video !== false;
 function finalVideoHazirla() {
   const v = $("finalVideo"), src = "medya/final-" + (DIL === "tr" ? "tr" : "ru") + ".mp4";
   if (v.getAttribute("src") !== src) { v.src = src; v.preload = "auto"; v.load(); }
@@ -212,6 +214,7 @@ function finalVideoHazirla() {
 }
 let finalKapat = null;
 function finalVideo() {
+  if (!videoVar()) return;
   const k = $("final"), v = finalVideoHazirla();
   if (!k.classList.contains("gizli") && !k.classList.contains("bitti")) return;
   k.classList.remove("gizli", "bitti"); k.classList.add("giris");
@@ -231,7 +234,7 @@ function gosterimiBaslat() {
   tamEkran();
   $("kapi").classList.add("gizli");
   $("ekran").classList.remove("gizli");
-  finalVideoHazirla();   // törende anında oynasın diye arka planda yüklenir
+  if (videoVar()) finalVideoHazirla();   // törende anında oynasın diye arka planda yüklenir
   veriBaslat();
 }
 function hazir() {
@@ -240,6 +243,7 @@ function hazir() {
   $("baslatBtn").onclick = gosterimiBaslat;
   $("tamEkranBtn").onclick = tamEkran;
   $("finalBtn").onclick = finalVideo;
+  if (!videoVar()) $("finalBtn").style.display = "none";
   document.addEventListener("keydown", (e) => {
     if ($("ekran").classList.contains("gizli") || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === "v" || e.key === "V" || e.key === "м" || e.key === "М") finalVideo();

@@ -682,7 +682,7 @@ function bitisCiz() {
     "<div><small>" + esc(t("puan")) + '</small><b id="bitisPuan">' + elmasYaz(toplamPuan()) + "</b></div></div></div>";
   // lanet kalktı: finale gitme talimatı yerine Gevherli'nin teşekkür mektubu
   const mk = tesekkurMetni(durum.takim, durum.ad);
-  h += '<button type="button" class="btn ikincil fv-btn" id="fvBtn">' + etiketli("baslat", t("fvTekrar")) + "</button>";
+  if (fvAcik()) h += '<button type="button" class="btn ikincil fv-btn" id="fvBtn">' + etiketli("baslat", t("fvTekrar")) + "</button>";
   if (mk) h += tesekkurHTML(durum.takim, durum.ad).replace(/<\/div>$/, dinleBtn([mk.hitap].concat(mk.paragraflar, mk.imza).join(" ")) + "</div>");
   h += koleksiyonHTML(true);
   const fotolar = [];
@@ -700,7 +700,7 @@ function bitisCiz() {
   fotoBagla(s);
   dinleBagla(s);
   $("kartBtn").onclick = hatiraKarti;
-  $("fvBtn").onclick = () => finalVideoGoster(false);
+  if ($("fvBtn")) $("fvBtn").onclick = () => finalVideoGoster(false);
   $("degistirBtn").onclick = takimDegistir;
 }
 
@@ -710,12 +710,14 @@ function bitisCiz() {
 const A_FVIDEO = "kv_final_video";
 let fvBlobUrl = null, fvBlobDil = null, fvIndiriliyor = false, fvOtoDenendi = false;
 const fvDil = () => (DIL === "tr" ? "tr" : "ru");
+// data.json → etkinlik.final_video: false → video yok (videosuz kopya): ne otomatik açılır ne düğmesi çıkar
+const fvAcik = () => !VERI || VERI.etkinlik.final_video !== false;
 const fvAdres = () => "medya/final-dik-" + fvDil() + ".mp4", FV_AFIS = "medya/final-dik.jpg";   // afiş yazısız, iki dilde ortak
 const fvAnahtar = () => durum.takim + "/" + (durum.final || "");
 // final yürüyüşünde videoyu belleğe indir: sarnıçta sinyal zayıf olabilir
 function fvOnYukle() {
   const dil = fvDil();
-  if (fvIndiriliyor || fvBlobDil === dil || !window.fetch || !window.URL || !URL.createObjectURL) return;
+  if (!fvAcik() || fvIndiriliyor || fvBlobDil === dil || !window.fetch || !window.URL || !URL.createObjectURL) return;
   fvIndiriliyor = true;
   new Image().src = FV_AFIS;   // afiş (dokun-oynat ekranının arka planı) de hazır olsun
   fetch(fvAdres()).then((c) => { if (!c.ok) throw new Error(c.status); return c.blob(); })
@@ -723,12 +725,12 @@ function fvOnYukle() {
     .catch(() => {}).then(() => { fvIndiriliyor = false; });
 }
 function fvOtomatik() {
-  if (fvOtoDenendi || $("fvKat") || oku(A_FVIDEO, "") === fvAnahtar()) return;
+  if (!fvAcik() || fvOtoDenendi || $("fvKat") || oku(A_FVIDEO, "") === fvAnahtar()) return;
   fvOtoDenendi = true;
   finalVideoGoster(true);
 }
 function finalVideoGoster(oto) {
-  if ($("fvKat")) return;
+  if (!fvAcik() || $("fvKat")) return;
   const k = document.createElement("div");
   k.id = "fvKat";
   k.className = "fv-kat";
