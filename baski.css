@@ -358,3 +358,19 @@ p { margin: 0 0 2mm; }
 .cumle .no { position: absolute; top: .6mm; left: 1.2mm; font-size: 6.5pt; font-weight: 800; color: var(--altin); }
 .cumle b { display: block; font: 700 13pt var(--serif); }
 .cumle small { display: block; font-size: 7.5pt; color: #5c5346; }
+/* Lider tadım kartı (Palude) */
+.td-serit { display: flex; align-items: center; gap: 2.5mm; color: #fff; font-size: 9pt; padding: 1.4mm 3mm; border-radius: 2mm; }
+.td-serit .no { font: 800 13pt/1 var(--sans); }
+.td-serit small { margin-left: auto; font-size: 6.8pt; opacity: .9; }
+.td-bas { margin: 1.6mm 0 .6mm; }
+.td-bas h2 { font: 600 12.5pt/1.05 var(--serif); }
+.a6 .td .giris { margin: .4mm 0 .8mm; line-height: 1.25; }
+.td-sat { display: flex; align-items: center; gap: 2mm; padding: .7mm 0; border-bottom: .6pt solid var(--altin-acik); break-inside: avoid; }
+.td-no { flex: none; width: 4.6mm; height: 4.6mm; border-radius: 50%; background: var(--murdum); color: #fff; font-size: 6.6pt; font-weight: 800; display: grid; place-items: center; }
+.td-foto { flex: none; width: 10mm; height: 10mm; object-fit: cover; border-radius: 1.2mm; }
+.td-ic { flex: 1; min-width: 0; font-size: 8pt; line-height: 1.2; }
+.td-ic small { display: block; font-size: 6.5pt; color: var(--soluk); line-height: 1.2; }
+.td-ic small.tr { font-style: italic; }
+.td-sat .kare { flex: none; width: 4mm; height: 4mm; border: .8pt solid var(--murdum); border-radius: .8mm; }
+.td-sonuc { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; flex-wrap: wrap; margin-top: 2mm; font-size: 9pt; }
+.td-sonuc span { font-size: 6.6pt; color: var(--soluk); }

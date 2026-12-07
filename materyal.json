@@ -41,8 +41,8 @@
 
   "gorevli": {
     "ziyafet": {
-      "malzeme": { "ru": "Повязки на глаза ×15, длинный стол без стульев (2-й этаж), 8–10 продуктов турецкого завтрака на команду, зубочистки, салфетки, секундомер, лист ответов, жемчужины ×12, алмазы", "tr": "Göz bağı ×15, sandalyesiz uzun masa (2. kat), takım başı 8–10 kahvaltı ürünü, kürdan, peçete, kronometre, cevap listesi, inci ×12, elmas" },
-      "puan": { "ru": "Сначала спросите про аллергию. 30 секунд на человека. Не менее 5 верных → жемчужина (вручает официант). 8 верных → 1 алмаз, 10 верных → 2 алмаза.", "tr": "Önce alerjiyi sorun. Kişi başı 30 saniye. En az 5 doğru → inci (garson teslim eder). 8 doğru → 1 elmas, 10 doğru → 2 elmas." }
+      "malzeme": { "ru": "Повязки на глаза ×15, длинный стол без стульев (2-й этаж), 10 продуктов турецкого завтрака на команду (меню — в приложении и в карточке лидера), зубочистки, салфетки, секундомер, дегустационная карточка лидера (по 1 на команду), жемчужины ×12, алмазы", "tr": "Göz bağı ×15, sandalyesiz uzun masa (2. kat), takım başı 10 kahvaltı ürünü (menü uygulamada ve lider kartında), kürdan, peçete, kronometre, lider tadım kartı (takım başı 1), inci ×12, elmas" },
+      "puan": { "ru": "Сначала спросите про аллергию. Вручите лидеру дегустационную карточку его команды. 30 секунд на человека. Не менее 5 верных → жемчужина (вручает официант). 8 верных → 1 алмаз, 10 верных → 2 алмаза.", "tr": "Önce alerjiyi sorun. Lidere kendi takımının tadım kartını verin. Kişi başı 30 saniye. En az 5 doğru → inci (garson teslim eder). 8 doğru → 1 elmas, 10 doğru → 2 elmas." }
     },
     "oyun": {
       "malzeme": { "ru": "Песочные часы 60 с, 20 палочек, 3 непрозрачных стаканчика и шарик, крупные спички, 8–10 цветных фишек и ткань, дженга, серьги ×12, алмазы", "tr": "60 sn kum saati, 20 çubuk, 3 opak bardak ve top, iri kibrit, 8–10 renkli fiş ve bez, jenga, küpe ×12, elmas" },

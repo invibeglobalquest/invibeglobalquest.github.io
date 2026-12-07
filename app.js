@@ -367,8 +367,22 @@ function noktaDetayHTML(id, onizleme) {
   h += '<h3 class="kucuk-baslik">' + esc(t("gorevB")) + "</h3>" + gorevListesi(n);
   h += gorselHTML(n);
   if (n.kosul) h += '<p class="kosul">' + esc(TL(n.kosul)) + "</p>";
+  h += tadimHTML(id, onizleme);
   h += '<div class="artefakt-kutu">' + ikon("yildiz") + "<span><b>" + esc(t("artefakt")) + ":</b> " + esc(TL(n.artefakt)) + "</span></div>";
   return h;
+}
+// Tadım menüsü (ürün + içindekiler). Tadım gözler bağlı yapıldığı için liste önizlemede yoktur;
+// noktaya varınca yalnız lider görür (cevapları kontrol için), nokta tamamlanınca herkes görür.
+function tadimHTML(id, onizleme) {
+  const m = VERI.istasyonlar[id].menu;
+  if (onizleme || !m || !m.length) return "";
+  const a = (durum.adimlar || {})[id] || {}, gizli = !a.bitis;
+  if (gizli && !(lider() && a.varis)) return "";
+  return '<details class="tadim' + (gizli ? " gizli-liste" : "") + '" data-ac="tadim-' + esc(id) + '"><summary>' + esc(t(gizli ? "tadimLiderB" : "tadimB", { n: m.length })) + "</summary>" +
+    (gizli ? '<p class="tadim-not">' + ikon("kilit") + " " + esc(t("tadimLiderNot")) + "</p>" : "") +
+    '<ol class="tadim-liste">' + m.map((u) => "<li>" +
+      (u.foto ? '<button type="button" class="gorsel-btn tadim-foto" data-gorsel="' + esc(u.foto) + '" data-baslik="' + esc(TL(u.ad)) + '" aria-label="' + esc(t("gorselBuyut")) + '"><img src="' + esc(u.foto) + '" alt="" loading="lazy" decoding="async"></button>' : "") +
+      "<div><b>" + esc(TL(u.ad)) + "</b><small>" + esc(TL(u.icerik)) + "</small></div></li>").join("") + "</ol></details>";
 }
 
 // açılır satır: başlıkta numara/ikon/ad, altında gizli ayrıntı (oyundaki nokta listesiyle aynı yapı)
@@ -1000,7 +1014,9 @@ let sonKonumAyar, sonYenileme = 0, yoklamaSay = 0;
 function yerindeCiz() {
   const y = window.scrollY;
   const acik = Array.from(document.querySelectorAll(".nokta-satir")).filter((x) => !x.querySelector(".nokta-detay").hidden).map((x) => x.dataset.id);
+  const acikD = Array.from(document.querySelectorAll("details[data-ac][open]")).map((x) => x.dataset.ac);
   ekranAc();
+  acikD.forEach((k) => { const x = document.querySelector('details[data-ac="' + k + '"]'); if (x) x.open = true; });
   acik.forEach((id) => {
     const x = document.querySelector('.nokta-satir[data-id="' + id + '"]');
     if (x) { x.querySelector(".nokta-detay").hidden = false; x.querySelector(".nokta-bas").setAttribute("aria-expanded", "true"); }
