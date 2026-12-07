@@ -592,7 +592,6 @@ body.yonetici main { max-width: none; }
 /* Tadım menüsü (Gevherli'nin Son Ziyafeti): lidere varışta, herkese nokta bitince */
 details.tadim { margin: 10px 0; background: var(--kart2); border: 1px solid var(--cizgi); border-radius: 12px; padding: 2px 12px; }
 details.tadim > summary { cursor: pointer; color: var(--altin-y); font-weight: 800; padding: 10px 0; }
-details.tadim.gizli-liste { border-color: var(--altin); border-style: dashed; }
 .tadim-not { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 8px; font-size: .88rem; color: var(--soluk); }
 .tadim-not .ik { flex: none; width: 16px; height: 16px; margin-top: 2px; }
 .tadim-liste { list-style: none; counter-reset: tadim; margin: 0 0 10px; padding: 0; }

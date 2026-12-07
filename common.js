@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12z";
+const UYGULAMA_SURUM = "24.12za";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -97,7 +97,7 @@ const METIN = {
     kolListe: "Список артефактов", kutArtefakt: "Артефакт получен!", kutGorev: "Задание выполнено", kutDevam: "Дальше",
     kutAlt: "«{x}» · артефактов: {n} из {m}", dinle: "Слушать легенду", durdur: "Остановить", lanetKalkti: "Проклятие снято",
     kartKaydet: "Сохранить открытку", kartHazirlaniyor: "Готовим открытку…", organizator: "Организатор квеста", atla: "Пропустить",
-    tadimB: "Дегустационное меню ({n})", tadimLiderB: "Ответы для лидера ({n})", tadimLiderNot: "Видит только лидер. Не показывайте команде, пока идёт дегустация: сверяйте по списку названия и ингредиенты.",
+    tadimB: "Дегустационное меню ({n})",
     fvBaslik: "Послание от Гевхерли Ханым", fvOynat: "Смотреть со звуком", fvTekrar: "Видеопослание Гевхерли Ханым",
     fotolarimiz: "Наши фото", kutBonus: "Бонусное фото добавлено", ekranLink: "Экран для финала",
     guvenlik: "Безопасность", acikMod: "Открытый режим: коды и PIN проверяются на телефоне.", guvenliMod: "Защищённый режим: коды и PIN проверяет Firebase.",
@@ -182,7 +182,7 @@ const METIN = {
     kolListe: "Artefakt listesi", kutArtefakt: "Artefakt kazanıldı!", kutGorev: "Görev tamamlandı", kutDevam: "Devam",
     kutAlt: "«{x}» · artefakt: {n}/{m}", dinle: "Hikâyeyi dinle", durdur: "Durdur", lanetKalkti: "Lanet kaldırıldı",
     kartKaydet: "Hatıra kartını kaydet", kartHazirlaniyor: "Kart hazırlanıyor…", organizator: "Quest organizatörü", atla: "Geç",
-    tadimB: "Tadım menüsü · {n} ürün", tadimLiderB: "Lider için cevaplar · {n} ürün", tadimLiderNot: "Yalnızca lider görür. Tadım bitene kadar takıma göstermeyin; adları ve içindekileri buradan kontrol edin.",
+    tadimB: "Tadım menüsü · {n} ürün",
     fvBaslik: "Gevherli Hanım'dan bir mesaj", fvOynat: "Sesli izle", fvTekrar: "Gevherli Hanım'ın video mesajı",
     fotolarimiz: "Fotoğraflarımız", kutBonus: "Bonus fotoğraf eklendi", ekranLink: "Final ekranı",
     guvenlik: "Güvenlik", acikMod: "Açık mod: kodlar ve PIN telefonda kontrol edilir.", guvenliMod: "Güvenli mod: kodları ve PIN'i Firebase kontrol eder.",
@@ -519,7 +519,7 @@ function saat(ts) {
   if (!ts) return "—";
   return new Date(ts).toLocaleTimeString(DIL === "tr" ? "tr-TR" : "ru-RU", { hour: "2-digit", minute: "2-digit" });
 }
-// Elmas: görevli fiziksel elmas sayısını girer; ekranlarda dijital karşılığı gösterilir (1 elmas = 1.000)
+// Elmas: yönetici, koordinatörün bildirdiği fiziksel elmas sayısını girer; ekranlarda dijital karşılığı gösterilir (1 elmas = 1.000)
 const ELMAS_KAT = 1000;
 function elmasYaz(n) {
   const v = Math.round((+n || 0) * ELMAS_KAT);

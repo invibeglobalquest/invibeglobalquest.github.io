@@ -224,6 +224,9 @@ p { margin: 0 0 2mm; }
 /* zarf adı: kesim çizgisine bakan kenarda (yazıcı kenar boşluğuna düşmesin) */
 .a6-not { position: absolute; left: 6mm; right: 6mm; bottom: 1.8mm; text-align: right; font-size: 5.6pt; color: #9c9282; }
 .a6:nth-child(n+3) .a6-not { bottom: auto; top: 1.8mm; }
+/* yatay kartta zarf adı kartla birlikte döner: sol sütunda kartın alt kenarı, sağ sütunda üst kenarı orta kesim çizgisine bakar */
+.a6.yatay > .a6-ic > .a6-not { left: 0; right: 0; top: auto; bottom: -4.2mm; }
+.a6.yatay:nth-child(2n) > .a6-ic > .a6-not { bottom: auto; top: -4.2mm; }
 .olcer { position: absolute; left: -10000px; top: 0; visibility: hidden; }
 @media print { .olcer { display: none; } }
 .giris { font-size: 9.5pt; }
@@ -392,3 +395,42 @@ p { margin: 0 0 2mm; }
 .a6 .iz-bugun { margin-top: 2mm; }
 .a6 .iz-bugun img { height: 52mm; border-radius: 1.5mm; }
 .a6 .iz-bugun figcaption { font-size: 6.4pt; }
+
+/* Koordinatör zarfı: kapak, takım kontrol listesi, atasözü/tekerleme listeleri */
+.k-no { display: inline-block; background: var(--murdum); color: #fff; border-radius: 1mm; padding: 0 1.4mm; margin-right: .8mm; letter-spacing: 0; }
+.k-not { font-size: 9.5pt; line-height: 1.35; margin-top: 3mm; }
+.k-liste .ust-etiket { margin: 2mm 0 0; }
+.k-liste .liste-tablo { table-layout: fixed; }
+.k-liste .liste-tablo th { letter-spacing: .02em; }
+.k-liste .liste-tablo th:nth-child(1) { width: 6%; }
+.k-liste .liste-tablo th:nth-child(2) { width: 44%; }
+.k-liste .liste-tablo th:nth-child(3) { width: 11%; }
+.k-liste .liste-tablo th:nth-child(4) { width: 18%; }
+.k-liste .liste-tablo th:nth-child(5) { width: 8%; }
+.k-liste .liste-tablo th:nth-child(6) { width: 13%; }
+.k-liste .liste-tablo td { vertical-align: middle; }
+.k-liste .liste-tablo td.no { font-weight: 800; color: var(--altin); }
+.k-liste .liste-tablo .tr { font-size: .82em; }
+.k-liste .liste-tablo tbody td { height: 10mm; }
+.k-toplam { font-weight: 800; margin-top: 2.5mm; }
+.k-as, .k-tk { display: flex; gap: 2mm; padding: 1.4mm 0; border-bottom: .6pt solid var(--altin-acik); font-size: 10pt; line-height: 1.3; }
+.k-as .no, .k-tk .no { flex: none; width: 5mm; font-weight: 800; color: var(--altin); }
+.k-as small, .k-tk small { display: block; color: var(--soluk); font-size: .85em; }
+.k-tk .kiril { display: block; font-style: italic; }
+.k-iki { columns: 2; column-gap: 8mm; margin-top: 2mm; }
+.k-iki > div { break-inside: avoid; }
+.a6 .k-not { font-size: 6.9pt; margin-top: 1.5mm; }
+.a6 .k-liste .liste-tablo tbody td { height: 6.4mm; }
+.a6 .k-liste .liste-tablo th { font-size: 5.4pt; }
+.a6 .k-toplam { font-size: 7.6pt; margin-top: 1.2mm; }
+/* yatay A6 (koordinatör zarfı): kapak ve listede satırlar biraz sık */
+.a6.yatay .k-kapak .ze-liste { margin-top: 1mm; }
+.a6.yatay .k-kapak .ze-liste li { padding: .6mm 0; }
+.a6.yatay .k-liste .liste-tablo tbody td { height: 5.9mm; }
+.cift { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5mm; break-inside: avoid; }
+.a6.yatay .td-sat { padding: .45mm 0; }
+.a6.yatay .td-bas { margin: 1.2mm 0 .3mm; }
+.a6.yatay .td-sonuc { margin-top: 1.2mm; }
+.a6.yatay .td-sonuc + p.tr { margin: 0; }
+.a6 .k-as, .a6 .k-tk { font-size: 7.1pt; padding: .8mm 0; gap: 1.5mm; }
+.a6 .k-as .no, .a6 .k-tk .no { width: 3.5mm; }

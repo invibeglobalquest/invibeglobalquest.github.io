@@ -55,13 +55,13 @@
       },
       "gorev": {
         "ru": [
-          "Ведущий зачитывает начало турецкой пословицы — продолжите её и, если сможете, объясните смысл.",
+          "Координатор зачитывает начало турецкой пословицы — продолжите её и, если сможете, объясните смысл.",
           "На обдумывание и обсуждение каждой пословицы — 15 секунд.",
           "Верное или близкое по смыслу продолжение — 1 балл. Не менее 5 верных — задание выполнено.",
           "Бонус: произнесите 3 турецкие скороговорки на выбор — 1 алмаз."
         ],
         "tr": [
-          "Sunucu bir Türk atasözünün başını okur — devamını getirin, yapabilirseniz anlamını açıklayın.",
+          "Koordinatör bir Türk atasözünün başını okur — devamını getirin, yapabilirseniz anlamını açıklayın.",
           "Her atasözü için 15 saniye düşünme ve tartışma süresi.",
           "Doğru ya da anlamca yakın devam 1 puan. En az 5 doğru — görev tamam.",
           "Bonus: seçtiğiniz 3 Türkçe tekerlemeyi söyleyin — 1 elmas."
@@ -263,13 +263,13 @@
           "Сначала координатор спрашивает про пищевую аллергию: участники с аллергией не пробуют.",
           "На втором этаже ресторана, у длинного стола без стульев, — дегустация стоя в формате MasterChef; дегустаторам завязывают глаза.",
           "Официант приносит 10 продуктов традиционного турецкого завтрака. Пробуйте по очереди и называйте продукт или ингредиент — 30 секунд на человека.",
-          "Лидер получает у координатора дегустационную карточку с ответами и отмечает верные. Команде карточку не показывает."
+          "Координатор отмечает верные ответы в своей дегустационной карточке и команде её не показывает."
         ],
         "tr": [
           "Önce koordinatör gıda alerjisi olup olmadığını sorar; alerjisi olanlar tatmaz.",
           "Restoranın 2. katında, sandalyesiz uzun masada MasterChef usulü ayakta yarışılır; tadanların gözleri bağlanır.",
           "Garson geleneksel Türk kahvaltısından 10 ürün getirir. Sırayla tadın, ürünün ya da malzemenin adını söyleyin — kişi başı 30 saniye.",
-          "Lider, cevapların olduğu tadım kartını koordinatörden alır ve doğruları işaretler; kartı takıma göstermez."
+          "Koordinatör doğru cevapları kendi tadım kartında işaretler; kartı takıma göstermez."
         ]
       },
       "kosul": { "ru": "Не менее 5 верных ответов — жемчужина ваша (её вручает официант). 8 верных — 1 бонусный алмаз, 10 верных — 2 алмаза.", "tr": "En az 5 doğru — inci sizin (garson teslim eder). 8 doğru — 1 bonus elmas, 10 doğru — 2 elmas." },

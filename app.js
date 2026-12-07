@@ -376,10 +376,10 @@ function noktaDetayHTML(id, onizleme) {
 function tadimHTML(id, onizleme) {
   const m = VERI.istasyonlar[id].menu;
   if (onizleme || !m || !m.length) return "";
-  const a = (durum.adimlar || {})[id] || {}, gizli = !a.bitis;
-  if (gizli && !(lider() && a.varis)) return "";
-  return '<details class="tadim' + (gizli ? " gizli-liste" : "") + '" data-ac="tadim-' + esc(id) + '"><summary>' + esc(t(gizli ? "tadimLiderB" : "tadimB", { n: m.length })) + "</summary>" +
-    (gizli ? '<p class="tadim-not">' + ikon("kilit") + " " + esc(t("tadimLiderNot")) + "</p>" : "") +
+  // Lider de oyuncu: cevaplar yalnız koordinatörün kartında; menü nokta bitince herkese açılır
+  const a = (durum.adimlar || {})[id] || {};
+  if (!a.bitis) return "";
+  return '<details class="tadim" data-ac="tadim-' + esc(id) + '"><summary>' + esc(t("tadimB", { n: m.length })) + "</summary>" +
     '<ol class="tadim-liste">' + m.map((u) => "<li>" +
       (u.foto ? '<button type="button" class="gorsel-btn tadim-foto" data-gorsel="' + esc(u.foto) + '" data-baslik="' + esc(TL(u.ad)) + '" aria-label="' + esc(t("gorselBuyut")) + '"><img src="' + esc(u.foto) + '" alt="" loading="lazy" decoding="async"></button>' : "") +
       "<div><b>" + esc(TL(u.ad)) + "</b><small>" + esc(TL(u.icerik)) + "</small></div></li>").join("") + "</ol></details>";

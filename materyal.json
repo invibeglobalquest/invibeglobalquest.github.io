@@ -41,8 +41,8 @@
 
   "gorevli": {
     "ziyafet": {
-      "malzeme": { "ru": "Повязки на глаза ×15, длинный стол без стульев (2-й этаж), 10 продуктов турецкого завтрака на команду (меню — в приложении и в карточке лидера), зубочистки, салфетки, секундомер, дегустационная карточка лидера (по 1 на команду), жемчужины ×12, алмазы", "tr": "Göz bağı ×15, sandalyesiz uzun masa (2. kat), takım başı 10 kahvaltı ürünü (menü uygulamada ve lider kartında), kürdan, peçete, kronometre, lider tadım kartı (takım başı 1), inci ×12, elmas" },
-      "puan": { "ru": "Сначала спросите про аллергию. Вручите лидеру дегустационную карточку его команды. 30 секунд на человека. Не менее 5 верных → жемчужина (вручает официант). 8 верных → 1 алмаз, 10 верных → 2 алмаза.", "tr": "Önce alerjiyi sorun. Lidere kendi takımının tadım kartını verin. Kişi başı 30 saniye. En az 5 doğru → inci (garson teslim eder). 8 doğru → 1 elmas, 10 doğru → 2 elmas." }
+      "malzeme": { "ru": "Повязки на глаза ×15, длинный стол без стульев (2-й этаж), 10 продуктов турецкого завтрака на команду, зубочистки, салфетки, секундомер, дегустационная карточка координатора с ответами (в конверте координатора), жемчужины ×12, алмазы", "tr": "Göz bağı ×15, sandalyesiz uzun masa (2. kat), takım başı 10 kahvaltı ürünü, kürdan, peçete, kronometre, koordinatör tadım kartı (cevaplı; koordinatör zarfında), inci ×12, elmas" },
+      "puan": { "ru": "Сначала спросите про аллергию. 30 секунд на человека; верные ответы отмечайте в дегустационной карточке команды (команде не показывайте). Не менее 5 верных → жемчужина (вручает официант). 8 верных → 1 алмаз, 10 верных → 2 алмаза.", "tr": "Önce alerjiyi sorun. Kişi başı 30 saniye; doğruları takımın tadım kartında işaretleyin (takıma göstermeyin). En az 5 doğru → inci (garson teslim eder). 8 doğru → 1 elmas, 10 doğru → 2 elmas." }
     },
     "oyun": {
       "malzeme": { "ru": "Песочные часы 60 с, 20 палочек, 3 непрозрачных стаканчика и шарик, крупные спички, 8–10 цветных фишек и ткань, дженга, серьги ×12, алмазы", "tr": "60 sn kum saati, 20 çubuk, 3 opak bardak ve top, iri kibrit, 8–10 renkli fiş ve bez, jenga, küpe ×12, elmas" },
@@ -61,7 +61,7 @@
       "puan": { "ru": "Та же точка, тот же ракурс, 9 человек стоят на тех же местах и в тех же позах. Лидер загружает снимок как фото с наградой → старинная фотография.", "tr": "Aynı nokta, aynı açı, 9 kişi aynı yerlerde ve aynı pozlarda. Lider fotoğrafı ödül fotoğrafı olarak yükler → eski fotoğraf." }
     },
     "dikilitas": {
-      "malzeme": { "ru": "Шифр-карточка с алфавитом — в конверте команды; плакат «Послание обелиска», ручки", "tr": "Şifre kartı (alfabe) takım zarfında; «Dikilitaşın mesajı» afişi, kalem" },
+      "malzeme": { "ru": "Шифр-карточка с алфавитом — в конверте команды; плакат «Послание обелиска» — в конверте координатора; ручки", "tr": "Şifre kartı (alfabe) takım zarfında; «Dikilitaşın mesajı» afişi koordinatör zarfında; kalem" },
       "puan": { "ru": "Верно расшифрованное слово → заклинание: команда вписывает слово в клеточки шифр-карточки. Слово понадобится в финале.", "tr": "Doğru çözülen kelime → büyü sözü: takım kelimeyi şifre kartındaki kutulara yazar. Kelime finalde gerekecek." }
     },
     "baharat": {
@@ -77,7 +77,7 @@
       "puan": { "ru": "Все 5 предметов куплены в рамках бюджета, выбор объяснён → пять символов. Быстрее 10 минут → 1 алмаз. Символы участвуют в финальном ритуале.", "tr": "5 eşya bütçe içinde alındı, seçim açıklandı → beş sembol. 10 dakikadan kısa → 1 elmas. Semboller final ritüelinde kullanılır." }
     },
     "amfi": {
-      "malzeme": { "ru": "Карточки пословиц (20 шт.), карточки скороговорок, секундомер, алмазы", "tr": "Atasözü kartları (20 adet), tekerleme kartları, kronometre, elmas" },
+      "malzeme": { "ru": "Список пословиц и скороговорок — в конверте координатора; секундомер, алмазы", "tr": "Atasözü ve tekerleme listesi koordinatör zarfında; kronometre, elmas" },
       "puan": { "ru": "15 секунд на каждую пословицу; верное или близкое по смыслу продолжение — 1 балл. Не менее 5 верных → фрагмент артефакта. Бонус: 3 скороговорки на выбор команды → 1 алмаз.", "tr": "Her atasözü 15 saniye; doğru ya da anlamca yakın devam 1 puan. En az 5 doğru → artefakt parçası. Bonus: takımın seçtiği 3 tekerleme → 1 elmas." }
     }
   },
