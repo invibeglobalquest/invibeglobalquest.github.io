@@ -53,19 +53,19 @@
       "puan": { "ru": "10 попыток по 30 секунд, играет вся команда. Минимум 6 успешных → золотой перстень. 10 из 10 → 1 алмаз.", "tr": "30 saniyelik 10 deneme, takımdaki herkes oynar. En az 6 başarı → altın yüzük. 10'da 10 → 1 elmas." }
     },
     "simit": {
-      "malzeme": { "ru": "Карточка с фразой — в конверте команды; старинные золотые монеты (по горсти на команду), алмазы. Симиты команда покупает сама.", "tr": "Cümle kartı takım zarfında; eski altın para (takım başı bir avuç), elmas. Simidi takım kendisi satın alır." },
+      "malzeme": { "ru": "Карточка с фразой — в конверте координатора (выдайте команде); старинные золотые монеты (по горсти на команду), алмазы. Симиты команда покупает сама.", "tr": "Cümle kartı koordinatör zarfında (takıma verin); eski altın para (takım başı bir avuç), elmas. Simidi takım kendisi satın alır." },
       "puan": { "ru": "Каждый говорит не больше одного слова, 3 попытки. Фраза сказана и симиты куплены → золотые монеты. С первой попытки → 1 алмаз.", "tr": "Herkes en fazla bir kelime söyler, 3 deneme. Cümle söylendi ve simit alındı → altın paralar. İlk denemede → 1 elmas." }
     },
     "iz": {
-      "malzeme": { "ru": "Карточка со старинной фотографией — в конверте команды; копия для сверки — в конверте координатора", "tr": "Eski fotoğraf kartı takım zarfında; karşılaştırma kopyası koordinatör zarfında" },
+      "malzeme": { "ru": "Карточка со старинной фотографией — в конверте координатора (покажите команде)", "tr": "Eski fotoğraf kartı koordinatör zarfında (takıma gösterin)" },
       "puan": { "ru": "Та же точка, тот же ракурс, 9 человек стоят на тех же местах и в тех же позах. Лидер загружает снимок как фото с наградой → старинная фотография.", "tr": "Aynı nokta, aynı açı, 9 kişi aynı yerlerde ve aynı pozlarda. Lider fotoğrafı ödül fotoğrafı olarak yükler → eski fotoğraf." }
     },
     "dikilitas": {
-      "malzeme": { "ru": "Шифр-карточка с алфавитом — в конверте команды; плакат «Послание обелиска» — в конверте координатора; ручки", "tr": "Şifre kartı (alfabe) takım zarfında; «Dikilitaşın mesajı» afişi koordinatör zarfında; kalem" },
+      "malzeme": { "ru": "Шифр-карточка с алфавитом и плакат «Послание обелиска» — в конверте координатора (выдайте команде); ручки", "tr": "Şifre kartı (alfabe) ve «Dikilitaşın mesajı» afişi koordinatör zarfında (takıma verin); kalem" },
       "puan": { "ru": "Верно расшифрованное слово → заклинание: команда вписывает слово в клеточки шифр-карточки. Слово понадобится в финале.", "tr": "Doğru çözülen kelime → büyü sözü: takım kelimeyi şifre kartındaki kutulara yazar. Kelime finalde gerekecek." }
     },
     "baharat": {
-      "malzeme": { "ru": "Карточка-рецепт — в конверте команды; механические весы (шаг 1 г), ложечки, 7 видов специй (красный перец, сумах и зира в рецепте дважды), баночки ×12, алмазы", "tr": "Tarif kartı takım zarfında; mekanik terazi (1 g), kaşıklar, 7 çeşit baharat (kırmızı toz biber, sumak ve kimyon tarifte iki kez geçer), kavanoz ×12, elmas" },
+      "malzeme": { "ru": "Карточка-рецепт — в конверте координатора (выдайте команде); механические весы (шаг 1 г), ложечки, 7 видов специй (красный перец, сумах и зира в рецепте дважды), баночки ×12, алмазы", "tr": "Tarif kartı koordinatör zarfında (takıma verin); mekanik terazi (1 g), kaşıklar, 7 çeşit baharat (kırmızı toz biber, sumak ve kimyon tarifte iki kez geçer), kavanoz ×12, elmas" },
       "puan": { "ru": "Ровно 75 г → баночка специй и 1 алмаз. От 65 до 85 г → только баночка. Ошибка больше 10 г → задание не засчитано.", "tr": "Tam 75 g → baharat kavanozu ve 1 elmas. 65–85 g → yalnızca kavanoz. 10 g'dan fazla sapma → görev başarısız." }
     },
     "canta": {
@@ -73,7 +73,7 @@
       "puan": { "ru": "Три попытки; сначала общая подсказка, после каждой неудачи — более точная. Нашли с первой попытки → ожерелье и 1 алмаз. Со второй или третьей → только ожерелье.", "tr": "Üç hak; önce genel ipucu, her başarısız denemeden sonra daha belirgin ipucu. İlk denemede → kolye ve 1 elmas. İkinci ya da üçüncü denemede → yalnızca kolye." }
     },
     "pazar": {
-      "malzeme": { "ru": "Список покупок — в конверте команды; конверты с деньгами ×10 (по 300 TL), секундомер, алмазы", "tr": "Alışveriş listesi takım zarfında; nakit zarfı ×10 (300'er TL), kronometre, elmas" },
+      "malzeme": { "ru": "Список покупок — в конверте координатора (выдайте команде); конверты с деньгами ×10 (по 300 TL), секундомер, алмазы", "tr": "Alışveriş listesi koordinatör zarfında (takıma verin); nakit zarfı ×10 (300'er TL), kronometre, elmas" },
       "puan": { "ru": "Все 5 предметов куплены в рамках бюджета, выбор объяснён → пять символов. Быстрее 10 минут → 1 алмаз. Символы участвуют в финальном ритуале.", "tr": "5 eşya bütçe içinde alındı, seçim açıklandı → beş sembol. 10 dakikadan kısa → 1 elmas. Semboller final ritüelinde kullanılır." }
     },
     "amfi": {

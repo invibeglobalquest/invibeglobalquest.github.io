@@ -287,7 +287,9 @@ p { margin: 0 0 2mm; }
 .tk-rota .rota-l li > span:nth-child(2) { flex: 1; min-width: 0; }
 .tk-rota .rota-l small { font-size: 6pt; line-height: 1.15; }
 .tk-rota .rota-l .sure { flex: none; font-weight: 800; font-size: 7pt; color: var(--soluk); }
-.tk-rota .uye-qr { margin-top: auto; display: grid; grid-template-columns: 17mm 1fr; gap: 3mm; align-items: center; font-size: 6.8pt; color: var(--soluk); padding-top: 1.5mm; }
+.tk-rota .uye-qr { margin-top: auto; display: grid; grid-template-columns: 30mm 1fr; gap: 4mm; align-items: center; font-size: 8pt; line-height: 1.35; color: var(--soluk); padding-top: 1.5mm; }
+.tk-rota .uye-qr b { font-size: 9pt; }
+.iki-yarim .tk-rota .uye-qr { grid-template-columns: 21mm 1fr; padding-top: 1mm; }
 .tk-rota .uye-qr b { color: var(--murdum); }
 
 /* fotoğraflı yatay kartlar */
@@ -402,12 +404,15 @@ p { margin: 0 0 2mm; }
 .k-liste .ust-etiket { margin: 2mm 0 0; }
 .k-liste .liste-tablo { table-layout: fixed; }
 .k-liste .liste-tablo th { letter-spacing: .02em; }
-.k-liste .liste-tablo th:nth-child(1) { width: 6%; }
-.k-liste .liste-tablo th:nth-child(2) { width: 44%; }
-.k-liste .liste-tablo th:nth-child(3) { width: 11%; }
-.k-liste .liste-tablo th:nth-child(4) { width: 18%; }
-.k-liste .liste-tablo th:nth-child(5) { width: 8%; }
-.k-liste .liste-tablo th:nth-child(6) { width: 13%; }
+.k-liste .liste-tablo th:nth-child(1) { width: 7%; }
+.k-liste .liste-tablo th:nth-child(2) { width: 49%; }
+.k-liste .liste-tablo th:nth-child(3) { width: 22%; }
+.k-liste .liste-tablo th:nth-child(4) { width: 8%; }
+.k-liste .liste-tablo th:nth-child(5) { width: 14%; }
+/* ortak koordinatör paketi: dolgusuz başlık ve şerit (fotokopiye uygun), takım no elle yazılır */
+.zarf-ust.genel, .td-serit.genel { background: none; color: var(--murdum); border: 1.2pt solid var(--murdum); }
+.zarf-ust.genel .no { font-size: 24pt; }
+.a6 .zarf-ust.genel .no { font-size: 15pt; }
 .k-liste .liste-tablo td { vertical-align: middle; }
 .k-liste .liste-tablo td.no { font-weight: 800; color: var(--altin); }
 .k-liste .liste-tablo .tr { font-size: .82em; }
