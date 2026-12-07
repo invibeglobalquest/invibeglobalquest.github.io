@@ -165,8 +165,8 @@ function zarfKarti(n) {
 function eskifoto() { return KUCUK ? a6Sayfalar(takimNolari().map((n) => a6(eskifotoKart(n), true)), "Eski fotoğraf kartı") : yarimlar(takimNolari().map(eskifotoKart), "Eski fotoğraf kartı"); }
 function eskifotoKart(n) {
   const s = ist("iz");
-  const ru = "Найдите место с этой фотографии и воссоздайте снимок как можно точнее: та же точка, тот же ракурс, 10 человек на тех же местах и в тех же позах. Лидер загружает снимок как фото с наградой.";
-  const tr = "Yeri bulun ve fotoğrafı aynı noktadan, aynı açıyla, 10 kişi aynı yerlerde ve aynı pozlarda yeniden çekin; lider ödül fotoğrafı olarak yükler.";
+  const ru = "Найдите место с этой фотографии и воссоздайте снимок как можно точнее: та же точка, тот же ракурс, 9 человек на тех же местах и в тех же позах. Лидер загружает снимок как фото с наградой.";
+  const tr = "Yeri bulun ve fotoğrafı aynı noktadan, aynı açıyla, 9 kişi aynı yerlerde ve aynı pozlarda yeniden çekin; lider ödül fotoğrafı olarak yükler.";
   if (KUCUK) return '<div class="cerceve fk">' + yarimBaslik(s.baslik.ru, ik("Старинная фотография", "Eski fotoğraf") + " · Команда " + E(n)) + fotoAlan("iz") +
     "<p>" + ru + "</p>" + trY('<p class="tr">' + tr + "</p>") + "</div>";
   return '<div class="cerceve">' + yarimBaslik(s.baslik.ru, ik("Старинная фотография", "Eski fotoğraf") + "<br>Команда " + E(n)) +
@@ -214,7 +214,9 @@ function ozelBolum(id) {
       return '<div class="cevap" style="margin-top:4mm"><b>' + ik("Рецепт", "Tarif") + ":</b> " + M.baharatlar.map((b) => E(b.ru) + " " + b.g + " г").join(", ") + " = " + baharatToplam() + " г</div>";
     case "amfi": return '<p class="kutu-not" style="margin-top:4mm">' + ik("Карточки пословиц — отдельный набор (20 шт.): читайте начало, команда продолжает и объясняет смысл. Бонус: 3 скороговорки на выбор команды (карточки скороговорок) — 1 алмаз.", "Atasözü kartları ayrı bir takımdır. Bonus: takımın seçtiği 3 tekerleme (tekerleme kartları) — 1 elmas.") + "</p>";
     case "simit": return '<div class="cevap" style="margin-top:4mm"><b>' + ik("Фраза", "Cümle") + ":</b> " + E(M.simit_cumle.kelimeler.map((k) => k[0]).join(" ")) + '<br><span class="tr">' + E(M.simit_cumle.ru) + "</span></div>";
-    case "iz": return '<p class="kutu-not" style="margin-top:4mm">' + ik("Сверьте с карточкой: та же точка, тот же ракурс, 10 человек на тех же местах и в тех же позах.", "Kartla karşılaştırın: aynı nokta, aynı açı, 10 kişi aynı yerlerde ve aynı pozlarda.") + "</p>";
+    case "iz": return '<p class="kutu-not" style="margin-top:4mm">' + ik("Сверьте с карточкой: та же точка, тот же ракурс, 9 человек на тех же местах и в тех же позах.", "Kartla karşılaştırın: aynı nokta, aynı açı, 9 kişi aynı yerlerde ve aynı pozlarda.") + "</p>" +
+      // görevli için çekim noktasının bugünkü hâli (oyunculara gösterilmez)
+      (ist("iz").bugun_gorsel ? '<figure class="iz-bugun"><img src="' + E(ist("iz").bugun_gorsel) + '" alt=""><figcaption>' + ik("Точка съёмки сегодня", "Çekim noktası bugün") + "</figcaption></figure>" : "");
     case "ziyafet":
       return "<h3>" + ik("Меню дегустации — ответы", "Tadım menüsü — cevaplar") + '</h3><ol class="cevaplar td-cevap">' + tadimMenu().map((u) => "<li><b>" + E(u.ad.ru) + "</b> — " + E(u.icerik.ru) +
         trY('<br><span class="tr"><b>' + E(u.ad.tr) + "</b> — " + E(u.icerik.tr) + "</span>") + "</li>").join("") + "</ol>";

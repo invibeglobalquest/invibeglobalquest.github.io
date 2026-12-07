@@ -382,3 +382,10 @@ p { margin: 0 0 2mm; }
 .gk .td-cevap { columns: 2; column-gap: 6mm; font-size: 8.5pt; }
 .gk .td-cevap li { break-inside: avoid; }
 .a6 .td-cevap { columns: 1; font-size: 7.4pt; }
+/* Görev 5 görevli kartı: çekim noktasının bugünkü hâli */
+.iz-bugun { margin: 3mm 0 0; }
+.iz-bugun img { display: block; width: 100%; height: 46mm; object-fit: cover; border-radius: 2mm; }
+.iz-bugun figcaption { font-size: 8pt; color: var(--soluk); margin-top: 1mm; }
+.a6 .iz-bugun { margin-top: 2mm; }
+.a6 .iz-bugun img { height: 52mm; border-radius: 1.5mm; }
+.a6 .iz-bugun figcaption { font-size: 6.4pt; }

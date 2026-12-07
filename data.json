@@ -73,7 +73,7 @@
 
     "iz": {
       "emoji": "📸",
-      "lat": 41.0091368, "lng": 28.9805476,
+      "lat": 41.0090866, "lng": 28.98065,
       "baslik": { "ru": "Следы исчезнувшей хозяйки", "tr": "Kaybolan Ev Sahibinin İzleri" },
       "yer": { "ru": "Улица Согукчешме (Soğukçeşme Sokağı), у ворот Топкапы", "tr": "Soğukçeşme Sokağı, Topkapı Sarayı kapısının yanı" },
       "hikaye": {
@@ -84,19 +84,20 @@
         "ru": [
           "Возьмите старинную фотографию из конверта команды (она есть и ниже, в приложении).",
           "Найдите это место и встаньте там, откуда сделан снимок: та же точка, тот же ракурс.",
-          "На фото 10 человек: займите их места, повторите позы и сфотографируйте сцену.",
+          "На фото 9 человек: займите их места и повторите позы, ещё один участник фотографирует сцену.",
           "Лидер загружает получившийся снимок как фото с наградой."
         ],
         "tr": [
           "Takım zarfındaki eski fotoğrafı alın (aşağıda uygulamada da var).",
           "Yeri bulun ve fotoğrafın çekildiği noktada durun: aynı yer, aynı açı.",
-          "Fotoğrafta 10 kişi var: onların yerine geçin, aynı pozları verin ve sahneyi fotoğraflayın.",
+          "Fotoğrafta 9 kişi var: onların yerine geçin ve aynı pozları verin; bir kişi de sahneyi fotoğraflar.",
           "Lider bu fotoğrafı ödül fotoğrafı olarak yükler."
         ]
       },
       "kosul": { "ru": "Чем точнее совпадут место, ракурс и позы, тем лучше. Воссоздали снимок — старинная фотография ваша.", "tr": "Yer, açı ve pozlar ne kadar tutarsa o kadar iyi. Fotoğrafı yeniden canlandıran takım eski fotoğrafı kazanır." },
       "artefakt": { "ru": "Старинная фотография", "tr": "Eski fotoğraf" },
-      "gorsel": "medya/eski-sokak-10.jpg",
+      "gorsel": "medya/eski-sokak-9.jpg",
+      "bugun_gorsel": "medya/iz-bugun.jpg",
       "gorsel_not": { "ru": "Старинная фотография этой улицы — нажмите, чтобы увеличить.", "tr": "Bu sokağın eski fotoğrafı — büyütmek için dokunun." }
     },
 

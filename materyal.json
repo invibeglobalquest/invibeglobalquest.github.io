@@ -58,7 +58,7 @@
     },
     "iz": {
       "malzeme": { "ru": "Карточка со старинной фотографией — в конверте команды", "tr": "Eski fotoğraf kartı takım zarfında" },
-      "puan": { "ru": "Та же точка, тот же ракурс, 10 человек стоят на тех же местах и в тех же позах. Лидер загружает снимок как фото с наградой → старинная фотография.", "tr": "Aynı nokta, aynı açı, 10 kişi aynı yerlerde ve aynı pozlarda. Lider fotoğrafı ödül fotoğrafı olarak yükler → eski fotoğraf." }
+      "puan": { "ru": "Та же точка, тот же ракурс, 9 человек стоят на тех же местах и в тех же позах. Лидер загружает снимок как фото с наградой → старинная фотография.", "tr": "Aynı nokta, aynı açı, 9 kişi aynı yerlerde ve aynı pozlarda. Lider fotoğrafı ödül fotoğrafı olarak yükler → eski fotoğraf." }
     },
     "dikilitas": {
       "malzeme": { "ru": "Шифр-карточка с алфавитом — в конверте команды; плакат «Послание обелиска», ручки", "tr": "Şifre kartı (alfabe) takım zarfında; «Dikilitaşın mesajı» afişi, kalem" },
