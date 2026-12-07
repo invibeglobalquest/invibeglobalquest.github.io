@@ -430,3 +430,31 @@ p { margin: 0 0 2mm; }
 .a6 .k-toplam { font-size: 7.6pt; margin-top: 1.2mm; }
 .a6 .k-as, .a6 .k-tk { font-size: 7.1pt; padding: .8mm 0; gap: 1.5mm; }
 .a6 .k-as .no, .a6 .k-tk .no { width: 3.5mm; }
+
+/* Koordinatörün görevleri (görev tanımı) ve bütün takımların rota tablosu */
+.gt-bas { font-weight: 800; font-size: 9pt; letter-spacing: .08em; text-transform: uppercase; color: var(--altin); margin: 3mm 0 .8mm; break-after: avoid; }
+.gt-m { display: flex; gap: 2mm; padding: 1.2mm 0; border-bottom: .6pt solid var(--altin-acik); font-size: 10pt; line-height: 1.32; break-inside: avoid; }
+.gt-m .no { flex: none; width: 5mm; font-weight: 800; color: var(--murdum); }
+.gt-m small { display: block; font-size: .86em; margin-top: .4mm; }
+.gt-iki { columns: 2; column-gap: 7mm; }
+.gt-iki > .gt-bas:first-child { margin-top: 0; }
+.a6 .gt-bas { font-size: 6.4pt; margin: 1.3mm 0 .2mm; }
+.a6 .gt-m { font-size: 6.8pt; padding: .55mm 0; gap: 1.5mm; line-height: 1.25; }
+.a6 .gt-m .no { width: 3.5mm; }
+.rt-tablo { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 3mm; font-size: 12pt; }
+.rt-tablo th, .rt-tablo td { border: .6pt solid var(--altin-acik); text-align: center; padding: 1.8mm 0; font-weight: 700; }
+.rt-tablo th { font-size: .75em; color: var(--soluk); font-weight: 800; }
+.rt-tablo th:first-child { width: 30%; text-align: left; padding-left: 1.5mm; }
+.rt-tablo td.rt-tk { text-align: left; padding-left: 1.5mm; font-weight: 400; font-size: .82em; line-height: 1.15; }
+.rt-nokta { display: inline-block; width: 2.8mm; height: 2.8mm; border-radius: 50%; margin-right: 1.2mm; vertical-align: -.2mm; }
+.rt-aciklama { display: grid; gap: 1.2mm; margin-top: 3.5mm; font-size: 10pt; }
+.rt-aciklama small { color: var(--soluk); font-size: .85em; }
+.rt-aciklama.iki { grid-template-columns: 1fr 1fr; column-gap: 4mm; }
+.rt-aciklama b { display: inline-block; width: 6mm; color: var(--murdum); }
+.a6 .rt-tablo { font-size: 7.6pt; margin-top: 1.5mm; }
+.a6 .rt-tablo th, .a6 .rt-tablo td { padding: .75mm 0; }
+.a6 .rt-tablo th:first-child { width: 27%; padding-left: 1mm; }
+.a6 .rt-tablo td.rt-tk { padding-left: 1mm; }
+.a6 .rt-nokta { width: 2mm; height: 2mm; margin-right: .7mm; }
+.a6 .rt-aciklama { font-size: 6.6pt; gap: .5mm; margin-top: 1.8mm; }
+.a6 .rt-aciklama b { width: 3.5mm; }
