@@ -171,13 +171,17 @@ function zarfKarti(n) {
 
 // fotoğraf görevi: A6'da yatay kart (büyük kâğıtta yarım sayfa)
 function eskifoto() { return KUCUK ? a6Sayfalar(takimNolari().map((n) => a6(eskifotoKart(n), true)), "Eski fotoğraf kartı") : yarimlar(takimNolari().map(eskifotoKart), "Eski fotoğraf kartı"); }
-function eskifotoKart(n) {
+// koord: koordinatör zarfındaki kopya (takımın çektiği fotoğrafı bununla karşılaştırır)
+function eskifotoKart(n, koord) {
   const s = ist("iz");
-  const ru = "Найдите место с этой фотографии и воссоздайте снимок как можно точнее: та же точка, тот же ракурс, 9 человек на тех же местах и в тех же позах. Лидер загружает снимок как фото с наградой.";
-  const tr = "Yeri bulun ve fotoğrafı aynı noktadan, aynı açıyla, 9 kişi aynı yerlerde ve aynı pozlarda yeniden çekin; lider ödül fotoğrafı olarak yükler.";
-  if (KUCUK) return '<div class="cerceve fk">' + yarimBaslik(s.baslik.ru, ik("Старинная фотография", "Eski fotoğraf") + " · Команда " + E(n)) + fotoAlan("iz") +
+  const ru = koord ? "Для сверки: команда воссоздаёт этот снимок — та же точка, тот же ракурс, 9 человек на тех же местах и в тех же позах. Совпало — задание выполнено, лидер загружает снимок как фото с наградой."
+    : "Найдите место с этой фотографии и воссоздайте снимок как можно точнее: та же точка, тот же ракурс, 9 человек на тех же местах и в тех же позах. Лидер загружает снимок как фото с наградой.";
+  const tr = koord ? "Karşılaştırma için: takım bu fotoğrafı yeniden çeker — aynı nokta, aynı açı, 9 kişi aynı yerlerde ve aynı pozlarda. Tutarsa görev tamam; lider fotoğrafı ödül fotoğrafı olarak yükler."
+    : "Yeri bulun ve fotoğrafı aynı noktadan, aynı açıyla, 9 kişi aynı yerlerde ve aynı pozlarda yeniden çekin; lider ödül fotoğrafı olarak yükler.";
+  const et = koord ? ik("Старинная фотография · карточка координатора", "Eski fotoğraf · koordinatör kartı") : ik("Старинная фотография", "Eski fotoğraf");
+  if (KUCUK) return '<div class="cerceve fk">' + yarimBaslik(s.baslik.ru, et + " · Команда " + E(n)) + fotoAlan("iz") +
     "<p>" + ru + "</p>" + trY('<p class="tr">' + tr + "</p>") + "</div>";
-  return '<div class="cerceve">' + yarimBaslik(s.baslik.ru, ik("Старинная фотография", "Eski fotoğraf") + "<br>Команда " + E(n)) +
+  return '<div class="cerceve">' + yarimBaslik(s.baslik.ru, et + "<br>Команда " + E(n)) +
     '<p class="giris">' + ru + "</p>" + fotoAlan("iz", 80) + trY('<p class="tr" style="margin-top:2mm">' + tr + "</p>") + "</div>";
 }
 
@@ -222,7 +226,7 @@ function ozelBolum(id) {
       return '<div class="cevap" style="margin-top:4mm"><b>' + ik("Рецепт", "Tarif") + ":</b> " + M.baharatlar.map((b) => E(b.ru) + " " + b.g + " г").join(", ") + " = " + baharatToplam() + " г</div>";
     case "amfi": return '<p class="kutu-not" style="margin-top:4mm">' + ik("Пословицы (20) и скороговорки (10) — на следующих карточках: читайте начало пословицы, команда продолжает и объясняет смысл. Бонус: 3 скороговорки на выбор команды — 1 алмаз.", "Atasözleri (20) ve tekerlemeler (10) sonraki kartlarda: atasözünün başını okuyun, takım devamını getirip anlamını açıklar. Bonus: takımın seçtiği 3 tekerleme — 1 elmas.") + "</p>";
     case "simit": return '<div class="cevap" style="margin-top:4mm"><b>' + ik("Фраза", "Cümle") + ":</b> " + E(M.simit_cumle.kelimeler.map((k) => k[0]).join(" ")) + '<br><span class="tr">' + E(M.simit_cumle.ru) + "</span></div>";
-    case "iz": return '<p class="kutu-not" style="margin-top:4mm">' + ik("Сверьте с карточкой: та же точка, тот же ракурс, 9 человек на тех же местах и в тех же позах.", "Kartla karşılaştırın: aynı nokta, aynı açı, 9 kişi aynı yerlerde ve aynı pozlarda.") + "</p>" +
+    case "iz": return '<p class="kutu-not" style="margin-top:4mm">' + ik("Сверьте со старинной фотографией (следующая карточка): точка, ракурс, 9 человек, места и позы.", "Sonraki karttaki eski fotoğrafla karşılaştırın: nokta, açı, 9 kişi, yerler ve pozlar.") + "</p>" +
       // koordinatör için çekim noktasının bugünkü hâli (oyunculara gösterilmez)
       (ist("iz").bugun_gorsel ? '<figure class="iz-bugun"><img src="' + E(ist("iz").bugun_gorsel) + '" alt=""><figcaption>' + ik("Точка съёмки сегодня", "Çekim noktası bugün") + "</figcaption></figure>" : "");
     case "ziyafet":
@@ -417,7 +421,7 @@ function bonusSayfasi() {
 // ---------- Koordinatör ----------
 // Her takıma bir koordinatör eşlik eder: hikâyeyi okur, görevi yürütür, puanlar, ödül ve elmasları verir. Lider de oyuncudur
 // (yalnız noktaları işaretler ve fotoğraf yükler). Koordinatör zarfı takım başına: kapak, takım kontrol listesi, rota sırasıyla
-// 10 noktanın kartları ve o noktanın ek kartları (atasözü/tekerleme listesi, dikilitaş afişi, tadım cevap kartı), bonus kartları.
+// 10 noktanın kartları ve o noktanın ek kartları (eski fotoğraf, atasözü/tekerleme listesi, dikilitaş afişi, tadım cevap kartı), bonus kartları.
 function rotaSirasi(n) { return VERI.rotalar[n] || istIdleri(); }
 function kKapak(n) {
   const c = renk(n), sat = (ru, tr) => '<li><span class="kare"></span><span>' + ik(ru, tr) + "</span></li>";
@@ -427,6 +431,7 @@ function kKapak(n) {
     sat("Лист команды: результаты, артефакты, алмазы", "Takım kontrol listesi: sonuç, artefakt, elmas") +
     sat("Карточки 10 точек в порядке вашего маршрута: легенда, задание, ответы, награды", "Rotanızın sırasıyla 10 noktanın kartı: hikâye, görev, cevaplar, ödüller") +
     sat("Пословицы и скороговорки (амфитеатр)", "Atasözü ve tekerleme listesi (Amfitiyatro)") +
+    sat("Старинная фотография для сверки (Согукчешме)", "Karşılaştırma için eski fotoğraf (Soğukçeşme)") +
     sat("Плакат «Послание обелиска» (A4)", "Dikilitaş mesaj afişi (A4)") +
     sat("Дегустационная карточка с ответами (Palude)", "Tadım cevap kartı (Palude)") +
     sat("Бонусные задания + карточка «Найдите отличия» (Гюльхане)", "Bonus görev kartları + Gülhane fark kartı") + "</ul>" +
@@ -465,8 +470,9 @@ function listeSayfasi(tur) {
   const L = LISTELER[tur];
   return sayfa('<div class="gk k-lst"><div class="gk-ust"><div><div class="ust-etiket">' + L.etiket() + "</div><h1>" + L.baslik() + '</h1></div></div><p class="tr">' + L.not() + '</p><div class="k-iki">' + L.ogeler().join("") + "</div></div>", "");
 }
-// noktanın koordinatöre ek kartları (A6) / sayfaları (büyük kâğıt)
+// noktanın koordinatöre ek kartları (A6) / sayfaları (büyük kâğıt); eski fotoğraf yatay (fotoğraflı)
 const NOKTA_EKLERI = {
+  iz: { k: (n) => [a6(eskifotoKart(n, true), true)], f: (n) => yarimlar([eskifotoKart(n, true)], "") },
   amfi: { k: () => listeKartlari("atasozu").concat(listeKartlari("tekerleme")), f: () => [listeSayfasi("atasozu"), listeSayfasi("tekerleme")] },
   dikilitas: { a4: () => [sifreAfisi()] },
   ziyafet: { k: (n) => tadimKart(n), f: (n) => [sayfa(tadimKart(n, true), "Koordinatör tadım kartı (Palude)")] }

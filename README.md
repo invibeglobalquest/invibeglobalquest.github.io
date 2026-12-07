@@ -19,10 +19,10 @@ Yazdırırken: kenar boşluğu «Yok», ölçek %100 («sayfaya sığdır» kapa
 
 **Düzen:** varsayılan **zarf zarf**, takım başına iki zarf ve bir yönetici zarfı. Her sayfanın sağ altında hangi zarfa ait olduğu yazar.
 - **Takım zarfı (lidere, 2 sayfa):** zarf etiketi, lider kartı (QR + kod, kurallar, organizatör telefonu), rota kartı (üyeler için oyun ekranı QR'ı), Görev 5 eski fotoğraf, şifre kartı, simitçi cümlesi, baharat tarifi, alışveriş listesi. Lider kodları yalnızca PIN'le açılan canlı sayfada olduğu için takım zarfları oradan basılır.
-- **Koordinatör zarfı (koordinatöre, 8–9 sayfa; Rusça + Türkçe 10–11):** kapak (içindekiler + görev tanımı), **takım kontrol listesi** (takımın rotası sırasıyla 10 nokta + 4 bonus: sonuç, artefakt ✓, elmas, toplam), rotanın sırasıyla **10 noktanın koordinatör kartı** («3/10» numaralı: hikâye, görev, koşul, malzeme, ödül ve elmas, cevaplar), Amfitiyatro'dan sonra **atasözü listesi** (20: koordinatör başını okur) ve **tekerleme listesi** (10: takıma gösterilir), Dikilitaş'tan sonra **dikilitaş mesaj afişi (A4)**, Palude'den sonra o takımın **tadım cevap kartı**, en sonda **bonus kartları** ve **Gülhane fark kartı**. Lider kodu içermez.
+- **Koordinatör zarfı (koordinatöre, 9 sayfa; Rusça + Türkçe 10–11):** kapak (içindekiler + görev tanımı), **takım kontrol listesi** (takımın rotası sırasıyla 10 nokta + 4 bonus: sonuç, artefakt ✓, elmas, toplam), rotanın sırasıyla **10 noktanın koordinatör kartı** («3/10» numaralı: hikâye, görev, koşul, malzeme, ödül ve elmas, cevaplar), Kaybolan Ev Sahibinin İzleri'nden sonra **eski fotoğraf** (yatay kart; koordinatör takımın çektiği fotoğrafı bununla karşılaştırır, takım zarfındakinin kopyası), Amfitiyatro'dan sonra **atasözü listesi** (20: koordinatör başını okur) ve **tekerleme listesi** (10: takıma gösterilir), Dikilitaş'tan sonra **dikilitaş mesaj afişi (A4)**, Palude'den sonra o takımın **tadım cevap kartı**, en sonda **bonus kartları** ve **Gülhane fark kartı**. Lider kodu içermez.
 - **Yönetici zarfı (4 sayfa):** içindekiler, ortak link afişi, Sarnıcın Gölgesi'nin başlangıç ve final metni, Gölge için oyun kartı (kurallar ve cevaplar).
 
-Zarf düzeninde toplam: sadece Rusça 112 sayfa (takım zarfları 20 + koordinatör zarfları 88 + yönetici 4), Rusça + Türkçe 131. «Bölüm bölüm» düzeni de seçilebilir (`baski.html?duzen=bolum`).
+Zarf düzeninde toplam: sadece Rusça 114 sayfa (takım zarfları 20 + koordinatör zarfları 90 + yönetici 4), Rusça + Türkçe 132. «Bölüm bölüm» düzeni de seçilebilir (`baski.html?duzen=bolum`).
 
 **Dil:** üstteki seçimle iki set var. **Rusça + Türkçe** organizatörün anlaması için; **Sadece Rusça** oyunculara ve koordinatörlere basılacak set (`baski.html?dil=ru`). Rusça sette Türkçe yalnızca oyunun kendisi olan yerlerde kalır: tekerlemeler (Kiril okunuşu ve Rusça anlamıyla), atasözlerinin aslı, simitçiye söylenecek cümle (Kiril okunuşuyla), baharatçıya söylenecek baharat adları ve yer adları.
 
@@ -34,7 +34,7 @@ Zarf düzeninde toplam: sadece Rusça 112 sayfa (takım zarfları 20 + koordinat
 | Takım kartları: lider kartı (lider QR + kod, kurallar) + rota kartı (takım üyeleri için oyun ekranı QR'ı) | 10 + 10 | Liderler |
 | Görev 5 eski fotoğraf, şifre kartı, simitçi cümlesi, baharat tarifi, alışveriş listesi | her biri 10 | Takım zarfları |
 | Başlangıç metni — Sarnıcın Gölgesi (A6 konuşma kartları) | 2–4 kart | Gölge |
-| Koordinatör zarfı: kontrol listesi, 10 nokta kartı (rota sırasıyla), atasözü + tekerleme listesi, dikilitaş afişi (A4), tadım cevap kartı, bonus kartları, Gülhane fark kartı | 10 | Koordinatörler |
+| Koordinatör zarfı: kontrol listesi, 10 nokta kartı (rota sırasıyla), eski fotoğraf (karşılaştırma için), atasözü + tekerleme listesi, dikilitaş afişi (A4), tadım cevap kartı, bonus kartları, Gülhane fark kartı | 10 | Koordinatörler |
 | Gölge için oyun kartı (5 oyun, kurallar, cevaplar) | 1 | Gölge (Binbirdirek) |
 | Final metni (A6 konuşma kartları) | 2–3 kart | Gölge ve Gevherli oyuncuları |
 
