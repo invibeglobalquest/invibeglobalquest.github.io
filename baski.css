@@ -423,14 +423,5 @@ p { margin: 0 0 2mm; }
 .a6 .k-liste .liste-tablo tbody td { height: 6.4mm; }
 .a6 .k-liste .liste-tablo th { font-size: 5.4pt; }
 .a6 .k-toplam { font-size: 7.6pt; margin-top: 1.2mm; }
-/* yatay A6 (koordinatör zarfı): kapak ve listede satırlar biraz sık */
-.a6.yatay .k-kapak .ze-liste { margin-top: 1mm; }
-.a6.yatay .k-kapak .ze-liste li { padding: .6mm 0; }
-.a6.yatay .k-liste .liste-tablo tbody td { height: 5.9mm; }
-.cift { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5mm; break-inside: avoid; }
-.a6.yatay .td-sat { padding: .45mm 0; }
-.a6.yatay .td-bas { margin: 1.2mm 0 .3mm; }
-.a6.yatay .td-sonuc { margin-top: 1.2mm; }
-.a6.yatay .td-sonuc + p.tr { margin: 0; }
 .a6 .k-as, .a6 .k-tk { font-size: 7.1pt; padding: .8mm 0; gap: 1.5mm; }
 .a6 .k-as .no, .a6 .k-tk .no { width: 3.5mm; }

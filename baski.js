@@ -12,13 +12,10 @@ function ik(ru, tr, ayrac) { return RU ? ru : ru + (ayrac === undefined ? " · "
 function trY(html) { return RU ? "" : html; }
 function ruKisim(s) { return RU ? String(s).split(" · ")[0] : s; }
 // Kâğıt: A6 (varsayılan) = bütün kartlar A6 (105 × 148,5 mm), A4'e 4 kart, kesik çizgilerden kesilir.
-// Takım ve yönetici zarfındaki yazılı kartlar dikey A6; fotoğraflı kartlar yatay A6 (hücrede 90° döndürülür, kesilince yatay kart olur).
-// Koordinatör zarfındaki bütün kartlar yatay A6'dır (HEP_YATAY): A4'te dördü aynı yöne bakar.
+// Yazılı kartlar dikey A6; fotoğraflı kartlar yatay A6 (hücrede 90° döndürülür, kesilince yatay kart olur; zarf adı kartla birlikte döner).
 // Afişler ve yönetici kapağı A4 kalır. «Büyük» seçeneği eski A5 düzenidir (A4'e 2 kart).
 let KUCUK = true;
-let HEP_YATAY = false;
-function yatayIle(f) { HEP_YATAY = true; try { return f(); } finally { HEP_YATAY = false; } }
-function a6(h, yatay) { return { h: h, yatay: !!yatay || HEP_YATAY }; }
+function a6(h, yatay) { return { h: h, yatay: !!yatay }; }
 function a6Sayfalar(kartlar, etiket) {
   const not = ZARF ? "✉ " + ik(ZARF.ru, ZARF.tr) : trY(etiket || "");
   return parcala(kartlar, 4).map((p) => '<section class="sayfa a6-sayfa">' +
@@ -41,19 +38,12 @@ function akis(bas, bloklar, sinif) {
   const gruplar = [];
   let g = [];
   bloklar.filter(Boolean).forEach((b) => {
-    if (g.length && !sigarMi(kart(gruplar.length + 1, 9, g.concat(b)), HEP_YATAY)) { gruplar.push(g); g = [b]; } else g.push(b);
+    if (g.length && !sigarMi(kart(gruplar.length + 1, 9, g.concat(b)))) { gruplar.push(g); g = [b]; } else g.push(b);
   });
   if (g.length) gruplar.push(g);
   return gruplar.map((b, i) => a6(kart(i + 1, gruplar.length, b)));
 }
 function sira(i, n) { return n > 1 ? " · " + i + "/" + n : ""; }
-// yatay kartta kısa öğeler (tadım ürünü, atasözü) yan yana iki sütun: her blok bir satır çifti
-function ciftler(ogeler) {
-  if (!HEP_YATAY) return ogeler;
-  const c = [];
-  for (let i = 0; i < ogeler.length; i += 2) c.push('<div class="cift">' + ogeler[i] + (ogeler[i + 1] || "") + "</div>");
-  return c;
-}
 // Zarf düzeninde her sayfanın altında hangi zarfa ait olduğu yazar
 let ZARF = null;
 function zarfIle(z, f) { ZARF = z; try { return f(); } finally { ZARF = null; } }
@@ -374,11 +364,9 @@ function tadimKart(n, tek) {
   const bloklar = [
     '<p class="giris">Только для координатора — команде не показывайте. Дегустатор с завязанными глазами пробует блюдо (30 с) и называет его или ингредиент. Верно — ✓.</p>' +
       trY('<p class="tr">Yalnızca koordinatör için — takıma göstermeyin. Gözü bağlı tadımcı ürünü tadar (30 sn), adını ya da bir malzemesini söyler. Doğruysa ✓ koyun.</p>'),
-    ...(tek ? m.map(satir) : ciftler(m.map(satir))),
-    // yatay kartta sonuç tek satır (10 ürün ve sonuç bir karta sığsın)
-    '<div class="td-sonuc"><b>' + ik("Верно", "Doğru") + ": ______ / " + m.length + "</b><span>" + ik("≥ 5 — жемчужина · 8 — 1 алмаз · 10 — 2 алмаза", "≥ 5 inci · 8 → 1 elmas · 10 → 2 elmas") +
-      (HEP_YATAY ? " · " + ik("Результат перенесите в лист команды.", "Sonucu takım kontrol listesine yazın.") + "</span></div>" :
-      "</span></div>" + '<p class="tr">' + ik("Результат перенесите в лист команды.", "Sonucu takım kontrol listesine yazın.") + "</p>")
+    ...m.map(satir),
+    '<div class="td-sonuc"><b>' + ik("Верно", "Doğru") + ": ______ / " + m.length + "</b><span>" + ik("≥ 5 — жемчужина · 8 — 1 алмаз · 10 — 2 алмаза", "≥ 5 inci · 8 → 1 elmas · 10 → 2 elmas") + "</span></div>" +
+      '<p class="tr">' + ik("Результат перенесите в лист команды.", "Sonucu takım kontrol listesine yazın.") + "</p>"
   ];
   // büyük kâğıtta ürünler iki sütun
   return tek ? '<div class="cerceve td td-tek">' + bas(1, 1) + bloklar[0] + '<div class="td-liste">' + bloklar.slice(1, -1).join("") + "</div>" + bloklar[bloklar.length - 1] + "</div>" : akis(bas, bloklar, "td");
@@ -446,21 +434,18 @@ function kKapak(n) {
       "Başlangıçta takım zarfını lidere verin. Lider de oyuncudur: uygulamada noktaları işaretler ve fotoğraf yükler. Hikâyeyi siz okursunuz, görevi siz yürütür, sonucu yazar ve ödülleri verirsiniz. Bütün elmaslar sizde.") + "</p></div>";
 }
 // takım kontrol listesi: rota sırasıyla 10 nokta + bonuslar; sonuç, artefakt ✓, elmas (A6'da yalnız Rusça adlar: sığsın; numaralar kartlardaki 1/10… ile aynı)
-// parca: yok = tek sayfa (büyük kâğıt); yatay A6'da iki kart: "rota" (10 nokta) ve "bonus" (bonuslar + toplam)
-function kListe(n, parca) {
+function kListe(n) {
   const c = renk(n), r = rotaSirasi(n);
   const th = (ru, tr) => "<th>" + ik(ru, tr, "<br>") + "</th>";
   const satir = (no, ad, adTr, plan) => '<tr><td class="no">' + no + "</td><td><b>" + E(ad) + "</b>" + (KUCUK ? "" : trY(' <span class="tr">· ' + E(adTr) + "</span>")) + "</td><td>" + plan +
     '</td><td class="yaz"></td><td><span class="kare"></span></td><td class="yaz"></td></tr>';
-  const rotaS = r.map((id, i) => satir(i + 1, ist(id).baslik.ru, ist(id).baslik.tr, "+" + dk(beklenen(i)))).join("");
-  const bonusS = Object.keys(VERI.yol_gorevleri).map((id) => satir("★", VERI.yol_gorevleri[id].baslik.ru, VERI.yol_gorevleri[id].baslik.tr, "—")).join("");
-  const satirlar = parca === "rota" ? rotaS : parca === "bonus" ? bonusS : rotaS + bonusS;
+  const satirlar = r.map((id, i) => satir(i + 1, ist(id).baslik.ru, ist(id).baslik.tr, "+" + dk(beklenen(i)))).join("") +
+    Object.keys(VERI.yol_gorevleri).map((id) => satir("★", VERI.yol_gorevleri[id].baslik.ru, VERI.yol_gorevleri[id].baslik.tr, "—")).join("");
   return '<div class="cerceve k-liste"><div class="td-serit" style="background:' + c.hex + '"><span class="no">' + E(n) + "</span><b>" + ik("Команда " + E(n), "Takım " + E(n)) + "</b><small>" + (RU ? E(c.ru) : E(c.ru) + " / " + E(c.tr)) + "</small></div>" +
-    '<div class="ust-etiket">' + ik("Лист команды", "Takım kontrol listesi") + (parca ? sira(parca === "rota" ? 1 : 2, 2) + " · " + (parca === "rota" ? ik("маршрут", "rota") : ik("бонусы и итог", "bonus ve toplam")) : "") + "</div>" +
+    '<div class="ust-etiket">' + ik("Лист команды", "Takım kontrol listesi") + "</div>" +
     '<table class="liste-tablo sik"><thead><tr>' + th("№", "") + th("Точка", "Nokta") + th("План", "Plan") + th("Результат", "Sonuç") + th("Арт.", "Art.") + th("Алмазы", "Elmas") + "</tr></thead><tbody>" + satirlar + "</tbody></table>" +
-    (parca === "rota" ? '<p class="tr">' + ik("Бонусы и итог — на следующей карточке.", "Bonuslar ve toplam sonraki kartta.") + "</p></div>" :
     '<p class="k-toplam">' + ik("Итого алмазов", "Toplam elmas") + ": ________</p>" +
-    '<p class="tr">' + ik("План — от общего старта. Алмазы сразу сообщайте организатору (1 = 1 000 в игре).", "Plan ortak başlangıçtan. Elmasları hemen yöneticiye bildirin.") + "</p></div>");
+    '<p class="tr">' + ik("План — от общего старта. Алмазы сразу сообщайте организатору (1 = 1 000 в игре).", "Plan ortak başlangıçtan. Elmasları hemen yöneticiye bildirin.") + "</p></div>";
 }
 // Amfitiyatro: koordinatör atasözünün başını okur (cevap ve anlam yalnız onda); tekerlemeleri takıma gösterir
 function atasozuOge(a, i) { return '<div class="k-as"><span class="no">' + (i + 1) + "</span><div><b>" + E(a.bas) + "</b> " + E(a.devam) + "<small><i>" + E(a.tr) + "</i> — " + E(a.anlam) + "</small></div></div>"; }
@@ -473,7 +458,7 @@ const LISTELER = {
 function listeKartlari(tur) {
   const L = LISTELER[tur];
   const bas = (i, k) => '<div class="gk-ust"><div><div class="ust-etiket">' + L.etiket() + sira(i, k) + "</div><h1>" + L.baslik() + "</h1></div></div>" + (i === 1 ? '<p class="tr">' + L.not() + "</p>" : "");
-  return akis(bas, tur === "atasozu" ? ciftler(L.ogeler()) : L.ogeler(), "gk k-lst");
+  return akis(bas, L.ogeler(), "gk k-lst");
 }
 // büyük kâğıt: tam sayfa, iki sütun
 function listeSayfasi(tur) {
@@ -488,16 +473,16 @@ const NOKTA_EKLERI = {
 };
 function koordinatorZarfi(n) {
   const r = rotaSirasi(n);
-  if (KUCUK) return yatayIle(() => {
-    // yatay A6: kapak + liste (2 kart), sonra her nokta (kart(lar) + ek kartlar); A4 afiş kendi sayfasında, bonuslar sonda
-    let kart = [a6(kKapak(n)), a6(kListe(n, "rota")), a6(kListe(n, "bonus"))], s = [];
+  if (KUCUK) {
+    // A6: kapak + liste, sonra her nokta (kart(lar) + ek kartlar); A4 afiş kendi sayfasında, bonuslar sonda; Gülhane fotoğraflı (yatay)
+    let kart = [a6(kKapak(n)), a6(kListe(n))], s = [];
     r.forEach((id, i) => {
       const ek = NOKTA_EKLERI[id] || {};
       kart = kart.concat(noktaKartlari(id, i + 1), ek.k ? ek.k(n) : []);
       if (ek.a4) { s = s.concat(a6Sayfalar(kart)); kart = []; s = s.concat(ek.a4()); }
     });
-    return s.concat(a6Sayfalar(kart.concat(bonusKartlari(), [a6(gulhaneKart(n))])));
-  });
+    return s.concat(a6Sayfalar(kart.concat(bonusKartlari(), [a6(gulhaneKart(n), true)])));
+  }
   let s = yarimlar([kKapak(n)], "").concat(sayfa(kListe(n), ""));
   r.forEach((id, i) => {
     const ek = NOKTA_EKLERI[id] || {};
