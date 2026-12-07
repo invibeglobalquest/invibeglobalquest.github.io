@@ -111,11 +111,19 @@ function kurallar() {
     "<li>После задания лидер загружает фото команды с наградой — точка завершена.</li>" +
     "<li>Бонусные задания — в любой момент; за них и за успехи дают алмазы (1 алмаз = 1 000).</li>";
 }
+// Lider kodu: güvenli modda Firebase'den gelir; gelmezse kart boş kodla basılmasın, kırmızı uyarı görünsün
+function liderKodu(n) { return String((VERI.lider_kodlari || {})[n] || ""); }
+function eksikKodlar() { return takimNolari().filter((n) => !liderKodu(n)); }
+function liderQr(n) {
+  const kod = liderKodu(n);
+  return kod ? '<div class="qr">' + qr(SITE + "?t=" + n + "&k=" + kod) + '</div><div class="kod">' + E(kod) + "</div>"
+    : '<div class="qr kod-yok">KOD YÜKLENEMEDİ<br>Sayfayı yenileyin — bu kartı basmayın</div><div class="kod kod-yok-yazi">— — —</div>';
+}
 // A6 · lider kartı: kişisel link (QR + kod), kurallar, organizatör telefonu. Yalnız liderde kalır.
 function liderKart(n) {
-  const tel = telefon(), kod = (VERI.lider_kodlari || {})[n] || "";
+  const tel = telefon();
   return '<div class="cerceve tk-lider">' + takimUst(n) +
-    '<div class="lider-qr"><div class="ust-etiket">' + ik("Личная ссылка лидера", "Lider linki") + '</div><div class="qr">' + qr(SITE + "?t=" + n + "&k=" + kod) + '</div><div class="kod">' + E(kod) + "</div>" +
+    '<div class="lider-qr"><div class="ust-etiket">' + ik("Личная ссылка лидера", "Lider linki") + "</div>" + liderQr(n) +
     '<div class="tr">' + ik("Код лидера", "Lider kodu") + '</div><div class="uyari">Не передавайте эту ссылку никому: только лидер отмечает точки.</div></div>' +
     '<div class="ust-etiket">Правила</div><ul class="kurallar">' + kurallar() + "</ul>" +
     '<div class="telefon">Телефон организатора: ' + (tel ? E(tel) : "__________________") + "</div></div>";
@@ -135,8 +143,7 @@ function rotaKart(n) {
 function zarfKarti(n) {
   const tel = telefon();
   {
-    const c = renk(n), r = VERI.rotalar[n], kod = (VERI.lider_kodlari || {})[n] || "";
-    const lider = SITE + "?t=" + n + "&k=" + kod, izle = SITE + "?t=" + n;
+    const c = renk(n), r = VERI.rotalar[n], izle = SITE + "?t=" + n;
     let rota = '<li class="uc"><span class="n">◆</span><span><b>Старт:</b> ' + E(VERI.baslangic.ad.ru) + "</span></li>";
     r.forEach((id, i) => {
       const s = ist(id);
@@ -146,8 +153,8 @@ function zarfKarti(n) {
     rota += '<li class="uc"><span class="n">◆</span><span><b>Финал:</b> ' + E(VERI.baslangic.ad.ru) + "</span></li>";
     return sayfa('<div class="zarf-ust" style="background:' + c.hex + '"><div class="no">' + E(n) + "</div><div><h1>Команда <span class=\"sayi\">" + E(n) + "</span>" +
       "</h1><small>" + (RU ? E(c.ru) : "Takım " + E(n) + " · " + E(c.ru) + " / " + E(c.tr)) + "</small></div></div>" +
-      '<div class="zarf-govde"><div class="lider-qr"><div class="ust-etiket">Личная ссылка лидера</div><div class="qr">' + qr(lider) + "</div>" +
-      '<div class="kod">' + E(kod) + '</div><div class="tr">' + ik("Код лидера", "Lider kodu") + "</div>" +
+      '<div class="zarf-govde"><div class="lider-qr"><div class="ust-etiket">Личная ссылка лидера</div>' + liderQr(n) +
+      '<div class="tr">' + ik("Код лидера", "Lider kodu") + "</div>" +
       '<div class="uyari">Не передавайте эту ссылку никому: только лидер отмечает точки.</div></div>' +
       '<div><div class="ust-etiket">' + ik("Ваш маршрут", "Rotanız") + '</div><ol class="rota-l">' + rota + "</ol></div></div>" +
       '<div class="zarf-alt"><div><div class="ust-etiket">Правила</div><ul>' +
@@ -570,6 +577,12 @@ function ciz() {
   });
   $("sayfalar").innerHTML = h;
   if (OLCER) OLCER.innerHTML = ""; // ölçüm hücresi baskıya girmesin
+  const eksik = eksikKodlar(), ku = $("kodUyari");
+  if (ku) {
+    ku.classList.toggle("gizli", !eksik.length);
+    ku.textContent = eksik.length ? "⚠ " + (eksik.length === takimNolari().length ? "Lider kodları" : "Takım " + eksik.join(", ") + " lider kodu") +
+      " yüklenemedi. Takım zarflarını / lider kartlarını bu hâlde BASMAYIN: sayfayı yenileyin (internet bağlantısını kontrol edin)." : "";
+  }
   const toplam = B.filter((b) => secili.has(b.id)).reduce((s, b) => s + sayilar[b.id], 0);
   $("secim").innerHTML = B.map((b) => '<label><input type="checkbox" data-id="' + b.id + '"' + (secili.has(b.id) ? " checked" : "") + "> " +
     E(b.ad) + " <small>(" + sayilar[b.id] + ")</small></label>").join("") + '<label><b>Seçili: ' + toplam + " sayfa</b></label>";
