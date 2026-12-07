@@ -216,7 +216,7 @@ function ozelBolum(id) {
     case "simit": return '<div class="cevap" style="margin-top:4mm"><b>' + ik("Фраза", "Cümle") + ":</b> " + E(M.simit_cumle.kelimeler.map((k) => k[0]).join(" ")) + '<br><span class="tr">' + E(M.simit_cumle.ru) + "</span></div>";
     case "iz": return '<p class="kutu-not" style="margin-top:4mm">' + ik("Сверьте с карточкой: та же точка, тот же ракурс, 10 человек на тех же местах и в тех же позах.", "Kartla karşılaştırın: aynı nokta, aynı açı, 10 kişi aynı yerlerde ve aynı pozlarda.") + "</p>";
     case "ziyafet":
-      return "<h3>" + ik("Меню дегустации — ответы", "Tadım menüsü — cevaplar") + '</h3><ol class="cevaplar">' + tadimMenu().map((u) => "<li><b>" + E(u.ad.ru) + "</b> — " + E(u.icerik.ru) +
+      return "<h3>" + ik("Меню дегустации — ответы", "Tadım menüsü — cevaplar") + '</h3><ol class="cevaplar td-cevap">' + tadimMenu().map((u) => "<li><b>" + E(u.ad.ru) + "</b> — " + E(u.icerik.ru) +
         trY('<br><span class="tr"><b>' + E(u.ad.tr) + "</b> — " + E(u.icerik.tr) + "</span>") + "</li>").join("") + "</ol>";
     case "oyun": return ""; // oyunlar: A6'da oyunBloklari(), büyük baskıda ayrı sayfa (oyunlarSayfasi)
     default: return "";
@@ -303,7 +303,7 @@ function gorevliSayfalari(id) {
         '<h3>Görev</h3><ul class="tr-k">' + li(s.gorev.tr) + "</ul>" + (s.kosul ? '<p class="kutu-not tr-k" style="margin-top:2mm">' + E(s.kosul.tr) + "</p>" : "")) +
       (g.malzeme ? ikiSutun("<h3>Реквизит</h3><p>" + E(g.malzeme.ru) + "</p>", '<h3>Malzeme</h3><p class="tr-k">' + E(g.malzeme.tr) + "</p>") : "") +
       (g.puan ? ikiSutun("<h3>Награды и алмазы</h3><p>" + E(g.puan.ru) + "</p>", '<h3>Ödül ve elmas</h3><p class="tr-k">' + E(g.puan.tr) + "</p>") : "") +
-      ozelBolum(id) + "</div>");
+      (id === "ziyafet" ? "" : ozelBolum(id)) + "</div>");
     const cizelgeIc = ('<div class="gk"><div class="gk-ust"><div><div class="ust-etiket">' + ik("Лист результатов", "Sonuç çizelgesi") + "</div><h1>" + E(s.baslik.ru) + "</h1>" + trY("<h2>" + E(s.baslik.tr) + "</h2>") +
       '</div><div style="font-size:10pt;padding-top:6mm">' + ik("Ведущий", "Görevli") + ": ____________________</div></div>" +
       '<p class="tr">' + ik("Команды приходят примерно в этом порядке; время — от общего старта.", "Takımlar yaklaşık bu sırayla gelir; süre ortak başlangıçtan itibaren.") + "</p>" +
@@ -311,6 +311,9 @@ function gorevliSayfalari(id) {
       cizelgeSatirlari(id) + '</tbody></table><p class="kutu-not" style="margin-top:4mm">' + ik("Сообщайте результат организатору сразу после каждой команды.", "Her takımdan sonra sonucu yöneticiye iletin.") + "</p></div>");
     sayfalar.push(sayfa(kartIc, "Görevli kartı · " + s.baslik.tr));
     if (id === "oyun") sayfalar.push(oyunlarSayfasi());
+    // tadım cevapları tam sayfaya sığmıyor: büyük kâğıtta ayrı sayfa
+    if (id === "ziyafet") sayfalar.push(sayfa('<div class="gk"><div class="gk-ust"><div><div class="ust-etiket">' + ik("Карточка ведущего", "Görevli kartı") + "</div><h1>" + E(s.baslik.ru) + "</h1>" +
+      trY("<h2>" + E(s.baslik.tr) + "</h2>") + "</div></div>" + ozelBolum(id) + "</div>", "Görevli kartı · " + s.baslik.tr));
     sayfalar.push(sayfa(cizelgeIc, "Sonuç çizelgesi · " + s.baslik.tr));
   }
   return sayfalar;
@@ -393,7 +396,8 @@ function alisverisKart(n) {
 // A6 · lider tadım kartı (Gevherli'nin Son Ziyafeti, Palude): 10 ürün + içindekiler; lider doğruları işaretler.
 // Tadım gözler bağlı yapıldığı için başlangıç zarfında değil: görevli noktada her takımın liderine verir (yönetici zarfı → bu noktanın kartları).
 function tadimMenu() { return ist("ziyafet").menu || []; }
-function tadimKart(n) {
+// tek = true: bölmeden tek kart (büyük kâğıt: yarım A4 sayfa geniş, hepsi sığar)
+function tadimKart(n, tek) {
   const m = tadimMenu(), c = renk(n), z = ist("ziyafet");
   // takım rengi ince şeritte (tam takım başlığı 10 satırı tek karta sığdırmıyordu)
   const bas = (i, k) => '<div class="td-serit" style="background:' + c.hex + '"><span class="no">' + E(n) + "</span><b>" + ik("Команда " + E(n), "Takım " + E(n)) + "</b><small>" + (RU ? E(c.ru) : E(c.ru) + " / " + E(c.tr)) + "</small></div>" +
@@ -402,16 +406,18 @@ function tadimKart(n) {
   const satir = (u, i) => '<div class="td-sat"><span class="td-no">' + (i + 1) + "</span>" + (u.foto ? '<img class="td-foto" src="' + E(u.foto) + '" alt="">' : "") +
     '<div class="td-ic"><b>' + E(u.ad.ru) + "</b>" + trY(' <span class="tr">· ' + E(u.ad.tr) + "</span>") + "<small>" + E(u.icerik.ru) + "</small>" +
     trY('<small class="tr">' + E(u.icerik.tr) + "</small>") + '</div><span class="kare"></span></div>';
-  return akis(bas, [
+  const bloklar = [
     '<p class="giris">Только для лидера — команде не показывайте. Дегустатор с завязанными глазами пробует блюдо (30 с) и называет его или ингредиент. Верно — ✓.</p>' +
       trY('<p class="tr">Yalnızca lider için — takıma göstermeyin. Gözü bağlı tadımcı ürünü tadar (30 sn), adını ya da bir malzemesini söyler. Doğruysa ✓ koyun.</p>'),
     ...m.map(satir),
     '<div class="td-sonuc"><b>' + ik("Верно", "Doğru") + ": ______ / " + m.length + "</b><span>" + ik("≥ 5 — жемчужина · 8 — 1 алмаз · 10 — 2 алмаза", "≥ 5 inci · 8 → 1 elmas · 10 → 2 elmas") + "</span></div>" +
       '<p class="tr">' + ik("Покажите карточку ведущему точки: он записывает результат.", "Kartı nokta görevlisine gösterin; sonucu o yazar.") + "</p>"
-  ], "td");
+  ];
+  // büyük kâğıtta ürünler iki sütun
+  return tek ? '<div class="cerceve td td-tek">' + bas(1, 1) + bloklar[0] + '<div class="td-liste">' + bloklar.slice(1, -1).join("") + "</div>" + bloklar[bloklar.length - 1] + "</div>" : akis(bas, bloklar, "td");
 }
 function tadimKartlari() { return takimNolari().reduce((a, n) => a.concat(tadimKart(n)), []); }
-function tadim() { return KUCUK ? a6Sayfalar(tadimKartlari(), "Lider tadım kartı (Palude)") : yarimlar(tadimKartlari().map((k) => k.h), "Lider tadım kartı (Palude)"); }
+function tadim() { return KUCUK ? a6Sayfalar(tadimKartlari(), "Lider tadım kartı (Palude)") : yarimlar(takimNolari().map((n) => tadimKart(n, true)), "Lider tadım kartı (Palude)"); }
 
 // fotoğraf görevi: A6'da yatay kart (büyük kâğıtta yarım sayfa)
 function gulhaneKartlari() { return takimNolari().map((n) => a6(gulhaneKart(n), true)); }
