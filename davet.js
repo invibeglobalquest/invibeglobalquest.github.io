@@ -16,7 +16,7 @@ const DV = {
       url: String(e.senkron_url || "").trim().replace(/\/+$/, ""),
       key: String(e.firebase_api_key || "").trim(),
       alan: e.hesap_alani || "invibequest.app",
-      site: (e.site_url || location.origin + "/").replace(/\/?$/, "/")
+      site: (e.site_url || location.origin + location.pathname.replace(/[^/]*$/, "")).replace(/\/?$/, "/") // site_url boşsa bulunduğu klasör (başka sitede alt klasöre kopya)
     };
     return this.cfg;
   },
