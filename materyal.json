@@ -65,7 +65,7 @@
       "puan": { "ru": "Верно расшифрованное слово → заклинание: команда вписывает слово в клеточки шифр-карточки. Слово понадобится в финале.", "tr": "Doğru çözülen kelime → büyü sözü: takım kelimeyi şifre kartındaki kutulara yazar. Kelime finalde gerekecek." }
     },
     "baharat": {
-      "malzeme": { "ru": "Карточка-рецепт — в конверте координатора (выдайте команде); механические весы (шаг 1 г), ложечки, 7 видов специй (красный перец, сумах и зира в рецепте дважды), баночки ×12, алмазы", "tr": "Tarif kartı koordinatör zarfında (takıma verin); mekanik terazi (1 g), kaşıklar, 7 çeşit baharat (kırmızı toz biber, sumak ve kimyon tarifte iki kez geçer), kavanoz ×12, elmas" },
+      "malzeme": { "ru": "Карточка-рецепт — в конверте координатора (выдайте команде); механические весы (шаг 1 г), ложечки, 10 видов специй по рецепту (сумах, карри, заатар, куркума, перец хлопьями, исот, зира, чёрный перец, корица, молотый красный перец), баночки ×12, алмазы", "tr": "Tarif kartı koordinatör zarfında (takıma verin); mekanik terazi (1 g), kaşıklar, tarifteki 10 çeşit baharat (sumak, köri, zahter, zerdeçal, pul biber, isot, kimyon, karabiber, tarçın, kırmızı toz biber), kavanoz ×12, elmas" },
       "puan": { "ru": "Ровно 75 г → баночка специй и 1 алмаз. От 65 до 85 г → только баночка. Ошибка больше 10 г → задание не засчитано.", "tr": "Tam 75 g → baharat kavanozu ve 1 elmas. 65–85 g → yalnızca kavanoz. 10 g'dan fazla sapma → görev başarısız." }
     },
     "canta": {
@@ -144,16 +144,16 @@
   },
 
   "baharatlar": [
-    { "tr": "Kırmızı toz biber", "ru": "Молотый красный перец", "g": 5 },
-    { "tr": "Kekik", "ru": "Чабрец", "g": 10 },
     { "tr": "Sumak", "ru": "Сумах", "g": 10 },
-    { "tr": "Kimyon", "ru": "Зира (кумин)", "g": 5 },
     { "tr": "Köri", "ru": "Карри", "g": 10 },
-    { "tr": "Pul biber", "ru": "Красный перец хлопьями", "g": 5 },
-    { "tr": "Zerdeçal", "ru": "Куркума", "g": 10 },
-    { "tr": "Kırmızı toz biber", "ru": "Молотый красный перец", "g": 5 },
-    { "tr": "Sumak", "ru": "Сумах", "g": 10 },
-    { "tr": "Kimyon", "ru": "Зира (кумин)", "g": 5 }
+    { "tr": "Zahter", "ru": "Заатар (затар)", "g": 10 },
+    { "tr": "Zerdeçal", "ru": "Куркума", "g": 5 },
+    { "tr": "Pul biber", "ru": "Красный перец хлопьями", "g": 10 },
+    { "tr": "İsot", "ru": "Исот (тёмный перец из Урфы)", "g": 5 },
+    { "tr": "Kimyon", "ru": "Зира (кумин)", "g": 5 },
+    { "tr": "Karabiber", "ru": "Чёрный перец", "g": 5 },
+    { "tr": "Tarçın", "ru": "Корица", "g": 5 },
+    { "tr": "Kırmızı toz biber", "ru": "Молотый красный перец", "g": 10 }
   ],
 
   "alisveris": {
