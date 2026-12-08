@@ -95,10 +95,23 @@
       "puan": { "ru": "Все 5 предметов куплены в рамках бюджета, выбор объяснён → пять символов. Быстрее 10 минут → 1 алмаз. Символы участвуют в финальном ритуале.", "tr": "5 eşya bütçe içinde alındı, seçim açıklandı → beş sembol. 10 dakikadan kısa → 1 elmas. Semboller final ritüelinde kullanılır." }
     },
     "amfi": {
-      "malzeme": { "ru": "Ведущий задания на точке; пословицы (для ведущего, команде не показывать) — в пакете координатора, после карточки точки; секундомер, алмазы", "tr": "Noktada görev sunucusu; atasözleri (sunucu için, takıma gösterilmez) koordinatör paketinde, nokta kartından sonra; kronometre, elmas" },
+      "malzeme": { "ru": "Ведущий задания на точке; пословицы (для ведущего, команде не показывать) и скороговорки (отдать команде) — в пакете координатора, после карточки точки; секундомер, алмазы", "tr": "Noktada görev sunucusu; atasözleri (sunucu için, takıma gösterilmez) ve tekerlemeler (takıma verilir) koordinatör paketinde, nokta kartından sonra; kronometre, elmas" },
       "puan": { "ru": "15 секунд на пословицу; верное или близкое по смыслу продолжение — 1 балл. Не менее 5 → фрагмент артефакта. Бонус: 3 скороговорки на выбор команды → 1 алмаз (выдаёт координатор).", "tr": "Her atasözü 15 saniye; doğru ya da anlamca yakın devam 1 puan. En az 5 → artefakt parçası. Bonus: takımın seçtiği 3 tekerleme → 1 elmas (koordinatör verir)." }
     }
   },
+
+  "tekerlemeler": [
+    { "tr": "Şu köşe yaz köşesi, şu köşe kış köşesi, ortada su şişesi.", "kiril": "Шу кёше яз кёшеси, шу кёше кыш кёшеси, ортада су шишеси.", "ru": "Этот угол — летний, этот угол — зимний, а посередине — бутылка воды." },
+    { "tr": "Bir berber bir berbere: «Gel beraber bir berber dükkânı açalım» demiş.", "kiril": "Бир бербер бир бербере: «Гель берабер бир бербер дюккяны ачалым», демиш.", "ru": "Один парикмахер сказал другому: «Давай вместе откроем парикмахерскую»." },
+    { "tr": "Dal sarkar, kartal kalkar; kartal kalkar, dal sarkar.", "kiril": "Дал саркар, картал калкар; картал калкар, дал саркар.", "ru": "Ветка свисает — орёл взлетает; орёл взлетает — ветка свисает." },
+    { "tr": "Kırk küp, kırkının da kulpu kırık küp.", "kiril": "Кырк кюп, кыркынын да кулпу кырык кюп.", "ru": "Сорок кувшинов, и у всех сорока ручки отбиты." },
+    { "tr": "Şemsi Paşa pasajında sesi büzüşesiceler.", "kiril": "Шемси Паша пасажында сеси бюзюшесиджелер.", "ru": "Шуточное «проклятие»: чтоб у тех, кто в пассаже Шемси-паши, голос сел." },
+    { "tr": "Bu yoğurdu sarımsaklasak da mı saklasak, sarımsaklamasak da mı saklasak?", "kiril": "Бу йоурду сарымсакласак да мы сакласак, сарымсакламасак да мы сакласак?", "ru": "Этот йогурт с чесноком хранить или без чеснока хранить?" },
+    { "tr": "Al bu takatukaları takatukacıya götür; takatukacı takatukaları takatukalamazsa takatukaları geri getir.", "kiril": "Ал бу такатукалары такатукаджыя гётюр; такатукаджы такатукалары такатукаламазса такатукалары гери гетир.", "ru": "Отнеси эти «такатуки» мастеру такатук; если он не сможет их «отакатучить» — принеси обратно." },
+    { "tr": "Üç tunç tas has hoş su.", "kiril": "Юч тунч тас хас хош су.", "ru": "Три бронзовые чаши чистой, приятной воды." },
+    { "tr": "Çekoslovakyalılaştıramadıklarımızdan mısınız?", "kiril": "Чекословакьялылаштырамадыкларымыздан мысыныз?", "ru": "«Вы из тех, кого мы так и не смогли сделать чехословаками?» — знаменитое длинное слово-шутка." },
+    { "tr": "Pijamalı hasta yağız şoföre çabucak güvendi.", "kiril": "Пижамалы хаста яыз шофёре чабуджак гювенди.", "ru": "Больной в пижаме быстро доверился смуглому шофёру. В этой фразе есть все буквы турецкого алфавита." }
+  ],
 
   "atasozleri": [
     { "tr": "Eşeğe altın semer vursalar…", "devam": "Eşek yine eşektir.", "ru": "Хоть золотое седло на осла надень — осёл всё равно останется ослом.", "anlam": "Красивая внешность, дорогая одежда, деньги или высокий статус не меняют внутреннюю сущность человека. Если человек глуп, никакие украшения не сделают его умным." },

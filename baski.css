@@ -195,6 +195,12 @@ p { margin: 0 0 2mm; }
 .k-as .no { flex: none; width: 3.5mm; font-weight: 800; color: var(--altin); }
 .k-as .ru { display: block; }
 .k-as small { display: block; color: var(--soluk); font-size: .88em; }
+/* tekerlemeler (takıma verilir) */
+.k-tk { display: flex; gap: 1.5mm; padding: 1.1mm 0; border-bottom: .6pt solid var(--altin-acik); font-size: 7.6pt; line-height: 1.3; }
+.k-tk .no { flex: none; width: 3.5mm; font-weight: 800; color: var(--altin); }
+.k-tk b { font-size: 8.2pt; }
+.k-tk .kiril { display: block; font-style: italic; }
+.k-tk small { display: block; color: var(--soluk); font-size: .88em; }
 
 /* kedi fotoğrafları (yatay) */
 .kk { display: flex; flex-direction: column; padding: 3.5mm 4mm; }
