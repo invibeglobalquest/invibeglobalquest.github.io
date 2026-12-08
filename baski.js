@@ -71,7 +71,6 @@ function renk(n) { return M.renkler[(parseInt(n, 10) - 1) % M.renkler.length]; }
 function dk(m) { return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0"); }
 // i. noktaya beklenen varış (başlangıçtan dakika)
 function beklenen(i) { return i * noktaDk(); }
-function telefon() { try { return localStorage.getItem("kv_baski_tel") || ""; } catch (e) { return ""; } }
 
 function sayfa(ic, etiket) {
   return '<section class="sayfa">' + ic + '<div class="alt-not"><span>' + E(VERI.etkinlik.ad.ru) + trY(" · " + E(VERI.etkinlik.ad.tr)) +
@@ -125,14 +124,12 @@ function liderQr(n) {
   return kod ? '<div class="qr">' + qr(SITE + "?t=" + n + "&k=" + kod) + '</div><div class="kod">' + E(kod) + "</div>"
     : '<div class="qr kod-yok">KOD YÜKLENEMEDİ<br>Sayfayı yenileyin — bu kartı basmayın</div><div class="kod kod-yok-yazi">— — —</div>';
 }
-// A6 · lider kartı: kişisel link (QR + kod), kurallar, organizatör telefonu. Yalnız liderde kalır.
+// A6 · lider kartı: kişisel link (QR + kod), kurallar. Yalnız liderde kalır.
 function liderKart(n) {
-  const tel = telefon();
   return '<div class="cerceve tk-lider">' + takimUst(n) +
     '<div class="lider-qr"><div class="ust-etiket">' + ik("Личная ссылка лидера", "Lider linki") + "</div>" + liderQr(n) +
     '<div class="tr">' + ik("Код лидера", "Lider kodu") + '</div><div class="uyari">Не передавайте эту ссылку никому: только лидер отмечает точки.</div></div>' +
-    '<div class="ust-etiket">Правила</div><ul class="kurallar">' + kurallar() + "</ul>" +
-    '<div class="telefon">Телефон организатора: ' + (tel ? E(tel) : "__________________") + "</div></div>";
+    '<div class="ust-etiket">Правила</div><ul class="kurallar">' + kurallar() + "</ul></div>";
 }
 // A6 · rota kartı: noktalar ve planlanan süreler + takım üyeleri için oyun ekranı QR'ı (herkese gösterilebilir)
 function rotaKart(n) {
@@ -147,7 +144,6 @@ function rotaKart(n) {
     '<div class="uye-qr"><div class="qr">' + qr(SITE + "?t=" + n) + "</div><div><b>Участникам команды: ваш экран игры</b><br>Отсканируйте — увидите маршрут, задания и таймер.</div></div></div>";
 }
 function zarfKarti(n) {
-  const tel = telefon();
   {
     const c = renk(n), r = VERI.rotalar[n], izle = SITE + "?t=" + n;
     let rota = '<li class="uc"><span class="n">◆</span><span><b>Старт:</b> ' + E(VERI.baslangic.ad.ru) + "</span></li>";
@@ -167,8 +163,7 @@ function zarfKarti(n) {
       "<li>На каждую точку — " + noktaDk() + " минут: дорога и задание вместе.</li>" +
       "<li>На точке лидер нажимает «Мы на точке» — это отметка о прибытии.</li>" +
       "<li>После задания лидер загружает фото команды с наградой — точка завершена.</li>" +
-      "<li>Бонусы — по пути или после основных заданий; за них и за успехи — алмазы (1 алмаз = 1 000).</li></ul>" +
-      '<div class="telefon">Телефон организатора: ' + (tel ? E(tel) : "______________________") + "</div></div>" +
+      "<li>Бонусы — по пути или после основных заданий; за них и за успехи — алмазы (1 алмаз = 1 000).</li></ul></div>" +
       '<div class="uye-qr"><div class="qr">' + qr(izle) + "</div>Участникам команды: ваш экран игры</div></div>",
     "Takım zarfı " + n);
   }
@@ -455,7 +450,7 @@ function kKapak() {
 function gorevTanimi() {
   const renkler = (dil) => M.renkler.map((c, i) => (i + 1) + " " + c[dil].toLowerCase()).join(" · ");
   const b = (id, dil) => "«" + ((VERI.yol_gorevleri[id] || {}).baslik || {})[dil] + "»";
-  const dk = noktaDk(), tel = telefon() || "______________";
+  const dk = noktaDk();
   return [
     ["До квеста", "Questten önce", [
       ["Заранее знайте все 10 точек и маршруты команд: карточки точек в этом конверте, таблица «Маршруты всех команд» (следующая карточка), карта в приложении. Номер своей команды впишите на обложку и в лист команды.",
@@ -500,8 +495,8 @@ function gorevTanimi() {
         "Takımı finale zamanında Sarnıca getirin (final saati oyuncu kartında). Bütün artefaktların, çözülen kelimenin yazılı olduğu rulonun ve çarşıdan alınan beş sembolün takımda olduğundan emin olun: hepsi sandığa konur."],
       ["Подсчитайте алмазы вместе с командой, впишите итог в лист команды и сдайте лист организатору. Алмазы суммируются — ими можно восполнить недостающий артефакт.",
         "Elmasları takımla birlikte sayın, toplamı kontrol listesine yazın ve listeyi yöneticiye teslim edin. Elmaslar toplanır; eksik bir artefaktın yerine sayılabilir."],
-      ["Травма, потерялся участник, любая проблема — сразу звоните организатору: " + tel + ". Экстренная служба — 112.",
-        "Yaralanma, kaybolan oyuncu ya da herhangi bir sorun: hemen yöneticiyi arayın: " + tel + ". Acil: 112."]]]
+      ["Травма, потерялся участник, любая проблема — сразу звоните организатору. Экстренная служба — 112.",
+        "Yaralanma, kaybolan oyuncu ya da herhangi bir sorun: hemen yöneticiyi arayın. Acil: 112."]]]
   ];
 }
 function gorevTanimiBloklari() {
@@ -627,7 +622,7 @@ function yoneticiKapak() {
   const h = '<div class="yz"><div class="ust-etiket">Yönetici zarfı · Конверт организатора</div><h1>İçindekiler <span>· Содержимое</span></h1>' +
     '<p class="tr">Sayfalar bu sırayla basılır; her sayfanın kenarında ✉ işaretiyle hangi pakete ait olduğu yazar. · Внизу каждой страницы — ✉ и название пакета.</p>' +
     '<h3>1 · Koordinatör görev zarfı — 1 asıl, fotokopiyle 10 · Конверт координатора — 1 оригинал, 10 копий</h3><p class="tr" style="margin:1mm 0 0">Bütün takımların görevi aynı olduğu için tek ortak paket: kapak, görev tanımı, rota tablosu, takım kontrol listesi (form; takım no elle yazılır), 10 noktanın koordinatör kartı (hikâye, görev, cevaplar, çanta ipuçları, ödül ve elmas), noktada takıma verilecek kartlar (eski fotoğraf, alışveriş listesi, baharat tarifi, şifre kartı + dikilitaş afişi A4), atasözü ve tekerleme listesi, tadım kontrol listesi, 3 bonus kartı (cevaplı). Her koordinatöre bir kopya. · Один общий пакет для всех: обложка, задачи, маршруты, лист команды, карточки 10 точек, карточки для команды, пословицы и скороговорки, дегустация, 3 бонуса.</p>' +
-    '<h3>2 · Lider kartları (10) — her takımın liderine · Карточки лидеров</h3><p class="tr" style="margin:1mm 0 0">Kişisel link (QR + kod), kurallar, organizatör telefonu. Lider kodları yalnız PIN girilen canlı sayfada yüklenir: bu kartları oradan basın. · Личная ссылка (QR + код), правила, телефон организатора.</p>' +
+    '<h3>2 · Lider kartları (10) — her takımın liderine · Карточки лидеров</h3><p class="tr" style="margin:1mm 0 0">Kişisel link (QR + kod), kurallar. Lider kodları yalnız PIN girilen canlı sayfada yüklenir: bu kartları oradan basın. · Личная ссылка (QR + код), правила, телефон организатора.</p>' +
     '<h3>3 · Oyuncu link kartları (10) — her takıma bir tane · Карточки участников</h3><p class="tr" style="margin:1mm 0 0">Takım üyeleri için oyun ekranı QR\'ı ve takımın rotası. · QR экрана игры для участников и маршрут команды.</p>' +
     '<h3>Genel · Общее</h3><ul class="ze-liste">' +
     sat("Афиша с общей ссылкой — место сбора", "Ortak link afişi — toplanma yeri") +
@@ -706,8 +701,6 @@ function baslat() {
   $("dilModu").value = RU ? "ru" : "iki";
   $("dilModu").onchange = () => { RU = $("dilModu").value === "ru"; try { localStorage.setItem("kv_baski_dil", RU ? "ru" : "iki"); } catch (e) {} document.body.classList.toggle("yalniz-ru", RU); ciz(); };
   document.body.classList.toggle("yalniz-ru", RU);
-  $("tel").value = telefon();
-  $("tel").oninput = () => { try { localStorage.setItem("kv_baski_tel", $("tel").value); } catch (e) {} ciz(); };
   FOTO.iz = (VERI.istasyonlar.iz || {}).gorsel || null;
   fotoOku($("fotoYol"), "iz");
   $("yazdirBtn").onclick = () => window.print();

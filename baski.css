@@ -113,7 +113,6 @@ p { margin: 0 0 2mm; }
 .zarf-alt { position: absolute; left: 12mm; right: 12mm; bottom: 12mm; display: grid; grid-template-columns: 1fr 34mm; gap: 6mm; align-items: end; }
 .zarf-alt ul { margin: 0; padding-left: 5mm; font-size: 9.5pt; }
 .zarf-alt .uye-qr { text-align: center; font-size: 8pt; color: var(--soluk); }
-.telefon { margin-top: 3mm; font-weight: 800; font-size: 11pt; }
 
 /* görevli kartı */
 .gk-ust { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1.2pt solid var(--altin); padding-bottom: 3mm; margin-bottom: 4mm; }
@@ -275,7 +274,6 @@ p { margin: 0 0 2mm; }
 .tk-lider .lider-qr .uyari { font-size: 6.8pt; margin-top: 1mm; }
 .tk-lider .kurallar { margin: .8mm 0 0; padding-left: 4mm; font-size: 7.4pt; }
 .tk-lider .kurallar li { margin: .5mm 0; }
-.tk-lider .telefon { margin-top: auto; font-size: 8pt; }
 .tk-rota .zarf-ust { padding: 2mm 4mm; }
 .tk-rota .zarf-ust .no { font-size: 17pt; }
 .tk-rota .zarf-ust h1 { font-size: 12.5pt; }
