@@ -12,13 +12,13 @@
   },
 
   "giris_hikaye": {
-    "ru": "Над Цистерной 1001 колонны когда-то стоял особняк Гевхерли Ханым — красавицы, которая заманивала богатых гостей, а внизу, в холодной тишине цистерны, исчезали её жертвы. Её зеркальное ожерелье утрачено, вещи разбросаны по Султанахмету, а дух не находит покоя. Пройдите по её следам, соберите артефакты и верните их в цистерну, чтобы навсегда снять проклятие.",
-    "tr": "Binbirdirek Sarnıcı'nın üstünde bir zamanlar Gevherli Hanım'ın konağı vardı. Zengin misafirleri tuzağa düşüren bu güzel kadının kurbanları aşağıdaki sarnıcın soğuk sessizliğinde kaybolurdu. Aynalı kolyesi kayıp, eşyaları Sultanahmet'e dağılmış ve ruhu huzur bulamıyor. İzini sürün, artefaktları toplayın ve laneti sonsuza dek kaldırmak için onları sarnıca geri getirin."
+    "ru": "Во времена султана Мурада IV над Цистерной 1001 колонны стоял особняк Фазлы-паши. По легенде, его дочь Гевхерли Ханым заманивала туда богатых мужчин: наверху — блеск, страсть и ловушки, а внизу, в холодной тишине цистерны, навсегда исчезали её жертвы. После её смерти особняк разобрали, а драгоценности и вещи хозяйки разошлись по городу. С тех пор в Султанахмете неспокойно: её отражение видят в витринах, её голос слышат в переулках. Пройдите по следам Гевхерли, соберите артефакты и верните их в цистерну, чтобы навсегда запечатать проклятие.",
+    "tr": "Sultan IV. Murad devrinde Binbirdirek Sarnıcı'nın üstünde Fazlı Paşa'nın konağı vardı. Rivayete göre kızı Gevherli Hanım zengin erkekleri buraya çekerdi: yukarıda ışıltı, tutku ve tuzaklar; aşağıda, sarnıcın soğuk sessizliğinde kurbanları sonsuza dek kaybolurdu. Ölümünden sonra konak yıkıldı, hanımın mücevherleri ve eşyaları şehre dağıldı. O günden beri Sultanahmet'te tuhaf şeyler oluyor: yansımasını vitrinlerde görenler, sesini sokaklarda duyanlar var. Gevherli'nin izini sürün, artefaktları toplayın ve laneti sonsuza dek mühürlemek için onları sarnıca geri getirin."
   },
 
   "final": {
-    "ru": "В финале все команды собираются у входа в Цистерну и по сигналу координаторов входят вместе. Тень Цистерны ждёт вас у сундука: положите в него все найденные артефакты — Тень передаст сундук Гевхерли Ханым, и проклятие будет снято навсегда.",
-    "tr": "Finalde bütün takımlar sarnıcın girişinde toplanır ve koordinatörlerin işaretiyle birlikte içeri girer. Sarnıcın Gölgesi sizi hazine sandığının başında bekler: bulduğunuz bütün eserleri sandığa koyun — Gölge sandığı Gevherli Hanım'a teslim edecek ve lanet sonsuza dek kalkacak."
+    "ru": "В финале все команды собираются у входа в Цистерну и по сигналу координаторов входят вместе. Тень Цистерны ждёт вас у сундука: положите в него все найденные артефакты — Тень передаст сундук Гевхерли Ханым, и проклятие будет снято навсегда. Алмазы, заработанные за игру, суммируются — их можно обменять на недостающий артефакт.",
+    "tr": "Finalde bütün takımlar sarnıcın girişinde toplanır ve koordinatörlerin işaretiyle birlikte içeri girer. Sarnıcın Gölgesi sizi hazine sandığının başında bekler: bulduğunuz bütün eserleri sandığa koyun — Gölge sandığı Gevherli Hanım'a teslim edecek ve lanet sonsuza dek kalkacak. Oyun boyunca kazanılan elmaslar toplanır; eksik bir artefaktın yerine elmas verilebilir."
   },
 
   "tesekkur": {
@@ -55,16 +55,16 @@
       },
       "gorev": {
         "ru": [
-          "Координатор зачитывает начало турецкой пословицы — продолжите её и, если сможете, объясните смысл.",
-          "На обдумывание и обсуждение каждой пословицы — 15 секунд.",
-          "Верное или близкое по смыслу продолжение — 1 балл. Не менее 5 верных — задание выполнено.",
-          "Бонус: произнесите 3 турецкие скороговорки на выбор — 1 алмаз."
+          "На точке команду встречает ведущий задания: он читает легенду и начало турецкой пословицы — продолжите её и, если сможете, объясните смысл.",
+          "На обсуждение каждой пословицы — 15 секунд.",
+          "Верное или близкое по смыслу продолжение — 1 балл. Не менее 5 пословиц — задание выполнено.",
+          "Бонус — борьба за алмаз: произнесите 3 турецкие скороговорки на выбор — алмаз от координатора."
         ],
         "tr": [
-          "Koordinatör bir Türk atasözünün başını okur — devamını getirin, yapabilirseniz anlamını açıklayın.",
-          "Her atasözü için 15 saniye düşünme ve tartışma süresi.",
-          "Doğru ya da anlamca yakın devam 1 puan. En az 5 doğru — görev tamam.",
-          "Bonus: seçtiğiniz 3 Türkçe tekerlemeyi söyleyin — 1 elmas."
+          "Noktada takımı görevin sunucusu karşılar: hikâyeyi ve bir Türk atasözünün başını okur — devamını getirin, yapabilirseniz anlamını açıklayın.",
+          "Her atasözü için 15 saniye tartışma süresi.",
+          "Doğru ya da anlamca yakın devam 1 puan. En az 5 atasözü — görev tamam.",
+          "Bonus — elmas mücadelesi: seçtiğiniz 3 Türkçe tekerlemeyi söyleyin — koordinatörden 1 elmas."
         ]
       },
       "kosul": { "ru": "Например: «Aç ayı…» — «oynamaz» (голодный медведь не танцует).", "tr": "Örnek: «Aç ayı…» — «oynamaz»." },
@@ -82,15 +82,15 @@
       },
       "gorev": {
         "ru": [
-          "Координатор покажет старинную фотографию (она есть и ниже, в приложении).",
+          "Координатор передаст вам распечатанную старинную фотографию (она есть и ниже, в приложении).",
           "Найдите это место и встаньте там, откуда сделан снимок: та же точка, тот же ракурс.",
-          "На фото 9 человек: займите их места и повторите позы, ещё один участник фотографирует сцену.",
+          "Повторите фото точь-в-точь: на снимке 9 человек — займите их места и повторите позы, ещё один участник фотографирует.",
           "Лидер загружает получившийся снимок как фото с наградой."
         ],
         "tr": [
-          "Koordinatör eski fotoğrafı gösterir (aşağıda uygulamada da var).",
+          "Koordinatör size basılı eski fotoğrafı verir (aşağıda uygulamada da var).",
           "Yeri bulun ve fotoğrafın çekildiği noktada durun: aynı yer, aynı açı.",
-          "Fotoğrafta 9 kişi var: onların yerine geçin ve aynı pozları verin; bir kişi de sahneyi fotoğraflar.",
+          "Fotoğrafı birebir canlandırın: fotoğrafta 9 kişi var — onların yerine geçin ve aynı pozları verin; bir kişi de fotoğrafı çeker.",
           "Lider bu fotoğrafı ödül fotoğrafı olarak yükler."
         ]
       },
@@ -103,8 +103,8 @@
 
     "dondurma": {
       "emoji": "🍦",
-      "lat": 41.0067819, "lng": 28.9766967,
-      "baslik": { "ru": "Перстень хозяйки", "tr": "Ev Sahibinin Yüzüğü" },
+      "lat": 41.0045211, "lng": 28.9748663,
+      "baslik": { "ru": "Кольцо хозяйки", "tr": "Ev Sahibinin Yüzüğü" },
       "yer": { "ru": "Мороженщик", "tr": "Dondurmacı" },
       "hikaye": {
         "ru": "После разрушения особняка многие вещи Гевхерли разошлись по рынкам и лавкам Стамбула, и торговцы не всегда знали, чьи сокровища им достались. Мороженщик уверяет, что однажды купил у незнакомца старинный золотой перстень. Но расставаться с находкой он не спешит: любит подшучивать над покупателями и испытывать их терпение. Хотите перстень — перехитрите его.",
@@ -113,16 +113,16 @@
       "gorev": {
         "ru": [
           "Получите мороженое у мастера — он уводит рожок, меняет его местами и делает вид, что отдаёт.",
-          "На каждую попытку — 30 секунд: за это время мороженое должно оказаться у вас в руке.",
-          "Играет вся команда, всего 10 попыток. Минимум 6 успешных — перстень ваш."
+          "У каждого 30 секунд: за это время мороженое должно оказаться у вас в руках.",
+          "Играет вся команда по очереди. Минимум 6 успешных попыток — перстень ваш (его отдаёт мороженщик)."
         ],
         "tr": [
           "Ustadan dondurmayı almaya çalışın — külahı kaçırır, yer değiştirir, veriyormuş gibi yapar.",
-          "Her deneme 30 saniye: dondurma bu sürede elinizde olmalı.",
-          "Takımdaki herkes oynar, toplam 10 deneme. En az 6 başarı — yüzük sizin."
+          "Herkesin 30 saniyesi var: dondurma bu sürede elinizde olmalı.",
+          "Takımdaki herkes sırayla oynar. En az 6 başarılı deneme — yüzük sizin (dondurmacı verir)."
         ]
       },
-      "kosul": { "ru": "Все 10 попыток успешны — 1 бонусный алмаз. Если в команде больше 10 человек, остальные получают мороженое вне игры.", "tr": "10 denemenin hepsi başarılıysa 1 bonus elmas. Takım 10 kişiden kalabalıksa diğerlerine oyun dışında dondurma verilir." },
+      "kosul": { "ru": "Все попытки успешны — ещё 1 бонусный алмаз.", "tr": "Bütün denemeler başarılıysa 1 bonus elmas daha." },
       "artefakt": { "ru": "Золотой перстень", "tr": "Altın yüzük" }
     },
 
@@ -132,23 +132,23 @@
       "baslik": { "ru": "Язык Гевхерли", "tr": "Gevherli'nin Dili" },
       "yer": { "ru": "Продавец симитов", "tr": "Simitçi" },
       "hikaye": {
-        "ru": "Гевхерли прекрасно умела влиять на людей словами. А продавцы симитов замечали каждого прохожего и любую мелочь на улицах. Во времена Гевхерли они тоже были частью её тёмной сети: передавали слугам вести о богатых гостях квартала и получали за это золото. Теперь Гевхерли хочет вернуть свои монеты. Продавец до сих пор хранит золото предков, но отдаст его, только услышав тайную фразу, которая передаётся из поколения в поколение. И помните: жадность симитчи никуда не делась — кроме фразы, нужно ещё и купить у него симиты.",
-        "tr": "Gevherli insanları sözleriyle etkilemeyi çok iyi bilirdi. Simitçiler ise sokaktan geçenleri gözler, en küçük ayrıntıyı fark ederdi. Gevherli'nin zamanında onlar da bu karanlık düzenin parçasıydı: bölgeye gelen zengin erkeklerin haberini hizmetkârlarına taşır, karşılığında altın alırlardı. Şimdi Gevherli altınlarını geri istiyor. Simitçi atalarından kalan altınları hâlâ saklıyor, ama onları yalnızca nesilden nesile aktarılan şifreli cümleyi duyarsa verecek. Unutmayın, simitçinin açgözlülüğü hâlâ sürüyor: cümlenin yanında ondan simit de almalısınız."
+        "ru": "Гевхерли умела очаровывать людей словами: знала, что сказать, кому улыбнуться и как заставить поверить в то, чего на самом деле не существовало. Продавцы симитов наблюдают за прохожими, подмечают мелочи и знают всё, что происходит на улицах города. При жизни Гевхерли они были частью её зловещей системы: передавали её служанкам новости о богачах, заезжавших в эти края, а те щедро платили им золотыми монетами. Теперь Гевхерли хочет своё золото назад. Продавец симитов до сих пор хранит золото, заработанное предками, и отдаст его, только если услышит кодовую фразу, которая передаётся из поколения в поколение. Скажите эту фразу — и не забывайте: алчность симитчи никуда не исчезла, поэтому кроме фразы придётся купить у него симиты.",
+        "tr": "Gevherli insanları sözleriyle büyülemeyi bilirdi: kime ne söyleyeceğini, kime gülümseyeceğini ve aslında var olmayan bir şeye nasıl inandıracağını bilirdi. Simitçiler gelip geçeni gözler, en küçük ayrıntıyı fark eder, şehrin sokaklarında olan biten her şeyi bilir. Gevherli hayattayken onlar da bu karanlık düzenin parçasıydı: bu semte gelen zenginlerin haberini hizmetçilerine taşır, karşılığında cömertçe altın alırlardı. Şimdi Gevherli altınlarını geri istiyor. Simitçi atalarının kazandığı altınları hâlâ saklıyor ve onları ancak nesilden nesile aktarılan şifreli cümleyi duyarsa verecek. Cümleyi söyleyin — ve unutmayın: simitçinin açgözlülüğü hiç geçmedi, bu yüzden cümlenin yanında ondan simit de almalısınız."
       },
       "gorev": {
         "ru": [
-          "Координатор выдаст карточку с фразой на турецком. Каждый участник может произнести не больше одного слова.",
-          "Распределите слова, договоритесь о порядке и скажите фразу продавцу по цепочке; затем купите симиты и вежливо попрощайтесь.",
+          "На месте вас встречает наш агент Мурат: у него конверт с тайной фразой на турецком (12 слов).",
+          "Один человек — одно слово: каждый может произнести не больше одного слова. Распределите слова и скажите фразу продавцу по цепочке, затем купите симиты и вежливо попрощайтесь.",
           "У команды 3 попытки."
         ],
         "tr": [
-          "Koordinatör Türkçe bir cümlenin yazılı olduğu kartı verir. Her katılımcı en fazla bir kelime söyleyebilir.",
-          "Kelimeleri paylaşın, sırayı belirleyin ve cümleyi simitçiye zincirleme söyleyin; ardından simit alın ve kibarca vedalaşın.",
+          "Noktada sizi ajanımız Murat karşılar: Türkçe şifreli cümlenin (12 kelime) olduğu zarf ondadır.",
+          "Bir kişi — bir kelime: herkes en fazla bir kelime söyleyebilir. Kelimeleri paylaşın, cümleyi simitçiye zincirleme söyleyin, sonra simit alın ve kibarca vedalaşın.",
           "Takımın 3 deneme hakkı var."
         ]
       },
-      "kosul": { "ru": "Получилось с первой попытки — 1 бонусный алмаз.", "tr": "İlk denemede başarırsanız 1 bonus elmas." },
-      "artefakt": { "ru": "Старинные золотые монеты", "tr": "Eski altın paralar" }
+      "kosul": { "ru": "Фраза сказана и симиты куплены — горсть старинных золотых монет (выдаёт агент Мурат). С первой попытки — ещё 1 бонусный алмаз от координатора.", "tr": "Cümle söylendi ve simit alındı — bir avuç eski altın para (ajan Murat verir). İlk denemede başarırsanız koordinatörden 1 bonus elmas daha." },
+      "artefakt": { "ru": "Горсть старинных золотых монет", "tr": "Bir avuç eski altın para" }
     },
 
     "baharat": {
@@ -162,41 +162,43 @@
       },
       "gorev": {
         "ru": [
-          "Команда получает карточку-рецепт: 10 строк, в каждой специя и её количество.",
-          "Отмерьте специи на весах и смешайте; общий вес должен составить ровно 75 граммов."
+          "Команда получает карточку-рецепт: 10 специй и количество каждой.",
+          "Один участник — одна попытка: каждый отмеряет на весах одну специю, всего участвуют 10 человек.",
+          "Смешайте специи: общий вес должен составить ровно 75 граммов."
         ],
         "tr": [
-          "Takım 10 satırlık bir tarif kartı alır: her satırda baharat ve miktarı yazılı.",
-          "Baharatları terazide tartıp karıştırın; toplam ağırlık tam 75 gram olmalı."
+          "Takım tarif kartını alır: 10 baharat ve her birinin miktarı.",
+          "Bir kişi — bir deneme: herkes terazide bir baharatı tartar, toplam 10 kişi katılır.",
+          "Baharatları karıştırın: toplam ağırlık tam 75 gram olmalı."
         ]
       },
-      "kosul": { "ru": "Ровно 75 г — баночка специй и 1 бонусный алмаз. Ошибка до 10 г — только баночка. Больше 10 г — задание не засчитано.", "tr": "Tam 75 g — baharat kavanozu ve 1 bonus elmas. 10 g'a kadar sapma — yalnızca kavanoz. 10 g'dan fazla — görev başarısız." },
+      "kosul": { "ru": "Ровно 75 г — баночка специй и 1 бонусный алмаз. Ошибка до 10 г (65–85 г) — только баночка. Больше 10 г — задание не засчитано.", "tr": "Tam 75 g — baharat kavanozu ve 1 bonus elmas. 10 g'a kadar sapma (65–85 g) — yalnızca kavanoz. 10 g'dan fazla — görev başarısız." },
       "artefakt": { "ru": "Баночка со специями", "tr": "Baharat kavanozu" }
     },
 
     "canta": {
       "emoji": "👜",
       "lat": 41.0053349, "lng": 28.9734759,
-      "baslik": { "ru": "Сумка, полная тайн", "tr": "Sırlarla Dolu Çanta" },
+      "baslik": { "ru": "Сумка с тайной", "tr": "Sırlı Çanta" },
       "yer": { "ru": "Лавка продавца сумок", "tr": "Çantacı dükkânı" },
       "hikaye": {
-        "ru": "Гевхерли никогда не расставалась с одной вещью — своим знаменитым зеркальным ожерельем. После её смерти многие пытались его найти, но ожерелье словно затерялось среди сотен других вещей. Говорят, эту необычную вещь купил на блошином рынке антиквар и спрятал в одной из сумок своей лавки: он верил, что ожерелье приносит ему удачу и новых покупателей. Ожерелье, которое вы ищете, — в одной из сумок этой лавки.",
-        "tr": "Gevherli yanından hiç ayırmadığı bir eşyadan asla vazgeçmezdi: meşhur aynalı kolyesinden. Ölümünden sonra pek çok kişi onu aradı, ama kolye yüzlerce eşyanın arasında kaybolmuş gibiydi. Anlatılanlara göre bu sıra dışı eşyayı bir antikacı bitpazarından satın aldı ve dükkânındaki çantalardan birine sakladı; kolyenin ona şans ve yeni müşteriler getirdiğine inanıyordu. Aradığınız kolye bu dükkândaki çantalardan birinde."
+        "ru": "Гевхерли не расставалась с одной главной вещью, которую всегда носила с собой, — тем самым зеркальным кулоном. После её смерти многие пытались его найти, но он словно растворился среди сотен других вещей. Говорят, необычную вещь выкупил на блошином рынке галантерейщик: он хранит кулон в своей лавке, в одной из сумок, потому что верит, что тот приносит ему удачу и новых покупателей. Среди сумок этой лавки есть та самая, внутри которой спрятан кулон.",
+        "tr": "Gevherli her zaman yanında taşıdığı tek bir eşyadan asla ayrılmazdı: o meşhur aynalı kolyesinden. Ölümünden sonra pek çok kişi onu aradı, ama kolye yüzlerce eşyanın arasında eriyip gitmiş gibiydi. Anlatılanlara göre bu sıra dışı eşyayı bir tuhafiyeci bitpazarından satın aldı; kolyenin ona şans ve yeni müşteriler getirdiğine inandığı için onu dükkânındaki çantalardan birinde saklıyor. Bu dükkândaki çantaların arasında, içinde kolyenin saklı olduğu o çanta var."
       },
       "gorev": {
         "ru": [
-          "Перед вами ряды сумок — ожерелье спрятано только в одной.",
-          "У команды три попытки, чтобы найти нужную сумку.",
-          "Сначала координатор даёт общую подсказку, после каждой неудачи — более точную: общая характеристика → конкретная деталь → почти прямое указание."
+          "Перед вами ряды сумок — кулон спрятан только в одной.",
+          "Найдите сумку и достаньте кулон — не больше трёх попыток.",
+          "Перед первой попыткой координатор зачитывает первую подсказку, после каждой неудачной — следующую (всего три)."
         ],
         "tr": [
           "Önünüzde sıra sıra çanta var — kolye yalnızca birinde.",
-          "Doğru çantayı bulmak için üç hakkınız var.",
-          "Koordinatör önce genel bir ipucu verir, her başarısız denemeden sonra daha belirgin bir ipucu gelir: genel özellik → belirgin detay → neredeyse doğrudan işaret."
+          "Çantayı bulun ve kolyeyi çıkarın — en fazla üç deneme.",
+          "Koordinatör ilk denemeden önce birinci ipucunu okur, her başarısız denemeden sonra bir sonrakini (toplam üç)."
         ]
       },
-      "kosul": { "ru": "Рискнули и нашли с первой попытки — ожерелье и 1 бонусный алмаз. Со второй или третьей — только ожерелье.", "tr": "Risk alıp ilk denemede bulursanız kolye ve 1 bonus elmas. İkinci ya da üçüncü denemede — yalnızca kolye." },
-      "artefakt": { "ru": "Зеркальное ожерелье", "tr": "Aynalı kolye" }
+      "kosul": { "ru": "Рискнули и нашли с первой попытки — кулон и 1 бонусный алмаз. Со второй или третьей — только кулон.", "tr": "İlk denemede bulursanız kolye ve 1 bonus elmas. İkinci ya da üçüncü denemede — yalnızca kolye." },
+      "artefakt": { "ru": "Зеркальный кулон", "tr": "Aynalı kolye" }
     },
 
     "pazar": {
@@ -210,14 +212,16 @@
       },
       "gorev": {
         "ru": [
-          "Купите 5 предметов: что-нибудь сладкое, красивое, от сглаза, с изображением кошки и приятное на ощупь.",
-          "Бюджет команды: 300 TL. Торговаться можно и нужно, но выходить за бюджет нельзя.",
-          "После покупки объясните, почему каждый предмет подходит под категорию. Единственно верного ответа нет: даже мягкий помидор может быть «приятным на ощупь»."
+          "Координатор передаёт лидеру 300 TL — это весь бюджет команды. Дальше он не помогает, а только следит за временем.",
+          "Купите 5 предметов: что-нибудь сладкое, красивое, от сглаза, с изображением котиков и приятное на ощупь.",
+          "Покупайте сами; торговаться можно и даже нужно, но выходить за бюджет нельзя.",
+          "После покупки объясните, почему каждый предмет подходит под категорию. Единственно верного ответа нет: мягким может быть и помидор, а сладкое на рынке часто дают попробовать бесплатно."
         ],
         "tr": [
+          "Koordinatör lidere 300 TL verir — takımın bütün bütçesi bu. Sonra yardım etmez, yalnızca süreyi tutar.",
           "5 eşya alın: tatlı bir şey, güzel bir şey, nazardan koruyan bir şey, üzerinde kedi resmi olan bir şey ve dokunması hoş bir şey.",
-          "Takım bütçesi: 300 TL. Pazarlık serbest, hatta teşvik edilir; ama bütçe aşılamaz.",
-          "Satın aldıktan sonra her eşyanın kategoriye neden uyduğunu açıklayın. Tek doğru cevap yok: yumuşak bir domates bile «dokunması hoş» olabilir."
+          "Alışverişi kendiniz yapın; pazarlık serbest, hatta teşvik edilir; ama bütçe aşılamaz.",
+          "Satın aldıktan sonra her eşyanın kategoriye neden uyduğunu açıklayın. Tek doğru cevap yok: yumuşak bir domates de olur, pazarda tatlıyı çoğu zaman bedava tattırırlar."
         ]
       },
       "kosul": { "ru": "Уложились меньше чем в 10 минут — 1 бонусный алмаз. Пять символов участвуют в финальном ритуале.", "tr": "Görevi 10 dakikadan kısa sürede bitirirseniz 1 bonus elmas. Beş sembol final ritüelinde kullanılır." },
@@ -230,22 +234,22 @@
       "baslik": { "ru": "Послание из прошлого", "tr": "Geçmişten Mesaj" },
       "yer": { "ru": "Египетский обелиск (Ипподром)", "tr": "Dikilitaş (Sultanahmet Meydanı)" },
       "hikaye": {
-        "ru": "Гевхерли оставляла важные сообщения в виде загадок и шифров. Её последнее слово доверенный человек зашифровал древними символами. Разгадайте его — оно понадобится в финале.",
-        "tr": "Gevherli önemli mesajlarını bilmece ve şifrelerle bırakırdı. Son sözünü güvendiği biri eski simgelerle şifreledi. Çözün — finalde gerekecek."
+        "ru": "Гевхерли была женщиной осторожной: она никогда не доверяла свои секреты случайным людям и предпочитала оставлять важные сообщения в виде загадок и шифров. Одна из легенд гласит, что перед смертью она прошептала слово своему доверенному человеку, а тот зашифровал его древними символами на Египетском обелиске — так, чтобы слово всегда смотрело на великую святыню, Собор Святой Софии. Лишь тот, кто разгадает слово, сможет произнести его в нужный час. Внимательно изучите символы: здесь скрыто слово, которое снимет проклятие в финале.",
+        "tr": "Gevherli temkinli bir kadındı: sırlarını rastgele insanlara asla açmaz, önemli mesajlarını bilmece ve şifre olarak bırakmayı tercih ederdi. Bir rivayete göre ölmeden önce güvendiği birine bir kelime fısıldadı; o da kelimeyi eski simgelerle Dikilitaş'a şifreledi — kelime hep büyük mabede, Ayasofya'ya baksın diye. Kelimeyi yalnızca onu çözen kişi vakti gelince söyleyebilecek. Simgeleri dikkatle inceleyin: finalde laneti kaldıracak kelime burada saklı."
       },
       "gorev": {
         "ru": [
-          "Координатор выдаст шифр-карточку: на ней алфавит символов.",
-          "Сопоставьте загадочные символы с буквами русского алфавита.",
-          "Найдите те же символы на обелиске и расшифруйте слово."
+          "Координатор выдаст конверт: в нём карточка с символами (каждый символ — буква русского алфавита) и ручка.",
+          "Найдите нужные символы на обелиске, сверьте их с карточкой и составьте слово.",
+          "Запишите слово на листке и сверните его — в финале этот свёрток положите в сундук."
         ],
         "tr": [
-          "Koordinatör şifre kartını verir: üzerinde simge alfabesi var.",
-          "Gizemli simgeleri Rus alfabesindeki harflerle eşleştirin.",
-          "Aynı simgeleri dikilitaşın üzerinde bulun ve kelimeyi çözün."
+          "Koordinatör bir zarf verir: içinde simge kartı (her simge bir Rus harfi) ve kalem var.",
+          "Dikilitaştaki simgeleri bulun, kartla eşleştirin ve kelimeyi oluşturun.",
+          "Kelimeyi bir kâğıda yazıp rulo yapın — finalde bu ruloyu sandığa koyun."
         ]
       },
-      "kosul": { "ru": "Расшифрованное слово — это артефакт, оно потребуется в финале.", "tr": "Çözülen kelime artefakttır; finalde gerekecek." },
+      "kosul": { "ru": "Слово разгадано и записано — заклинание ваше; свёрток понадобится в финале.", "tr": "Kelime çözülüp yazıldıysa büyü sözü sizin; rulo finalde gerekecek." },
       "artefakt": { "ru": "Заклинание", "tr": "Büyü sözü" }
     },
 
@@ -260,16 +264,16 @@
       },
       "gorev": {
         "ru": [
-          "Сначала координатор спрашивает про пищевую аллергию: участники с аллергией не пробуют.",
-          "На втором этаже ресторана, у длинного стола без стульев, — дегустация стоя в формате MasterChef; дегустаторам завязывают глаза.",
-          "Официант приносит 10 продуктов традиционного турецкого завтрака. Пробуйте по очереди и называйте продукт или ингредиент — 30 секунд на человека.",
-          "Координатор отмечает верные ответы в своей дегустационной карточке и команде её не показывает."
+          "Координатор находит официанта и говорит, что команда пришла на задание. Сначала он спрашивает про пищевую аллергию: такие участники не пробуют, или перед ними ставят безопасную тарелку (например, варёное яйцо).",
+          "На втором этаже — длинный стол без стульев: встаньте вокруг стола и наденьте повязки на глаза (они лежат на столе вместе с песочными часами).",
+          "Когда все в повязках, официант приносит тарелочки с продуктами традиционного османского завтрака. Попробуйте и определите главный ингредиент — на всё 1 минута.",
+          "«Стоп» — и, не снимая повязок, по очереди назовите, что вы съели. Координатор записывает ответы в чек-лист, а когда повязки сняты, считает верные."
         ],
         "tr": [
-          "Önce koordinatör gıda alerjisi olup olmadığını sorar; alerjisi olanlar tatmaz.",
-          "Restoranın 2. katında, sandalyesiz uzun masada MasterChef usulü ayakta yarışılır; tadanların gözleri bağlanır.",
-          "Garson geleneksel Türk kahvaltısından 10 ürün getirir. Sırayla tadın, ürünün ya da malzemenin adını söyleyin — kişi başı 30 saniye.",
-          "Koordinatör doğru cevapları kendi tadım kartında işaretler; kartı takıma göstermez."
+          "Koordinatör garsonu bulur ve görev için geldiklerini söyler. Önce gıda alerjisini sorar: alerjisi olanlar tatmaz ya da önlerine güvenli bir tabak (ör. haşlanmış yumurta) konur.",
+          "2. katta sandalyesiz uzun bir masa var: masanın çevresinde durun ve göz bağlarını takın (masada kum saatiyle birlikte duruyorlar).",
+          "Herkesin gözü bağlanınca garson geleneksel Osmanlı kahvaltısından ürünlerin olduğu tabakları getirir. Tadın ve ana malzemeyi bulun — hepsi için 1 dakika.",
+          "«Dur» denince göz bağlarını çıkarmadan sırayla ne yediğinizi söyleyin. Koordinatör cevapları kontrol listesine yazar, göz bağları çıkınca doğruları sayar."
         ]
       },
       "kosul": { "ru": "Не менее 5 верных ответов — жемчужина ваша (её вручает официант). 8 верных — 1 бонусный алмаз, 10 верных — 2 алмаза.", "tr": "En az 5 doğru — inci sizin (garson teslim eder). 8 doğru — 1 bonus elmas, 10 doğru — 2 elmas." },
@@ -294,23 +298,23 @@
       "baslik": { "ru": "Игра с Тенью", "tr": "Gölgeyle Oyun" },
       "yer": { "ru": "Цистерна 1001 колонны (Binbirdirek)", "tr": "Binbirdirek Sarnıcı" },
       "hikaye": {
-        "ru": "Гевхерли обожала игры. Она приглашала гостей к своему столу, предлагала им испытания на ловкость, память и смекалку — и наблюдала, как их уверенность сменяется растерянностью; ни один гость не уходил из её дома, не сыграв хотя бы раз. Среди вещей, пропавших после разрушения особняка, были пять пар драгоценных серёг — подарки пяти богатейших купцов Османской империи. По слухам, серьги украл один из её слуг ещё при её жизни; в наказание его тень навсегда заточили в цистерне. Чтобы получить серьги, сыграйте с Тенью и победите её.",
-        "tr": "Gevherli oyunlara bayılırdı. Misafirlerini masasına çağırır, el becerisi, hafıza ve zekâ isteyen sınavlar sunar, sonra özgüvenlerinin yerini şaşkınlığın almasını izlerdi; evinden en az bir oyun oynamadan ayrılan olmazdı. Konak yıkıldıktan sonra kaybolan eşyalar arasında, Osmanlı'nın en zengin beş tüccarının hediye ettiği beş çift değerli küpe de vardı. Söylentiye göre küpeleri, Gevherli daha hayattayken hizmetkârlarından biri çaldı; cezası olarak gölgesi sonsuza dek sarnıca hapsedildi. Küpeleri almak için Gölge ile oynayın ve onu yenin."
+        "ru": "Гевхерли обожала игры. Она приглашала гостей за свой стол, предлагала им испытания на ловкость, память и сообразительность — и наблюдала, как уверенность сменяется растерянностью. Говорили, что ни один гость не мог покинуть её дом, не сыграв хотя бы в одну игру. Среди вещей, затерявшихся после разрушения особняка, остались пять пар драгоценных серёг — подарки пяти богатейших торговцев Османской империи. Ходят слухи, что их ещё при жизни Гевхерли украла её служанка — и в наказание её тень навсегда заперта в цистерне. Чтобы получить хотя бы одну серьгу из пары, сыграйте с Тенью и обыграйте её.",
+        "tr": "Gevherli oyunlara bayılırdı. Misafirlerini masasına çağırır, el becerisi, hafıza ve zekâ isteyen sınavlar sunar, sonra özgüvenlerinin yerini şaşkınlığın almasını izlerdi. Evinden en az bir oyun oynamadan ayrılan olmadığı söylenirdi. Konak yıkıldıktan sonra kaybolan eşyalar arasında, Osmanlı'nın en zengin beş tüccarının hediyesi beş çift değerli küpe de vardı. Söylentiye göre küpeleri, Gevherli daha hayattayken hizmetçisi çaldı; cezası olarak gölgesi sonsuza dek sarnıca kapatıldı. Bir çiftin hiç değilse tek küpesini almak için Gölge ile oynayın ve onu yenin."
       },
       "gorev": {
         "ru": [
-          "За столом с песочными часами сидит слуга — Тень Цистерны. На каждую новую игру к нему садится новый представитель команды.",
-          "Мастер игры выбирает случайную игру: последняя палочка, стаканчики, спички, память или башня.",
-          "На каждую игру — не больше 60 секунд."
+          "За столом с песочными часами сидит служанка — Тень Цистерны. Команда стоит рядом, а к столу на каждую игру выходит один представитель (на «Башню» — двое).",
+          "Тень предлагает случайную игру: последняя палочка, память цветов, уравнение из спичек, напёрстки или башня.",
+          "На каждую игру — до 60 секунд. Не получилось — можно ещё одна попытка: к столу выходит следующий смельчак."
         ],
         "tr": [
-          "Masada kum saatiyle hizmetkâr — Sarnıcın Gölgesi — oturur. Her yeni oyun için karşısına takımdan yeni bir temsilci geçer.",
-          "Oyun Ustası rastgele bir oyun seçer: son çubuk, bardaklar, kibritler, hafıza veya kule.",
-          "Her oyun en fazla 60 saniye."
+          "Masada kum saatiyle hizmetçi — Sarnıcın Gölgesi — oturur. Takım yakında durur; her oyun için masaya bir temsilci gelir («Kule»de iki kişi).",
+          "Gölge rastgele bir oyun seçer: son çubuk, renk hafızası, kibrit denklemi, bardak oyunu ya da kule.",
+          "Her oyun en fazla 60 saniye. Olmazsa bir hak daha: masaya sıradaki cesur oyuncu gelir."
         ]
       },
-      "kosul": { "ru": "Не менее 3 побед — серьги ваши. Все 5 игр выиграны вовремя — 1 бонусный алмаз.", "tr": "En az 3 oyun kazanılırsa küpeler sizin. 5 oyunun hepsi süresinde kazanılırsa 1 bonus elmas." },
-      "artefakt": { "ru": "Серьги Гевхерли", "tr": "Gevherli'nin küpeleri" }
+      "kosul": { "ru": "Не менее 3 побед из 5 — драгоценная серьга ваша (её вручает Тень). Все 5 игр выиграны вовремя — ещё 1 бонусный алмаз.", "tr": "5 oyundan en az 3'ü kazanılırsa değerli küpe sizin (Gölge verir). 5 oyunun hepsi süresinde kazanılırsa 1 bonus elmas daha." },
+      "artefakt": { "ru": "Серьга Гевхерли", "tr": "Gevherli'nin küpesi" }
     }
   },
 
@@ -321,54 +325,41 @@
       "yer": { "ru": "Kuşbakışı Sultanahmet (Кушбакышы)", "tr": "Kuşbakışı Sultanahmet" },
       "baslik": { "ru": "Взгляд сверху", "tr": "Yukarıdan Bakış" },
       "aciklama": {
-        "ru": "Сфотографируйте Голубую мечеть с высоты птичьего полёта. Подсказка: чтобы увидеть великое целиком, иногда сначала нужно найти его маленькую копию — во дворе мечети есть её миниатюрная модель. Найдите её и снимите сверху. Выполняется после загадки обелиска.",
-        "tr": "Sultanahmet Camii'ni kuş bakışı fotoğraflayın. İpucu: görkemli bir yapıyı bütün hâliyle görmek için bazen önce küçük bir modelini bulmak gerekir — caminin avlusunda onun minyatürü var. Minyatürü bulup yukarıdan fotoğraflayın. Dikilitaş bilmecesinden sonra yapılır."
+        "ru": "Гевхерли Ханым верила, что у каждой тайны два отражения: одно скрыто в деталях, другое открывается лишь тем, кто способен подняться над привычным взглядом. Не каждому суждено увидеть весь город с высоты птичьего полёта, но каждому, кто войдёт в ворота Голубой мечети, дана возможность хотя бы однажды взглянуть на неё глазами пролетающей птицы. Ищите внимательно: иногда, чтобы увидеть величественное целиком, сначала нужно рассмотреть его в миниатюре. Задание: сфотографируйте Голубую мечеть с высоты птичьего полёта. Выполняется после загадки обелиска.",
+        "tr": "Gevherli Hanım her sırrın iki yansıması olduğuna inanırdı: biri ayrıntılarda gizlidir, öteki yalnızca alışılmış bakışın üstüne çıkabilenlere görünür. Bütün şehri kuş bakışı görmek herkese nasip olmaz; ama Sultanahmet Camii'nin kapısından giren herkes ona hiç değilse bir kez uçan bir kuşun gözüyle bakabilir. Dikkatle arayın: görkemli olanı bütünüyle görmek için bazen önce onu minyatüründe incelemek gerekir. Görev: Sultanahmet Camii'ni kuş bakışı fotoğraflayın. Dikilitaş bilmecesinden sonra yapılır."
       },
-      "artefakt": { "ru": "Фото миниатюры — 1 алмаз", "tr": "Minyatürün fotoğrafı — 1 elmas" }
+      "artefakt": { "ru": "Фото «с высоты птичьего полёта» — 1 алмаз", "tr": "Kuş bakışı fotoğraf — 1 elmas" }
     },
     "kedi": {
       "emoji": "🐈",
       "baslik": { "ru": "Хранители квартала", "tr": "Mahallenin Koruyucuları" },
       "aciklama": {
-        "ru": "Говорят, в Стамбуле нет улицы без кошки, которая знает больше, чем кажется: с давних времён они хранят тайны города. Сфотографируйте 10 разных стамбульских кошек — каждую отдельным снимком — и после последнего основного задания покажите фото координатору.",
-        "tr": "İstanbul'da, göründüğünden fazlasını bilen bir kedinin yaşamadığı tek sokak yoktur; bu tüylü sakinler eskiden beri şehrin sırlarını korur. 10 farklı İstanbul kedisini ayrı ayrı fotoğraflayın ve son ana görevden sonra fotoğrafları koordinatöre gösterin."
+        "ru": "Говорят, в Стамбуле нет ни одного переулка, в котором не жил бы кот, знающий больше, чем кажется: с давних времён эти пушистые обитатели считаются хранителями городских секретов. Гевхерли Ханым была уверена: коты знают больше, чем вы думаете, но никогда не открывают тайн. Задание на всю игру: сфотографируйте 10 стамбульских котиков и после последнего основного задания покажите фото координатору.",
+        "tr": "İstanbul'da, göründüğünden fazlasını bilen bir kedinin yaşamadığı tek bir sokak bile yoktur; bu tüylü sakinler eskiden beri şehrin sırlarının bekçisi sayılır. Gevherli Hanım emindi: kediler sandığınızdan fazlasını bilir ama sırlarını asla açmaz. Oyun boyunca sürecek görev: 10 İstanbul kedisini fotoğraflayın ve son ana görevden sonra fotoğrafları koordinatöre gösterin."
       },
-      "artefakt": { "ru": "10 фото кошек — 1 алмаз", "tr": "10 kedi fotoğrafı — 1 elmas" }
+      "artefakt": { "ru": "10 фото котиков — 1 алмаз", "tr": "10 kedi fotoğrafı — 1 elmas" }
     },
     "kaptan": {
       "emoji": "⚓",
       "baslik": { "ru": "Могила капитана", "tr": "Kaptanın Mezarı" },
       "aciklama": {
-        "ru": "Немногим удалось вырваться из-под власти Гевхерли — одним из них был старый капитан, унёсший её тайны с собой в могилу. Самый смелый участник команды за 3 минуты должен найти на кладбище могилу капитана и узнать по надгробию год его смерти. Можно выполнить до или после задания у продавца симитов.",
-        "tr": "Kurnaz Gevherli'den kurtulabilen çok az kişi oldu; bunlardan biri yaşlı bir kaptandı ve onun sırlarını kendisiyle birlikte mezara götürdü. Takımın en cesur üyesi 3 dakika içinde mezarlıkta kaptanın mezarını bulmalı ve mezar taşından ölüm yılını öğrenmeli. Simitçi görevinden önce ya da sonra yapılabilir."
+        "ru": "Многие пытались бежать от коварной Гевхерли, но удалось это лишь единицам. Среди них был старый капитан: он вырвался из её власти и сохранил жизнь. Найдите могилу капитана, чтобы убедить Гевхерли, что он сохранил молчание и тайна её злодеяний ушла вместе с ним, — подтвердить это может только его надгробие. Самый смелый участник команды за 3 минуты находит на кладбище последнее пристанище капитана и узнаёт, в каком году закончилась его земная история. Выполняется до или после задания у продавца симитов.",
+        "tr": "Kurnaz Gevherli'den kaçmaya çalışan çok oldu, ama bunu yalnızca birkaç kişi başarabildi. Bunlardan biri yaşlı bir kaptandı: onun elinden kurtuldu ve canını kurtardı. Sustuğuna ve Gevherli'nin kötülüklerinin sırrını yanında götürdüğüne Gevherli'yi inandırmak için kaptanın mezarını bulun — bunu yalnızca mezar taşı doğrulayabilir. Takımın en cesur üyesi 3 dakika içinde mezarlıkta kaptanın son durağını bulur ve dünyadaki hikâyesinin hangi yıl sona erdiğini öğrenir. Simitçi görevinden önce ya da sonra yapılır."
       },
-      "artefakt": { "ru": "Верный год смерти — 1 алмаз", "tr": "Doğru ölüm yılı — 1 elmas" }
-    },
-    "gulhane": {
-      "emoji": "🌳",
-      "lat": 41.011225, "lng": 28.978998,
-      "yer": { "ru": "Парк Гюльхане, у фонтана", "tr": "Gülhane Parkı, fıskiye yanı" },
-      "baslik": { "ru": "Последнее воспоминание", "tr": "Son Hatıra" },
-      "aciklama": {
-        "ru": "Память духа угасает: он оставил изображение места в парке Гюльхане, но время исказило его. Найдите это место недалеко от входа, встаньте там, откуда сделан снимок, и найдите 5 деталей, которых в реальности нет. Назовите отличия координатору.",
-        "tr": "Ruhun hafızası soluyor: Gülhane Parkı'ndaki bir yerin resmini bıraktı ama zaman onu bozdu. Yeri girişe yakın bulun, fotoğrafın çekildiği yerde durun ve gerçekte olmayan 5 ayrıntıyı bulun. Farkları koordinatöre söyleyin."
-      },
-      "gorsel": "medya/gulhane-fark.jpg",
-      "gorsel_not": { "ru": "Нажмите, чтобы увеличить.", "tr": "Büyütmek için dokunun." },
-      "artefakt": { "ru": "Каждое отличие — 1 балл, все 5 — 1 алмаз", "tr": "Her fark 1 puan, 5'i birden — 1 elmas" }
+      "artefakt": { "ru": "Верный год — 1 алмаз", "tr": "Doğru yıl — 1 elmas" }
     }
   },
 
   "rotalar": {
-    "1":  ["amfi", "iz", "dondurma", "pazar", "ziyafet", "baharat", "dikilitas", "canta", "simit", "oyun"],
-    "2":  ["iz", "dondurma", "pazar", "ziyafet", "baharat", "dikilitas", "canta", "simit", "oyun", "amfi"],
-    "3":  ["dondurma", "pazar", "ziyafet", "baharat", "dikilitas", "canta", "simit", "oyun", "amfi", "iz"],
-    "4":  ["pazar", "ziyafet", "baharat", "dikilitas", "canta", "simit", "oyun", "amfi", "iz", "dondurma"],
-    "5":  ["ziyafet", "baharat", "dikilitas", "canta", "simit", "oyun", "amfi", "iz", "dondurma", "pazar"],
-    "6":  ["baharat", "dikilitas", "canta", "simit", "oyun", "amfi", "iz", "dondurma", "pazar", "ziyafet"],
-    "7":  ["dikilitas", "canta", "simit", "oyun", "amfi", "iz", "dondurma", "pazar", "ziyafet", "baharat"],
-    "8":  ["canta", "simit", "oyun", "amfi", "iz", "dondurma", "pazar", "ziyafet", "baharat", "dikilitas"],
-    "9":  ["simit", "oyun", "amfi", "iz", "dondurma", "pazar", "ziyafet", "baharat", "dikilitas", "canta"],
-    "10": ["oyun", "amfi", "iz", "dondurma", "pazar", "ziyafet", "baharat", "dikilitas", "canta", "simit"]
+    "1":  ["amfi", "iz", "pazar", "ziyafet", "baharat", "dikilitas", "dondurma", "canta", "simit", "oyun"],
+    "2":  ["iz", "pazar", "ziyafet", "baharat", "dikilitas", "dondurma", "canta", "simit", "oyun", "amfi"],
+    "3":  ["pazar", "ziyafet", "baharat", "dikilitas", "dondurma", "canta", "simit", "oyun", "amfi", "iz"],
+    "4":  ["ziyafet", "baharat", "dikilitas", "dondurma", "canta", "simit", "oyun", "amfi", "iz", "pazar"],
+    "5":  ["baharat", "dikilitas", "dondurma", "canta", "simit", "oyun", "amfi", "iz", "pazar", "ziyafet"],
+    "6":  ["dikilitas", "dondurma", "canta", "simit", "oyun", "amfi", "iz", "pazar", "ziyafet", "baharat"],
+    "7":  ["dondurma", "canta", "simit", "oyun", "amfi", "iz", "pazar", "ziyafet", "baharat", "dikilitas"],
+    "8":  ["canta", "simit", "oyun", "amfi", "iz", "pazar", "ziyafet", "baharat", "dikilitas", "dondurma"],
+    "9":  ["simit", "oyun", "amfi", "iz", "pazar", "ziyafet", "baharat", "dikilitas", "dondurma", "canta"],
+    "10": ["oyun", "amfi", "iz", "pazar", "ziyafet", "baharat", "dikilitas", "dondurma", "canta", "simit"]
   }
 }
