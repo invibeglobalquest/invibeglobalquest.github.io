@@ -275,16 +275,16 @@
       "kosul": { "ru": "Не менее 5 верных ответов — жемчужина ваша (её вручает официант). 8 верных — 1 бонусный алмаз, 10 верных — 2 алмаза.", "tr": "En az 5 doğru — inci sizin (garson teslim eder). 8 doğru — 1 bonus elmas, 10 doğru — 2 elmas." },
       "artefakt": { "ru": "Жемчужина из ожерелья", "tr": "Gerdanlıktan inci" },
       "menu": [
-        { "ad": { "ru": "Семсек", "tr": "Semsek" }, "icerik": { "ru": "зелёный лук, сыр антеп, свежая мята, свежая петрушка, сушёная мята, сладкий перец (пул бибер)", "tr": "yeşil soğan, Antep peyniri, taze nane, taze maydanoz, kuru nane, tatlı pul biber" } },
-        { "ad": { "ru": "Клубничное варенье", "tr": "Çilek reçeli" }, "icerik": { "ru": "клубника, мёд", "tr": "çilek, bal" } },
-        { "ad": { "ru": "Айвовое варенье", "tr": "Ayva reçeli" }, "icerik": { "ru": "айва, мёд", "tr": "ayva, bal" } },
-        { "ad": { "ru": "Закуска с перечной пастой", "tr": "Salçalı başlangıç" }, "icerik": { "ru": "перечная паста, маринованный заатар, грецкий орех, оливковое масло, гранатовый соус (нар экшиси)", "tr": "biber salçası, salamura zahter, ceviz, zeytinyağı, nar ekşisi" } },
-        { "ad": { "ru": "Сырная паста", "tr": "Peynir ezmesi" }, "icerik": { "ru": "белый сыр сюзме, оливковое масло, чёрный тмин (нигелла), свежий розмарин", "tr": "beyaz süzme peynir, zeytinyağı, çörek otu, taze biberiye" } },
-        { "ad": { "ru": "Суджук", "tr": "Sucuk" }, "icerik": { "ru": "суджук, помидоры черри, халлуми, маринованный заатар", "tr": "sucuk, çeri domates, hellim, salamura zahter" } },
-        { "ad": { "ru": "Лор махлута", "tr": "Lor mahluta" }, "icerik": { "ru": "сыр лор, тёртые помидоры, зелёный перец, розмарин, соль, чёрный перец, сладкий перец (пул бибер)", "tr": "lor, domates rendesi, yeşil biber, biberiye, tuz, karabiber, tatlı pul biber" } },
-        { "ad": { "ru": "Халва", "tr": "Helva" }, "icerik": { "ru": "фисташковая халва", "tr": "fıstıklı helva" } },
-        { "ad": { "ru": "Мёд с каймаком", "tr": "Bal–kaymak" }, "icerik": { "ru": "мёд, каймак, фисташки (антеп)", "tr": "bal, kaymak, Antep fıstığı" } },
-        { "ad": { "ru": "Варёное яйцо", "tr": "Haşlanmış yumurta" }, "icerik": { "ru": "яйцо", "tr": "yumurta" } }
+        { "ad": { "ru": "Семсек", "tr": "Semsek" }, "icerik": { "ru": "зелёный лук, сыр антеп, свежая мята, свежая петрушка, сушёная мята, сладкий перец (пул бибер)", "tr": "yeşil soğan, Antep peyniri, taze nane, taze maydanoz, kuru nane, tatlı pul biber" }, "foto": "medya/tadim/01.webp" },
+        { "ad": { "ru": "Клубничное варенье", "tr": "Çilek reçeli" }, "icerik": { "ru": "клубника, мёд", "tr": "çilek, bal" }, "foto": "medya/tadim/02.webp" },
+        { "ad": { "ru": "Айвовое варенье", "tr": "Ayva reçeli" }, "icerik": { "ru": "айва, мёд", "tr": "ayva, bal" }, "foto": "medya/tadim/03.webp" },
+        { "ad": { "ru": "Закуска с перечной пастой", "tr": "Salçalı başlangıç" }, "icerik": { "ru": "перечная паста, маринованный заатар, грецкий орех, оливковое масло, гранатовый соус (нар экшиси)", "tr": "biber salçası, salamura zahter, ceviz, zeytinyağı, nar ekşisi" }, "foto": "medya/tadim/04.webp" },
+        { "ad": { "ru": "Сырная паста", "tr": "Peynir ezmesi" }, "icerik": { "ru": "белый сыр сюзме, оливковое масло, чёрный тмин (нигелла), свежий розмарин", "tr": "beyaz süzme peynir, zeytinyağı, çörek otu, taze biberiye" }, "foto": "medya/tadim/05.webp" },
+        { "ad": { "ru": "Суджук", "tr": "Sucuk" }, "icerik": { "ru": "суджук, помидоры черри, халлуми, маринованный заатар", "tr": "sucuk, çeri domates, hellim, salamura zahter" }, "foto": "medya/tadim/06.webp" },
+        { "ad": { "ru": "Лор махлута", "tr": "Lor mahluta" }, "icerik": { "ru": "сыр лор, тёртые помидоры, зелёный перец, розмарин, соль, чёрный перец, сладкий перец (пул бибер)", "tr": "lor, domates rendesi, yeşil biber, biberiye, tuz, karabiber, tatlı pul biber" }, "foto": "medya/tadim/07.webp" },
+        { "ad": { "ru": "Халва", "tr": "Helva" }, "icerik": { "ru": "фисташковая халва", "tr": "fıstıklı helva" }, "foto": "medya/tadim/08.webp" },
+        { "ad": { "ru": "Мёд с каймаком", "tr": "Bal–kaymak" }, "icerik": { "ru": "мёд, каймак, фисташки (антеп)", "tr": "bal, kaymak, Antep fıstığı" }, "foto": "medya/tadim/09.webp" },
+        { "ad": { "ru": "Варёное яйцо", "tr": "Haşlanmış yumurta" }, "icerik": { "ru": "яйцо", "tr": "yumurta" }, "foto": "medya/tadim/10.webp" }
       ]
     },
 
