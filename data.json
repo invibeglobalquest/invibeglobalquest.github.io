@@ -103,7 +103,7 @@
 
     "dondurma": {
       "emoji": "🍦",
-      "lat": 41.0045211, "lng": 28.9748663,
+      "lat": 41.0067819, "lng": 28.9766967,
       "baslik": { "ru": "Кольцо хозяйки", "tr": "Ev Sahibinin Yüzüğü" },
       "yer": { "ru": "Мороженщик", "tr": "Dondurmacı" },
       "hikaye": {
@@ -351,15 +351,15 @@
   },
 
   "rotalar": {
-    "1":  ["amfi", "iz", "pazar", "ziyafet", "baharat", "dikilitas", "dondurma", "canta", "simit", "oyun"],
-    "2":  ["iz", "pazar", "ziyafet", "baharat", "dikilitas", "dondurma", "canta", "simit", "oyun", "amfi"],
-    "3":  ["pazar", "ziyafet", "baharat", "dikilitas", "dondurma", "canta", "simit", "oyun", "amfi", "iz"],
-    "4":  ["ziyafet", "baharat", "dikilitas", "dondurma", "canta", "simit", "oyun", "amfi", "iz", "pazar"],
-    "5":  ["baharat", "dikilitas", "dondurma", "canta", "simit", "oyun", "amfi", "iz", "pazar", "ziyafet"],
-    "6":  ["dikilitas", "dondurma", "canta", "simit", "oyun", "amfi", "iz", "pazar", "ziyafet", "baharat"],
-    "7":  ["dondurma", "canta", "simit", "oyun", "amfi", "iz", "pazar", "ziyafet", "baharat", "dikilitas"],
-    "8":  ["canta", "simit", "oyun", "amfi", "iz", "pazar", "ziyafet", "baharat", "dikilitas", "dondurma"],
-    "9":  ["simit", "oyun", "amfi", "iz", "pazar", "ziyafet", "baharat", "dikilitas", "dondurma", "canta"],
-    "10": ["oyun", "amfi", "iz", "pazar", "ziyafet", "baharat", "dikilitas", "dondurma", "canta", "simit"]
+    "1":  ["amfi", "iz", "dondurma", "pazar", "ziyafet", "baharat", "dikilitas", "canta", "simit", "oyun"],
+    "2":  ["iz", "dondurma", "pazar", "ziyafet", "baharat", "dikilitas", "canta", "simit", "oyun", "amfi"],
+    "3":  ["dondurma", "pazar", "ziyafet", "baharat", "dikilitas", "canta", "simit", "oyun", "amfi", "iz"],
+    "4":  ["pazar", "ziyafet", "baharat", "dikilitas", "canta", "simit", "oyun", "amfi", "iz", "dondurma"],
+    "5":  ["ziyafet", "baharat", "dikilitas", "canta", "simit", "oyun", "amfi", "iz", "dondurma", "pazar"],
+    "6":  ["baharat", "dikilitas", "canta", "simit", "oyun", "amfi", "iz", "dondurma", "pazar", "ziyafet"],
+    "7":  ["dikilitas", "canta", "simit", "oyun", "amfi", "iz", "dondurma", "pazar", "ziyafet", "baharat"],
+    "8":  ["canta", "simit", "oyun", "amfi", "iz", "dondurma", "pazar", "ziyafet", "baharat", "dikilitas"],
+    "9":  ["simit", "oyun", "amfi", "iz", "dondurma", "pazar", "ziyafet", "baharat", "dikilitas", "canta"],
+    "10": ["oyun", "amfi", "iz", "dondurma", "pazar", "ziyafet", "baharat", "dikilitas", "canta", "simit"]
   }
 }
