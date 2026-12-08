@@ -393,7 +393,7 @@ function onizlemeSatir(id, no, n, detay) {
     '<div class="nokta-detay" hidden>' + detay + "</div></div>";
 }
 function yolGorevOnizleme(g) {
-  return "<p>" + esc(TL(g.aciklama)) + "</p>" + gorselHTML(g) + '<div class="artefakt-kutu kucuk">' + ikon("yildiz") + "<span>" + esc(TL(g.artefakt)) + "</span></div>";
+  return "<p>" + esc(TL(g.aciklama)) + "</p>" + gorselHTML(g) + (g.kediler ? kediIzgara("", g, {}, true) : "") + '<div class="artefakt-kutu kucuk">' + ikon("yildiz") + "<span>" + esc(TL(g.artefakt)) + "</span></div>";
 }
 function satirlariBagla(s) {
   s.querySelectorAll(".nokta-bas").forEach((b) => {
@@ -493,7 +493,9 @@ function bonusHTML() {
   let h = '<h2 class="bolum-baslik">' + esc(t("yolGorevleri")) + '</h2><p class="soluk">' + esc(t("yolGorevAcik")) + "</p>";
   for (const bid in VERI.yol_gorevleri) {
     const g = VERI.yol_gorevleri[bid];
-    const ts = Object.keys((durum.bonus || {})[bid] || {}).sort();
+    const kayit = (durum.bonus || {})[bid] || {};
+    // kedi türleri gibi alt öğeli bonusta her fotoğraf kendi örneğinin altında; öğesiz eski fotoğraflar genel ızgarada
+    const ts = Object.keys(kayit).sort().filter((x) => !(g.kediler && bonusOge(bid, kayit[x])));
     h += '<div class="kart bonus-kart"><h3>' + noktaIkon(bid) + " " + esc(TL(g.baslik)) + "</h3><p>" + esc(TL(g.aciklama)) + "</p>";
     // belirli bir yeri olan yol görevi (ör. Yukarıdan Bakış → Kuşbakışı Sultanahmet)
     if (isFinite(g.lat) && isFinite(g.lng)) {
@@ -501,6 +503,7 @@ function bonusHTML() {
       h += '<a class="btn harita" target="_blank" rel="noopener" href="' + haritaLink(g.lat, g.lng) + '">' + etiketli("konum", t("konumaGit")) + "</a>";
     }
     h += gorselHTML(g);
+    if (g.kediler) h += kediIzgara(bid, g, kayit);
     h += '<div class="artefakt-kutu kucuk">' + ikon("yildiz") + "<span>" + esc(TL(g.artefakt)) + "</span></div>";
     if (ts.length) {
       h += '<div class="foto-izgara">';
@@ -510,15 +513,39 @@ function bonusHTML() {
       });
       h += '</div><small class="soluk">' + esc(t("fotoSayisi", { n: ts.length })) + "</small>";
     }
-    if (lider()) h += '<label class="btn ikincil foto-btn">' + etiketli("foto", t("fotoEkle")) + '<input type="file" accept="image/*" class="foto-input" data-tur="bonus" data-id="' + esc(bid) + '"></label>';
+    if (lider() && !g.kediler) h += '<label class="btn ikincil foto-btn">' + etiketli("foto", t("fotoEkle")) + '<input type="file" accept="image/*" class="foto-input" data-tur="bonus" data-id="' + esc(bid) + '"></label>';
     h += "</div>";
   }
   return h;
 }
+// Kedi bonusu: 8 tür; her örneğin altında takımın fotoğrafı ve (liderde) kendi «Fotoğraf ekle» düğmesi. onizleme: yalnız örnekler
+function kediIzgara(bid, g, kayit, onizleme) {
+  const son = {}; // tür → en son fotoğrafın zamanı
+  Object.keys(kayit || {}).sort().forEach((x) => { const o = bonusOge(bid, kayit[x]); if (o) son[o.id] = x; });
+  const n = Object.keys(son).length, m = g.kediler.length;
+  let h = onizleme ? "" : '<p class="kedi-sayac' + (n === m ? " tamam" : "") + '">' + (n === m ? ikon("tamam") + " " : "") + esc(t("kediBulundu", { n, m })) + "</p>";
+  h += '<div class="kedi-izgara">';
+  g.kediler.forEach((c, i) => {
+    const x = son[c.id], k = x ? "b_" + bid + "_" + x : "";
+    h += '<div class="kedi-hucre' + (x ? " bulundu" : "") + '" data-kedi="' + esc(c.id) + '">' +
+      '<button type="button" class="gorsel-btn kedi-ornek" data-gorsel="' + esc(c.foto) + '" data-baslik="' + esc(TL(c.ad)) + '" aria-label="' + esc(t("gorselBuyut")) + '">' +
+      '<img src="' + esc(c.foto) + '" alt="" loading="lazy" decoding="async"><span class="kedi-no">' + (i + 1) + "</span></button>" +
+      '<b class="kedi-ad">' + esc(TL(c.ad)) + "</b><small>" + esc(TL(c.not)) + "</small>";
+    if (x) h += '<div class="kedi-foto">' + (kucukler[k] ? '<img class="foto-mini" data-foto="' + esc(k) + '" src="' + kucukler[k] + '" alt="">' : '<span class="foto-mini bos">📷</span>') +
+      '<span class="kedi-tik">' + ikon("tamam") + "</span></div>";
+    if (!onizleme && lider()) h += '<label class="btn ikincil foto-btn kucuk">' + etiketli("foto", t(x ? "kediYeniden" : "fotoEkle")) +
+      '<input type="file" accept="image/*" class="foto-input" data-tur="bonus" data-id="' + esc(bid) + '" data-alt="' + esc(c.id) + '"></label>';
+    h += "</div>";
+  });
+  return h + "</div>";
+}
 
 function fotoBaslik(k) {
-  const m = /^b_(.+)_\d+$/.exec(k);
-  if (m) return TL((VERI.yol_gorevleri[m[1]] || {}).baslik);
+  const m = /^b_(.+)_(\d+)$/.exec(k);
+  if (m) {
+    const o = bonusOge(m[1], ((durum.bonus || {})[m[1]] || {})[m[2]]);
+    return TL((VERI.yol_gorevleri[m[1]] || {}).baslik) + (o ? " · " + TL(o.ad) : "");
+  }
   return noktaAdi(k.replace(/_tamam$/, "")) + (/_tamam$/.test(k) ? " · " + t("foto2") : "");
 }
 function fotoBagla(s) {
@@ -537,7 +564,7 @@ let gorselIndi = false;
 function gorselleriIndir() {
   if (gorselIndi) return;
   gorselIndi = true;
-  const l = rota().map((id) => (VERI.istasyonlar[id] || {}).gorsel).concat(Object.values(VERI.yol_gorevleri).map((g) => g.gorsel)).filter(Boolean);
+  const l = rota().map((id) => (VERI.istasyonlar[id] || {}).gorsel).concat(Object.values(VERI.yol_gorevleri).flatMap((g) => [g.gorsel].concat((g.kediler || []).map((c) => c.foto)))).filter(Boolean);
   if (l.length) setTimeout(() => l.forEach((src) => { const i = new Image(); i.decoding = "async"; i.src = src; }), 5000);
 }
 function oyunBagla() {
@@ -591,14 +618,15 @@ async function fotoSecildi(inp, dosya, tur, id) {
     kutlamaGoster(id);
     return;
   } else {
+    const deger = inp.dataset.alt || true; // kedi türü (ör. "tekir") ya da öğesiz bonus fotoğrafı
     durum.bonus = durum.bonus || {};
-    (durum.bonus[id] = durum.bonus[id] || {})[ts] = true;
+    (durum.bonus[id] = durum.bonus[id] || {})[ts] = deger;
     const k = "b_" + id + "_" + ts;
     kucukler[k] = f.kucuk;
     kucukYaz();
     durumYaz();
     const p = { guncel: ts };
-    p["bonus/" + id + "/" + ts] = true;
+    p["bonus/" + id + "/" + ts] = deger;
     kuyrukEkle("PATCH", takimYolu(), p);
     kuyrukEkle("PUT", "kucuk/" + n + "/" + k, f.kucuk);
     kuyrukEkle("PUT", "foto/" + n + "/" + k, f.buyuk, true);

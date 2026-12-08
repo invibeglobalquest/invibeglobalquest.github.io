@@ -334,10 +334,20 @@
       "emoji": "🐈",
       "baslik": { "ru": "Хранители квартала", "tr": "Mahallenin Koruyucuları" },
       "aciklama": {
-        "ru": "Говорят, в Стамбуле нет ни одного переулка, в котором не жил бы кот, знающий больше, чем кажется: с давних времён эти пушистые обитатели считаются хранителями городских секретов. Гевхерли Ханым была уверена: коты знают больше, чем вы думаете, но никогда не открывают тайн. Задание на всю игру: сфотографируйте 10 стамбульских котиков и после последнего основного задания покажите фото координатору.",
-        "tr": "İstanbul'da, göründüğünden fazlasını bilen bir kedinin yaşamadığı tek bir sokak bile yoktur; bu tüylü sakinler eskiden beri şehrin sırlarının bekçisi sayılır. Gevherli Hanım emindi: kediler sandığınızdan fazlasını bilir ama sırlarını asla açmaz. Oyun boyunca sürecek görev: 10 İstanbul kedisini fotoğraflayın ve son ana görevden sonra fotoğrafları koordinatöre gösterin."
+        "ru": "Говорят, в Стамбуле нет ни одного переулка, в котором не жил бы кот, знающий больше, чем кажется: с давних времён эти пушистые обитатели считаются хранителями городских секретов. Гевхерли Ханым была уверена: коты знают больше, чем вы думаете, но никогда не открывают тайн. Задание на всю игру: найдите 8 видов стамбульских уличных котов (образцы ниже) и сфотографируйте каждого — под каждым образцом своя кнопка «Добавить фото». Когда соберёте всех восьмерых, покажите координатору.",
+        "tr": "İstanbul'da, göründüğünden fazlasını bilen bir kedinin yaşamadığı tek bir sokak bile yoktur; bu tüylü sakinler eskiden beri şehrin sırlarının bekçisi sayılır. Gevherli Hanım emindi: kediler sandığınızdan fazlasını bilir ama sırlarını asla açmaz. Oyun boyunca sürecek görev: İstanbul'un 8 sokak kedisi türünü bulun (örnekler aşağıda) ve her birini fotoğraflayın — her örneğin altında kendi «Fotoğraf ekle» düğmesi var. Sekizini de toplayınca koordinatöre gösterin."
       },
-      "artefakt": { "ru": "10 фото котиков — 1 алмаз", "tr": "10 kedi fotoğrafı — 1 elmas" }
+      "artefakt": { "ru": "Все 8 видов котов — 1 алмаз", "tr": "8 kedi türünün hepsi — 1 elmas" },
+      "kediler": [
+        { "id": "uzun", "ad": { "ru": "Длинношёрстная (Domestic Long Hair)", "tr": "Domestic Long Hair (uzun tüylü)" }, "not": { "ru": "любой окрас, шерсть заметно длинная и пушистая", "tr": "her renk; tüyleri belirgin uzun ve kabarık" }, "foto": "medya/kedi/1-uzun-tuylu.webp" },
+        { "id": "kisa", "ad": { "ru": "Короткошёрстная (Domestic Short Hair)", "tr": "Domestic Short Hair (kısa tüylü)" }, "not": { "ru": "обычная уличная кошка, короткая шерсть, любой окрас", "tr": "sıradan sokak kedisi; kısa tüylü, her renk" }, "foto": "medya/kedi/2-kisa-tuylu.webp" },
+        { "id": "tekir", "ad": { "ru": "Полосатая (текир)", "tr": "Tekir" }, "not": { "ru": "серо-коричневые полоски, на лбу «буква М»", "tr": "çizgili desen; alnında «M» işareti" }, "foto": "medya/kedi/3-tekir.webp" },
+        { "id": "smokin", "ad": { "ru": "Смокинг (чёрно-белая)", "tr": "Smokin" }, "not": { "ru": "чёрная, а грудь и лапки белые — как во фраке", "tr": "siyah gövde, beyaz göğüs ve patiler" }, "foto": "medya/kedi/4-smokin.webp" },
+        { "id": "sarman", "ad": { "ru": "Рыжая (сарман)", "tr": "Sarman" }, "not": { "ru": "рыжая или жёлтая, бывает с белым", "tr": "turuncu-sarı, bazen beyazlı" }, "foto": "medya/kedi/5-sarman.webp" },
+        { "id": "calico", "ad": { "ru": "Трёхцветная (калико)", "tr": "Calico (üç renkli)" }, "not": { "ru": "белая с рыжими и чёрными пятнами", "tr": "beyaz üstünde turuncu ve siyah lekeler" }, "foto": "medya/kedi/6-calico.webp" },
+        { "id": "tortoiseshell", "ad": { "ru": "Черепаховая", "tr": "Tortoiseshell (kaplumbağa)" }, "not": { "ru": "чёрный, рыжий и коричневый вперемешку, почти без белого", "tr": "siyah, turuncu, kahverengi karışık; beyazı yok denecek kadar az" }, "foto": "medya/kedi/7-tortoiseshell.webp" },
+        { "id": "kara", "ad": { "ru": "Чёрная", "tr": "Kara kedi" }, "not": { "ru": "полностью чёрная", "tr": "baştan ayağa siyah" }, "foto": "medya/kedi/8-kara.webp" }
+      ]
     },
     "kaptan": {
       "emoji": "⚓",

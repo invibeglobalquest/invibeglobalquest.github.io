@@ -38,9 +38,12 @@ function fotoSay() {
   for (const n in KUCUK) s += Object.keys(KUCUK[n] || {}).length;
   return s;
 }
-function bonusBaslik(k) {
-  const m = /^b_(.+)_\d+$/.exec(k);
-  if (m) return TL((VERI.yol_gorevleri[m[1]] || {}).baslik);
+function bonusBaslik(k, n) {
+  const m = /^b_(.+)_(\d+)$/.exec(k);
+  if (m) {
+    const o = bonusOge(m[1], ((((TAKIMLAR[n] || {}).bonus) || {})[m[1]] || {})[m[2]]);
+    return TL((VERI.yol_gorevleri[m[1]] || {}).baslik) + (o ? " · " + TL(o.ad) : "");
+  }
   return noktaAdi(k.replace(/_tamam$/, "")) + (/_tamam$/.test(k) ? " · " + t("foto2") : "");
 }
 
@@ -241,7 +244,7 @@ function akisCiz() {
       metin = ikon("tamam") + " " + esc(t("oBitis", { x: ad }) + sure) + (artefaktVar(o.n, o.id) ? " " + ikon("yildiz", "altin") : "");
       foto = (KUCUK[o.n] || {})[o.id + "_tamam"] ? o.id + "_tamam" : "";
     } else if (o.tur === "bonus") {
-      metin = ikon("yildiz") + " " + esc(t("oBonus", { x: bonusBaslik(o.key) }));
+      metin = ikon("yildiz") + " " + esc(t("oBonus", { x: bonusBaslik(o.key, o.n) }));
       foto = (KUCUK[o.n] || {})[o.key] ? o.key : "";
     } else metin = ikon("bayrak") + " " + esc(t("oFinal"));
     return '<li><span class="a-saat">' + saat(o.ts) + "<small>" + esc(onceYaz(o.ts, simdi)) + "</small></span>" +
@@ -252,7 +255,7 @@ function akisCiz() {
   $("akis").querySelectorAll("img[data-k]").forEach((img) => (img.onclick = () => tamFoto(img.dataset.n, img.dataset.k, img.src)));
 }
 async function tamFoto(n, k, kucukSrc) {
-  const img = fotoGoster(kucukSrc, t("takim") + " " + n + " · " + bonusBaslik(k));
+  const img = fotoGoster(kucukSrc, t("takim") + " " + n + " · " + bonusBaslik(k, n));
   if (!DB.var()) return;
   try {
     const buyuk = await DB.get("foto/" + n + "/" + k);
@@ -401,10 +404,13 @@ function detayCiz() {
   for (const b in VERI.yol_gorevleri) {
     const g = VERI.yol_gorevleri[b], tsler = Object.keys(((k.bonus || {})[b]) || {}).sort();
     const art = yon(n, b).artefakt === true;
-    h += '<div class="d-satir bonus"><div class="d-bilgi"><b>' + noktaIkon(b) + " " + esc(TL(g.baslik)) + "</b><small>" + esc(t("fotoSayisi", { n: tsler.length })) + "</small>" +
+    // kedi türleri: kaç tür bulundu (her tür bir kez sayılır); fotoğrafın üstünde tür adı
+    const kayit = (k.bonus || {})[b] || {}, turler = new Set(tsler.map((x) => (bonusOge(b, kayit[x]) || {}).id).filter(Boolean));
+    const ozet = (g.kediler ? t("kediBulundu", { n: turler.size, m: g.kediler.length }) + " · " : "") + t("fotoSayisi", { n: tsler.length });
+    h += '<div class="d-satir bonus"><div class="d-bilgi"><b>' + noktaIkon(b) + " " + esc(TL(g.baslik)) + "</b><small>" + esc(ozet) + "</small>" +
       '<div class="foto-izgara">' + tsler.map((x) => {
-        const kk = "b_" + b + "_" + x, kc = (KUCUK[n] || {})[kk];
-        return kc ? '<img class="foto-mini" data-n="' + esc(n) + '" data-k="' + esc(kk) + '" src="' + kc + '" alt="">' : "";
+        const kk = "b_" + b + "_" + x, kc = (KUCUK[n] || {})[kk], o = bonusOge(b, kayit[x]);
+        return kc ? '<img class="foto-mini" data-n="' + esc(n) + '" data-k="' + esc(kk) + '" src="' + kc + '" alt="' + esc(o ? TL(o.ad) : "") + '"' + (o ? ' title="' + esc(TL(o.ad)) + '"' : "") + ">" : "";
       }).join("") + "</div></div>" +
       '<div class="d-islem">' + (g.artefakt_var ? '<button type="button" class="yildiz' + (art ? " var" : "") + '" data-n="' + esc(n) + '" data-k="' + esc(b) + '" data-v="' + (art ? 1 : 0) + '" title="' + esc(TL(g.artefakt)) + '">' + (art ? "★" : "☆") + "</button>" : "") +
       puanGirdi(n, b) + "</div></div>";

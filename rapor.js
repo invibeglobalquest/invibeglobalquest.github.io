@@ -51,7 +51,8 @@ function fotolar(n) {
   for (const bid in VERI.yol_gorevleri) {
     Object.keys(bonus[bid] || {}).sort().forEach((ts) => {
       const key = "b_" + bid + "_" + ts;
-      if (kc[key]) L.push({ key, src: kc[key], et: TL(VERI.yol_gorevleri[bid].baslik) });
+      const o = bonusOge(bid, bonus[bid][ts]);
+      if (kc[key]) L.push({ key, src: kc[key], et: TL(VERI.yol_gorevleri[bid].baslik) + (o ? " · " + TL(o.ad) : "") });
     });
   }
   return L;

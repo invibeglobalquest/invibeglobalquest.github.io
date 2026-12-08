@@ -279,6 +279,18 @@ function cantaIpuclari() {
     "<li>" + satirlar(p.ru) + trY('<br><span class="tr">' + satirlar(p.tr) + "</span>") + "</li>").join("") + "</ol>" +
     (M.canta_cevap ? '<p class="kutu-not">' + E(ik(M.canta_cevap.ru, M.canta_cevap.tr)) + "</p>" : "");
 }
+// Kedi bonusu: koordinatörün kontrolü için 8 tür (küçük örnek fotoğraf, ad, işaret kutusu); A6'da iki blok (kart sonunda bölünebilsin)
+function kediListesi(id, buyuk) {
+  const l = (VERI.yol_gorevleri[id] || {}).kediler;
+  if (!l) return [];
+  const sat = (c, i) => '<div class="kl-sat"><span class="kl-no">' + (i + 1) + '</span><img class="kl-foto" src="' + E(c.foto) + '" alt=""><div class="kl-ic"><b>' + E(c.ad.ru) + "</b>" +
+    trY(" · " + E(c.ad.tr)) + "<small>" + E(c.not.ru) + "</small></div><span class=\"kare\"></span></div>";
+  const not = '<p class="tr">' + ik("Фото каждого вида — в приложении под своим образцом (экран игры команды). Отметьте найденных; все 8 — 1 алмаз.",
+    "Her türün fotoğrafı uygulamada kendi örneğinin altında (takımın oyun ekranı). Bulunanları işaretleyin; 8'i tamam → 1 elmas.") + "</p>";
+  const bas = "<h3>" + ik("8 видов котов", "8 kedi türü") + "</h3>";
+  if (buyuk) return [bas + '<div class="kedi-l">' + l.map(sat).join("") + "</div>" + not];
+  return [bas + l.slice(0, 4).map(sat).join(""), l.slice(4).map((c, i) => sat(c, i + 4)).join("") + not];
+}
 function bonusCevap(id) {
   const c = (M.bonus_cevap || {})[id];
   return c ? '<p class="kutu-not"><b>' + E(ik(c.ru, c.tr)) + "</b></p>" : "";
@@ -408,22 +420,24 @@ function bonusKartlari() {
       "<p>" + E(g.aciklama.ru) + "</p>" + trY('<p class="tr-k">' + E(g.aciklama.tr) + "</p>"),
       '<p class="kutu-not"><b>' + ik("Награда", "Ödül") + ":</b> " + E(g.artefakt.ru) + trY(' <span class="tr">· ' + E(g.artefakt.tr) + "</span>") + "</p>",
       bonusCevap(id),
-      '<p class="tr">' + ik("Бонусы — по пути или после всех основных заданий. Выданные алмазы сразу сообщайте организатору (1 алмаз = 1 000 в игре).",
+      ...kediListesi(id),
+      g.kediler ? "" : '<p class="tr">' + ik("Бонусы — по пути или после всех основных заданий. Выданные алмазы сразу сообщайте организатору (1 алмаз = 1 000 в игре).",
         "Bonuslar yolda ya da bütün ana görevlerden sonra yapılır. Verilen elmasları hemen yöneticiye bildirin (1 elmas = oyunda 1.000).") + "</p>"
-    ], "gk"));
+    ].filter(Boolean), "gk"));
   }, []);
 }
 function bonusSayfasi() {
-  let h = '<div class="gk sik"><div class="gk-ust"><div><div class="ust-etiket">' + ik("Карточка координатора", "Koordinatör kartı") + "</div><h1>" + ik("Бонусные задания", "Bonus görevler", "<br>") + "</h1></div>" +
-    '<div style="text-align:right;max-width:60mm"><div class="ust-etiket">' + ik("Награда", "Ödül") + "</div><b>" + ik("1 алмаз = 1 000 в игре", "1 elmas = oyunda 1.000") + "</b></div></div>" +
-    '<p class="kutu-not">' + ik("Бонусы — по пути или после всех основных заданий, если команде не хватает артефактов. Выданные алмазы сразу сообщайте организатору: он вводит их число в панели.", "Bonuslar yolda ya da bütün ana görevlerden sonra, takımın artefaktı eksikse yapılır. Verilen elmasları hemen yöneticiye bildirin; sayıyı panele o girer.") + "</p>";
+  const bas = (i, n) => '<div class="gk-ust"><div><div class="ust-etiket">' + ik("Карточка координатора", "Koordinatör kartı") + sira(i, n) + "</div><h1>" + ik("Бонусные задания", "Bonus görevler", "<br>") + "</h1></div>" +
+    (i === 1 ? '<div style="text-align:right;max-width:60mm"><div class="ust-etiket">' + ik("Награда", "Ödül") + "</div><b>" + ik("1 алмаз = 1 000 в игре", "1 elmas = oyunda 1.000") + "</b></div>" : "") + "</div>";
+  const bloklar = ['<p class="kutu-not">' + ik("Бонусы — по пути или после всех основных заданий, если команде не хватает артефактов. Выданные алмазы сразу сообщайте организатору: он вводит их число в панели.", "Bonuslar yolda ya da bütün ana görevlerden sonra, takımın artefaktı eksikse yapılır. Verilen elmasları hemen yöneticiye bildirin; sayıyı panele o girer.") + "</p>"];
   for (const id in VERI.yol_gorevleri) {
     const g = VERI.yol_gorevleri[id];
-    h += "<h3>" + E(g.baslik.ru) + trY(' <span class="tr">· ' + E(g.baslik.tr) + "</span>") + "</h3>" +
-      ikiSutun("<p>" + E(g.aciklama.ru) + "</p><p><b>" + E(g.artefakt.ru) + "</b></p>", '<p class="tr-k">' + E(g.aciklama.tr) + '</p><p class="tr-k"><b>' + E(g.artefakt.tr) + "</b></p>");
-    h += bonusCevap(id);
+    bloklar.push("<h3>" + E(g.baslik.ru) + trY(' <span class="tr">· ' + E(g.baslik.tr) + "</span>") + "</h3>" +
+      ikiSutun("<p>" + E(g.aciklama.ru) + "</p><p><b>" + E(g.artefakt.ru) + "</b></p>", '<p class="tr-k">' + E(g.aciklama.tr) + '</p><p class="tr-k"><b>' + E(g.artefakt.tr) + "</b></p>") + bonusCevap(id));
+    bloklar.push(...kediListesi(id, true));
   }
-  return [sayfa(h + "</div>", "Bonus görevler · koordinatör kartı")];
+  const sar = (i, n, b) => '<div class="gk sik">' + bas(i, n) + b.join("") + "</div>";
+  return bol(sar, bloklar).map(([i, n, b]) => sayfa(sar(i, n, b), "Bonus görevler · koordinatör kartı"));
 }
 
 // ---------- Koordinatör ----------
@@ -464,8 +478,8 @@ function gorevTanimi() {
         "Kişileri sayın; alerjiyi (Palude'deki tadım) ve sağlık durumunu sorun. Anlatın: nokta başına yol dahil yaklaşık " + dk + " dakika, final yine burada, Sarnıçta."],
       ["Передайте лидеру карточку лидера (ссылка на приложение), команде — карточку участников. Откройте на своём телефоне экран игры команды (QR на карточке участников) и следите по нему за маршрутом, заданиями и таймером. Сфотографируйте карточку лидера: если у лидера сядет телефон, другой участник откроет ссылку команды, нажмёт «Ввести код лидера» — и игра продолжится с того же места.",
         "Lidere lider kartını (uygulama linki), takıma oyuncu kartını verin. Kendi telefonunuzda takımın oyun ekranını açın (oyuncu kartındaki QR); rotayı, görevleri ve sayacı oradan izleyin. Lider kartının fotoğrafını çekin: liderin şarjı biterse başka bir oyuncu takım linkini açar, «Lider kodunu gir»e basar ve oyun kaldığı yerden sürer."],
-      ["Объявите бонус на всю игру " + b("kedi", "ru") + ": 10 фото стамбульских котиков — показать вам после последнего основного задания. Через 15 минут выходит Тень Цистерны: легенда и общий старт.",
-        "Oyun boyunca sürecek " + b("kedi", "tr") + " bonusunu duyurun: 10 İstanbul kedisinin fotoğrafı — son ana görevden sonra size gösterilir. 15 dakika sonra Sarnıcın Gölgesi çıkar: hikâye ve ortak başlangıç."],
+      ["Объявите бонус на всю игру " + b("kedi", "ru") + ": найти и сфотографировать 8 видов уличных котов Стамбула — в приложении под каждым образцом своя кнопка «Добавить фото»; все 8 — 1 алмаз. Через 15 минут выходит Тень Цистерны: легенда и общий старт.",
+        "Oyun boyunca sürecek " + b("kedi", "tr") + " bonusunu duyurun: İstanbul'un 8 sokak kedisi türünü bulup fotoğraflamak — uygulamada her örneğin altında kendi «Fotoğraf ekle» düğmesi var; 8'i tamam → 1 elmas. 15 dakika sonra Sarnıcın Gölgesi çıkar: hikâye ve ortak başlangıç."],
       ["Предложите команде создать свой чат в Telegram (и добавить вас) — так никто не потеряется, и удобно делиться фото.",
         "Takıma kendi Telegram grubunu kurmasını önerin (sizi de eklesinler): kimse kaybolmaz, fotoğraflar kolayca paylaşılır."]]],
     ["На точке", "Noktada", [

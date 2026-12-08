@@ -221,6 +221,24 @@ details.hikaye p { margin: 4px 0 8px; font-style: italic; }
 .nokta-sag .foto-mini { width: 40px; height: 40px; }
 .foto-mini.bos { display: grid; place-items: center; cursor: default; color: var(--soluk); font-weight: 800; }
 .foto-izgara.buyuk .foto-mini { width: calc(25% - 5px); height: auto; aspect-ratio: 1; }
+/* Kedi bonusu: 8 tür; telefonda iki sütun, örnek fotoğraf + ad + takımın fotoğrafı + düğme */
+.kedi-sayac { margin: 10px 0 2px; font-weight: 800; color: var(--altin-y); display: flex; align-items: center; gap: 6px; }
+.kedi-sayac.tamam { color: var(--yesil); }
+.kedi-sayac .ik { width: 20px; height: 20px; }
+.kedi-izgara { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 8px 0 10px; }
+@media (min-width: 640px) { .kedi-izgara { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.kedi-hucre { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 6px; border: 1px solid var(--cizgi); border-radius: 12px; background: var(--kart2); }
+.kedi-hucre.bulundu { border-color: var(--yesil); }
+.gorsel-btn.kedi-ornek { aspect-ratio: 3 / 2; border: 0; border-radius: 8px; }
+.gorsel-btn.kedi-ornek img { object-fit: cover; }
+.kedi-no { position: absolute; top: 4px; left: 4px; display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: rgba(0, 0, 0, .62); color: #fff; font-size: .75rem; font-weight: 800; }
+.kedi-ad { font-size: .9rem; line-height: 1.2; overflow-wrap: anywhere; }
+.kedi-hucre small { color: var(--soluk); font-size: .75rem; line-height: 1.25; }
+.kedi-foto { position: relative; align-self: flex-start; margin-top: 2px; }
+.kedi-foto .foto-mini { width: 64px; height: 64px; }
+.kedi-tik { position: absolute; right: -6px; bottom: -6px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--yesil); color: #fff; }
+.kedi-tik .ik { width: 18px; height: 18px; }
+.kedi-hucre .foto-btn { margin: auto 0 0; min-height: 40px; padding: 6px 8px; font-size: .85rem; gap: 6px; }
 
 /* ---------- Bitiş ---------- */
 .ozet-kart { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; text-align: center; }

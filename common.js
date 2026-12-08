@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zk";
+const UYGULAMA_SURUM = "24.12zl";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -43,7 +43,7 @@ const METIN = {
     artefaktAldik: "Мы получили артефакт: {a}", tamamlandi: "Выполнено · {s}", plan: "План",
     tumNoktalar: "Все точки маршрута", yolGorevleri: "Бонусные задания",
     onizlemeNot: "Нажмите на точку, чтобы прочитать её историю и задание. Ссылки на карту откроются после старта.",
-    yolGorevAcik: "Можно выполнить по пути или после всех основных заданий — за них дают алмазы. В финале алмазы суммируются: ими можно восполнить недостающий артефакт.", fotoEkle: "Добавить фото", fotoSayisi: "Фото: {n}",
+    yolGorevAcik: "Можно выполнить по пути или после всех основных заданий — за них дают алмазы. В финале алмазы суммируются: ими можно восполнить недостающий артефакт.", fotoEkle: "Добавить фото", kediBulundu: "Найдено: {n} из {m}", kediYeniden: "Переснять", fotoSayisi: "Фото: {n}",
     finalBaslik: "Все точки пройдены!", finaleVardik: "Мы в цистерне", bitisteSiniz: "Ваша последняя точка была в цистерне — вы уже на финише.",
     bitti: "Квест завершён!", toplamSure: "Общее время", artefaktlar: "Артефакты", puan: "Алмазы", elmasGir: "Алмазы (физ.)",
     mektupBaslik: "Письмо от Гевхерли", raporBtn: "Отчёт об игре", raporBaslik: "Отчёт об игре", raporTum: "Отчёт по всем командам",
@@ -129,7 +129,7 @@ const METIN = {
     artefaktAldik: "Artefaktı aldık: {a}", tamamlandi: "Tamamlandı · {s}", plan: "Plan",
     tumNoktalar: "Rotadaki tüm noktalar", yolGorevleri: "Bonus görevler",
     onizlemeNot: "Bir noktaya dokunup hikâyesini ve görevini inceleyebilirsiniz. Konum bağlantıları oyun başlayınca açılır.",
-    yolGorevAcik: "Yolda ya da bütün ana görevlerden sonra yapılabilir; elmas kazandırır. Finalde elmaslar toplanır: eksik bir artefaktın yerine sayılabilir.", fotoEkle: "Fotoğraf ekle", fotoSayisi: "{n} fotoğraf",
+    yolGorevAcik: "Yolda ya da bütün ana görevlerden sonra yapılabilir; elmas kazandırır. Finalde elmaslar toplanır: eksik bir artefaktın yerine sayılabilir.", fotoEkle: "Fotoğraf ekle", kediBulundu: "Bulunan: {n}/{m}", kediYeniden: "Yeniden çek", fotoSayisi: "{n} fotoğraf",
     finalBaslik: "Tüm noktalar tamam!", finaleVardik: "Sarnıca vardık", bitisteSiniz: "Son noktanız Sarnıç'taydı; zaten bitiş noktasındasınız.",
     bitti: "Quest tamamlandı!", toplamSure: "Toplam süre", artefaktlar: "Artefaktlar", puan: "Elmas", elmasGir: "Elmas (fiziksel)",
     mektupBaslik: "Gevherli'den mektup", raporBtn: "Oyun raporu", raporBaslik: "Oyun raporu", raporTum: "Tüm takımların raporu",
@@ -202,6 +202,11 @@ function TL(o) {
   if (o == null) return "";
   if (typeof o === "string" || Array.isArray(o)) return o;
   return o[DIL] ?? o.tr ?? o.ru ?? "";
+}
+// Alt öğeli bonus (ör. kedi türleri): fotoğraf kaydındaki değer öğenin id'si; eski kayıtlarda true (öğesiz)
+function bonusOge(bid, v) {
+  const g = ((VERI || {}).yol_gorevleri || {})[bid] || {};
+  return typeof v === "string" ? (g.kediler || []).find((x) => x.id === v) || null : null;
 }
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
