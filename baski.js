@@ -8,7 +8,7 @@ GUVEN.anahtar = "kv_oturum_y";
 let M = null, SITE = "";
 const FOTO = { iz: null }; // data.json'daki görev fotoğrafı (eski fotoğraf); sayfada başkası seçilebilir
 const E = esc;
-// Dil: her paketin kendi dili var (1–3 Rusça, 4 Türkçe). Oyunun kendisi olan Türkçe (tekerlemeler, atasözlerinin aslı,
+// Dil: her paketin kendi dili var (1–3 Rusça, 4 Türkçe). Oyunun kendisi olan Türkçe (atasözlerinin aslı,
 // baharatçıya söylenecek adlar, simitçi cümlesi) Rusça pakette de kalır.
 let PDIL = "ru";
 function ik(ru, tr) { return PDIL === "tr" ? tr : ru; }
@@ -190,20 +190,16 @@ function tadimKart() {
       '<p class="tr">' + ik("Результат перенесите в лист команды.", "Sonucu takım listesine yazın.") + "</p>"
   ], "td");
 }
-// amfitiyatro: atasözleri (başı okunur, cevap ve anlam yalnız sunucu/koordinatörde) ve tekerlemeler (takıma verilir)
+// amfitiyatro: atasözleri (başı okunur, cevap ve anlam yalnız sunucu/koordinatörde); tekerlemeleri takım kendisi seçer (listesi yok)
+// metin senaryo belgesindeki gibi: Türkçe baş (+ «Продолжение»), Rusça satır (noktalar belgedeki yerinde), «Смысл»
 function atasozuOge(a, i) {
-  return '<div class="k-as"><span class="no">' + (i + 1) + "</span><div>" + (PDIL === "tr" ? "<b>" + E(a.tr) + "</b><small>" + E(a.bas) + " " + E(a.devam) + "</small>"
-    : "<b>" + E(a.bas) + "</b> " + E(a.devam) + "<small><i>" + E(a.tr) + "</i> — " + E(a.anlam) + "</small>") + "</div></div>";
-}
-function tekerlemeOge(k, i) {
-  return '<div class="k-tk"><span class="no">' + (i + 1) + "</span><div><b>" + E(k.tr) + "</b>" + (PDIL === "tr" ? "" : '<span class="kiril">' + E(k.kiril) + "</span>") + "<small>" + E(k.ru) + "</small></div></div>";
+  return '<div class="k-as"><span class="no">' + (i + 1) + "</span><div><b>" + E(a.tr) + "</b>" + (a.devam ? " " + ik("Продолжение", "Devamı") + ": " + E(a.devam) : "") +
+    '<span class="ru">' + E(a.ru) + "</span>" + (PDIL === "tr" ? "" : "<small>Смысл: " + E(a.anlam) + "</small>") + "</div></div>";
 }
 const LISTELER = {
   atasozu: { tur: "koord", baslik: () => ik("Пословицы — для ведущего", "Atasözleri — sunucu için"),
-    not: () => ik("Читайте начало — команда продолжает и объясняет смысл; 15 секунд на пословицу; не менее 5 верных — фрагмент артефакта. 1–9 — из сценария, дальше запасные.",
-      "Başını okuyun; takım devamını getirir ve anlamını açıklar; atasözü başına 15 saniye; en az 5 doğru — artefakt parçası. 1–9 senaryodan, sonrakiler yedek."), ogeler: () => M.atasozleri.map(atasozuOge) },
-  tekerleme: { tur: "takim", baslik: () => ik("Турецкие скороговорки", "Türkçe tekerlemeler"),
-    not: () => ik("Выберите 3 и произнесите по-турецки — 1 алмаз.", "3 tanesini seçip Türkçe söyleyin — 1 elmas."), ogeler: () => M.tekerlemeler.map(tekerlemeOge) }
+    not: () => ik("Ведущий зачитывает начало турецкой пословицы. Команда продолжает её и, если сможет, объясняет значение. 15 секунд на пословицу; верное или близкое по смыслу продолжение — 1 балл; не менее 5 — фрагмент артефакта.",
+      "Sunucu Türk atasözünün başını okur; takım devamını getirir, yapabilirse anlamını açıklar. Atasözü başına 15 saniye; doğru ya da anlamca yakın devam 1 puan; en az 5 — artefakt parçası."), ogeler: () => M.atasozleri.map(atasozuOge) }
 };
 function listeKartlari(tur) {
   const T = LISTELER[tur];
@@ -222,8 +218,7 @@ function kediKart() {
 // noktanın el kartları (kart fonksiyonu, tür, içindekiler listesindeki adı); fotoğraflı ve geniş olanlar yatay
 const EKLER = {
   amfi: [
-    { tur: "koord", ad: ["Пословицы — для ведущего (с ответами)", "Atasözleri — sunucu için (cevaplı)"], k: () => listeKartlari("atasozu") },
-    { tur: "takim", ad: ["Турецкие скороговорки", "Türkçe tekerlemeler"], k: () => listeKartlari("tekerleme") }
+    { tur: "koord", ad: ["Пословицы — для ведущего (с ответами)", "Atasözleri — sunucu için (cevaplı)"], k: () => listeKartlari("atasozu") }
   ],
   iz: [
     { tur: "takim", ad: ["Старинная фотография", "Eski fotoğraf"], k: () => [a6(eskifotoKart(), true)] },
@@ -255,8 +250,8 @@ function ozelBolum(id) {
     case "canta": return cantaIpuclari();
     case "baharat":
       return '<div class="cevap"><b>' + ik("Рецепт", "Tarif") + ":</b> " + M.baharatlar.map((b) => E(L(b)) + " " + b.g + gr()).join(", ") + " = " + baharatToplam() + gr() + "</div>";
-    case "amfi": return '<p class="kutu-not">' + ik("Пословицы передайте ведущему задания (его нет — читайте начало сами), скороговорки отдайте команде. Бонус: 3 скороговорки на выбор команды — 1 алмаз, его выдаёте вы.",
-      "Atasözü kartlarını görev sunucusuna verin (sunucu yoksa başlarını siz okuyun), tekerlemeleri takıma verin. Bonus: takımın seçtiği 3 tekerleme — 1 elmas, siz verirsiniz.") + "</p>";
+    case "amfi": return '<p class="kutu-not">' + ik("Пословицы передайте ведущему задания (его нет — читайте начало сами). Бонус: 3 турецкие скороговорки на выбор команды — 1 алмаз, его выдаёте вы.",
+      "Atasözü kartlarını görev sunucusuna verin (sunucu yoksa başlarını siz okuyun). Bonus: takımın kendi seçtiği 3 Türkçe tekerleme — 1 elmas, siz verirsiniz.") + "</p>";
     case "simit": return '<div class="cevap"><b>' + ik("Фраза", "Cümle") + ":</b> " + E(M.simit_cumle.kelimeler.map((k) => k[0]).join(" ")) + (PDIL === "tr" ? "" : '<br><span class="tr">' + E(M.simit_cumle.ru) + "</span>") +
       '<br><span class="tr">' + ik("Карточку с фразой передайте агенту Мурату для конверта (или отдайте команде сами); монеты — у Мурата.", "Cümle kartını zarfa koyması için ajan Murat'a verin (ya da takıma kendiniz verin); altın paralar Murat'ta.") + "</span></div>";
     case "ziyafet":

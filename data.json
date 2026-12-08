@@ -67,7 +67,7 @@
           "Bonus — elmas mücadelesi: seçtiğiniz 3 Türkçe tekerlemeyi söyleyin — koordinatörden 1 elmas."
         ]
       },
-      "kosul": { "ru": "Например: «Aç ayı…» — «oynamaz» (голодный медведь не танцует).", "tr": "Örnek: «Aç ayı…» — «oynamaz»." },
+      "kosul": { "ru": "Например, ведущий читает: «Eşeğe altın semer vursalar…» — продолжите пословицу.", "tr": "Örnek: sunucu «Eşeğe altın semer vursalar…» diye okur — atasözünün devamını getirin." },
       "artefakt": { "ru": "Фрагмент артефакта", "tr": "Artefakt parçası" }
     },
 
