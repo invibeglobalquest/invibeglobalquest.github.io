@@ -1,38 +1,39 @@
-// Baskı paketi: data.json + materyal.json'dan yazdırılabilir A4 sayfalar üretir
+// Baskı paketi: data.json + materyal.json'dan A6 kartlar (A4'e 4 kart, kesik çizgilerden kesilir).
+// 4 paket: 1 · koordinatör (13 istasyon kartı + noktada verilecek el kartları; 1 asıl, fotokopiyle 10),
+// 2 · Mariia (hazırlık, ortak link, başlangıç ve final metni, Gölge oyunları + koordinatörlere dağıtılacak kartlar),
+// 3 · lider kartları ve oyuncu link kartları, 4 · Okay (1 ve 2'nin Türkçesi).
 "use strict";
 GUVEN.anahtar = "kv_oturum_y";
 
 let M = null, SITE = "";
-const FOTO = { iz: null }; // data.json'daki görev fotoğrafı (Görev 5 eski fotoğraf); sayfada başkası seçilebilir
+const FOTO = { iz: null }; // data.json'daki görev fotoğrafı (eski fotoğraf); sayfada başkası seçilebilir
 const E = esc;
-// Dil modu: "iki" = Rusça + Türkçe (organizatör için), "ru" = yalnızca Rusça (oyunculara basılacak set).
-// Türkçe yalnızca oyunun kendisi olduğu yerde kalır: tekerlemeler, atasözlerinin aslı, baharatçıya söylenecek adlar.
-let RU = false;
-function ik(ru, tr, ayrac) { return RU ? ru : ru + (ayrac === undefined ? " · " : ayrac) + tr; }
-function trY(html) { return RU ? "" : html; }
-function ruKisim(s) { return RU ? String(s).split(" · ")[0] : s; }
-// Kâğıt: A6 (varsayılan) = bütün kartlar A6 (105 × 148,5 mm), A4'e 4 kart, kesik çizgilerden kesilir.
-// Yazılı kartlar dikey A6; fotoğraflı kartlar yatay A6 (hücrede 90° döndürülür, kesilince yatay kart olur; zarf adı kartla birlikte döner).
-// Afişler ve yönetici kapağı A4 kalır. «Büyük» seçeneği eski A5 düzenidir (A4'e 2 kart).
-let KUCUK = true;
+// Dil: her paketin kendi dili var (1–3 Rusça, 4 Türkçe). Oyunun kendisi olan Türkçe (tekerlemeler, atasözlerinin aslı,
+// baharatçıya söylenecek adlar, simitçi cümlesi) Rusça pakette de kalır.
+let PDIL = "ru";
+function ik(ru, tr) { return PDIL === "tr" ? tr : ru; }
+function L(o) { return o == null ? "" : typeof o === "string" ? o : o[PDIL] != null ? o[PDIL] : o.ru; }
+function dilIle(d, f) { const e = PDIL; PDIL = d; try { return f(); } finally { PDIL = e; } }
+// kartın kesim kenarındaki küçük paket adı
+let ZARF = "";
+function zarfIle(z, f) { const e = ZARF; ZARF = z; try { return f(); } finally { ZARF = e; } }
+
+// Yazılı kartlar dikey A6; fotoğraflı/geniş kartlar yatay A6 (hücrede 90° döner, kesilince yatay kart olur; paket adı kartla birlikte döner)
 function a6(h, yatay) { return { h: h, yatay: !!yatay }; }
-function a6Sayfalar(kartlar, etiket) {
-  const not = ZARF ? "✉ " + ik(ZARF.ru, ZARF.tr) : trY(etiket || "");
+function a6Sayfalar(kartlar) {
+  const nt = ZARF ? '<div class="a6-not">✉ ' + E(ZARF) + "</div>" : "";
   return parcala(kartlar, 4).map((p) => '<section class="sayfa a6-sayfa">' +
-    p.map((k) => { const nt = not ? '<div class="a6-not">' + E(not) + "</div>" : "";
-      return '<div class="a6' + (k.yatay ? " yatay" : "") + '"><div class="a6-ic">' + k.h + (k.yatay ? nt : "") + "</div>" + (k.yatay ? "" : nt) + "</div>"; }).join("") +
+    p.map((k) => '<div class="a6' + (k.yatay ? " yatay" : "") + '"><div class="a6-ic">' + k.h + (k.yatay ? nt : "") + "</div>" + (k.yatay ? "" : nt) + "</div>").join("") +
     '<div class="a6"></div>'.repeat(4 - p.length) + "</section>");
 }
-function kartSayfalari(kartlar, etiket) { return KUCUK ? a6Sayfalar(kartlar.map((h) => a6(h)), etiket) : yarimlar(kartlar, etiket); }
-// Uzun içerik (koordinatör kartı, bonus, konuşma metinleri) A6'ya sığdığı kadar bölünür: ölçüm gizli bir hücrede yapılır
+// Uzun içerik A6'ya sığdığı kadar bölünür: ölçüm gizli bir hücrede yapılır
 let OLCER = null;
 function olcer() {
   if (!OLCER) { OLCER = document.createElement("div"); OLCER.className = "olcer"; OLCER.setAttribute("aria-hidden", "true"); document.body.appendChild(OLCER); }
   return OLCER;
 }
-function sigarMi(h, yatay) {
-  olcer();
-  OLCER.innerHTML = '<section class="sayfa a6-sayfa"><div class="a6' + (yatay ? " yatay" : "") + '"><div class="a6-ic">' + h + "</div></div></section>";
+function sigarMi(h) {
+  olcer().innerHTML = '<section class="sayfa a6-sayfa"><div class="a6"><div class="a6-ic">' + h + "</div></div></section>";
   const k = OLCER.querySelector(".a6-ic").firstElementChild;
   return k.scrollHeight <= k.clientHeight + 1;
 }
@@ -48,10 +49,6 @@ function akis(bas, bloklar, sinif) {
   return gruplar.map((b, i) => a6(kart(i + 1, gruplar.length, b)));
 }
 function sira(i, n) { return n > 1 ? " · " + i + "/" + n : ""; }
-// Zarf düzeninde her sayfanın altında hangi zarfa ait olduğu yazar
-let ZARF = null;
-function zarfIle(z, f) { ZARF = z; try { return f(); } finally { ZARF = null; } }
-function ikiSutun(ru, tr) { return RU ? '<div class="gk-iki tek"><div>' + ru + "</div></div>" : '<div class="gk-iki"><div>' + ru + "</div><div>" + tr + "</div></div>"; }
 
 function qr(metin) {
   if (typeof qrcode !== "function") return "";
@@ -66,281 +63,90 @@ function parcala(dizi, n) {
   return c;
 }
 function istIdleri() { return Object.keys(VERI.istasyonlar); }
+function bonusIdleri() { return Object.keys(VERI.yol_gorevleri); }
 function ist(id) { return VERI.istasyonlar[id]; }
+// kart numarası: noktalar 1–10 (rota tablosu ve takım listesiyle aynı), bonuslar 11–13
+function kartNo(id) { const i = istIdleri().indexOf(id); return i >= 0 ? i + 1 : istIdleri().length + bonusIdleri().indexOf(id) + 1; }
+function bonusMu(id) { return !VERI.istasyonlar[id]; }
+function oge(id) { return VERI.istasyonlar[id] || VERI.yol_gorevleri[id]; }
 function renk(n) { return M.renkler[(parseInt(n, 10) - 1) % M.renkler.length]; }
 function dk(m) { return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0"); }
 // i. noktaya beklenen varış (başlangıçtan dakika)
 function beklenen(i) { return i * noktaDk(); }
-
-function sayfa(ic, etiket) {
-  return '<section class="sayfa">' + ic + '<div class="alt-not"><span>' + E(VERI.etkinlik.ad.ru) + trY(" · " + E(VERI.etkinlik.ad.tr)) +
-    "</span><span>" + (ZARF ? "✉ " + E(ik(ZARF.ru, ZARF.tr)) : trY(E(etiket || ""))) + "</span></div></section>";
-}
-function yarimlar(parcalar, etiket) {
-  return parcala(parcalar, 2).map((p) => sayfa('<div class="iki-yarim"><div>' + p[0] + "</div><div>" + (p[1] || "") + "</div></div>", etiket));
-}
-function izgara(kartlar, sinif, adet, etiket) {
-  return parcala(kartlar, adet).map((p) => sayfa('<div class="izgara ' + sinif + '">' + p.map((k) => "<div>" + k + "</div>").join("") +
-    "<div></div>".repeat(adet - p.length) + "</div>", etiket));
-}
-function yarimBaslik(ru, sag) { return '<div class="yarim-baslik"><h2>' + E(ru) + '</h2><div class="t">' + sag + "</div></div>"; }
-function fotoAlan(tur, yukseklik) {
+function li(a) { return a.map((x) => "<li>" + E(x) + "</li>").join(""); }
+function fotoAlan(tur) {
   const src = FOTO[tur];
-  return '<div class="foto-alan foto-' + tur + '"' + (yukseklik ? ' style="height:' + yukseklik + 'mm"' : "") + ">" +
-    (src ? '<img src="' + src + '" alt="">' : (RU ? "<div>Фото<br><small>(вклейте сюда распечатанную фотографию)</small></div>" : "<div>Фото · Fotoğraf<br><small>(baski.html sayfasında seçin ya da basılı fotoğrafı buraya yapıştırın)</small></div>")) + "</div>";
+  return '<div class="foto-alan foto-' + tur + '">' + (src ? '<img src="' + src + '" alt="">' :
+    "<div>" + ik("Фото", "Fotoğraf") + "<br><small>" + ik("(вклейте сюда распечатанную фотографию)", "(baski.html sayfasında seçin ya da basılı fotoğrafı buraya yapıştırın)") + "</small></div>") + "</div>";
 }
 
-// ---------- Bölümler ----------
-function afis() {
-  const temiz = SITE.replace(/^https?:\/\//, "").replace(/\/$/, "");
-  return [sayfa('<div class="afis cerceve"><div><div class="ust-etiket">' + E(VERI.etkinlik.alt.ru) + "</div>" +
-    "<h1>" + E(VERI.etkinlik.ad.ru) + "</h1>" + trY('<div class="alt">' + E(VERI.etkinlik.ad.tr) + "</div>") + "</div>" +
-    '<div class="qr">' + qr(SITE) + '</div><div class="url">' + E(temiz) + "</div>" +
-    "<div><ol><li>Наведите камеру телефона на QR-код или откройте ссылку.</li>" +
-    "<li>Выберите свою команду — увидите маршрут, задания и таймер.</li>" +
-    "<li>Точки отмечает только лидер команды по своей личной ссылке.</li></ol>" +
-    trY('<div class="tr-blok">Telefon kamerasını QR koda tutun veya linki açın · Takımınızı seçin: rota, görevler ve sayaç · Noktaları yalnızca takım lideri işaretler.</div>') + "</div></div>",
-  "Ortak link afişi")];
+// ---------- Kart başlıkları ----------
+// numara rozeti (nokta / bonus)
+function noRozet(id) {
+  const b = bonusMu(id);
+  return '<div class="ik-no' + (b ? " bonus" : "") + '"><small>' + (b ? ik("бонус", "bonus") : ik("точка", "nokta")) + "</small>" + kartNo(id) + "</div>";
+}
+// istasyon/bonus kartı başlığı: ilk kartta yer, artefakt ve pakette ardından gelen el kartları
+function kartUst(id, etiket, i, n, ekler) {
+  const s = oge(id);
+  return '<div class="ik-ust">' + noRozet(id) + '<div class="ik-bas"><div class="ust-etiket">' + etiket + sira(i, n) + '</div><h1><span class="emo">' + E(s.emoji || "") + "</span> " + E(L(s.baslik)) + "</h1>" +
+    (i === 1 && s.yer ? '<div class="yer">' + E(L(s.yer)) + "</div>" : "") + "</div></div>" +
+    (i === 1 ? '<div class="ik-art"><span>' + (bonusMu(id) ? ik("Награда", "Ödül") : ik("Артефакт", "Artefakt")) + "</span><b>" + E(L(s.artefakt)) + "</b></div>" + (ekler ? ekListesi(id) : "") : "");
+}
+// el kartı (noktada takıma verilen / gösterilen / yalnız koordinatörde kalan): üstte ne yapılacağı ve hangi noktaya ait olduğu
+const EL_TUR = {
+  takim: () => ik("Отдать команде", "Takıma verin"),
+  goster: () => ik("Показать команде", "Takıma gösterin"),
+  koord: () => ik("Только координатору", "Yalnız koordinatör")
+};
+function elUst(tur, id, i, n) {
+  return '<div class="el-ust ' + tur + '"><span class="el-rozet">' + EL_TUR[tur]() + '</span><span class="el-nokta">' + (bonusMu(id) ? ik("бонус", "bonus") : ik("точка", "nokta")) + " <b>" + kartNo(id) +
+    "</b>" + sira(i || 1, n || 1) + "</span></div>";
 }
 
-// ortak koordinatör paketinde takım numarası elle yazılır
-function takimEt(n) { return n ? "Команда " + E(n) : "Команда № _____"; }
-function takimUst(n) {
-  const c = renk(n);
-  return '<div class="zarf-ust" style="background:' + c.hex + '"><div class="no">' + E(n) + '</div><div><h1>Команда <span class="sayi">' + E(n) + "</span></h1><small>" +
-    (RU ? E(c.ru) : "Takım " + E(n) + " · " + E(c.ru) + " / " + E(c.tr)) + "</small></div></div>";
+// ---------- Noktada verilen el kartları ----------
+// fotoğraf canlandırma: eski fotoğraf (yatay, takıma verilir; görevden sonra artefakt olarak takımda kalır)
+function eskifotoKart() {
+  return '<div class="cerceve fk">' + elUst("takim", "iz") + "<h2>" + ik("Старинная фотография", "Eski fotoğraf") + "</h2>" + fotoAlan("iz") +
+    "<p>" + ik("Найдите это место и повторите снимок точь-в-точь: та же точка, тот же ракурс, 9 человек на тех же местах и в тех же позах. Совпало — лидер загружает снимок как фото с наградой, а эта фотография остаётся у вас как артефакт.",
+      "Bu yeri bulun ve fotoğrafı birebir yeniden çekin: aynı nokta, aynı açı, 9 kişi aynı yerlerde ve aynı pozlarda. Tutarsa lider fotoğrafı ödül fotoğrafı olarak yükler; bu fotoğraf artefakt olarak sizde kalır.") + "</p></div>";
 }
-function kurallar() {
-  return "<li>На каждую точку — " + noktaDk() + " минут: дорога и задание вместе.</li>" +
-    "<li>На точке лидер нажимает «Мы на точке» — это отметка о прибытии.</li>" +
-    "<li>После задания лидер загружает фото команды с наградой — точка завершена.</li>" +
-    "<li>Бонусы — по пути или после основных заданий; за них и за успехи — алмазы (1 алмаз = 1 000).</li>";
-}
-// Lider kodu: güvenli modda Firebase'den gelir; gelmezse kart boş kodla basılmasın, kırmızı uyarı görünsün
-function liderKodu(n) { return String((VERI.lider_kodlari || {})[n] || ""); }
-function eksikKodlar() { return takimNolari().filter((n) => !liderKodu(n)); }
-function liderQr(n) {
-  const kod = liderKodu(n);
-  return kod ? '<div class="qr">' + qr(SITE + "?t=" + n + "&k=" + kod) + '</div><div class="kod">' + E(kod) + "</div>"
-    : '<div class="qr kod-yok">KOD YÜKLENEMEDİ<br>Sayfayı yenileyin — bu kartı basmayın</div><div class="kod kod-yok-yazi">— — —</div>';
-}
-// A6 · lider kartı: kişisel link (QR + kod), kurallar. Yalnız liderde kalır.
-function liderKart(n) {
-  return '<div class="cerceve tk-lider">' + takimUst(n) +
-    '<div class="lider-qr"><div class="ust-etiket">' + ik("Личная ссылка лидера", "Lider linki") + "</div>" + liderQr(n) +
-    '<div class="tr">' + ik("Код лидера", "Lider kodu") + '</div><div class="uyari">Не передавайте эту ссылку никому: только лидер отмечает точки.</div></div>' +
-    '<div class="ust-etiket">Правила</div><ul class="kurallar">' + kurallar() + "</ul></div>";
-}
-// A6 · rota kartı: noktalar ve planlanan süreler + takım üyeleri için oyun ekranı QR'ı (herkese gösterilebilir)
-function rotaKart(n) {
-  const r = VERI.rotalar[n];
-  let rota = '<li class="uc"><span class="n">◆</span><span><b>Старт:</b> ' + E(VERI.baslangic.ad.ru) + "</span></li>";
-  r.forEach((id, i) => {
-    const s = ist(id);
-    rota += '<li><span class="n">' + (i + 1) + "</span><span><b>" + E(s.baslik.ru) + '</b><small>' + E(s.yer.ru) + '</small></span><span class="sure">+' + dk(beklenen(i)) + "</span></li>";
-  });
-  rota += '<li class="uc"><span class="n">◆</span><span><b>Финал:</b> ' + E(VERI.baslangic.ad.ru) + '</span><span class="sure">+' + dk(beklenen(r.length)) + "</span></li>";
-  return '<div class="cerceve tk-rota">' + takimUst(n) + '<div class="ust-etiket">' + ik("Ваш маршрут · время от старта", "Rotanız · başlangıçtan süre") + '</div><ol class="rota-l">' + rota + "</ol>" +
-    '<div class="uye-qr"><div class="qr">' + qr(SITE + "?t=" + n) + "</div><div><b>Участникам команды: ваш экран игры</b><br>Отсканируйте — увидите маршрут, задания и таймер.</div></div></div>";
-}
-function zarfKarti(n) {
-  {
-    const c = renk(n), r = VERI.rotalar[n], izle = SITE + "?t=" + n;
-    let rota = '<li class="uc"><span class="n">◆</span><span><b>Старт:</b> ' + E(VERI.baslangic.ad.ru) + "</span></li>";
-    r.forEach((id, i) => {
-      const s = ist(id);
-      rota += '<li><span class="n">' + (i + 1) + "</span><span><b>" + E(s.baslik.ru) + "</b><small>" + E(s.yer.ru) +
-        " · план +" + dk(beklenen(i)) + "–" + dk(beklenen(i + 1)) + "</small></span></li>";
-    });
-    rota += '<li class="uc"><span class="n">◆</span><span><b>Финал:</b> ' + E(VERI.baslangic.ad.ru) + "</span></li>";
-    return sayfa('<div class="zarf-ust" style="background:' + c.hex + '"><div class="no">' + E(n) + "</div><div><h1>Команда <span class=\"sayi\">" + E(n) + "</span>" +
-      "</h1><small>" + (RU ? E(c.ru) : "Takım " + E(n) + " · " + E(c.ru) + " / " + E(c.tr)) + "</small></div></div>" +
-      '<div class="zarf-govde"><div class="lider-qr"><div class="ust-etiket">Личная ссылка лидера</div>' + liderQr(n) +
-      '<div class="tr">' + ik("Код лидера", "Lider kodu") + "</div>" +
-      '<div class="uyari">Не передавайте эту ссылку никому: только лидер отмечает точки.</div></div>' +
-      '<div><div class="ust-etiket">' + ik("Ваш маршрут", "Rotanız") + '</div><ol class="rota-l">' + rota + "</ol></div></div>" +
-      '<div class="zarf-alt"><div><div class="ust-etiket">Правила</div><ul>' +
-      "<li>На каждую точку — " + noktaDk() + " минут: дорога и задание вместе.</li>" +
-      "<li>На точке лидер нажимает «Мы на точке» — это отметка о прибытии.</li>" +
-      "<li>После задания лидер загружает фото команды с наградой — точка завершена.</li>" +
-      "<li>Бонусы — по пути или после основных заданий; за них и за успехи — алмазы (1 алмаз = 1 000).</li></ul></div>" +
-      '<div class="uye-qr"><div class="qr">' + qr(izle) + "</div>Участникам команды: ваш экран игры</div></div>",
-    "Takım zarfı " + n);
-  }
-}
-
-// fotoğraf görevi: A6'da yatay kart (büyük kâğıtta yarım sayfa)
-// koordinatör takıma gösterir ve takımın çektiği fotoğrafı bununla karşılaştırır
-function eskifotoKart(n) {
-  const s = ist("iz");
-  const ru = "Передайте команде (фото есть и в приложении). Команда находит место и повторяет снимок точь-в-точь: та же точка, тот же ракурс, 9 человек на тех же местах и в тех же позах. Совпало — лидер загружает снимок как фото с наградой, а эта фотография остаётся у команды как артефакт.";
-  const tr = "Takıma verin (fotoğraf uygulamada da var). Takım yeri bulur ve fotoğrafı aynı noktadan, aynı açıyla, 9 kişi aynı yerlerde ve aynı pozlarda birebir yeniden çeker. Tutarsa lider ödül fotoğrafı olarak yükler; bu fotoğraf artefakt olarak takımda kalır.";
-  const et = ik("Старинная фотография", "Eski fotoğraf");
-  if (KUCUK) return '<div class="cerceve fk">' + yarimBaslik(s.baslik.ru, et + " · " + takimEt(n)) + fotoAlan("iz") +
-    "<p>" + ru + "</p>" + trY('<p class="tr">' + tr + "</p>") + "</div>";
-  return '<div class="cerceve">' + yarimBaslik(s.baslik.ru, et + "<br>" + takimEt(n)) +
-    '<p class="giris">' + ru + "</p>" + fotoAlan("iz", 76) + trY('<p class="tr" style="margin-top:2mm">' + tr + "</p>") + "</div>";
-}
-
-// A6 · yatay: çekim noktasının bugünkü hâli, yalnız koordinatör için (eski fotoğraf kartından sonra)
+// çekim noktasının bugünkü hâli: yalnız koordinatör (yeri tanır, takım yanlış yerde ararsa yardım eder)
 function izBugunKart() {
-  const s = ist("iz");
-  return '<div class="cerceve fk">' + yarimBaslik(s.baslik.ru, ik("Точка съёмки сегодня", "Çekim noktası bugün") + " · " + ik("только для координатора", "yalnız koordinatör")) +
-    '<div class="fk-govde"><div class="foto-alan"><img src="' + E(s.bugun_gorsel) + '" alt=""></div><div><p>' +
+  return '<div class="cerceve fk">' + elUst("koord", "iz") + "<h2>" + ik("Точка съёмки сегодня", "Çekim noktası bugün") + "</h2>" +
+    '<div class="fk-govde"><div class="foto-alan"><img src="' + E(ist("iz").bugun_gorsel) + '" alt=""></div><div><p>' +
     ik("Так место старинного снимка выглядит сегодня. По нему вы узнаете точку и поможете команде, если она ищет не там.", "Eski fotoğrafın çekildiği yer bugün böyle görünüyor. Noktayı bununla tanır, takım yanlış yerde ararsa yardım edersiniz.") +
-    '</p><p class="tr" style="margin-top:2mm">' + ik("Команде не показывайте: место она находит сама по старинной фотографии.", "Takıma göstermeyin: yeri eski fotoğraftan kendisi bulur.") + "</p></div></div></div>";
+    '</p><p class="tr">' + ik("Команде не показывайте: место она находит сама по старинной фотографии.", "Takıma göstermeyin: yeri eski fotoğraftan kendisi bulur.") + "</p></div></div></div>";
 }
-// Simitçi: Türkçe cümle, her kelimenin altında okunuşu (kişi başı en fazla bir kelime).
-// Kartlar ajan Murat'ta (yönetici zarfında 10 adet; n === false → takım satırı yok)
-function simitKart(n) {
+// simitçi: 12 kelimelik Türkçe cümle, her kelimenin altında okunuşu (kişi başı en fazla bir kelime) — yatay
+function simitKart() {
   const c = M.simit_cumle;
-  return '<div class="cerceve">' + yarimBaslik(ist("simit").baslik.ru, ik("Продавец симитов", "Simitçi") + (n === false ? "" : "<br>" + takimEt(n))) +
-    '<p class="giris">Тайная фраза для продавца. Каждый говорит <b>не больше одного слова</b>: распределите слова и скажите фразу по цепочке, затем купите симиты. 3 попытки; с первой — алмаз.</p>' +
-    '<div class="cumle">' + c.kelimeler.map((k, i) => '<div><span class="no">' + (i + 1) + '</span><b>' + E(k[0]) + "</b><small>" + E(k[1]) + "</small></div>").join("") + "</div>" +
-    '<p class="tr" style="margin-top:2mm">' + E(c.ru) + "</p>" +
-    trY('<p class="tr">Her kişi en fazla bir kelime söyler; cümleden sonra simit alın ve vedalaşın.</p>') + "</div>";
-}
-
-// büyük kâğıt: konuşma metni sığdığı kadar A4 sayfaya bölünür (Rusça paragraflar, ardından Türkçesi)
-function metinSayfalari(baslik, trBaslik, ruEtiket, ru, tr, etiket) {
-  const p = (s) => '<p class="' + (/^\(/.test(s) ? "sahne" : "") + '">' + E(s) + "</p>";
-  const bloklar = ru.map((x) => ["ru", p(x)]).concat(RU ? [] : tr.map((x, i) => ["tr", (i === 0 ? '<div class="ust-etiket">Türkçesi</div>' : "") + p(x)]));
-  const kisim = (g, k, sinif) => g.some((b) => b[0] === k) ? '<div class="' + sinif + '">' + g.filter((b) => b[0] === k).map((b) => b[1]).join("") + "</div>" : "";
-  const sar = (i, n, g) => '<div class="metin"><div class="ust-etiket">' + E(RU ? ruEtiket : trBaslik) + sira(i, n) + "</div>" + (i === 1 ? "<h1>" + E(baslik) + "</h1>" : "") +
-    kisim(g, "ru", "ru") + kisim(g, "tr", "tr-b") + "</div>";
-  return bol(sar, bloklar).map(([i, n, g]) => sayfa(sar(i, n, g), etiket));
-}
-// blokları sayfalara böl: sar(i, n, grup) tam sayfa içeriği; sığmayan blok yeni sayfaya geçer → [i, n, grup]
-function bol(sar, bloklar) {
-  const gruplar = [];
-  let g = [];
-  bloklar.filter(Boolean).forEach((b) => { if (g.length && !sayfaSigarMi(sar(gruplar.length + 1, 9, g.concat([b])))) { gruplar.push(g); g = [b]; } else g.push(b); });
-  if (g.length) gruplar.push(g);
-  return gruplar.map((g, i) => [i + 1, gruplar.length, g]);
-}
-function metinKartlari(baslik, trBaslik, ruEtiket, ru, tr) {
-  const p = (x, t) => '<p class="' + (/^\(/.test(x) ? "sahne" : "") + (t ? " trp" : "") + '">' + E(x) + "</p>";
-  const ruK = akis((i, n) => '<div class="ust-etiket">' + E(ruEtiket) + sira(i, n) + "</div>" + (i === 1 ? "<h1>" + E(baslik) + "</h1>" : ""), ru.map((x) => p(x)), "metin-k");
-  if (RU) return ruK;
-  return ruK.concat(akis((i, n) => '<div class="ust-etiket">' + E(trBaslik) + " · Türkçesi" + sira(i, n) + "</div>", tr.map((x) => p(x, true)), "metin-k"));
-}
-const SUNUCU = ["Тень Цистерны: слово на старте", "Başlangıç · Sarnıcın Gölgesi", "Тень Цистерны · старт"];
-const FINAL = ["Финал: Тень и Гевхерли Ханым", "Final · Gölge ve Gevherli Hanım", "Финал · Тень Цистерны и Гевхерли Ханым"];
-function sunucuKartlari() { return metinKartlari(SUNUCU[0], SUNUCU[1], SUNUCU[2], M.sunucu.ru, M.sunucu.tr); }
-function finalKartlari() { return metinKartlari(FINAL[0], FINAL[1], FINAL[2], M.final.ru, M.final.tr); }
-function sunucu() { return KUCUK ? a6Sayfalar(sunucuKartlari(), "Sunucu metni") : metinSayfalari(SUNUCU[0], SUNUCU[1], SUNUCU[2], M.sunucu.ru, M.sunucu.tr, "Sunucu metni"); }
-function final() { return KUCUK ? a6Sayfalar(finalKartlari(), "Final metni") : metinSayfalari(FINAL[0], FINAL[1], FINAL[2], M.final.ru, M.final.tr, "Final metni"); }
-
-function ozelBolum(id) {
-  switch (id) {
-    case "dikilitas":
-      return '<div class="cevap" style="margin-top:4mm"><b>' + ik("Ответ", "Cevap") + ":</b> " + E(M.sifre.mesaj) + trY(' <span class="tr">(' + E(M.sifre.anlam || "") + ")</span>") + cevapSimgeleri() + '<span class="tr">' + ik("Плакат «Послание обелиска» (в вашем конверте) покажите команде у ограды, не прикрепляйте к памятнику.", "Zarfınızdaki afişi takıma parmaklığın yanında gösterin, anıta yapıştırmayın.") + "</span></div>";
-    case "canta": return cantaIpuclari();
-    case "baharat":
-      return '<div class="cevap" style="margin-top:4mm"><b>' + ik("Рецепт", "Tarif") + ":</b> " + M.baharatlar.map((b) => E(b.ru) + " " + b.g + " г").join(", ") + " = " + baharatToplam() + " г</div>";
-    case "amfi": return '<p class="kutu-not" style="margin-top:4mm">' + ik("Легенду и пословицы на точке читает ведущий задания (у него свой список). Если ведущего нет — читайте сами по спискам на следующих карточках: пословицы (1–9 из сценария, дальше запасные) и скороговорки. Бонус: 3 скороговорки на выбор команды — 1 алмаз, его выдаёте вы.", "Hikâyeyi ve atasözlerini noktada görev sunucusu okur (listesi kendisinde). Sunucu yoksa sonraki kartlardaki listelerden siz okuyun: atasözleri (1–9 senaryodan, sonrakiler yedek) ve tekerlemeler. Bonus: takımın seçtiği 3 tekerleme — 1 elmas, siz verirsiniz.") + "</p>";
-    case "simit": return '<div class="cevap" style="margin-top:4mm"><b>' + ik("Фраза", "Cümle") + ":</b> " + E(M.simit_cumle.kelimeler.map((k) => k[0]).join(" ")) + '<br><span class="tr">' + E(M.simit_cumle.ru) + "</span>" +
-      '<br><span class="tr">' + ik("Конверт с фразой и монеты — у агента Мурата: он встречает команду на месте.", "Cümle zarfı ve altın paralar ajan Murat'ta: takımı noktada o karşılar.") + "</span></div>";
-    // A6'da eski fotoğraf ve bugünkü hâl hemen arkadaki yatay kartlarda (talimat da orada): not gerekmez
-    case "iz": return KUCUK ? "" : '<p class="kutu-not" style="margin-top:4mm">' + ik("Сверьте со старинной фотографией (следующая карточка): точка, ракурс, 9 человек, места и позы.", "Sonraki karttaki eski fotoğrafla karşılaştırın: nokta, açı, 9 kişi, yerler ve pozlar.") + "</p>" +
-      // koordinatör için çekim noktasının bugünkü hâli (oyunculara gösterilmez); A6'da ayrı yatay kart (izBugunKart)
-      (ist("iz").bugun_gorsel ? '<figure class="iz-bugun"><img src="' + E(ist("iz").bugun_gorsel) + '" alt=""><figcaption>' + ik("Точка съёмки сегодня", "Çekim noktası bugün") + "</figcaption></figure>" : "");
-    case "ziyafet":
-      return '<p class="kutu-not" style="margin-top:4mm">' + ik("Ответы (10 продуктов и ингредиенты) — в дегустационной карточке (следующая карточка): отмечайте там верные ответы, команде не показывайте.",
-        "Cevaplar (10 ürün ve içindekiler) sonraki karttaki tadım kartında: doğruları orada işaretleyin, takıma göstermeyin.") + "</p>";
-    case "oyun": return ""; // oyunlar: A6'da oyunBloklari(), büyük baskıda ayrı sayfa (oyunlarSayfasi)
-    default: return "";
-  }
-}
-// Gölgeyle Oyun: oyunlar masada, ayrı kart basılmaz; oynanacak oyunlar kurallarıyla koordinatör kartında (Gölge için yönetici zarfında bir kopya)
-function oyunBloklari() {
-  return ["<h3>" + ik("Игры", "Oyunlar") + "</h3>"].concat(M.oyunlar.map((o, i) =>
-    '<div class="oyn"><b>' + (i + 1) + ". " + E(o.ru.ad) + "</b>" + trY(' <span class="tr">· ' + E(o.tr.ad) + "</span>") + " — " + E(o.ru.kural) +
-    trY('<div class="tr-k">' + E(o.tr.kural) + "</div>") +
-    (o.ipucu ? '<div class="ipucu">' + E(o.ipucu.ru) + trY(' <span class="tr">' + E(o.ipucu.tr) + "</span>") + "</div>" : "") +
-    (o.bulmaca ? '<div class="kibrit">' + o.bulmaca.map((b) => '<span class="s">' + E(b.soru) + "</span><span>→ <b>" + E(b.cevap) + "</b></span>").join("") + "</div>" : "") + "</div>"));
-}
-// Büyük baskı: oyunlar ayrı sayfada, iki sütun (RU | TR)
-function oyunlarSayfasi() {
-  const s = ist("oyun");
-  const kibrit = (o) => o.bulmaca ? '<div class="kibrit">' + o.bulmaca.map((b) => '<span class="s">' + E(b.soru) + "</span><span>→ <b>" + E(b.cevap) + "</b></span>").join("") + "</div>" : "";
-  const dil = (d) => M.oyunlar.map((o, i) => '<div class="oyn"><b>' + (i + 1) + ". " + E(o[d].ad) + "</b> — " + E(o[d].kural) +
-    (o.ipucu ? '<div class="ipucu">' + E(o.ipucu[d]) + "</div>" : "") + kibrit(o) + "</div>").join("");
-  const g = M.gorevli.oyun || {};
-  return sayfa('<div class="gk"><div class="gk-ust"><div><div class="ust-etiket">' + ik("Карточка координатора · игры", "Koordinatör kartı · oyunlar") + "</div><h1>" + E(s.baslik.ru) + "</h1>" + trY("<h2>" + E(s.baslik.tr) + "</h2>") + "</div></div>" +
-    ikiSutun("<h3>Игры</h3>" + dil("ru"), '<h3>Oyunlar</h3><div class="tr-k">' + dil("tr") + "</div>") +
-    (g.puan ? ikiSutun("<h3>Награды и алмазы</h3><p>" + E(g.puan.ru) + "</p>", '<h3>Ödül ve elmas</h3><p class="tr-k">' + E(g.puan.tr) + "</p>") : "") + "</div>",
-    "Koordinatör kartı · " + s.baslik.tr + " · oyunlar");
-}
-// Çantacı: koordinatörün okuyacağı üç ipucu (ilki ilk denemeden önce) ve senaryodaki fotoğrafa göre cevap
-function cantaIpuclari() {
-  const satirlar = (x) => x.split(" / ").map(E).join("<br>");
-  return "<h3>" + ik("Подсказки — читайте по одной", "İpuçları — birer birer okuyun") + '</h3><ol class="cevaplar">' + (M.canta_ipuclari || []).map((p) =>
-    "<li>" + satirlar(p.ru) + trY('<br><span class="tr">' + satirlar(p.tr) + "</span>") + "</li>").join("") + "</ol>" +
-    (M.canta_cevap ? '<p class="kutu-not">' + E(ik(M.canta_cevap.ru, M.canta_cevap.tr)) + "</p>" : "");
-}
-// Kedi bonusu: koordinatörün kontrolü için 8 tür (küçük örnek fotoğraf, ad, işaret kutusu); A6'da iki blok (kart sonunda bölünebilsin)
-function kediListesi(id, buyuk) {
-  const l = (VERI.yol_gorevleri[id] || {}).kediler;
-  if (!l) return [];
-  const sat = (c, i) => '<div class="kl-sat"><span class="kl-no">' + (i + 1) + '</span><img class="kl-foto" src="' + E(c.foto) + '" alt=""><div class="kl-ic"><b>' + E(c.ad.ru) + "</b>" +
-    trY(" · " + E(c.ad.tr)) + "<small>" + E(c.not.ru) + "</small></div><span class=\"kare\"></span></div>";
-  const not = '<p class="tr">' + ik("Фото каждого вида — в приложении под своим образцом (экран игры команды). Отметьте найденных; все 8 — 1 алмаз.",
-    "Her türün fotoğrafı uygulamada kendi örneğinin altında (takımın oyun ekranı). Bulunanları işaretleyin; 8'i tamam → 1 elmas.") + "</p>";
-  const bas = "<h3>" + ik("8 видов котов", "8 kedi türü") + "</h3>";
-  if (buyuk) return [bas + '<div class="kedi-l">' + l.map(sat).join("") + "</div>" + not];
-  return [bas + l.slice(0, 4).map(sat).join(""), l.slice(4).map((c, i) => sat(c, i + 4)).join("") + not];
-}
-function bonusCevap(id) {
-  const c = (M.bonus_cevap || {})[id];
-  return c ? '<p class="kutu-not"><b>' + E(ik(c.ru, c.tr)) + "</b></p>" : "";
-}
-// koordinatörün kontrolü için cevabın simgeleri (afişteki sırayla)
-function cevapSimgeleri() {
-  const { harita } = sifreParca();
-  return '<div class="cevap-simge">' + Array.from(M.sifre.mesaj.replace(/\s+/g, "")).map((h) => "<span>" + (harita[h] ? simge(harita[h], 0.06, 9) : "") + "<b>" + E(h) + "</b></span>").join("") + "</div>";
+  return '<div class="cerceve sk">' + elUst("takim", "simit") + "<h2>" + ik("Тайная фраза для продавца симитов", "Simitçi için şifreli cümle") + "</h2>" +
+    '<p class="giris">' + ik("Каждый говорит <b>не больше одного слова</b>: распределите слова и скажите фразу продавцу по цепочке, затем купите симиты и вежливо попрощайтесь. 3 попытки; с первой — алмаз.",
+      "Herkes <b>en fazla bir kelime</b> söyler: kelimeleri paylaşın, cümleyi simitçiye zincirleme söyleyin, sonra simit alın ve kibarca vedalaşın. 3 deneme; ilkinde elmas.") + "</p>" +
+    '<div class="cumle">' + c.kelimeler.map((k, i) => '<div><span class="no">' + (i + 1) + "</span><b>" + E(k[0]) + "</b><small>" + E(k[1]) + "</small></div>").join("") + "</div>" +
+    '<p class="tr">' + E(ik(c.ru, c.kelimeler.map((k) => k[0]).join(" "))) + "</p></div>";
 }
 function baharatToplam() { return M.baharatlar.reduce((t, b) => t + b.g, 0); }
-// A6 koordinatör kartı (bir nokta): başlık her kartta, içerik sığdığı kadar bölünür (Rusça setinde genellikle 2 kart)
-// no: takımın rotasındaki sıra (koordinatör zarfında "3/10")
-function noktaKartlari(id, no) {
-  const s = ist(id), g = M.gorevli[id] || {};
-  const li = (a) => a.map((x) => "<li>" + E(x) + "</li>").join("");
-  const bas = (i, n) => '<div class="gk-ust"><div><div class="ust-etiket">' + (no ? '<span class="k-no">№' + no + "</span> " : "") + ik("Карточка координатора", "Koordinatör kartı") + sira(i, n) + "</div><h1>" + E(s.baslik.ru) + "</h1>" +
-    (i === 1 ? trY("<h2>" + E(s.baslik.tr) + "</h2>") + '<div class="yer">' + ik(E(s.yer.ru), E(s.yer.tr)) + "</div>" : "") + "</div>" +
-    (i === 1 ? '<div class="art-k"><div class="ust-etiket">Артефакт</div><b>' + E(s.artefakt.ru) + "</b>" + trY('<div class="tr">' + E(s.artefakt.tr) + "</div>") + "</div>" : "") + "</div>";
-  const bloklar = [
-    '<h3>Легенда — прочитайте команде</h3><p class="efsane">' + E(s.hikaye.ru) + "</p>",
-    "<h3>Задание</h3><ul>" + li(s.gorev.ru) + "</ul>" + (s.kosul ? '<p class="kutu-not">' + E(s.kosul.ru) + "</p>" : ""),
-    RU ? "" : '<h3>Görev</h3><ul class="tr-k">' + li(s.gorev.tr) + "</ul>" + (s.kosul ? '<p class="kutu-not tr-k">' + E(s.kosul.tr) + "</p>" : ""),
-    ...(id === "oyun" ? oyunBloklari() : []),
-    g.malzeme ? "<h3>Реквизит" + trY(" · Malzeme") + "</h3><p>" + E(g.malzeme.ru) + "</p>" + trY('<p class="tr-k">' + E(g.malzeme.tr) + "</p>") : "",
-    g.puan ? "<h3>Награды и алмазы" + trY(" · Ödül ve elmas") + "</h3><p>" + E(g.puan.ru) + "</p>" + trY('<p class="tr-k">' + E(g.puan.tr) + "</p>") : "",
-    id === "oyun" ? "" : ozelBolum(id)
-  ];
-  return akis(bas, bloklar, "gk");
+function gr() { return ik(" г", " g"); }
+// baharat tarifi: Türkçe adlar Rusça kartta da kalır (oyuncular baharatçıya bu adları söyler)
+function baharatKart() {
+  const tr = PDIL === "tr";
+  const satirlar = M.baharatlar.map((b, i) => "<tr><td>" + (i + 1) + "</td><td><b>" + E(tr ? b.tr : b.ru) + '</b></td><td class="tr">' + E(tr ? b.ru : b.tr) + '</td><td class="g">' + b.g + gr() + '</td><td><span class="kare"></span></td></tr>').join("");
+  return '<div class="cerceve">' + elUst("takim", "baharat") + "<h2 class=\"el-bas\">" + ik("Последний рецепт Гевхерли", "Gevherli'nin son tarifi") + "</h2>" +
+    '<p class="giris">' + ik("Один участник — одна специя: отмерьте на весах и смешайте. Общий вес — <b>ровно " + baharatToplam() + " граммов</b>: точно — баночка и алмаз, ошибка до 10 г — только баночка.",
+      "Bir oyuncu — bir baharat: terazide tartın ve karıştırın. Toplam ağırlık <b>tam " + baharatToplam() + " gram</b>: tam tutarsa kavanoz ve elmas, 10 g'a kadar hata — yalnız kavanoz.") + "</p>" +
+    '<table class="liste-tablo sik"><thead><tr><th>№</th><th>' + ik("Специя", "Baharat") + "</th><th>" + ik("По-турецки (для продавца)", "Rusçası") + '</th><th style="text-align:right">' + ik("Вес", "Gram") + "</th><th>✓</th></tr></thead><tbody>" + satirlar +
+    '<tr><td></td><td colspan="2"><b>' + ik("Итого", "Toplam") + '</b></td><td class="g">' + baharatToplam() + gr() + "</td><td></td></tr></tbody></table></div>";
 }
-// Büyük kâğıt: bir noktanın koordinatör kartı tam sayfa, sığmazsa devam sayfası (oyunlarda kurallar ayrı sayfa)
-function noktaSayfalari(id, no) {
-  const s = ist(id), g = M.gorevli[id] || {};
-  const li = (a) => a.map((x) => "<li>" + E(x) + "</li>").join("");
-  const bas = (i, n) => '<div class="gk-ust"><div><div class="ust-etiket">' + (no ? '<span class="k-no">№' + no + "</span> " : "") + ik("Карточка координатора", "Koordinatör kartı") + sira(i, n) + "</div><h1>" + E(s.baslik.ru) +
-    "</h1>" + (i === 1 ? trY("<h2>" + E(s.baslik.tr) + "</h2>") + '<div class="yer">' + ik(E(s.yer.ru), E(s.yer.tr)) + "</div>" : "") + "</div>" +
-    (i === 1 ? '<div style="text-align:right;max-width:55mm"><div class="ust-etiket">Артефакт</div><b>' + E(s.artefakt.ru) + "</b>" + trY('<div class="tr">' + E(s.artefakt.tr) + "</div>") + "</div>" : "") + "</div>";
-  const bloklar = [
-    '<h3>Легенда — прочитайте команде</h3><p class="efsane">' + E(s.hikaye.ru) + "</p>",
-    ikiSutun("<h3>Задание</h3><ul>" + li(s.gorev.ru) + "</ul>" + (s.kosul ? '<p class="kutu-not" style="margin-top:2mm">' + E(s.kosul.ru) + "</p>" : ""),
-      '<h3>Görev</h3><ul class="tr-k">' + li(s.gorev.tr) + "</ul>" + (s.kosul ? '<p class="kutu-not tr-k" style="margin-top:2mm">' + E(s.kosul.tr) + "</p>" : "")),
-    g.malzeme ? ikiSutun("<h3>Реквизит</h3><p>" + E(g.malzeme.ru) + "</p>", '<h3>Malzeme</h3><p class="tr-k">' + E(g.malzeme.tr) + "</p>") : "",
-    g.puan ? ikiSutun("<h3>Награды и алмазы</h3><p>" + E(g.puan.ru) + "</p>", '<h3>Ödül ve elmas</h3><p class="tr-k">' + E(g.puan.tr) + "</p>") : "",
-    ozelBolum(id)
-  ];
-  const sar = (i, n, b) => '<div class="gk">' + bas(i, n) + b.join("") + "</div>";
-  return bol(sar, bloklar).map(([i, n, b]) => sayfa(sar(i, n, b), "Koordinatör kartı · " + s.baslik.tr)).concat(id === "oyun" ? [oyunlarSayfasi()] : []);
+function alisverisKart() {
+  const satirlar = M.alisveris.kalemler.map((k) => '<tr><td><span class="kare"></span></td><td><b>' + E(L(k)) + '</b></td><td class="yaz"></td><td class="yaz"></td></tr>').join("");
+  return '<div class="cerceve al">' + elUst("takim", "pazar") + '<h2 class="el-bas">' + ik("Торг с судьбой: список покупок", "Kaderle pazarlık: alışveriş listesi") + "</h2>" +
+    '<p class="giris">' + ik("Купите пять предметов-символов. Бюджет команды: <b>" + E(M.alisveris.butce) + "</b>. Торговаться можно и нужно, выходить за бюджет нельзя. Объясните координатору, почему каждый предмет подходит. Быстрее 10 минут — алмаз.",
+      "Beş sembol eşya alın. Takımın bütçesi: <b>" + E(M.alisveris.butce) + "</b>. Pazarlık yapılabilir, hatta yapılmalı; bütçe aşılamaz. Her eşyanın neden uygun olduğunu koordinatöre anlatın. 10 dakikadan hızlı — elmas.") + "</p>" +
+    '<table class="liste-tablo"><thead><tr><th>✓</th><th>' + ik("Что нужно", "Ne gerekli") + "</th><th>" + ik("Что купили", "Ne aldınız") + "</th><th>" + ik("Цена, TL", "Fiyat, TL") + "</th></tr></thead><tbody>" + satirlar + "</tbody></table>" +
+    '<p class="al-toplam">' + ik("Итого потрачено", "Toplam harcanan") + ": ____________ TL</p></div>";
 }
-
-
-
 // Şifre simgesi: x = [harf, svg dosyası, kaynak genişlik px, kaynak yükseklik px]; simgeler kaynaktaki boy oranlarıyla basılır
 function simge(x, mmPx, enFazla) {
   const y = Math.min(x[3] * mmPx, enFazla || 999);
@@ -349,126 +155,234 @@ function simge(x, mmPx, enFazla) {
 function sifreParca() {
   const harita = {};
   M.sifre.alfabe.forEach((x) => (harita[x[0]] = x));
-  const alfabe = '<div class="alfabe">' + M.sifre.alfabe.map((x) => '<div><span class="h">' + simge(x, KUCUK ? 0.072 : 0.085, KUCUK ? 9.6 : 11) + '</span><span class="l">' + E(x[0]) + "</span></div>").join("") + "</div>";
+  const alfabe = '<div class="alfabe">' + M.sifre.alfabe.map((x) => '<div><span class="h">' + simge(x, 0.072, 9.6) + '</span><span class="l">' + E(x[0]) + "</span></div>").join("") + "</div>";
   const kelimeler = M.sifre.mesaj.split(/\s+/);
   const kutular = '<div class="kutular">' + kelimeler.map((k) => '<div class="kelime">' + "<span></span>".repeat(Array.from(k).length) + "</div>").join("") + "</div>";
   return { harita, alfabe, kutular, kelimeler };
 }
-function sifreKart(n) {
+// dikilitaş: şifre (alfabe) kartı takıma verilir
+function sifreKart() {
   const { alfabe, kutular } = sifreParca();
-  return '<div class="cerceve">' + yarimBaslik("Послание из прошлого", "Египетский обелиск<br>" + takimEt(n)) +
-    '<p class="giris">Последнее слово Гевхерли зашифровано древними символами. Расшифруйте послание обелиска по этому алфавиту, запишите слово на листке и сверните — в финале свёрток кладут в сундук.</p>' +
-    alfabe + '<div class="ust-etiket">' + ik("Ваш ответ", "Cevabınız") + "</div>" + kutular +
-    trY('<p class="tr" style="margin-top:2mm">Mesajı bu alfabeyle çözün; kelimeyi kâğıda yazıp rulo yapın.</p>') + "</div>";
+  return '<div class="cerceve">' + elUst("takim", "dikilitas") + '<h2 class="el-bas">' + ik("Шифр обелиска", "Dikilitaşın şifresi") + "</h2>" +
+    '<p class="giris">' + ik("Последнее слово Гевхерли зашифровано древними символами. Расшифруйте послание обелиска по этому алфавиту, запишите слово на листке и сверните — в финале свёрток кладут в сундук.",
+      "Gevherli'nin son sözü eski simgelerle şifrelenmiş. Dikilitaşın mesajını bu alfabeyle çözün, kelimeyi kâğıda yazıp rulo yapın — finalde rulo sandığa konur. (Her simge bir Rus harfidir.)") + "</p>" +
+    alfabe + '<div class="ust-etiket">' + ik("Ваш ответ", "Cevabınız") + "</div>" + kutular + "</div>";
 }
+// dikilitaş: «Послание обелиска» afişi — yatay A6, takıma parmaklığın yanında gösterilir
 function sifreAfisi() {
   const { harita, kelimeler } = sifreParca();
-  return sayfa('<div class="mesaj-afis cerceve"><div class="ust-etiket">' + ik("Египетский обелиск", "Dikilitaş") + "</div><h1>Послание обелиска</h1>" +
-    trY('<div class="tr">Dikilitaşın mesajı</div>') + '<div class="kelimeler">' +
-    kelimeler.map((k) => "<div>" + Array.from(k).map((h) => (harita[h] ? simge(harita[h], 0.29) : E(h))).join("") + "</div>").join("") + "</div>" +
-    "<p>Расшифруйте послание с помощью шифр-карточки — её выдаёт координатор.</p>" + trY('<p class="tr">Koordinatörün verdiği şifre kartındaki alfabeyle mesajı çözün.</p>') + "</div>", "Dikilitaş mesajı (afiş)");
+  return '<div class="cerceve ob">' + elUst("goster", "dikilitas") + "<h2>" + ik("Послание обелиска", "Dikilitaşın mesajı") + "</h2>" +
+    '<div class="ob-kelimeler">' + kelimeler.map((k) => "<div>" + Array.from(k).map((h) => (harita[h] ? simge(harita[h], 0.2) : E(h))).join("") + "</div>").join("") + "</div>" +
+    '<p class="tr">' + ik("Покажите у ограды обелиска (не прикрепляйте к памятнику). Расшифровать — по карточке с символами.", "Dikilitaşın parmaklığı yanında gösterin (anıta yapıştırmayın). Simge kartıyla çözülür.") + "</p></div>";
 }
-
-function baharatKart(n) {
-  const satirlar = M.baharatlar.map((b, i) => "<tr><td>" + (i + 1) + "</td><td><b>" + E(b.ru) + '</b></td><td class="tr">' + E(b.tr) + '</td><td class="g">' + b.g + ' г</td><td><span class="kare"></span></td></tr>').join("");
-  // Türkçe adlar Rusça sette de kalır: oyuncular baharatçıya bu adları söyler
-  return '<div class="cerceve">' + yarimBaslik("Последний рецепт Гевхерли", ik("Лавка специй", "Baharatçı") + "<br>" + takimEt(n)) +
-    '<p class="giris" style="margin-bottom:1mm">Один участник — одна специя: отмерьте на весах и смешайте. Общий вес — <b>ровно ' + baharatToplam() + ' граммов</b>: точно — баночка и алмаз, ошибка до 10 г — только баночка.</p>' +
-    '<table class="liste-tablo sik"><thead><tr><th>№</th><th>Специя</th><th>' + (RU ? "По-турецки (для продавца)" : "Baharat") + '</th><th style="text-align:right">Вес</th><th>✓</th></tr></thead><tbody>' + satirlar +
-    '<tr><td></td><td colspan="2"><b>' + ik("Итого", "Toplam") + "</b>" + trY(' <span class="tr">(her baharatı tartıp karıştırın; toplam tam ' + baharatToplam() + ' g)</span>') + '</td><td class="g">' + baharatToplam() + ' г</td><td></td></tr></tbody></table></div>';
-}
-
-function alisverisKart(n) {
-  const satirlar = M.alisveris.kalemler.map((k) => '<tr><td><span class="kare"></span></td><td><b>' + E(k.ru) + "</b>" + trY('<br><span class="tr">' + E(k.tr) + "</span>") +
-    '</td><td class="yaz" style="width:46%"></td><td class="yaz" style="width:16%"></td></tr>').join("");
-  return '<div class="cerceve">' + yarimBaslik("Торг с судьбой", ik("Базар Араста", "Arasta Çarşısı") + "<br>" + takimEt(n)) +
-    '<p class="giris">Купите пять предметов-символов. Бюджет команды: <b>' + E(M.alisveris.butce) + "</b>. Торговаться можно и нужно, выходить за бюджет нельзя. Объясните координатору, почему каждый предмет подходит. Быстрее 10 минут — алмаз.</p>" +
-    '<table class="liste-tablo"><thead><tr><th>✓</th><th>' + ik("Категория", "Kategori") + "</th><th>" + ik("Что купили", "Ne aldınız") + "</th><th>Цена, TL</th></tr></thead><tbody>" + satirlar + "</tbody></table>" +
-    '<p style="margin-top:3mm;font-weight:800">' + ik("Итого потрачено", "Toplam") + ": ____________ TL</p></div>";
-}
-
-// A6 · koordinatör tadım kartı (Gevherli'nin Son Ziyafeti, Palude): 10 ürün + içindekiler; koordinatör doğruları işaretler.
-// Lider de oyuncu olduğu için cevaplar yalnız koordinatörde (koordinatör zarfı, Palude kartından hemen sonra).
+// tadım (Palude, Türk kahvaltısı): 10 ürün fotoğraflı, içindekilerle; koordinatör doğruları işaretler. Lider de oyuncu: cevaplar yalnız koordinatörde.
 function tadimMenu() { return ist("ziyafet").menu || []; }
-// tek = true: bölmeden tek kart (büyük kâğıt: yarım A4 sayfa geniş, hepsi sığar)
-function tadimKart(n, tek) {
-  const m = tadimMenu(), z = ist("ziyafet");
-  // ince şerit (tam başlık 10 satırı tek karta sığdırmıyordu); ortak pakette takım no elle yazılır
-  const bas = (i, k) => serit() +
-    '<div class="td-bas"><div class="ust-etiket">' + ik("Дегустация — карточка координатора", "Koordinatör tadım kartı") + sira(i, k) + "</div>" +
-    (i === 1 ? "<h2>" + E(z.baslik.ru) + "</h2>" + trY('<div class="tr">' + E(z.baslik.tr) + " · " + E(z.yer.tr) + "</div>") : "") + "</div>";
+function tadimKart() {
+  const m = tadimMenu();
+  const bas = (i, n) => elUst("koord", "ziyafet", i, n) + '<div class="td-bas"><h2>' + ik("Дегустация: ответы", "Tadım: cevaplar") + "</h2></div>";
   const satir = (u, i) => '<div class="td-sat"><span class="td-no">' + (i + 1) + "</span>" + (u.foto ? '<img class="td-foto" src="' + E(u.foto) + '" alt="">' : "") +
-    '<div class="td-ic"><b>' + E(u.ad.ru) + "</b>" + trY(' <span class="tr">· ' + E(u.ad.tr) + "</span>") + "<small>" + E(u.icerik.ru) + "</small>" +
-    trY('<small class="tr">' + E(u.icerik.tr) + "</small>") + '</div><span class="kare"></span></div>';
-  const bloklar = [
-    '<p class="giris">Только для координатора — команде не показывайте. Все пробуют с завязанными глазами 1 минуту, затем по очереди называют главный ингредиент. Верно — ✓.</p>' +
-      trY('<p class="tr">Yalnızca koordinatör için — takıma göstermeyin. Herkes gözü bağlı 1 dakika tadar, sonra sırayla ana malzemeyi söyler. Doğruysa ✓ koyun.</p>'),
+    '<div class="td-ic"><b>' + E(L(u.ad)) + "</b><small>" + E(L(u.icerik)) + '</small></div><span class="kare"></span></div>';
+  return akis(bas, [
+    '<p class="giris">' + ik("Команде не показывайте. Все пробуют с завязанными глазами 1 минуту, затем по очереди называют главный ингредиент. Верно — ✓.",
+      "Takıma göstermeyin. Herkes gözü bağlı 1 dakika tadar, sonra sırayla ana malzemeyi söyler. Doğruysa ✓ koyun.") + "</p>",
     ...m.map(satir),
-    '<div class="td-sonuc"><b>' + ik("Верно", "Doğru") + ": ______ / " + m.length + "</b><span>" + ik("≥ 5 — жемчужина · 8 — 1 алмаз · 10 — 2 алмаза", "≥ 5 inci · 8 → 1 elmas · 10 → 2 elmas") + "</span></div>" +
-      '<p class="tr">' + ik("Результат перенесите в лист команды.", "Sonucu takım kontrol listesine yazın.") + "</p>"
-  ];
-  // büyük kâğıtta ürünler iki sütun
-  return tek ? '<div class="cerceve td td-tek">' + bas(1, 1) + bloklar[0] + '<div class="td-liste">' + bloklar.slice(1, -1).join("") + "</div>" + bloklar[bloklar.length - 1] + "</div>" : akis(bas, bloklar, "td");
+    '<div class="td-sonuc"><b>' + ik("Верно", "Doğru") + ": ______ / " + m.length + "</b><span>" + ik("≥ 5 — жемчужина · 8 — 1 алмаз · 10 — 2 алмаза", "≥ 5 → inci · 8 → 1 elmas · 10 → 2 elmas") + "</span></div>" +
+      '<p class="tr">' + ik("Результат перенесите в лист команды.", "Sonucu takım listesine yazın.") + "</p>"
+  ], "td");
+}
+// amfitiyatro: atasözleri (başı okunur, cevap ve anlam yalnız sunucu/koordinatörde) ve tekerlemeler (takıma verilir)
+function atasozuOge(a, i) {
+  return '<div class="k-as"><span class="no">' + (i + 1) + "</span><div>" + (PDIL === "tr" ? "<b>" + E(a.tr) + "</b><small>" + E(a.bas) + " " + E(a.devam) + "</small>"
+    : "<b>" + E(a.bas) + "</b> " + E(a.devam) + "<small><i>" + E(a.tr) + "</i> — " + E(a.anlam) + "</small>") + "</div></div>";
+}
+function tekerlemeOge(k, i) {
+  return '<div class="k-tk"><span class="no">' + (i + 1) + "</span><div><b>" + E(k.tr) + "</b>" + (PDIL === "tr" ? "" : '<span class="kiril">' + E(k.kiril) + "</span>") + "<small>" + E(k.ru) + "</small></div></div>";
+}
+const LISTELER = {
+  atasozu: { tur: "koord", baslik: () => ik("Пословицы — для ведущего", "Atasözleri — sunucu için"),
+    not: () => ik("Читайте начало — команда продолжает и объясняет смысл; 15 секунд на пословицу; не менее 5 верных — фрагмент артефакта. 1–9 — из сценария, дальше запасные.",
+      "Başını okuyun; takım devamını getirir ve anlamını açıklar; atasözü başına 15 saniye; en az 5 doğru — artefakt parçası. 1–9 senaryodan, sonrakiler yedek."), ogeler: () => M.atasozleri.map(atasozuOge) },
+  tekerleme: { tur: "takim", baslik: () => ik("Турецкие скороговорки", "Türkçe tekerlemeler"),
+    not: () => ik("Выберите 3 и произнесите по-турецки — 1 алмаз.", "3 tanesini seçip Türkçe söyleyin — 1 elmas."), ogeler: () => M.tekerlemeler.map(tekerlemeOge) }
+};
+function listeKartlari(tur) {
+  const T = LISTELER[tur];
+  const bas = (i, n) => elUst(T.tur, "amfi", i, n) + '<h2 class="el-bas">' + T.baslik() + "</h2>" + (i === 1 ? '<p class="tr">' + T.not() + "</p>" : "");
+  return akis(bas, T.ogeler(), "gk k-lst " + tur);
+}
+// kedi bonusu: 8 türün örnek fotoğrafları (yatay; takım yolda bakar)
+function kediKart() {
+  const l = VERI.yol_gorevleri.kedi.kediler;
+  return '<div class="cerceve kk">' + elUst("takim", "kedi") + "<h2>" + ik("8 уличных котов Стамбула", "İstanbul'un 8 sokak kedisi") + "</h2>" +
+    '<div class="kk-izgara">' + l.map((c, i) => '<figure><img src="' + E(c.foto) + '" alt=""><figcaption><span>' + (i + 1) + "</span>" + E(L(c.ad)) + "</figcaption></figure>").join("") + "</div>" +
+    '<p class="tr">' + ik("Найдите и сфотографируйте каждого: в приложении под каждым образцом своя кнопка «Добавить фото». Все 8 — 1 алмаз.",
+      "Her birini bulup fotoğraflayın: uygulamada her örneğin altında kendi «Fotoğraf ekle» düğmesi var. 8'i tamam — 1 elmas.") + "</p></div>";
 }
 
-function bonusKartlari() {
-  return Object.keys(VERI.yol_gorevleri).reduce((a, id) => {
-    const g = VERI.yol_gorevleri[id];
-    const bas = (i, n) => '<div class="gk-ust"><div><div class="ust-etiket">' + ik("Бонус · карточка координатора", "Bonus · koordinatör kartı") + sira(i, n) + "</div><h1>" + E(g.baslik.ru) + "</h1>" +
-      (i === 1 ? trY("<h2>" + E(g.baslik.tr) + "</h2>") : "") + "</div></div>";
-    return a.concat(akis(bas, [
-      "<p>" + E(g.aciklama.ru) + "</p>" + trY('<p class="tr-k">' + E(g.aciklama.tr) + "</p>"),
-      '<p class="kutu-not"><b>' + ik("Награда", "Ödül") + ":</b> " + E(g.artefakt.ru) + trY(' <span class="tr">· ' + E(g.artefakt.tr) + "</span>") + "</p>",
-      bonusCevap(id),
-      ...kediListesi(id),
-      g.kediler ? "" : '<p class="tr">' + ik("Бонусы — по пути или после всех основных заданий. Выданные алмазы сразу сообщайте организатору (1 алмаз = 1 000 в игре).",
-        "Bonuslar yolda ya da bütün ana görevlerden sonra yapılır. Verilen elmasları hemen yöneticiye bildirin (1 elmas = oyunda 1.000).") + "</p>"
-    ].filter(Boolean), "gk"));
-  }, []);
+// noktanın el kartları (kart fonksiyonu, tür, içindekiler listesindeki adı); fotoğraflı ve geniş olanlar yatay
+const EKLER = {
+  amfi: [
+    { tur: "koord", ad: ["Пословицы — для ведущего (с ответами)", "Atasözleri — sunucu için (cevaplı)"], k: () => listeKartlari("atasozu") },
+    { tur: "takim", ad: ["Турецкие скороговорки", "Türkçe tekerlemeler"], k: () => listeKartlari("tekerleme") }
+  ],
+  iz: [
+    { tur: "takim", ad: ["Старинная фотография", "Eski fotoğraf"], k: () => [a6(eskifotoKart(), true)] },
+    { tur: "koord", ad: ["Точка съёмки сегодня", "Çekim noktası bugün"], k: () => (ist("iz").bugun_gorsel ? [a6(izBugunKart(), true)] : []) }
+  ],
+  simit: [{ tur: "takim", ad: ["Тайная фраза (12 слов)", "Şifreli cümle (12 kelime)"], k: () => [a6(simitKart(), true)] }],
+  baharat: [{ tur: "takim", ad: ["Рецепт специй", "Baharat tarifi"], k: () => [a6(baharatKart())] }],
+  pazar: [{ tur: "takim", ad: ["Список покупок", "Alışveriş listesi"], k: () => [a6(alisverisKart())] }],
+  dikilitas: [
+    { tur: "goster", ad: ["Плакат «Послание обелиска»", "«Dikilitaşın mesajı» afişi"], k: () => [a6(sifreAfisi(), true)] },
+    { tur: "takim", ad: ["Шифр — алфавит символов", "Şifre — simge alfabesi"], k: () => [a6(sifreKart())] }
+  ],
+  ziyafet: [{ tur: "koord", ad: ["Дегустация: ответы с фото", "Tadım: fotoğraflı cevaplar"], k: () => tadimKart() }],
+  kedi: [{ tur: "takim", ad: ["Фото 8 видов котов", "8 kedi türünün fotoğrafı"], k: () => [a6(kediKart(), true)] }]
+};
+// istasyon kartının sonunda: bu noktanın pakette ardından gelen kartları
+function ekListesi(id) {
+  const e = EKLER[id];
+  if (!e) return "";
+  return '<div class="ek-l"><span class="ek-bas">' + ik("Следом в пакете:", "Ardından pakette:") + "</span>" +
+    e.map((x) => '<span class="ek-o"><span class="el-mini ' + x.tur + '">' + EL_TUR[x.tur]() + "</span>" + E(ik(x.ad[0], x.ad[1])) + "</span>").join("") + "</div>";
 }
-function bonusSayfasi() {
-  const bas = (i, n) => '<div class="gk-ust"><div><div class="ust-etiket">' + ik("Карточка координатора", "Koordinatör kartı") + sira(i, n) + "</div><h1>" + ik("Бонусные задания", "Bonus görevler", "<br>") + "</h1></div>" +
-    (i === 1 ? '<div style="text-align:right;max-width:60mm"><div class="ust-etiket">' + ik("Награда", "Ödül") + "</div><b>" + ik("1 алмаз = 1 000 в игре", "1 elmas = oyunda 1.000") + "</b></div>" : "") + "</div>";
-  const bloklar = ['<p class="kutu-not">' + ik("Бонусы — по пути или после всех основных заданий, если команде не хватает артефактов. Выданные алмазы сразу сообщайте организатору: он вводит их число в панели.", "Bonuslar yolda ya da bütün ana görevlerden sonra, takımın artefaktı eksikse yapılır. Verilen elmasları hemen yöneticiye bildirin; sayıyı panele o girer.") + "</p>"];
-  for (const id in VERI.yol_gorevleri) {
-    const g = VERI.yol_gorevleri[id];
-    bloklar.push("<h3>" + E(g.baslik.ru) + trY(' <span class="tr">· ' + E(g.baslik.tr) + "</span>") + "</h3>" +
-      ikiSutun("<p>" + E(g.aciklama.ru) + "</p><p><b>" + E(g.artefakt.ru) + "</b></p>", '<p class="tr-k">' + E(g.aciklama.tr) + '</p><p class="tr-k"><b>' + E(g.artefakt.tr) + "</b></p>") + bonusCevap(id));
-    bloklar.push(...kediListesi(id, true));
+
+// ---------- İstasyon kartları (koordinatör) ----------
+function ozelBolum(id) {
+  switch (id) {
+    case "dikilitas":
+      return '<div class="cevap"><b>' + ik("Ответ", "Cevap") + ":</b> " + E(M.sifre.mesaj) + (PDIL === "tr" && M.sifre.anlam ? ' <span class="tr">(' + E(M.sifre.anlam) + ")</span>" : "") + cevapSimgeleri() + "</div>";
+    case "canta": return cantaIpuclari();
+    case "baharat":
+      return '<div class="cevap"><b>' + ik("Рецепт", "Tarif") + ":</b> " + M.baharatlar.map((b) => E(L(b)) + " " + b.g + gr()).join(", ") + " = " + baharatToplam() + gr() + "</div>";
+    case "amfi": return '<p class="kutu-not">' + ik("Пословицы передайте ведущему задания (его нет — читайте начало сами), скороговорки отдайте команде. Бонус: 3 скороговорки на выбор команды — 1 алмаз, его выдаёте вы.",
+      "Atasözü kartlarını görev sunucusuna verin (sunucu yoksa başlarını siz okuyun), tekerlemeleri takıma verin. Bonus: takımın seçtiği 3 tekerleme — 1 elmas, siz verirsiniz.") + "</p>";
+    case "simit": return '<div class="cevap"><b>' + ik("Фраза", "Cümle") + ":</b> " + E(M.simit_cumle.kelimeler.map((k) => k[0]).join(" ")) + (PDIL === "tr" ? "" : '<br><span class="tr">' + E(M.simit_cumle.ru) + "</span>") +
+      '<br><span class="tr">' + ik("Карточку с фразой передайте агенту Мурату для конверта (или отдайте команде сами); монеты — у Мурата.", "Cümle kartını zarfa koyması için ajan Murat'a verin (ya da takıma kendiniz verin); altın paralar Murat'ta.") + "</span></div>";
+    case "ziyafet":
+      return '<p class="kutu-not">' + ik("Ответы (10 продуктов с фото и ингредиентами) — в дегустационном чек-листе дальше: отмечайте верные, команде не показывайте.",
+        "Cevaplar (10 ürün, fotoğraf ve içindekilerle) sonraki tadım listesinde: doğruları işaretleyin, takıma göstermeyin.") + "</p>";
+    default: return "";
   }
-  const sar = (i, n, b) => '<div class="gk sik">' + bas(i, n) + b.join("") + "</div>";
-  return bol(sar, bloklar).map(([i, n, b]) => sayfa(sar(i, n, b), "Bonus görevler · koordinatör kartı"));
+}
+// Gölgeyle Oyun: oyunlar kurallar, Gölge'ye ipuçları ve kibrit cevaplarıyla (her oyun ayrı blok)
+function oyunBloklari() {
+  return M.oyunlar.map((o, i) => (i === 0 ? "<h3>" + ik("Игры — правила и ответы", "Oyunlar — kurallar ve cevaplar") + "</h3>" : "") +
+    '<div class="oyn"><b>' + (i + 1) + ". " + E(L(o).ad) + "</b> — " + E(L(o).kural) +
+    (o.ipucu ? '<div class="ipucu">' + E(L(o.ipucu)) + "</div>" : "") +
+    (o.bulmaca ? '<div class="kibrit">' + o.bulmaca.map((b) => '<span class="s">' + E(b.soru) + "</span><span>→ <b>" + E(b.cevap) + "</b>" + (b.not ? ' <small>(' + E(L(b.not)) + ")</small>" : "") + "</span>").join("") + "</div>" : "") + "</div>");
+}
+// Çantacı: koordinatörün okuyacağı üç ipucu (ilki ilk denemeden önce) ve cevap
+function cantaIpuclari() {
+  const satirlar = (x) => x.split(" / ").map(E).join("<br>");
+  return "<h3>" + ik("Подсказки — читайте по одной", "İpuçları — birer birer okuyun") + '</h3><ol class="cevaplar">' + (M.canta_ipuclari || []).map((p) => "<li>" + satirlar(L(p)) + "</li>").join("") + "</ol>" +
+    (M.canta_cevap ? '<p class="cevap">' + E(L(M.canta_cevap)) + "</p>" : "");
+}
+function bonusCevap(id) {
+  const c = (M.bonus_cevap || {})[id];
+  return c ? '<p class="cevap"><b>' + E(L(c)) + "</b></p>" : "";
+}
+// koordinatörün kontrolü için cevabın simgeleri (afişteki sırayla)
+function cevapSimgeleri() {
+  const { harita } = sifreParca();
+  return '<div class="cevap-simge">' + Array.from(M.sifre.mesaj.replace(/\s+/g, "")).map((h) => "<span>" + (harita[h] ? simge(harita[h], 0.06, 9) : "") + "<b>" + E(h) + "</b></span>").join("") + "</div>";
+}
+// Kedi bonusu: koordinatörün kontrolü için 8 tür (küçük fotoğraf, ad, tanıma notu, işaret kutusu); iki blok (kart sonunda bölünebilsin)
+function kediListesi(id) {
+  const l = (VERI.yol_gorevleri[id] || {}).kediler;
+  if (!l) return [];
+  const sat = (c, i) => '<div class="kl-sat"><span class="kl-no">' + (i + 1) + '</span><img class="kl-foto" src="' + E(c.foto) + '" alt=""><div class="kl-ic"><b>' + E(L(c.ad)) + "</b><small>" + E(L(c.not)) + '</small></div><span class="kare"></span></div>';
+  return ["<h3>" + ik("Отметьте найденных", "Bulunanları işaretleyin") + "</h3>" + l.slice(0, 4).map(sat).join(""),
+    l.slice(4).map((c, i) => sat(c, i + 4)).join("") + '<p class="tr">' + ik("Фото каждого вида — в приложении под своим образцом (экран игры команды).", "Her türün fotoğrafı uygulamada kendi örneğinin altında (takımın oyun ekranı).") + "</p>"];
+}
+// bir noktanın koordinatör kartı (sığdığı kadar A6'ya bölünür) ve ardından o noktanın el kartları
+function istasyonKartlari(id, etiket) {
+  const s = ist(id), g = M.gorevli[id] || {};
+  const bas = (i, n) => kartUst(id, etiket || ik("Карточка координатора", "Koordinatör kartı"), i, n, !etiket);
+  return akis(bas, [
+    "<h3>" + ik("Легенда — прочитайте команде", "Hikâye — takıma okuyun") + '</h3><p class="efsane">' + E(L(s.hikaye)) + "</p>",
+    "<h3>" + ik("Задание", "Görev") + "</h3><ul>" + li(L(s.gorev)) + "</ul>" + (s.kosul ? '<p class="kutu-not">' + E(L(s.kosul)) + "</p>" : ""),
+    ...(id === "oyun" ? oyunBloklari() : []),
+    g.malzeme ? "<h3>" + ik("Реквизит", "Malzeme") + "</h3><p>" + E(L(g.malzeme)) + "</p>" : "",
+    g.puan ? "<h3>" + ik("Награды и алмазы", "Ödül ve elmas") + "</h3><p>" + E(L(g.puan)) + "</p>" : "",
+    ozelBolum(id)
+  ], "gk");
+}
+function bonusKartlari(id) {
+  const g = VERI.yol_gorevleri[id];
+  return akis((i, n) => kartUst(id, ik("Бонус · карточка координатора", "Bonus · koordinatör kartı"), i, n, true), [
+    "<h3>" + ik("Легенда и задание — прочитайте команде", "Hikâye ve görev — takıma okuyun") + '</h3><p class="efsane">' + E(L(g.aciklama)) + "</p>",
+    bonusCevap(id),
+    ...kediListesi(id),
+    '<p class="tr">' + ik("Бонусы — по пути или после всех основных заданий. Выданные алмазы сразу сообщайте организатору (1 алмаз = 1 000 в игре).",
+      "Bonuslar yolda ya da bütün ana görevlerden sonra yapılır. Verilen elmasları hemen yöneticiye bildirin (1 elmas = oyunda 1.000).") + "</p>"
+  ], "gk");
+}
+// Paket 1: 10 nokta (1–10) + 3 bonus (11–13); her birinin ardından noktada verilecek el kartları
+function koordinatorPaketi() {
+  let kart = [];
+  istIdleri().forEach((id) => { kart = kart.concat(istasyonKartlari(id), ...(EKLER[id] || []).map((e) => e.k())); });
+  bonusIdleri().forEach((id) => { kart = kart.concat(bonusKartlari(id), ...(EKLER[id] || []).map((e) => e.k())); });
+  return a6Sayfalar(kart);
 }
 
-// ---------- Koordinatör ----------
-// Her takıma bir koordinatör eşlik eder: hikâyeyi okur, görevi yürütür, puanlar, ödül ve elmasları verir. Lider de oyuncudur
-// (yalnız noktaları işaretler ve fotoğraf yükler). Koordinatör zarfı takım başına: kapak, takım kontrol listesi, rota sırasıyla
-// 10 noktanın kartları ve o noktanın ek kartları (eski fotoğraf, atasözü/tekerleme listesi, dikilitaş afişi, tadım cevap kartı), bonus kartları.
-// ortak paketteki formların şeridi: takım numarası elle yazılır (fotokopiye uygun: dolgu yok)
-function serit() { return '<div class="td-serit genel"><b>' + ik("Команда №", "Takım №") + " ________</b></div>"; }
-function kKapak() {
-  const sat = (ru, tr) => '<li><span class="kare"></span><span>' + ik(ru, tr) + "</span></li>";
-  return '<div class="cerceve zarf-etiket k-kapak"><div class="zarf-ust genel"><div class="no">✉</div><div>' +
-    '<div class="ze-ad">' + ik("Конверт координатора", "Koordinatör görev zarfı") + "</div><h1>" + ik("Все точки квеста", "Bütün noktalar") + "</h1><small>" + ik("Команда №", "Takım №") + " ________</small></div></div>" +
-    '<div class="ust-etiket" style="margin-top:3mm">' + ik("Содержимое", "İçindekiler") + '</div><ul class="ze-liste">' +
-    sat("Задачи координатора и маршруты всех команд", "Koordinatörün görevleri ve bütün takımların rotası") +
-    sat("Лист команды: результаты, артефакты, алмазы", "Takım kontrol listesi: sonuç, artefakt, elmas") +
-    sat("Карточки 10 точек: легенда, задание, ответы, подсказки, награды", "10 noktanın kartı: hikâye, görev, cevaplar, ipuçları, ödüller") +
-    sat("Карточки для команды — выдайте на точке: старинное фото, список покупок, рецепт специй, шифр", "Noktada takıma verilecek kartlar: eski fotoğraf, alışveriş listesi, baharat tarifi, şifre kartı") +
-    sat("Пословицы и скороговорки, плакат обелиска (A4), дегустационный чек-лист", "Atasözü ve tekerleme listesi, dikilitaş afişi (A4), tadım kontrol listesi") +
-    sat("3 бонусных задания с ответами", "3 bonus görev kartı (cevaplı)") + "</ul>" +
-    '<p class="k-not">' + ik("Сначала прочитайте «Задачи координатора». Карточки точек лежат в одном порядке для всех; маршрут вашей команды — в таблице маршрутов и на карточке участников. Все алмазы — у вас.",
-      "Önce «Koordinatörün görevleri»ni okuyun. Nokta kartları herkes için aynı sırada; takımınızın rotası rota tablosunda ve oyuncu kartında. Bütün elmaslar sizde.") + "</p></div>";
+// ---------- Paket 2: Mariia (oyunu başlatan ve seslendiren; koordinatör kartlarını dağıtan) ----------
+function maddeListe(m) { return '<ul class="ze-liste">' + m.map((x) => '<li><span class="kare"></span><span>' + x + "</span></li>").join("") + "</ul>"; }
+function mKapak() {
+  return '<div class="cerceve yz-k"><div class="zarf-ust genel"><div class="no">✉</div><div><div class="ze-ad">' + ik("Пакет 2 · ведущая игры", "Paket 2 · oyunun sunucusu") + "</div><h1>" +
+    ik("Пакет Марии", "Mariia paketi") + "</h1><small>" + E(L(VERI.etkinlik.ad)) + "</small></div></div>" +
+    '<div class="ust-etiket" style="margin-top:3mm">' + ik("Содержимое", "İçindekiler") + "</div>" + maddeListe([
+      ik("Подготовка: что раздать и кому", "Hazırlık: kime ne verilecek"),
+      ik("Общая ссылка на игру (QR)", "Oyunun ortak linki (QR)"),
+      ik("Тень Цистерны: слово на старте", "Sarnıcın Gölgesi: başlangıç konuşması"),
+      ik("Игры Тени (точка 10, Цистерна): правила, подсказки, ответы", "Gölge'nin oyunları (nokta 10, Sarnıç): kurallar, ipuçları, cevaplar"),
+      ik("Финал: Тень и Гевхерли Ханым", "Final: Gölge ve Gevherli Hanım"),
+      "<b>" + ik("Для координаторов — с новой страницы, сделайте 10 копий:", "Koordinatörler için — yeni sayfadan, 10 kopya çekin:") + "</b> " +
+        ik("задачи координатора, маршруты всех команд, лист команды", "koordinatörün görevleri, bütün takımların rotası, takım listesi")
+    ]) + '<p class="k-not">' + ik("На старте раздайте координаторам их пакеты (пакет 1) и карточки «Для координаторов», лидерам — карточки лидера, командам — карточки участников (пакет 3). Через 15 минут — слово Тени и общий старт. Финал — снова в Цистерне.",
+      "Başlangıçta koordinatörlere paketlerini (paket 1) ve «Koordinatörler için» kartlarını, liderlere lider kartlarını, takımlara oyuncu kartlarını (paket 3) verin. 15 dakika sonra Gölge'nin konuşması ve ortak başlangıç. Final yine Sarnıçta.") + "</p></div>";
 }
-// Koordinatör görev tanımı (organizatörün maddeleri + oyuna göre eklemeler); bölüm başlığı ilk maddesiyle aynı blokta kalır (kart sonunda yalnız kalmasın)
+function mHazirlik() {
+  const s = (ru, tr) => ik(ru, tr);
+  return '<div class="cerceve gk yz-k"><div class="ik-ust"><div class="ik-bas"><div class="ust-etiket">' + ik("Пакет Марии", "Mariia paketi") + "</div><h1>" + ik("Подготовка: кому что", "Hazırlık: kime ne") + "</h1></div></div>" +
+    "<h3>" + ik("Каждому координатору (×10)", "Her koordinatöre (×10)") + "</h3>" + maddeListe([
+      s("Копия пакета координатора и карточки «Для координаторов»", "Koordinatör paketinin kopyası ve «Koordinatörler için» kartları"),
+      s("Дождевики цвета своей команды", "Takım rengindeki yağmurluklar"),
+      s("Награды для лавок: золотой перстень, баночка специй, зеркальный кулон, жемчужина", "Dükkân ödülleri: altın yüzük, baharat kavanozu, aynalı kolye, inci"),
+      s("Конверт с 300 TL для рынка, алмазы", "Çarşı için 300 TL'lik zarf, elmaslar")
+    ]) + "<h3>" + ik("Остальным", "Diğerlerine") + "</h3>" + maddeListe([
+      s("Агенту Мурату (симиты): старинные золотые монеты — по горсти на команду", "Ajan Murat'a (simitçi): eski altın paralar — takım başı bir avuç"),
+      s("Тени (точка 10): серьги ×12 и реквизит для игр", "Gölge'ye (nokta 10): küpe ×12 ve oyun malzemeleri"),
+      s("Ведущему в амфитеатре: пословицы — у координатора команды", "Amfitiyatro sunucusuna: atasözleri takımın koordinatöründe"),
+      s("Лидерам — карточки лидера, командам — карточки участников (пакет 3)", "Liderlere lider kartı, takımlara oyuncu kartı (paket 3)")
+    ]) + '<p class="kutu-not">' + ik("1 физический алмаз = 1 000 алмазов в игре. Количество реквизита — в карточках точек (на все 10 команд).", "1 fiziksel elmas = oyunda 1.000 elmas. Malzeme sayıları nokta kartlarında (10 takımın toplamı).") + "</p></div>";
+}
+// ortak link kartı (toplanma yerinde gösterilir)
+function linkKart() {
+  const temiz = SITE.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  return '<div class="cerceve lk"><div class="ust-etiket">' + E(L(VERI.etkinlik.alt)) + "</div><h1>" + E(L(VERI.etkinlik.ad)) + "</h1>" +
+    '<div class="qr">' + qr(SITE) + '</div><div class="url">' + E(temiz) + "</div>" +
+    "<ol>" + li([ik("Наведите камеру телефона на QR-код или откройте ссылку.", "Telefon kamerasını QR koda tutun veya linki açın."),
+      ik("Выберите свою команду — увидите маршрут, задания и таймер.", "Takımınızı seçin: rota, görevler ve sayaç."),
+      ik("Точки отмечает только лидер команды по своей личной ссылке.", "Noktaları yalnız takım lideri kendi linkiyle işaretler.")]) + "</ol></div>";
+}
+// konuşma metinleri (başlangıç, final): sığdığı kadar karta bölünür
+function metinKartlari(baslik, ust, paragraflar) {
+  const p = (x) => '<p class="' + (/^\(/.test(x) ? "sahne" : "") + '">' + E(x) + "</p>";
+  return akis((i, n) => '<div class="ust-etiket">' + E(ust) + sira(i, n) + "</div>" + (i === 1 ? "<h1>" + E(baslik) + "</h1>" : ""), paragraflar.map(p), "metin-k");
+}
+function sunucuKartlari() { return metinKartlari(ik("Тень Цистерны: слово на старте", "Sarnıcın Gölgesi: başlangıç konuşması"), ik("Тень Цистерны · старт", "Sarnıcın Gölgesi · başlangıç"), L(M.sunucu)); }
+function finalKartlari() { return metinKartlari(ik("Финал: Тень и Гевхерли Ханым", "Final: Gölge ve Gevherli Hanım"), ik("Финал · Тень Цистерны и Гевхерли Ханым", "Final · Gölge ve Gevherli Hanım"), L(M.final)); }
+
+// koordinatörlere dağıtılacak kartlar: görev tanımı (organizatörün maddeleri + oyuna göre eklemeler)
 function gorevTanimi() {
   const renkler = (dil) => M.renkler.map((c, i) => (i + 1) + " " + c[dil].toLowerCase()).join(" · ");
   const b = (id, dil) => "«" + ((VERI.yol_gorevleri[id] || {}).baslik || {})[dil] + "»";
   const dk = noktaDk();
   return [
     ["До квеста", "Questten önce", [
-      ["Заранее знайте все 10 точек и маршруты команд: карточки точек в этом конверте, таблица «Маршруты всех команд» (следующая карточка), карта в приложении. Номер своей команды впишите на обложку и в лист команды.",
-        "10 noktanın hepsini ve takımların rotalarını önceden bilin: bu zarftaki nokta kartları, «Bütün takımların rotası» tablosu (sonraki kart), uygulamadaki harita. Takım numaranızı kapağa ve kontrol listesine yazın."],
+      ["Заранее знайте все 10 точек и маршруты команд: карточки точек — в вашем пакете координатора (точки 1–10 и бонусы 11–13), таблица «Маршруты всех команд» (сразу после этих задач), карта в приложении. Номер своей команды впишите в лист команды.",
+        "10 noktanın hepsini ve takımların rotalarını önceden bilin: nokta kartları koordinatör paketinizde (nokta 1–10 ve bonus 11–13), «Bütün takımların rotası» tablosu (bu görevlerin hemen ardından), uygulamadaki harita. Takım numaranızı takım listesine yazın."],
       ["Возьмите у организатора дождевики цвета своей команды, награды для лавок (перстень, баночка специй, кулон, жемчужина), конверт с 300 TL для рынка и алмазы. Зарядите телефон, возьмите пауэрбанк, сохраните номер организатора.",
         "Yöneticiden takım renginizdeki yağmurlukları, dükkân ödüllerini (yüzük, baharat kavanozu, kolye, inci), çarşı için 300 TL'lik zarfı ve elmasları alın. Telefonunuzu şarj edin, powerbank alın, yöneticinin numarasını kaydedin."]]],
     ["Старт — Цистерна 1001 колонны", "Başlangıç — Binbirdirek Sarnıcı", [
@@ -478,13 +392,15 @@ function gorevTanimi() {
         "Kişileri sayın; alerjiyi (Palude'deki tadım) ve sağlık durumunu sorun. Anlatın: nokta başına yol dahil yaklaşık " + dk + " dakika, final yine burada, Sarnıçta."],
       ["Передайте лидеру карточку лидера (ссылка на приложение), команде — карточку участников. Откройте на своём телефоне экран игры команды (QR на карточке участников) и следите по нему за маршрутом, заданиями и таймером. Сфотографируйте карточку лидера: если у лидера сядет телефон, другой участник откроет ссылку команды, нажмёт «Ввести код лидера» — и игра продолжится с того же места.",
         "Lidere lider kartını (uygulama linki), takıma oyuncu kartını verin. Kendi telefonunuzda takımın oyun ekranını açın (oyuncu kartındaki QR); rotayı, görevleri ve sayacı oradan izleyin. Lider kartının fotoğrafını çekin: liderin şarjı biterse başka bir oyuncu takım linkini açar, «Lider kodunu gir»e basar ve oyun kaldığı yerden sürer."],
-      ["Объявите бонус на всю игру " + b("kedi", "ru") + ": найти и сфотографировать 8 видов уличных котов Стамбула — в приложении под каждым образцом своя кнопка «Добавить фото»; все 8 — 1 алмаз. Через 15 минут выходит Тень Цистерны: легенда и общий старт.",
-        "Oyun boyunca sürecek " + b("kedi", "tr") + " bonusunu duyurun: İstanbul'un 8 sokak kedisi türünü bulup fotoğraflamak — uygulamada her örneğin altında kendi «Fotoğraf ekle» düğmesi var; 8'i tamam → 1 elmas. 15 dakika sonra Sarnıcın Gölgesi çıkar: hikâye ve ortak başlangıç."],
+      ["Объявите бонус на всю игру " + b("kedi", "ru") + ": найти и сфотографировать 8 видов уличных котов Стамбула — в приложении под каждым образцом своя кнопка «Добавить фото»; все 8 — 1 алмаз (карточку с фото котов отдайте команде). Через 15 минут выходит Тень Цистерны: легенда и общий старт.",
+        "Oyun boyunca sürecek " + b("kedi", "tr") + " bonusunu duyurun: İstanbul'un 8 sokak kedisi türünü bulup fotoğraflamak — uygulamada her örneğin altında kendi «Fotoğraf ekle» düğmesi var; 8'i tamam → 1 elmas (kedi fotoğraflı kartı takıma verin). 15 dakika sonra Sarnıcın Gölgesi çıkar: hikâye ve ortak başlangıç."],
       ["Предложите команде создать свой чат в Telegram (и добавить вас) — так никто не потеряется, и удобно делиться фото.",
         "Takıma kendi Telegram grubunu kurmasını önerin (sizi de eklesinler): kimse kaybolmaz, fotoğraflar kolayca paylaşılır."]]],
     ["На точке", "Noktada", [
       ["Вы — ведущий и судья, а не игрок: читаете легенду, объясняете правила, засекаете время, следите за честностью, записываете результат в лист команды, вручаете алмазы. Не подсказывайте сверх карточки и не показывайте ответы (особенно дегустационный чек-лист).",
-        "Siz oyuncu değil, oyunu oynatan ve denetleyen kişisiniz: hikâyeyi okur, kuralları anlatır, süreyi tutar, kurallara uyulmasını izler, sonucu kontrol listesine yazar, elmasları verirsiniz. Kartta yazandan fazla ipucu vermeyin, cevapları (özellikle tadım listesini) göstermeyin."],
+        "Siz oyuncu değil, oyunu oynatan ve denetleyen kişisiniz: hikâyeyi okur, kuralları anlatır, süreyi tutar, kurallara uyulmasını izler, sonucu takım listesine yazar, elmasları verirsiniz. Kartta yazandan fazla ipucu vermeyin, cevapları (özellikle tadım listesini) göstermeyin."],
+      ["Карточки в пакете помечены: «Отдать команде» — выдайте на точке; «Показать команде» — покажите и заберите; «Только координатору» — команде не показывайте.",
+        "Paketteki kartlar işaretli: «Takıma verin» — noktada verin; «Takıma gösterin» — gösterip geri alın; «Yalnız koordinatör» — takıma göstermeyin."],
       ["Порядок: лидер нажимает «Мы на точке» → легенда и задание → результат в лист → награда → лидер загружает фото команды с наградой → точка завершена.",
         "Sıra: lider «Noktaya vardık»a basar → hikâye ve görev → sonuç listeye → ödül → lider ödülle takım fotoğrafını yükler → nokta tamam."],
       ["В лавках до начала задания незаметно передайте награду продавцу — при успехе он сам вручит её игрокам: мороженщик — золотой перстень, лавка специй — баночка специй, продавец сумок — зеркальный кулон (прячет в сумку, на которую указывают подсказки). В Palude жемчужину передайте официанту. Монеты у симитчи выдаёт агент Мурат, серьгу в Цистерне — Тень, в амфитеатре задание проводит ведущий.",
@@ -508,170 +424,114 @@ function gorevTanimi() {
       ["Приведите команду в Цистерну вовремя (время финала — на карточке участников). Проверьте, что у команды все артефакты, свёрток с разгаданным словом и пять символов с рынка: всё это кладут в сундук.",
         "Takımı finale zamanında Sarnıca getirin (final saati oyuncu kartında). Bütün artefaktların, çözülen kelimenin yazılı olduğu rulonun ve çarşıdan alınan beş sembolün takımda olduğundan emin olun: hepsi sandığa konur."],
       ["Подсчитайте алмазы вместе с командой, впишите итог в лист команды и сдайте лист организатору. Алмазы суммируются — ими можно восполнить недостающий артефакт.",
-        "Elmasları takımla birlikte sayın, toplamı kontrol listesine yazın ve listeyi yöneticiye teslim edin. Elmaslar toplanır; eksik bir artefaktın yerine sayılabilir."],
+        "Elmasları takımla birlikte sayın, toplamı takım listesine yazın ve listeyi yöneticiye teslim edin. Elmaslar toplanır; eksik bir artefaktın yerine sayılabilir."],
       ["Травма, потерялся участник, любая проблема — сразу звоните организатору. Экстренная служба — 112.",
         "Yaralanma, kaybolan oyuncu ya da herhangi bir sorun: hemen yöneticiyi arayın. Acil: 112."]]]
   ];
 }
-function gorevTanimiBloklari() {
+function kEtiket() { return ik("Для координаторов", "Koordinatörler için"); }
+// bölüm başlığı ilk maddesiyle aynı blokta kalır (kart sonunda yalnız kalmasın)
+function gorevTanimiKartlari() {
   let no = 0;
-  const madde = (m) => '<div class="gt-m"><span class="no">' + (++no) + "</span><div>" + E(m[0]) + trY('<small class="tr">' + E(m[1]) + "</small>") + "</div></div>";
-  return gorevTanimi().reduce((a, [ru, tr, maddeler]) => a.concat('<div class="gt-bas">' + E(ik(ru, tr)) + "</div>" + madde(maddeler[0]), maddeler.slice(1).map(madde)), []);
+  const madde = (m) => '<div class="gt-m"><span class="no">' + (++no) + "</span><div>" + E(ik(m[0], m[1])) + "</div></div>";
+  const bloklar = gorevTanimi().reduce((a, [ru, tr, maddeler]) => a.concat('<div class="gt-bas">' + E(ik(ru, tr)) + "</div>" + madde(maddeler[0]), maddeler.slice(1).map(madde)), []);
+  return akis((i, n) => '<div class="gk-ust"><div><div class="ust-etiket">' + kEtiket() + sira(i, n) + "</div><h1>" + ik("Задачи координатора", "Koordinatörün görevleri") + "</h1></div></div>", bloklar, "gk gt");
 }
-function gorevTanimiBas(i, n) {
-  return '<div class="gk-ust"><div><div class="ust-etiket">' + ik("Конверт координатора", "Koordinatör görev zarfı") + sira(i, n) + "</div><h1>" + ik("Задачи координатора", "Koordinatörün görevleri") + "</h1></div></div>";
-}
-function gorevTanimiKartlari() { return akis(gorevTanimiBas, gorevTanimiBloklari(), "gk gt"); }
-// büyük kâğıt: iki sütun, sığdığı kadar A4 sayfaya bölünür
-function sayfaSigarMi(h) {
-  olcer().innerHTML = '<section class="sayfa">' + h + '<div class="alt-not"><span>.</span></div></section>';
-  const s = OLCER.querySelector(".sayfa");
-  return s.scrollHeight <= s.clientHeight + 1;
-}
-function gorevTanimiSayfalari() {
-  const sar = (i, n, b) => '<div class="gk gt">' + gorevTanimiBas(i, n) + '<div class="gt-iki">' + b.join("") + "</div></div>";
-  return bol(sar, gorevTanimiBloklari()).map(([i, n, b]) => sayfa(sar(i, n, b), ""));
-}
-// Bütün takımların rotası: satır = takım (renk adıyla), sütun = sıra; hücrede nokta numarası (nokta kartları ve kontrol listesiyle aynı №)
+// Bütün takımların rotası: satır = takım (renk adıyla), sütun = sıra; hücrede nokta numarası (nokta kartları ve takım listesiyle aynı)
 function rotalarKarti() {
   const ids = istIdleri(), no = (id) => ids.indexOf(id) + 1;
-  const bas = "<tr><th>" + ik("Команда", "Takım", "<br>") + "</th>" + ids.map((_, i) => "<th>" + (i + 1) + "</th>").join("") + "</tr>";
+  const bas = "<tr><th>" + ik("Команда", "Takım") + "</th>" + ids.map((_, i) => "<th>" + (i + 1) + "</th>").join("") + "</tr>";
   const satirlar = takimNolari().map((n) => {
     const c = renk(n);
-    return '<tr><td class="rt-tk"><span class="rt-nokta" style="background:' + c.hex + '"></span><b>' + E(n) + "</b> " + E(c.ru.toLowerCase()) + "</td>" +
+    return '<tr><td class="rt-tk"><span class="rt-nokta" style="background:' + c.hex + '"></span><b>' + E(n) + "</b> " + E(L(c).toLowerCase()) + "</td>" +
       VERI.rotalar[n].map((id) => "<td>" + no(id) + "</td>").join("") + "</tr>";
   }).join("");
-  const aciklama = ids.map((id, i) => "<span><b>" + (i + 1) + "</b> " + E(ist(id).baslik.ru) + (RU ? " <small>· " + E(ist(id).yer.ru) + "</small>" : "") + "</span>").join("");
-  return '<div class="cerceve gk rt"><div class="gk-ust"><div><div class="ust-etiket">' + ik("Конверт координатора", "Koordinatör görev zarfı") + "</div><h1>" + ik("Маршруты всех команд", "Bütün takımların rotası") + "</h1></div></div>" +
+  const aciklama = ids.map((id, i) => "<span><b>" + (i + 1) + "</b> " + E(L(ist(id).baslik)) + " <small>· " + E(L(ist(id).yer)) + "</small></span>").join("");
+  return '<div class="cerceve gk rt"><div class="gk-ust"><div><div class="ust-etiket">' + kEtiket() + "</div><h1>" + ik("Маршруты всех команд", "Bütün takımların rotası") + "</h1></div></div>" +
     '<p class="tr">' + ik("Строка — команда, столбец — порядок точек. Числа — номера точек, как на карточках и в листе команды. Старт и финал — Цистерна; точка каждые " + noktaDk() + " минут.",
-      "Satır takım, sütun noktaların sırası. Sayılar nokta numaraları (kartlar ve kontrol listesiyle aynı). Başlangıç ve final Sarnıç; her " + noktaDk() + " dakikada bir nokta.") + "</p>" +
-    '<table class="rt-tablo"><thead>' + bas + "</thead><tbody>" + satirlar + '</tbody></table><div class="rt-aciklama' + (RU ? "" : " iki") + '">' + aciklama + "</div></div>";
+      "Satır takım, sütun noktaların sırası. Sayılar nokta numaraları (kartlar ve takım listesiyle aynı). Başlangıç ve final Sarnıç; her " + noktaDk() + " dakikada bir nokta.") + "</p>" +
+    '<table class="rt-tablo"><thead>' + bas + "</thead><tbody>" + satirlar + '</tbody></table><div class="rt-aciklama">' + aciklama + "</div></div>";
 }
-// takım kontrol listesi (form): 10 nokta + bonuslar; sonuç, artefakt ✓, elmas (A6'da yalnız Rusça adlar: sığsın; numaralar nokta kartlarındaki №… ile aynı)
+// takım listesi (form): 10 nokta + 3 bonus; sonuç, artefakt ✓, elmas; takım numarası elle yazılır (fotokopiye uygun: dolgu yok)
+function serit() { return '<div class="td-serit genel"><b>' + ik("Команда №", "Takım No") + " ________</b></div>"; }
 function kListe() {
-  const th = (ru, tr) => "<th>" + ik(ru, tr, "<br>") + "</th>";
-  const satir = (no, ad, adTr) => '<tr><td class="no">' + no + "</td><td><b>" + E(ad) + "</b>" + (KUCUK ? "" : trY(' <span class="tr">· ' + E(adTr) + "</span>")) +
-    '</td><td class="yaz"></td><td><span class="kare"></span></td><td class="yaz"></td></tr>';
-  const satirlar = istIdleri().map((id, i) => satir(i + 1, ist(id).baslik.ru, ist(id).baslik.tr)).join("") +
-    Object.keys(VERI.yol_gorevleri).map((id) => satir("★", VERI.yol_gorevleri[id].baslik.ru, VERI.yol_gorevleri[id].baslik.tr)).join("");
-  return '<div class="cerceve k-liste">' + serit() + '<div class="ust-etiket">' + ik("Лист команды", "Takım kontrol listesi") + "</div>" +
-    '<table class="liste-tablo sik"><thead><tr>' + th("№", "") + th("Точка", "Nokta") + th("Результат", "Sonuç") + th("Арт.", "Art.") + th("Алмазы", "Elmas") + "</tr></thead><tbody>" + satirlar + "</tbody></table>" +
+  const th = (x) => "<th>" + x + "</th>";
+  const satir = (id) => '<tr><td class="no">' + kartNo(id) + "</td><td><b>" + E(L(oge(id).baslik)) + '</b></td><td class="yaz"></td><td><span class="kare"></span></td><td class="yaz"></td></tr>';
+  return '<div class="cerceve k-liste">' + serit() + '<div class="ust-etiket">' + kEtiket() + " · " + ik("лист команды", "takım listesi") + "</div>" +
+    '<table class="liste-tablo sik"><thead><tr>' + th("№") + th(ik("Точка", "Nokta")) + th(ik("Результат", "Sonuç")) + th(ik("Арт.", "Art.")) + th(ik("Алмазы", "Elmas")) + "</tr></thead><tbody>" +
+    istIdleri().concat(bonusIdleri()).map(satir).join("") + "</tbody></table>" +
     '<p class="k-toplam">' + ik("Итого алмазов", "Toplam elmas") + ": ________</p>" +
-    '<p class="tr">' + ik("Номера — как на карточках точек, это не порядок маршрута. Алмазы сразу сообщайте организатору (1 = 1 000 в игре).", "Numaralar nokta kartlarındaki gibi, rota sırası değildir. Elmasları hemen yöneticiye bildirin.") + "</p></div>";
+    '<p class="tr">' + ik("Номера — как на карточках точек (11–13 — бонусы), это не порядок маршрута. Алмазы сразу сообщайте организатору (1 = 1 000 в игре).",
+      "Numaralar nokta kartlarındaki gibi (11–13 bonus), rota sırası değildir. Elmasları hemen yöneticiye bildirin (1 = oyunda 1.000).") + "</p></div>";
 }
-// Amfitiyatro: koordinatör atasözünün başını okur (cevap ve anlam yalnız onda); tekerlemeleri takıma gösterir
-function atasozuOge(a, i) { return '<div class="k-as"><span class="no">' + (i + 1) + "</span><div><b>" + E(a.bas) + "</b> " + E(a.devam) + "<small><i>" + E(a.tr) + "</i> — " + E(a.anlam) + "</small></div></div>"; }
-function tekerlemeOge(k, i) { return '<div class="k-tk"><span class="no">' + (i + 1) + "</span><div><b>" + E(k.tr) + '</b><span class="kiril">' + E(k.kiril) + "</span><small>" + E(k.ru) + "</small></div></div>"; }
-const LISTELER = {
-  atasozu: { etiket: () => ZARF && ZARF.tr === "Yönetici" ? ik("Ведущий задания · амфитеатр", "Görev sunucusu · amfitiyatro") : ik("Карточка координатора", "Koordinatör kartı"), baslik: () => ik("Пословицы", "Atasözleri"), not: () => ik("Читайте начало — команда продолжает и объясняет смысл; 15 секунд на пословицу. 1–9 — из сценария, дальше запасные.", "Başını okuyun; takım devamını getirir ve anlamını açıklar; atasözü başına 15 saniye. 1–9 senaryodan, sonrakiler yedek."), ogeler: () => M.atasozleri.map(atasozuOge) },
-  tekerleme: { etiket: () => ik("Покажите команде · бонус", "Takıma gösterin · bonus"), baslik: () => ik("Скороговорки", "Tekerlemeler"), not: () => ik("Команда выбирает 3 и произносит по-турецки — 1 алмаз.", "Takım 3 tanesini seçip Türkçe söyler — 1 elmas."), ogeler: () => M.tekerlemeler.map(tekerlemeOge) }
-};
-// A6: sığdığı kadar karta bölünür
-function listeKartlari(tur) {
-  const L = LISTELER[tur];
-  const bas = (i, k) => '<div class="gk-ust"><div><div class="ust-etiket">' + L.etiket() + sira(i, k) + "</div><h1>" + L.baslik() + "</h1></div></div>" + (i === 1 ? '<p class="tr">' + L.not() + "</p>" : "");
-  return akis(bas, L.ogeler(), "gk k-lst");
+// Paket 2: ana kartlar; koordinatörlere dağıtılacak kartlar yeni sayfadan (10 kopya çekilsin diye)
+function mariiaPaketi(z) {
+  return zarfIle(z, () => a6Sayfalar([a6(mKapak()), a6(mHazirlik()), a6(linkKart())].concat(sunucuKartlari(), istasyonKartlari("oyun", ik("Для Тени · игры", "Gölge için · oyunlar")), finalKartlari())))
+    .concat(zarfIle(z + " · " + ik("для координаторов, 10 копий", "koordinatörler için, 10 kopya"), () => a6Sayfalar(gorevTanimiKartlari().concat([a6(rotalarKarti()), a6(kListe())]))));
 }
-// büyük kâğıt: tam sayfa, iki sütun
-function listeSayfasi(tur) {
-  const L = LISTELER[tur];
-  return sayfa('<div class="gk k-lst"><div class="gk-ust"><div><div class="ust-etiket">' + L.etiket() + "</div><h1>" + L.baslik() + '</h1></div></div><p class="tr">' + L.not() + '</p><div class="k-iki">' + L.ogeler().join("") + "</div></div>", "");
-}
-// noktanın ek kartları (A6) / sayfaları (büyük kâğıt): koordinatörün listeleri ve cevap kartı + noktada takıma verilen kartlar; fotoğraflılar yatay
-const NOKTA_EKLERI = {
-  amfi: { k: () => listeKartlari("atasozu").concat(listeKartlari("tekerleme")), f: () => [listeSayfasi("atasozu"), listeSayfasi("tekerleme")] },
-  iz: { k: () => [a6(eskifotoKart(), true)].concat(ist("iz").bugun_gorsel ? [a6(izBugunKart(), true)] : []), f: () => yarimlar([eskifotoKart()], "") },
-  pazar: { k: () => [a6(alisverisKart())], f: () => yarimlar([alisverisKart()], "") },
-  ziyafet: { k: () => tadimKart(), f: () => [sayfa(tadimKart(null, true), "Koordinatör tadım kartı (Palude)")] },
-  baharat: { k: () => [a6(baharatKart())], f: () => yarimlar([baharatKart()], "") },
-  dikilitas: { k: () => [a6(sifreKart())], a4: () => [sifreAfisi()], f: () => yarimlar([sifreKart()], "") }
-  // simitçi cümle kartları koordinatörde değil, ajan Murat'ta: yönetici zarfında 10 adet (muratKartlari)
-};
-// Koordinatör görev zarfı: tek ortak paket (fotokopiyle her koordinatöre çoğaltılır); takım no formlara elle yazılır
-function koordinatorZarfi() {
-  const r = istIdleri();
-  if (KUCUK) {
-    // A6: kapak + liste, sonra her nokta (kart(lar) + ek kartlar); A4 afiş kendi sayfasında, bonuslar sonda; fotoğraflılar yatay
-    let kart = [a6(kKapak())].concat(gorevTanimiKartlari(), [a6(rotalarKarti()), a6(kListe())]), s = [];
-    r.forEach((id, i) => {
-      const ek = NOKTA_EKLERI[id] || {};
-      kart = kart.concat(noktaKartlari(id, i + 1), ek.k ? ek.k() : []);
-      if (ek.a4) { s = s.concat(a6Sayfalar(kart)); kart = []; s = s.concat(ek.a4()); }
-    });
-    return s.concat(a6Sayfalar(kart.concat(bonusKartlari())));
-  }
-  let s = [sayfa(kKapak(), ""), ...gorevTanimiSayfalari(), sayfa(rotalarKarti(), ""), sayfa(kListe(), "")];
-  r.forEach((id, i) => {
-    const ek = NOKTA_EKLERI[id] || {};
-    s = s.concat(noktaSayfalari(id, i + 1), ek.a4 ? ek.a4() : [], ek.f ? ek.f() : []);
-  });
-  return s.concat(bonusSayfasi());
-}
-// 10 lider kartı (kişisel link + kod: yalnız canlı sayfadan PIN'le basılır) ve 10 oyuncu link kartı (oyun ekranı QR'ı + rota)
-function liderKartlari() { return KUCUK ? a6Sayfalar(takimNolari().map((n) => a6(liderKart(n))), "Lider kartları") : takimNolari().map(zarfKarti); }
-function oyuncuKartlari() { return KUCUK ? a6Sayfalar(takimNolari().map((n) => a6(rotaKart(n))), "Oyuncu link kartları") : yarimlar(takimNolari().map(rotaKart), "Oyuncu link kartları"); }
-// Gölge (Binbirdirek): oyunlar kurallarıyla (koordinatör kartının bir kopyası)
-function golgeOyun() { return KUCUK ? a6Sayfalar(noktaKartlari("oyun"), "Gölge · oyunlar") : noktaSayfalari("oyun"); }
-// Ajan Murat (simitçi): her takıma bir zarf — 10 cümle kartı
-function muratKartlari() { const k = Array.from({ length: 10 }, () => simitKart(false)); return KUCUK ? a6Sayfalar(k.map((h) => a6(h)), "Ajan Murat · simitçi cümlesi") : yarimlar(k, "Ajan Murat · simitçi cümlesi"); }
-// Amfitiyatro görev sunucusu: atasözleri ve tekerlemeler
-function amfiSunucu() { return KUCUK ? a6Sayfalar(listeKartlari("atasozu").concat(listeKartlari("tekerleme")), "Amfitiyatro sunucusu") : [listeSayfasi("atasozu"), listeSayfasi("tekerleme")]; }
 
-const BOLUMLER = [
-  { id: "afis", ad: "Ortak link afişi", f: afis },
-  { id: "lider", ad: "Lider kartları (10 takım)", f: liderKartlari },
-  { id: "oyuncu", ad: "Oyuncu link kartları (10 takım)", f: oyuncuKartlari },
-  { id: "koordinator", ad: "Koordinatör görev zarfı (1 asıl)", f: koordinatorZarfi },
-  { id: "sunucu", ad: "Başlangıç metni (Sarnıcın Gölgesi)", f: sunucu },
-  { id: "golge", ad: "Gölge · oyunlar (Binbirdirek)", f: golgeOyun },
-  { id: "murat", ad: "Ajan Murat · simitçi cümle kartları (10)", f: muratKartlari },
-  { id: "amfiSunucu", ad: "Amfitiyatro sunucusu · atasözleri ve tekerlemeler", f: amfiSunucu },
-  { id: "final", ad: "Final metni", f: final }
+// ---------- Paket 3: lider kartları ve oyuncu link kartları (Rusça; renkli basılır) ----------
+function takimUst(n) {
+  const c = renk(n);
+  return '<div class="zarf-ust" style="background:' + c.hex + '"><div class="no">' + E(n) + '</div><div><h1>Команда <span class="sayi">' + E(n) + "</span></h1><small>" + E(c.ru) + "</small></div></div>";
+}
+function kurallar() {
+  return "<li>На каждую точку — " + noktaDk() + " минут: дорога и задание вместе.</li>" +
+    "<li>На точке лидер нажимает «Мы на точке» — это отметка о прибытии.</li>" +
+    "<li>После задания лидер загружает фото команды с наградой — точка завершена.</li>" +
+    "<li>Бонусы — по пути или после основных заданий; за них и за успехи — алмазы (1 алмаз = 1 000).</li>";
+}
+// Lider kodu: güvenli modda Firebase'den gelir; gelmezse kart boş kodla basılmasın, kırmızı uyarı görünsün
+function liderKodu(n) { return String((VERI.lider_kodlari || {})[n] || ""); }
+function eksikKodlar() { return takimNolari().filter((n) => !liderKodu(n)); }
+function liderQr(n) {
+  const kod = liderKodu(n);
+  return kod ? '<div class="qr">' + qr(SITE + "?t=" + n + "&k=" + kod) + '</div><div class="kod">' + E(kod) + "</div>"
+    : '<div class="qr kod-yok">KOD YÜKLENEMEDİ<br>Sayfayı yenileyin — bu kartı basmayın</div><div class="kod kod-yok-yazi">— — —</div>';
+}
+// lider kartı: kişisel link (QR + kod), kurallar. Yalnız liderde kalır.
+function liderKart(n) {
+  return '<div class="cerceve tk-lider">' + takimUst(n) +
+    '<div class="lider-qr"><div class="ust-etiket">Личная ссылка лидера</div>' + liderQr(n) +
+    '<div class="tr">Код лидера</div><div class="uyari">Не передавайте эту ссылку никому: только лидер отмечает точки.</div></div>' +
+    '<div class="ust-etiket">Правила</div><ul class="kurallar">' + kurallar() + "</ul></div>";
+}
+// oyuncu kartı: rota ve planlanan süreler + takım üyeleri için oyun ekranı QR'ı (herkese gösterilebilir)
+function rotaKart(n) {
+  const r = VERI.rotalar[n];
+  let rota = '<li class="uc"><span class="n">◆</span><span><b>Старт:</b> ' + E(VERI.baslangic.ad.ru) + "</span></li>";
+  r.forEach((id, i) => {
+    const s = ist(id);
+    rota += '<li><span class="n">' + (i + 1) + "</span><span><b>" + E(s.baslik.ru) + "</b><small>" + E(s.yer.ru) + '</small></span><span class="sure">+' + dk(beklenen(i)) + "</span></li>";
+  });
+  rota += '<li class="uc"><span class="n">◆</span><span><b>Финал:</b> ' + E(VERI.baslangic.ad.ru) + '</span><span class="sure">+' + dk(beklenen(r.length)) + "</span></li>";
+  return '<div class="cerceve tk-rota">' + takimUst(n) + '<div class="ust-etiket">Ваш маршрут · время от старта</div><ol class="rota-l">' + rota + "</ol>" +
+    '<div class="uye-qr"><div class="qr">' + qr(SITE + "?t=" + n) + "</div><div><b>Участникам команды: ваш экран игры</b><br>Отсканируйте — увидите маршрут, задания и таймер.</div></div></div>";
+}
+
+// ---------- Paketler ----------
+const PAKETLER = [
+  { id: "koordinator", ad: "1 · Koordinatör paketi (RU) — 13 istasyon kartı + noktada verilecek kartlar · 1 asıl, fotokopiyle 10",
+    f: () => dilIle("ru", () => zarfIle("Пакет координатора", koordinatorPaketi)) },
+  { id: "mariia", ad: "2 · Mariia paketi (RU) — hazırlık, ortak link, başlangıç ve final metni, Gölge oyunları + koordinatörlere dağıtılacak kartlar",
+    f: () => dilIle("ru", () => mariiaPaketi("Пакет Марии")) },
+  { id: "lider", ad: "3 · Lider kartları (10 takım: link + kod) — yalnız canlı sayfadan, PIN ile",
+    f: () => dilIle("ru", () => zarfIle("Карточка лидера", () => a6Sayfalar(takimNolari().map((n) => a6(liderKart(n)))))) },
+  { id: "oyuncu", ad: "3 · Oyuncu link kartları (10 takım)",
+    f: () => dilIle("ru", () => zarfIle("Карточка участников", () => a6Sayfalar(takimNolari().map((n) => a6(rotaKart(n)))))) },
+  { id: "okay", ad: "4 · Okay paketi (TR) — 1 ve 2'nin Türkçesi",
+    f: () => dilIle("tr", () => zarfIle("Okay · koordinatör kartları", koordinatorPaketi).concat(mariiaPaketi("Okay · Mariia paketi"))) }
 ];
 
-// ---------- Paket düzeni: 1 koordinatör görev zarfı (fotokopiyle çoğaltılır) + 10 lider kartı + 10 oyuncu link kartı + yönetici zarfı ----------
-function yoneticiKapak() {
-  // Organizatörün paketleme listesi: her iki dilde (oyunculara gitmez)
-  const sat = (ru, tr) => '<li><span class="kare"></span><span><b>' + E(tr) + '</b><span class="ru-alt">' + E(ru) + "</span></span></li>";
-  const h = '<div class="yz"><div class="ust-etiket">Yönetici zarfı · Конверт организатора</div><h1>İçindekiler <span>· Содержимое</span></h1>' +
-    '<p class="tr">Sayfalar bu sırayla basılır; her sayfanın kenarında ✉ işaretiyle hangi pakete ait olduğu yazar. · Внизу каждой страницы — ✉ и название пакета.</p>' +
-    '<h3>1 · Koordinatör görev zarfı — 1 asıl, fotokopiyle 10 · Конверт координатора — 1 оригинал, 10 копий</h3><p class="tr" style="margin:1mm 0 0">Bütün takımların görevi aynı olduğu için tek ortak paket: kapak, görev tanımı, rota tablosu, takım kontrol listesi (form; takım no elle yazılır), 10 noktanın koordinatör kartı (hikâye, görev, cevaplar, çanta ipuçları, ödül ve elmas), noktada takıma verilecek kartlar (eski fotoğraf, alışveriş listesi, baharat tarifi, şifre kartı + dikilitaş afişi A4), atasözü ve tekerleme listesi, tadım kontrol listesi, 3 bonus kartı (cevaplı). Her koordinatöre bir kopya. · Один общий пакет для всех: обложка, задачи, маршруты, лист команды, карточки 10 точек, карточки для команды, пословицы и скороговорки, дегустация, 3 бонуса.</p>' +
-    '<h3>2 · Lider kartları (10) — her takımın liderine · Карточки лидеров</h3><p class="tr" style="margin:1mm 0 0">Kişisel link (QR + kod), kurallar. Lider kodları yalnız PIN girilen canlı sayfada yüklenir: bu kartları oradan basın. · Личная ссылка (QR + код), правила, телефон организатора.</p>' +
-    '<h3>3 · Oyuncu link kartları (10) — her takıma bir tane · Карточки участников</h3><p class="tr" style="margin:1mm 0 0">Takım üyeleri için oyun ekranı QR\'ı ve takımın rotası. · QR экрана игры для участников и маршрут команды.</p>' +
-    '<h3>Genel · Общее</h3><ul class="ze-liste">' +
-    sat("Афиша с общей ссылкой — место сбора", "Ortak link afişi — toplanma yeri") +
-    sat("Слово Тени Цистерны на старте", "Başlangıç metni — Sarnıcın Gölgesi") +
-    sat("Финальный текст — Тень Цистерны и Гевхерли Ханым", "Final metni — Gölge ve Gevherli Hanım") +
-    sat("Игры Тени (Binbirdirek): правила и ответы — для Тени", "Gölge için oyun kartı (Binbirdirek): kurallar ve cevaplar") +
-    sat("Агенту Мурату (симиты): 10 карточек с фразой — по одной в конверт на каждую команду; у него же золотые монеты", "Ajan Murat'a (simitçi): 10 cümle kartı — her takım için bir zarfa; altın paralar da onda") +
-    sat("Ведущему в амфитеатре: пословицы и скороговорки", "Amfitiyatro sunucusuna: atasözü ve tekerleme listesi") + "</ul>" +
-    '<p class="kutu-not" style="margin-top:4mm">Fiziksel ödüller (inci — garsona, küpe — Gölge\'ye, altın yüzük — dondurmacıya, eski altın paralar — ajan Murat\'a, baharat kavanozu, aynalı kolye, çarşı için 300 TL\'lik zarflar ve elmaslar) basılmaz; koordinatör kartlarındaki malzeme listesine bakın (sayılar 10 takımın toplamıdır). 1 fiziksel elmas = oyunda 1.000 elmas. · Физические награды и алмазы не печатаются — см. реквизит в карточках координатора (количество — на все 10 команд).</p></div>';
-  return sayfa(h, "");
-}
-function yoneticiZarfi() {
-  if (KUCUK) return [yoneticiKapak()].concat(afis(), a6Sayfalar(sunucuKartlari().concat(finalKartlari(), noktaKartlari("oyun"))), muratKartlari(), amfiSunucu());
-  return [yoneticiKapak()].concat(afis(), sunucu(), final(), noktaSayfalari("oyun"), muratKartlari(), amfiSunucu());
-}
-function zarfBirimleri() {
-  return [
-    { id: "koordinator", ad: "1 · Koordinatör görev zarfı (1 asıl — fotokopiyle 10)", f: () => zarfIle({ ru: "Конверт координатора", tr: "Koordinatör görev zarfı" }, koordinatorZarfi) },
-    { id: "lider", ad: "2 · Lider kartları (10 takım: link + kod)", f: () => zarfIle({ ru: "Карточка лидера", tr: "Lider kartı" }, liderKartlari) },
-    { id: "oyuncu", ad: "3 · Oyuncu link kartları (10 takım)", f: () => zarfIle({ ru: "Карточка участников", tr: "Oyuncu kartı" }, oyuncuKartlari) },
-    { id: "yonetici", ad: "Yönetici zarfı", f: () => zarfIle({ ru: "Организатор", tr: "Yönetici" }, yoneticiZarfi) }
-  ];
-}
-
 // ---------- Arayüz ----------
-let DUZEN = "zarf";
-const SECIM = { zarf: null, bolum: null };
-function birimler() { return DUZEN === "zarf" ? zarfBirimleri() : BOLUMLER; }
+let SECIM = null;
 function ciz() {
   let h = "";
-  const sayilar = {}, B = birimler(), secili = SECIM[DUZEN];
-  B.forEach((b) => {
+  const sayilar = {};
+  PAKETLER.forEach((b) => {
     const sayfalar = b.f();
     sayilar[b.id] = sayfalar.length;
-    h += '<div class="bolum' + (secili.has(b.id) ? "" : " gizli") + '" data-bolum="' + b.id + '">' + sayfalar.join("") + "</div>";
+    h += '<div class="bolum' + (SECIM.has(b.id) ? "" : " gizli") + '" data-bolum="' + b.id + '">' + sayfalar.join("") + "</div>";
   });
   $("sayfalar").innerHTML = h;
   if (OLCER) OLCER.innerHTML = ""; // ölçüm hücresi baskıya girmesin
@@ -681,10 +541,10 @@ function ciz() {
     ku.textContent = eksik.length ? "⚠ " + (eksik.length === takimNolari().length ? "Lider kodları" : "Takım " + eksik.join(", ") + " lider kodu") +
       " yüklenemedi. Lider kartlarını bu hâlde BASMAYIN: sayfayı yenileyin (internet bağlantısını kontrol edin)." : "";
   }
-  const toplam = B.filter((b) => secili.has(b.id)).reduce((s, b) => s + sayilar[b.id], 0);
-  $("secim").innerHTML = B.map((b) => '<label><input type="checkbox" data-id="' + b.id + '"' + (secili.has(b.id) ? " checked" : "") + "> " +
-    E(b.ad) + " <small>(" + sayilar[b.id] + ")</small></label>").join("") + '<label><b>Seçili: ' + toplam + " sayfa</b></label>";
-  $("secim").querySelectorAll("input").forEach((i) => (i.onchange = () => { i.checked ? secili.add(i.dataset.id) : secili.delete(i.dataset.id); ciz(); }));
+  const toplam = PAKETLER.filter((b) => SECIM.has(b.id)).reduce((s, b) => s + sayilar[b.id], 0);
+  $("secim").innerHTML = PAKETLER.map((b) => '<label><input type="checkbox" data-id="' + b.id + '"' + (SECIM.has(b.id) ? " checked" : "") + "> " +
+    E(b.ad) + " <small>(" + sayilar[b.id] + " sayfa)</small></label>").join("") + "<label><b>Seçili: " + toplam + " A4 sayfa</b></label>";
+  $("secim").querySelectorAll("input").forEach((i) => (i.onchange = () => { i.checked ? SECIM.add(i.dataset.id) : SECIM.delete(i.dataset.id); ciz(); }));
 }
 function fotoOku(inp, tur) {
   inp.onchange = () => {
@@ -698,28 +558,13 @@ function fotoOku(inp, tur) {
 function baslat() {
   $("kilit").classList.add("gizli");
   $("arac").classList.remove("gizli");
-  const q = new URLSearchParams(location.search).get("bolum"), qd = new URLSearchParams(location.search).get("duzen");
-  SECIM.bolum = new Set(q ? q.split(",") : BOLUMLER.map((b) => b.id));
-  SECIM.zarf = new Set(zarfBirimleri().map((b) => b.id));
-  DUZEN = q || qd === "bolum" ? "bolum" : "zarf";
-  $("duzen").value = DUZEN;
-  $("duzen").onchange = () => { DUZEN = $("duzen").value; ciz(); };
-  let kagit = new URLSearchParams(location.search).get("kagit");
-  if (!kagit) { try { kagit = localStorage.getItem("kv_baski_kagit"); } catch (e) {} }
-  KUCUK = kagit !== "buyuk";
-  $("kagit").value = KUCUK ? "kucuk" : "buyuk";
-  $("kagit").onchange = () => { KUCUK = $("kagit").value === "kucuk"; try { localStorage.setItem("kv_baski_kagit", KUCUK ? "kucuk" : "buyuk"); } catch (e) {} ciz(); };
-  let dil = new URLSearchParams(location.search).get("dil");
-  if (!dil) { try { dil = localStorage.getItem("kv_baski_dil"); } catch (e) {} }
-  RU = dil === "ru";
-  $("dilModu").value = RU ? "ru" : "iki";
-  $("dilModu").onchange = () => { RU = $("dilModu").value === "ru"; try { localStorage.setItem("kv_baski_dil", RU ? "ru" : "iki"); } catch (e) {} document.body.classList.toggle("yalniz-ru", RU); ciz(); };
-  document.body.classList.toggle("yalniz-ru", RU);
+  const q = new URLSearchParams(location.search).get("paket");
+  SECIM = new Set(q ? q.split(",") : PAKETLER.map((b) => b.id));
   FOTO.iz = (VERI.istasyonlar.iz || {}).gorsel || null;
   fotoOku($("fotoYol"), "iz");
   $("yazdirBtn").onclick = () => window.print();
-  $("hepsi").onclick = () => { SECIM[DUZEN] = new Set(birimler().map((b) => b.id)); ciz(); };
-  $("hicbiri").onclick = () => { SECIM[DUZEN] = new Set(); ciz(); };
+  $("hepsi").onclick = () => { SECIM = new Set(PAKETLER.map((b) => b.id)); ciz(); };
+  $("hicbiri").onclick = () => { SECIM = new Set(); ciz(); };
   ciz();
   document.body.dataset.hazir = "1";
 }
@@ -732,7 +577,7 @@ function yaziTipleri() {
 (async function () {
   try {
     await veriYukle();
-    await KONUM_TAZE; // baskıdaki harita QR'ları panelin son konumlarını kullansın
+    await KONUM_TAZE;
     const r = await fetch("materyal.json?t=" + Date.now());
     M = await r.json();
     await yaziTipleri();

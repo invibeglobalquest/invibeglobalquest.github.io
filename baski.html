@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Baskı paketi · 1001 Direk Quest</title>
-<link rel="stylesheet" href="vendor/fonts/fonts.css?v=24.12zl">
-<link rel="stylesheet" href="baski.css?v=24.12zl">
+<link rel="stylesheet" href="vendor/fonts/fonts.css?v=24.12zm">
+<link rel="stylesheet" href="baski.css?v=24.12zm">
 </head>
 <body>
 <div id="kilit" class="kilit">
@@ -25,12 +25,10 @@
   <p class="kod-uyari gizli" id="kodUyari" role="alert"></p>
   <button type="button" class="yazdir" id="yazdirBtn">🖨 Seçilenleri yazdır</button>
   <a href="yonetici.html">← Yönetici paneli</a>
-  <p class="not">A4 · Yazdır penceresinde: Kenar boşlukları «Yok», ölçek %100, «Arka plan grafikleri» açık, «Üstbilgi ve altbilgi» kapalı. Kartlar A6: kesik çizgilerden kesilir (yatay kartlar sayfada yan döner). Afişler ve yönetici kapağı A4.</p>
+  <p class="not">A4 · Yazdır penceresinde: Kenar boşlukları «Yok», ölçek %100, «Arka plan grafikleri» açık, «Üstbilgi ve altbilgi» kapalı. Bütün kartlar A6: A4'e 4 kart, kesik çizgilerden kesilir (yatay kartlar sayfada yan durur). Her kartın kenarında hangi pakete ait olduğu yazar.</p>
+  <p class="not">1 · Koordinatör paketi: 1 asıl basın, fotokopiyle 10 çoğaltın (10 nokta + 3 bonus kartı, her birinin ardından noktada verilecek kartlar). 2 · Mariia paketi: «Koordinatörler için» sayfaları yeni A4'ten başlar — onları da 10 kopya çekin. 3 · Lider kartları yalnız bu canlı sayfadan, PIN ile. 4 · Okay paketi: 1 ve 2'nin Türkçesi.</p>
   <div class="girdi">
-    <label>Düzen <select id="duzen"><option value="zarf">Paket (koordinatör zarfı + lider kartları + oyuncu kartları + yönetici)</option><option value="bolum">Bölüm bölüm</option></select></label>
-    <label>Kâğıt <select id="kagit"><option value="kucuk">A6 kartlar (A4'e 4, kesilir)</option><option value="buyuk">Büyük A5 (A4'e 2 kart)</option></select></label>
-    <label>Dil <select id="dilModu"><option value="iki">Rusça + Türkçe (organizatör için)</option><option value="ru">Sadece Rusça (oyunculara basılacak)</option></select></label>
-    <label>Görev 5 eski fotoğraf <input type="file" id="fotoYol" accept="image/*"></label>
+    <label>Eski fotoğraf (nokta 2) <input type="file" id="fotoYol" accept="image/*"></label>
     <span><button type="button" id="hepsi">Hepsini seç</button> <button type="button" id="hicbiri">Hiçbirini seçme</button></span>
   </div>
   <div class="secim" id="secim"></div>
@@ -38,8 +36,8 @@
 
 <main id="sayfalar"></main>
 
-<script src="vendor/qrcode/qrcode.js?v=24.12zl"></script>
-<script src="common.js?v=24.12zl"></script>
-<script src="baski.js?v=24.12zl"></script>
+<script src="vendor/qrcode/qrcode.js?v=24.12zm"></script>
+<script src="common.js?v=24.12zm"></script>
+<script src="baski.js?v=24.12zm"></script>
 </body>
 </html>

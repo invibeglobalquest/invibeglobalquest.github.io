@@ -48,8 +48,8 @@
   "gorevli": {
     "ziyafet": {
       "malzeme": {
-        "ru": "На столе (2-й этаж, без стульев): повязки на глаза ×15 и песочные часы (1 минута). Официант приносит тарелочки: 10 продуктов турецкого завтрака на команду (+ безопасная тарелка для аллергиков — варёное яйцо). Салфетки, зубочистки; дегустационный чек-лист с ответами (в конверте координатора); жемчужины ×12 (у официанта), алмазы",
-        "tr": "Masada (2. kat, sandalyesiz): göz bağı ×15 ve kum saati (1 dakika). Garson tabakları getirir: takım başı 10 kahvaltı ürünü (+ alerjisi olanlar için güvenli tabak — haşlanmış yumurta). Peçete, kürdan; cevaplı tadım kontrol listesi (koordinatör zarfında); inci ×12 (garsonda), elmas"
+        "ru": "На столе (2-й этаж, без стульев): повязки на глаза ×15 и песочные часы (1 минута). Официант приносит тарелочки: 10 продуктов турецкого завтрака на команду (+ безопасная тарелка для аллергиков — варёное яйцо). Салфетки, зубочистки; дегустационный чек-лист с ответами (в пакете координатора, после карточки точки); жемчужины ×12 (у официанта), алмазы",
+        "tr": "Masada (2. kat, sandalyesiz): göz bağı ×15 ve kum saati (1 dakika). Garson tabakları getirir: takım başı 10 kahvaltı ürünü (+ alerjisi olanlar için güvenli tabak — haşlanmış yumurta). Peçete, kürdan; cevaplı tadım kontrol listesi (koordinatör paketinde, nokta kartından sonra); inci ×12 (garsonda), elmas"
       },
       "puan": {
         "ru": "Сначала спросите про аллергию. Все пробуют одновременно — 1 минута; потом, не снимая повязок, по очереди называют. Ответы — в дегустационный чек-лист (команде не показывайте). Не менее 5 верных → жемчужина (вручает официант). 8 верных → 1 алмаз, 10 верных → 2 алмаза.",
@@ -69,21 +69,21 @@
     },
     "simit": {
       "malzeme": {
-        "ru": "У агента Мурата: 10 конвертов с карточкой-фразой (по одному на команду; печатаются в конверте организатора) и старинные золотые монеты (по горсти на команду). У координатора — алмазы. Симиты команда покупает сама.",
-        "tr": "Ajan Murat'ta: cümle kartlı 10 zarf (takım başına bir; yönetici zarfında basılır) ve eski altın paralar (takım başı bir avuç). Koordinatörde elmas. Simidi takım kendisi alır."
+        "ru": "Карточка с фразой — в пакете координатора, после карточки точки (передайте агенту Мурату для конверта или отдайте команде сами). У Мурата — старинные золотые монеты (по горсти на команду). У координатора — алмазы. Симиты команда покупает сама.",
+        "tr": "Cümle kartı koordinatör paketinde, nokta kartından sonra (zarfa koyması için ajan Murat'a verin ya da takıma kendiniz verin). Murat'ta eski altın paralar (takım başı bir avuç). Koordinatörde elmas. Simidi takım kendisi alır."
       },
       "puan": { "ru": "Один человек — одно слово, 3 попытки. Фраза сказана и симиты куплены → золотые монеты (выдаёт Мурат). С первой попытки → 1 алмаз (выдаёте вы).", "tr": "Bir kişi bir kelime, 3 deneme. Cümle söylendi ve simit alındı → altın paralar (Murat verir). İlk denemede → 1 elmas (siz verirsiniz)." }
     },
     "iz": {
-      "malzeme": { "ru": "Распечатанная старинная фотография — в конверте координатора (передайте команде; после задания она остаётся у команды как артефакт)", "tr": "Basılı eski fotoğraf koordinatör zarfında (takıma verin; görevden sonra artefakt olarak takımda kalır)" },
+      "malzeme": { "ru": "Распечатанная старинная фотография — в пакете координатора (передайте команде; после задания она остаётся у команды как артефакт)", "tr": "Basılı eski fotoğraf koordinatör paketinde (takıma verin; görevden sonra artefakt olarak takımda kalır)" },
       "puan": { "ru": "Та же точка, тот же ракурс, 9 человек стоят на тех же местах и в тех же позах. Лидер загружает снимок как фото с наградой → старинная фотография.", "tr": "Aynı nokta, aynı açı, 9 kişi aynı yerlerde ve aynı pozlarda. Lider fotoğrafı ödül fotoğrafı olarak yükler → eski fotoğraf." }
     },
     "dikilitas": {
-      "malzeme": { "ru": "Конверт для команды: карточка с символами, ручка и листок бумаги для слова; плакат «Послание обелиска» — в конверте координатора", "tr": "Takım zarfı: simge kartı, kalem ve kelime için kâğıt; «Dikilitaşın mesajı» afişi koordinatör zarfında" },
+      "malzeme": { "ru": "Конверт для команды: карточка с символами, ручка и листок бумаги для слова; плакат «Послание обелиска» и карточка с символами — в пакете координатора", "tr": "Takım zarfı: simge kartı, kalem ve kelime için kâğıt; «Dikilitaşın mesajı» afişi ve simge kartı koordinatör paketinde" },
       "puan": { "ru": "Верно разгаданное слово, записанное на листке → заклинание. Свёрток команда кладёт в сундук в финале.", "tr": "Doğru çözülüp kâğıda yazılan kelime → büyü sözü. Takım ruloyu finalde sandığa koyar." }
     },
     "baharat": {
-      "malzeme": { "ru": "Карточка-рецепт — в конверте координатора (выдайте команде); механические весы (шаг 1 г), ложечки, 10 видов специй по рецепту (сумах, карри, заатар, куркума, перец хлопьями, исот, зира, чёрный перец, корица, молотый красный перец), баночки ×12, алмазы", "tr": "Tarif kartı koordinatör zarfında (takıma verin); mekanik terazi (1 g), kaşıklar, tarifteki 10 çeşit baharat (sumak, köri, zahter, zerdeçal, pul biber, isot, kimyon, karabiber, tarçın, kırmızı toz biber), kavanoz ×12, elmas" },
+      "malzeme": { "ru": "Карточка-рецепт — в пакете координатора (выдайте команде); механические весы (шаг 1 г), ложечки, 10 видов специй по рецепту (сумах, карри, заатар, куркума, перец хлопьями, исот, зира, чёрный перец, корица, молотый красный перец), баночки ×12, алмазы", "tr": "Tarif kartı koordinatör paketinde (takıma verin); mekanik terazi (1 g), kaşıklar, tarifteki 10 çeşit baharat (sumak, köri, zahter, zerdeçal, pul biber, isot, kimyon, karabiber, tarçın, kırmızı toz biber), kavanoz ×12, elmas" },
       "puan": { "ru": "Ровно 75 г → баночка специй и 1 алмаз. От 65 до 85 г → только баночка. Ошибка больше 10 г → задание не засчитано.", "tr": "Tam 75 g → baharat kavanozu ve 1 elmas. 65–85 g → yalnızca kavanoz. 10 g'dan fazla sapma → görev başarısız." }
     },
     "canta": {
@@ -91,11 +91,11 @@
       "puan": { "ru": "Три попытки; первая подсказка — до первой попытки, следующая — после каждой неудачи. Нашли с первой попытки → кулон и 1 алмаз. Со второй или третьей → только кулон.", "tr": "Üç hak; ilk ipucu ilk denemeden önce, sonraki her başarısız denemeden sonra. İlk denemede → kolye ve 1 elmas. İkinci ya da üçüncü denemede → yalnızca kolye." }
     },
     "pazar": {
-      "malzeme": { "ru": "Список покупок — в конверте координатора (выдайте команде); конверты с деньгами ×10 (по 300 TL; координатор передаёт лидеру), секундомер, алмазы", "tr": "Alışveriş listesi koordinatör zarfında (takıma verin); nakit zarfı ×10 (300'er TL; koordinatör lidere verir), kronometre, elmas" },
+      "malzeme": { "ru": "Список покупок — в пакете координатора (выдайте команде); конверты с деньгами ×10 (по 300 TL; координатор передаёт лидеру), секундомер, алмазы", "tr": "Alışveriş listesi koordinatör paketinde (takıma verin); nakit zarfı ×10 (300'er TL; koordinatör lidere verir), kronometre, elmas" },
       "puan": { "ru": "Все 5 предметов куплены в рамках бюджета, выбор объяснён → пять символов. Быстрее 10 минут → 1 алмаз. Символы участвуют в финальном ритуале.", "tr": "5 eşya bütçe içinde alındı, seçim açıklandı → beş sembol. 10 dakikadan kısa → 1 elmas. Semboller final ritüelinde kullanılır." }
     },
     "amfi": {
-      "malzeme": { "ru": "Ведущий задания на точке (его список пословиц и скороговорок — в конверте организатора); копия списка — в конверте координатора; секундомер, алмазы", "tr": "Noktada görev sunucusu (atasözü ve tekerleme listesi yönetici zarfında); listenin bir kopyası koordinatör zarfında; kronometre, elmas" },
+      "malzeme": { "ru": "Ведущий задания на точке; пословицы (для ведущего, команде не показывать) и скороговорки (отдать команде) — в пакете координатора, после карточки точки; секундомер, алмазы", "tr": "Noktada görev sunucusu; atasözleri (sunucu için, takıma gösterilmez) ve tekerlemeler (takıma verilir) koordinatör paketinde, nokta kartından sonra; kronometre, elmas" },
       "puan": { "ru": "15 секунд на пословицу; верное или близкое по смыслу продолжение — 1 балл. Не менее 5 → фрагмент артефакта. Бонус: 3 скороговорки на выбор команды → 1 алмаз (выдаёт координатор).", "tr": "Her atasözü 15 saniye; doğru ya da anlamca yakın devam 1 puan. En az 5 → artefakt parçası. Bonus: takımın seçtiği 3 tekerleme → 1 elmas (koordinatör verir)." }
     }
   },
