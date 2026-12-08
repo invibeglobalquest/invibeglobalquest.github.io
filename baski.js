@@ -187,6 +187,14 @@ function eskifotoKart(n) {
     '<p class="giris">' + ru + "</p>" + fotoAlan("iz", 76) + trY('<p class="tr" style="margin-top:2mm">' + tr + "</p>") + "</div>";
 }
 
+// A6 · yatay: çekim noktasının bugünkü hâli, yalnız koordinatör için (eski fotoğraf kartından sonra)
+function izBugunKart() {
+  const s = ist("iz");
+  return '<div class="cerceve fk">' + yarimBaslik(s.baslik.ru, ik("Точка съёмки сегодня", "Çekim noktası bugün") + " · " + ik("только для координатора", "yalnız koordinatör")) +
+    '<div class="fk-govde"><div class="foto-alan"><img src="' + E(s.bugun_gorsel) + '" alt=""></div><div><p>' +
+    ik("Так место старинного снимка выглядит сегодня. По нему вы узнаете точку и поможете команде, если она ищет не там.", "Eski fotoğrafın çekildiği yer bugün böyle görünüyor. Noktayı bununla tanır, takım yanlış yerde ararsa yardım edersiniz.") +
+    '</p><p class="tr" style="margin-top:2mm">' + ik("Команде не показывайте: место она находит сама по старинной фотографии.", "Takıma göstermeyin: yeri eski fotoğraftan kendisi bulur.") + "</p></div></div></div>";
+}
 // Simitçi: Türkçe cümle, her kelimenin altında okunuşu (kişi başı en fazla bir kelime)
 function simitKart(n) {
   const c = M.simit_cumle;
@@ -227,8 +235,9 @@ function ozelBolum(id) {
       return '<div class="cevap" style="margin-top:4mm"><b>' + ik("Рецепт", "Tarif") + ":</b> " + M.baharatlar.map((b) => E(b.ru) + " " + b.g + " г").join(", ") + " = " + baharatToplam() + " г</div>";
     case "amfi": return '<p class="kutu-not" style="margin-top:4mm">' + ik("Пословицы (20) и скороговорки (10) — на следующих карточках: читайте начало пословицы, команда продолжает и объясняет смысл. Бонус: 3 скороговорки на выбор команды — 1 алмаз.", "Atasözleri (20) ve tekerlemeler (10) sonraki kartlarda: atasözünün başını okuyun, takım devamını getirip anlamını açıklar. Bonus: takımın seçtiği 3 tekerleme — 1 elmas.") + "</p>";
     case "simit": return '<div class="cevap" style="margin-top:4mm"><b>' + ik("Фраза", "Cümle") + ":</b> " + E(M.simit_cumle.kelimeler.map((k) => k[0]).join(" ")) + '<br><span class="tr">' + E(M.simit_cumle.ru) + "</span></div>";
-    case "iz": return '<p class="kutu-not" style="margin-top:4mm">' + ik("Сверьте со старинной фотографией (следующая карточка): точка, ракурс, 9 человек, места и позы.", "Sonraki karttaki eski fotoğrafla karşılaştırın: nokta, açı, 9 kişi, yerler ve pozlar.") + "</p>" +
-      // koordinatör için çekim noktasının bugünkü hâli (oyunculara gösterilmez)
+    // A6'da eski fotoğraf ve bugünkü hâl hemen arkadaki yatay kartlarda (talimat da orada): not gerekmez
+    case "iz": return KUCUK ? "" : '<p class="kutu-not" style="margin-top:4mm">' + ik("Сверьте со старинной фотографией (следующая карточка): точка, ракурс, 9 человек, места и позы.", "Sonraki karttaki eski fotoğrafla karşılaştırın: nokta, açı, 9 kişi, yerler ve pozlar.") + "</p>" +
+      // koordinatör için çekim noktasının bugünkü hâli (oyunculara gösterilmez); A6'da ayrı yatay kart (izBugunKart)
       (ist("iz").bugun_gorsel ? '<figure class="iz-bugun"><img src="' + E(ist("iz").bugun_gorsel) + '" alt=""><figcaption>' + ik("Точка съёмки сегодня", "Çekim noktası bugün") + "</figcaption></figure>" : "");
     case "ziyafet":
       return '<p class="kutu-not" style="margin-top:4mm">' + ik("Ответы (10 продуктов и ингредиенты) — в дегустационной карточке (следующая карточка): отмечайте там верные ответы, команде не показывайте.",
@@ -558,7 +567,7 @@ function listeSayfasi(tur) {
 // noktanın ek kartları (A6) / sayfaları (büyük kâğıt): koordinatörün listeleri ve cevap kartı + noktada takıma verilen kartlar; fotoğraflılar yatay
 const NOKTA_EKLERI = {
   amfi: { k: () => listeKartlari("atasozu").concat(listeKartlari("tekerleme")), f: () => [listeSayfasi("atasozu"), listeSayfasi("tekerleme")] },
-  iz: { k: () => [a6(eskifotoKart(), true)], f: () => yarimlar([eskifotoKart()], "") },
+  iz: { k: () => [a6(eskifotoKart(), true)].concat(ist("iz").bugun_gorsel ? [a6(izBugunKart(), true)] : []), f: () => yarimlar([eskifotoKart()], "") },
   pazar: { k: () => [a6(alisverisKart())], f: () => yarimlar([alisverisKart()], "") },
   ziyafet: { k: () => tadimKart(), f: () => [sayfa(tadimKart(null, true), "Koordinatör tadım kartı (Palude)")] },
   baharat: { k: () => [a6(baharatKart())], f: () => yarimlar([baharatKart()], "") },
