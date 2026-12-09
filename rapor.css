@@ -21,7 +21,7 @@ body.rapor-sayfa { background: var(--bg); }
 .r-takim { margin: 0; font-weight: 800; }
 .r-uyari { color: var(--amber); font-weight: 700; }
 .t-rozet { display: inline-grid; place-items: center; min-width: 1.7em; height: 1.7em; padding: 0 .35em; border-radius: 999px;
-  background: var(--renk, var(--altin)); color: #fff; font-weight: 800; font-size: .88em; vertical-align: .05em; }
+  background: var(--renk, var(--altin)); color: var(--renk-yazi, #fff); font-weight: 800; font-size: .88em; vertical-align: .05em; }
 .r-ozet { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 12px 0 4px; }
 .r-ozet div { text-align: center; border: 1px solid var(--cizgi); border-radius: 10px; padding: 7px 4px; background: var(--kart2); }
 .r-ozet small { display: block; font-size: .66rem; font-weight: 800; color: var(--soluk); text-transform: uppercase; letter-spacing: .04em; line-height: 1.2; }

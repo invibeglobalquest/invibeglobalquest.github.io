@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Baskı paketi · 1001 Direk Quest</title>
-<link rel="stylesheet" href="vendor/fonts/fonts.css?v=24.12zo">
-<link rel="stylesheet" href="baski.css?v=24.12zo">
+<link rel="stylesheet" href="vendor/fonts/fonts.css?v=24.12zp">
+<link rel="stylesheet" href="baski.css?v=24.12zp">
 </head>
 <body>
 <div id="kilit" class="kilit">
@@ -25,8 +25,8 @@
   <p class="kod-uyari gizli" id="kodUyari" role="alert"></p>
   <button type="button" class="yazdir" id="yazdirBtn">🖨 Seçilenleri yazdır</button>
   <a href="yonetici.html">← Yönetici paneli</a>
-  <p class="not">A4 · Yazdır penceresinde: Kenar boşlukları «Yok», ölçek %100, «Arka plan grafikleri» açık, «Üstbilgi ve altbilgi» kapalı. Bütün kartlar A6: A4'e 4 kart, kesik çizgilerden kesilir (yatay kartlar sayfada yan durur). Her kartın kenarında hangi pakete ait olduğu yazar.</p>
-  <p class="not">1 · Koordinatör paketi: 1 asıl basın, fotokopiyle 10 çoğaltın (10 nokta + 3 bonus kartı, her birinin ardından noktada verilecek kartlar). 2 · Mariia paketi: «Koordinatörler için» sayfaları yeni A4'ten başlar — onları da 10 kopya çekin. 3 · Lider kartları yalnız bu canlı sayfadan, PIN ile. 4 · Okay paketi: 1 ve 2'nin Türkçesi.</p>
+  <p class="not">A4 · Yazdır penceresinde: Kenar boşlukları «Yok», ölçek %100, «Arka plan grafikleri» açık, «Üstbilgi ve altbilgi» kapalı, <b>çift taraflı — uzun kenardan çevir</b> (dikey A4'ün varsayılanı). Her kâğıdın önü ve arkası art arda iki sayfadır. Bütün kartlar A6: A4'e 4 kart, kesik çizgilerden kesilir (yatay kartlar sayfada yan durur). Kestikten sonra her kâğıdı sol üst → sağ üst → sol alt → sağ alt sırayla üst üste koyun, sonra sıradaki kâğıt: paketteki sıra budur. Her kartın altında takım/paket, nokta ve sayfa no yazar (önde 1/6 → arkasında 2/6). Önce ilk kâğıdı düz kâğıda deneme basın ve ışığa tutun.</p>
+  <p class="not">1 · Koordinatör paketi: 10 takımın her biri ayrı set, kendi renginde ve rota sırasıyla, her takım yeni A4'ten (tek takım: adrese <code>?paket=koordinator&amp;takim=3</code>). Takıma verilen/gösterilen kartın arkasına cevaplı kart gelmez; bir noktanın kartı öteki noktanınkiyle aynı karta düşmez. 2 · Mariia paketi. 3 · Lider kartları yalnız bu canlı sayfadan, PIN ile. 4 · Okay paketi: koordinatör kartları (nokta sırasıyla) ve Mariia paketinin Türkçesi.</p>
   <div class="girdi">
     <label>Eski fotoğraf (nokta 2) <input type="file" id="fotoYol" accept="image/*"></label>
     <span><button type="button" id="hepsi">Hepsini seç</button> <button type="button" id="hicbiri">Hiçbirini seçme</button></span>
@@ -36,8 +36,8 @@
 
 <main id="sayfalar"></main>
 
-<script src="vendor/qrcode/qrcode.js?v=24.12zo"></script>
-<script src="common.js?v=24.12zo"></script>
-<script src="baski.js?v=24.12zo"></script>
+<script src="vendor/qrcode/qrcode.js?v=24.12zp"></script>
+<script src="common.js?v=24.12zp"></script>
+<script src="baski.js?v=24.12zp"></script>
 </body>
 </html>

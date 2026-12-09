@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zo";
+const UYGULAMA_SURUM = "24.12zp";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -104,7 +104,7 @@ const METIN = {
     kurulumBtn: "Настроить защищённый режим", kurulumTamam: "Аккаунты созданы. Теперь вставьте правила ниже в Firebase и сообщите, что готово.",
     kurallarKopyala: "Скопировать правила", girisHata: "Не удалось войти. Проверьте интернет.",
     ekBaslat: "Начать показ", ekTamEkran: "Полный экран", ekFinalVideo: "Финальное видео", ekSiralama: "Таблица команд", ekFotolar: "Фото квеста", ekFotoYok: "Ждём первые фото…",
-    ekOlaylar: "Последние события", ekArtefakt: "Команда {n} получила артефакт", ekFinal: "Команда {n} вернулась в цистерну!", ekBasladi: "с начала квеста"
+    ekOlaylar: "Последние события", ekArtefakt: "{n} получила артефакт", ekFinal: "{n} вернулась в цистерну!", ekBasladi: "с начала квеста"
   },
   tr: {
     takimSec: "Takımınızı seçin", takim: "Takım", ilkNokta: "İlk nokta: {x}",
@@ -189,7 +189,7 @@ const METIN = {
     kurulumBtn: "Güvenli modu kur", kurulumTamam: "Hesaplar oluşturuldu. Şimdi aşağıdaki kuralları Firebase'e yapıştırın ve bana haber verin.",
     kurallarKopyala: "Kuralları kopyala", girisHata: "Giriş yapılamadı. İnterneti kontrol edin.",
     ekBaslat: "Gösterimi başlat", ekTamEkran: "Tam ekran", ekFinalVideo: "Final videosu", ekSiralama: "Takım sıralaması", ekFotolar: "Quest fotoğrafları", ekFotoYok: "İlk fotoğraflar bekleniyor…",
-    ekOlaylar: "Son olaylar", ekArtefakt: "Takım {n} artefakt kazandı", ekFinal: "Takım {n} sarnıca döndü!", ekBasladi: "başlangıçtan beri"
+    ekOlaylar: "Son olaylar", ekArtefakt: "{n} artefakt kazandı", ekFinal: "{n} sarnıca döndü!", ekBasladi: "başlangıçtan beri"
   }
 };
 function t(k, v) {
@@ -316,6 +316,31 @@ function rotaAl(takim, kayit) {
 function takimNolari() {
   return Object.keys(VERI.rotalar).sort((a, b) => a - b);
 }
+// Takım renkleri: yağmurlukların renkleri (organizatörün 9 Aralık fotoğraflarından). Takım n = TAKIM_RENK[n-1].
+// yazi: rengin üstündeki yazı (açık renklerde koyu). Ad: «1. Sarı takım» / «1. Жёлтая команда»; takım kendi adını da yazabilir.
+const TAKIM_RENK = [
+  { hex: "#d9a21f", yazi: "#241b06", tr: "Sarı", ru: "Жёлтая" },
+  { hex: "#c8302a", yazi: "#ffffff", tr: "Kırmızı", ru: "Красная" },
+  { hex: "#1a66b0", yazi: "#ffffff", tr: "Mavi", ru: "Синяя" },
+  { hex: "#5e6130", yazi: "#ffffff", tr: "Yeşil", ru: "Зелёная" },
+  { hex: "#46309a", yazi: "#ffffff", tr: "Mor", ru: "Фиолетовая" },
+  { hex: "#cc86be", yazi: "#2a1426", tr: "Pembe", ru: "Розовая" },
+  { hex: "#6b2233", yazi: "#ffffff", tr: "Bordo", ru: "Бордовая" },
+  { hex: "#262a45", yazi: "#ffffff", tr: "Lacivert", ru: "Тёмно-синяя" },
+  { hex: "#575a5f", yazi: "#ffffff", tr: "Gri", ru: "Серая" },
+  { hex: "#18191a", yazi: "#ffffff", tr: "Siyah", ru: "Чёрная" }
+];
+function takimRenk(n) {
+  const i = parseInt(n, 10) - 1, k = TAKIM_RENK.length;
+  return TAKIM_RENK[((i % k) + k) % k] || TAKIM_RENK[0];
+}
+function renkStil(n) { const c = takimRenk(n); return "--renk:" + c.hex + ";--renk-yazi:" + c.yazi; }
+// renk adıyla takım: «Sarı takım» / «Жёлтая команда»; numaralı: «1. Sarı takım»
+function takimRenkAdi(n, dil) { const c = takimRenk(n); return (dil || DIL) === "tr" ? c.tr + " takım" : c.ru + " команда"; }
+function takimEtiket(n, dil) { return n + ". " + takimRenkAdi(n, dil); }
+// takım kendi adını yazdıysa ardına eklenir; numara rozeti yanında numarasız (takimRenkTamAd)
+function takimTamAd(n, ad, dil) { return takimEtiket(n, dil) + (ad ? " · " + ad : ""); }
+function takimRenkTamAd(n, ad, dil) { return takimRenkAdi(n, dil) + (ad ? " · " + ad : ""); }
 
 // ---------- Güvenli mod (Firebase Authentication REST) ----------
 // data.json → etkinlik.firebase_api_key + guvenli:true olunca aktif. Yoksa açık mod (eski davranış).
@@ -620,7 +645,7 @@ async function fotoHazirla(dosya) {
 function tesekkurMetni(n, ad) {
   const m = VERI && VERI.tesekkur;
   if (!m) return null;
-  const takim = String(n) + (ad ? " «" + ad + "»" : "");
+  const takim = takimRenkAdi(n) + (ad ? " «" + ad + "»" : "");
   return { hitap: TL(m.hitap || {}).replace("{n}", takim), paragraflar: m[DIL] || m.ru || [], imza: TL(m.imza || {}) };
 }
 function tesekkurHTML(n, ad) {

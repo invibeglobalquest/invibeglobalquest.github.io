@@ -2,7 +2,6 @@
 "use strict";
 GUVEN.anahtar = "kv_oturum_y";
 
-const RENK = ["#b3261e", "#c25a00", "#8d7200", "#2f7d52", "#0f7c7c", "#2364aa", "#6f3bb0", "#b0306d", "#6d4c3d", "#44546a"];
 let TAKIMLAR = {}, KUCUK = {}, YONETIM = {};
 let fotoListe = [], fotoSira = 0, fotoAktif = 0;
 const tamFotoOnbellek = new Map();
@@ -10,7 +9,7 @@ let gorulen = null;           // daha önce görülen olaylar (ilk yüklemede du
 const duyuruKuyruk = [];
 let duyuruSuruyor = false;
 
-function renk(n) { return RENK[(parseInt(n, 10) - 1 + 100) % RENK.length]; }
+function renk(n) { return takimRenk(n).hex; }
 function kayit(n) { return TAKIMLAR[n] || {}; }
 function rotaN(n) { return rotaAl(n, TAKIMLAR[n]); }
 function artVar(n, id) {
@@ -47,9 +46,9 @@ function siraCiz() {
   const eski = {};
   document.querySelectorAll(".e-satir").forEach((li) => (eski[li.dataset.n] = li.classList.contains("parla")));
   $("eListe").innerHTML = satir.map((s, i) => {
-    const ad = s.k.ad ? esc(s.k.ad) : esc(t("takim")) + " " + esc(s.n);
+    const ad = s.k.ad ? esc(s.k.ad) : esc(takimRenkAdi(s.n));
     const bar = s.r.map((id) => { const a = (s.k.adimlar || {})[id] || {}; return "<i class=\"" + (a.bitis ? (artVar(s.n, id) ? "art" : "tamam") : "") + "\"></i>"; }).join("");
-    return '<li class="e-satir' + (i === 0 && s.d.faz !== "baslamadi" ? " ilk" : "") + (eski[s.n] ? " parla" : "") + '" data-n="' + esc(s.n) + '" style="--renk:' + renk(s.n) + '">' +
+    return '<li class="e-satir' + (i === 0 && s.d.faz !== "baslamadi" ? " ilk" : "") + (eski[s.n] ? " parla" : "") + '" data-n="' + esc(s.n) + '" style="' + renkStil(s.n) + '">' +
       '<span class="e-sira-no">' + (i + 1) + '</span><span class="e-no">' + esc(s.n) + '</span><span class="e-ad"><b>' + ad + "</b><small>" + durumYazi(s) + "</small></span>" +
       '<span class="e-ilerleme">' + bar + '</span><span class="e-sayi"><b>' + s.art + "</b><small>" + esc(t("artefaktlar")) + '</small></span><span class="e-sayi"><b>' + elmasYaz(s.puan) + "</b><small>" + esc(t("puan")) + "</small></span></li>";
   }).join("");
@@ -78,7 +77,7 @@ function olaylar() {
   return L2.sort((a, b) => b.ts - a.ts);
 }
 function akisCiz(ol) {
-  const ad = (o) => "<b>" + esc((kayit(o.n).ad) || t("takim") + " " + o.n) + "</b>";
+  const ad = (o) => "<b>" + esc((kayit(o.n).ad) || takimEtiket(o.n)) + "</b>";
   const ist = (id) => TL((VERI.istasyonlar[id] || VERI.yol_gorevleri[id] || {}).baslik);
   const metin = ol.slice(0, 12).map((o) => {
     if (o.tur === "varis") return "<span>" + saat(o.ts) + " · " + ad(o) + " — " + esc(ist(o.id)) + "</span>";
@@ -104,13 +103,14 @@ function duyuruOynat() {
   duyuruSuruyor = true;
   const o = duyuruKuyruk.shift(), d = $("eDuyuru"), ad = kayit(o.n).ad;
   if (o.tur === "final") {
-    d.innerHTML = '<div class="d-ikon">' + ikon("sarnic") + "</div><p>" + esc(t("ekFinal", { n: o.n })) + "</p><h3>" + esc(ad || t("takim") + " " + o.n) + "</h3>";
+    d.innerHTML = '<div class="d-ikon">' + ikon("sarnic") + "</div><p>" + esc(t("ekFinal", { n: takimEtiket(o.n) })) + "</p><h3>" + esc(ad || takimEtiket(o.n)) + "</h3>";
   } else {
     const ist = VERI.istasyonlar[o.id], art = artVar(o.n, o.id);
-    d.innerHTML = '<div class="d-ikon">' + noktaIkon(o.id) + "</div><p>" + esc(art ? t("ekArtefakt", { n: o.n }) : t("kutGorev")) + "</p><h3>" +
-      esc(art ? TL(ist.artefakt) : TL(ist.baslik)) + "</h3><small>" + esc(ad || t("takim") + " " + o.n) + " · " + esc(TL(ist.baslik)) + "</small>";
+    d.innerHTML = '<div class="d-ikon">' + noktaIkon(o.id) + "</div><p>" + esc(art ? t("ekArtefakt", { n: takimEtiket(o.n) }) : t("kutGorev")) + "</p><h3>" +
+      esc(art ? TL(ist.artefakt) : TL(ist.baslik)) + "</h3><small>" + esc(ad || takimEtiket(o.n)) + " · " + esc(TL(ist.baslik)) + "</small>";
   }
   d.style.setProperty("--renk", renk(o.n));
+  d.style.setProperty("--renk-yazi", takimRenk(o.n).yazi);
   d.classList.add("acik");
   setTimeout(() => { d.classList.remove("acik"); setTimeout(() => { duyuruSuruyor = false; duyuruOynat(); }, 700); }, 5500);
 }
@@ -155,7 +155,7 @@ async function fotoSonraki() {
   const yeni = imgler[1 - fotoAktif], eski = imgler[fotoAktif];
   yeni.onload = () => {
     yeni.classList.add("gor"); eski.classList.remove("gor"); fotoAktif = 1 - fotoAktif;
-    $("eFotoYazi").innerHTML = '<span class="e-no" style="background:' + renk(f.n) + '">' + esc(f.n) + "</span>" + esc(kayit(f.n).ad || t("takim") + " " + f.n) + " · " + esc(f.ad) + " · " + saat(f.ts);
+    $("eFotoYazi").innerHTML = '<span class="e-no" style="' + renkStil(f.n) + '">' + esc(f.n) + "</span>" + esc(kayit(f.n).ad || takimRenkAdi(f.n)) + " · " + esc(f.ad) + " · " + saat(f.ts);
   };
   yeni.src = src;
 }

@@ -5,9 +5,7 @@ GUVEN.anahtar = "kv_oturum_y";
 let TAKIMLAR = {}, KUCUK = {}, YONETIM = {};
 let harita = null, noktaIsaret = {}, takimIsaret = {};
 let acikTakim = null, sekme = "canli";
-const RENK = ["#b3261e", "#c25a00", "#8d7200", "#2f7d52", "#0f7c7c", "#2364aa", "#6f3bb0", "#b0306d", "#6d4c3d", "#44546a"];
 
-function renk(n) { return RENK[(parseInt(n, 10) - 1 + RENK.length * 10) % RENK.length]; }
 function takimKaydi(n) { return TAKIMLAR[n] || {}; }
 function takimRota(n) { return rotaAl(n, TAKIMLAR[n]); }
 function yon(n, k) { return ((YONETIM[n] || {})[k]) || {}; }
@@ -197,8 +195,8 @@ function kartlarCiz() {
     if (d.faz === "yol" || d.faz === "gorev" || d.faz === "final" || d.faz === "bekle") sayac = '<span class="t-sayac' + (d.kalan < 0 ? " gec" : d.kalan < 120000 ? " az" : "") + '">' + sureYaz(d.kalan) + "</span>";
     else if (d.faz === "bitti") sayac = '<span class="t-sayac">' + sureYaz(d.toplam) + "</span>";
     const gps = k.konum && k.konum.ts ? "📍 " + onceYaz(k.konum.ts, simdi) : "";
-    h += '<button type="button" class="' + sinif + '" data-takim="' + esc(n) + '" style="--renk:' + renk(n) + '">' +
-      '<div class="t-ust"><span class="t-no">' + esc(n) + "</span><span class=\"t-ad\"><b>" + esc(t("takim")) + " " + esc(n) + "</b>" +
+    h += '<button type="button" class="' + sinif + '" data-takim="' + esc(n) + '" style="' + renkStil(n) + '">' +
+      '<div class="t-ust"><span class="t-no">' + esc(n) + "</span><span class=\"t-ad\"><b>" + esc(takimRenkAdi(n)) + "</b>" +
       (k.ad ? "<small>" + esc(k.ad) + "</small>" : "") + "</span>" + sayac + "</div>" +
       '<div class="t-durum">' + durumMetni(n, d, true) + "</div>" +
       '<div class="bar"><i style="width:' + (100 * d.tamam / (r.length || 1)) + '%"></i></div>' +
@@ -248,14 +246,14 @@ function akisCiz() {
       foto = (KUCUK[o.n] || {})[o.key] ? o.key : "";
     } else metin = ikon("bayrak") + " " + esc(t("oFinal"));
     return '<li><span class="a-saat">' + saat(o.ts) + "<small>" + esc(onceYaz(o.ts, simdi)) + "</small></span>" +
-      '<span class="t-no kucuk" style="--renk:' + renk(o.n) + '">' + esc(o.n) + "</span>" +
-      '<span class="a-metin"><b>' + esc(t("takim")) + " " + esc(o.n) + "</b> " + metin + "</span>" +
+      '<span class="t-no kucuk" style="' + renkStil(o.n) + '">' + esc(o.n) + "</span>" +
+      '<span class="a-metin"><b>' + esc(takimRenkAdi(o.n)) + "</b> " + metin + "</span>" +
       (foto ? '<img class="foto-mini" data-n="' + esc(o.n) + '" data-k="' + esc(foto) + '" src="' + KUCUK[o.n][foto] + '" alt="">' : "") + "</li>";
   }).join("");
   $("akis").querySelectorAll("img[data-k]").forEach((img) => (img.onclick = () => tamFoto(img.dataset.n, img.dataset.k, img.src)));
 }
 async function tamFoto(n, k, kucukSrc) {
-  const img = fotoGoster(kucukSrc, t("takim") + " " + n + " · " + bonusBaslik(k, n));
+  const img = fotoGoster(kucukSrc, takimEtiket(n) + " · " + bonusBaslik(k, n));
   if (!DB.var()) return;
   try {
     const buyuk = await DB.get("foto/" + n + "/" + k);
@@ -314,9 +312,9 @@ function haritaGuncelle() {
     if (!konum) { if (takimIsaret[n]) { harita.removeLayer(takimIsaret[n]); delete takimIsaret[n]; } return; }
     const ikon = Lf.divIcon({
       className: "", iconSize: [30, 30], iconAnchor: [15, 15],
-      html: '<div class="t-isaret' + (canli ? "" : " tahmini") + (d.kalan < 0 ? " gec" : "") + '" style="--renk:' + renk(n) + '">' + esc(n) + "</div>"
+      html: '<div class="t-isaret' + (canli ? "" : " tahmini") + (d.kalan < 0 ? " gec" : "") + '" style="' + renkStil(n) + '">' + esc(n) + "</div>"
     });
-    const ipucu = t("takim") + " " + n + " — " + durumMetni(n, d) + (canli ? " · 📍 " + onceYaz(k.konum.ts, simdi) : " · " + t("gpsYok"));
+    const ipucu = takimEtiket(n) + " — " + durumMetni(n, d) + (canli ? " · 📍 " + onceYaz(k.konum.ts, simdi) : " · " + t("gpsYok"));
     if (takimIsaret[n]) takimIsaret[n].setLatLng(konum).setIcon(ikon).setTooltipContent(ipucu);
     else {
       takimIsaret[n] = Lf.marker(konum, { icon: ikon, zIndexOffset: 500 }).addTo(harita).bindTooltip(ipucu);
@@ -365,7 +363,7 @@ function detayCiz() {
   else if (d.tamam > 0) geri = { tur: "bitis", id: r[d.tamam - 1] };
   const geriBtn = (tur, id) => geri && geri.tur === tur && (tur === "final" || geri.id === id)
     ? '<button type="button" class="geri-al" data-n="' + esc(n) + '" data-id="' + esc(id || "") + '" data-tur="' + tur + '">' + esc(t("geriAl")) + "</button>" : "";
-  $("detayBaslik").innerHTML = '<span class="t-no" style="--renk:' + renk(n) + '">' + esc(n) + "</span> " + esc(t("takim")) + ' <span class="sayi">' + esc(n) + "</span>" + (k.ad ? " · " + esc(k.ad) : "");
+  $("detayBaslik").innerHTML = '<span class="t-no" style="' + renkStil(n) + '">' + esc(n) + "</span> " + esc(takimRenkTamAd(n, k.ad));
   let h = '<p class="t-durum">' + durumMetni(n, d, true) + "</p>";
   h += '<div class="ozet-kart kart"><div><small>' + esc(t("baslangicN")) + "</small><b>" + saat(k.baslangic) + "</b></div>" +
     "<div><small>" + esc(t("sure")) + "</small><b>" + (k.baslangic ? sureYaz((k.final || simdi) - k.baslangic) : "—") + "</b></div>" +
@@ -496,7 +494,7 @@ function siralamaCiz() {
   let h = "<thead><tr><th>" + esc(t("sira")) + "</th><th>" + esc(t("takim")) + "</th><th>★</th><th>" + esc(t("puan")) + "</th><th>" + esc(t("tamamNokta")) + "</th><th>" + esc(t("sure")) + "</th></tr></thead><tbody>";
   satir.forEach((s, i) => {
     const sure = s.d.faz === "bitti" ? sureYaz(s.d.toplam) + " " + ikon("bayrak") : s.k.baslangic ? sureYaz(simdi - s.k.baslangic) : "—";
-    h += '<tr data-takim="' + esc(s.n) + '"><td>' + (i + 1) + '</td><td><span class="t-no kucuk" style="--renk:' + renk(s.n) + '">' + esc(s.n) + "</span> " + esc(t("takim")) + " " + esc(s.n) + (s.k.ad ? " · " + esc(s.k.ad) : "") +
+    h += '<tr data-takim="' + esc(s.n) + '"><td>' + (i + 1) + '</td><td><span class="t-no kucuk" style="' + renkStil(s.n) + '">' + esc(s.n) + "</span> " + esc(takimRenkTamAd(s.n, s.k.ad)) +
       '</td><td class="sayi">' + s.art + '</td><td class="sayi">' + elmasYaz(s.puan) + '</td><td class="sayi">' + s.d.tamam + "/" + s.r.length + '</td><td class="sayi">' + sure + "</td></tr>";
   });
   $("siraTablo").innerHTML = h + "</tbody>";
@@ -516,7 +514,7 @@ function qrSvg(metin) {
 }
 function linkKart(baslik, alt, link, ek, renkNo) {
   return '<div class="kart link-kart"><div class="qr" aria-hidden="true">' + qrSvg(link) + '</div><div class="link-bilgi">' +
-    "<h3>" + (renkNo ? '<span class="t-no kucuk" style="--renk:' + renk(renkNo) + '">' + esc(renkNo) + "</span> " : "") + esc(baslik) + "</h3>" +
+    "<h3>" + (renkNo ? '<span class="t-no kucuk" style="' + renkStil(renkNo) + '">' + esc(renkNo) + "</span> " : "") + esc(baslik) + "</h3>" +
     (alt ? '<p class="soluk">' + esc(alt) + "</p>" : "") + (ek || "") +
     "<code>" + esc(link) + '</code><button type="button" class="metin-btn kopyala" data-link="' + esc(link) + '">' + esc(t("kopyala")) + "</button></div></div>";
 }
@@ -529,7 +527,7 @@ function linklerCiz() {
   takimNolari().forEach((n) => {
     if (!kodlar[n]) return;
     const link = kok + "?t=" + encodeURIComponent(n) + "&k=" + encodeURIComponent(kodlar[n]);
-    h += linkKart(t("takim") + " " + n + " · " + t("liderLink"), t("ilkNokta", { x: noktaAdi(VERI.rotalar[n][0]) }), link,
+    h += linkKart(takimRenkAdi(n) + " · " + t("liderLink"), t("ilkNokta", { x: noktaAdi(VERI.rotalar[n][0]) }), link,
       "<p>" + esc(t("kod")) + ': <b class="kod">' + esc(kodlar[n]) + "</b></p>", n);
   });
   h += "</div>";

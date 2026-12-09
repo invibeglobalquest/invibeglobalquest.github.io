@@ -4,13 +4,11 @@
 "use strict";
 GUVEN.anahtar = "kv_oturum_y";
 
-const RENK = ["#b3261e", "#c25a00", "#8d7200", "#2f7d52", "#0f7c7c", "#2364aa", "#6f3bb0", "#b0306d", "#6d4c3d", "#44546a"];
 const Q = new URLSearchParams(location.search);
 const TEK = (Q.get("t") || "").trim();
 let TAKIMLAR = {}, KUCUK = {}, YONETIM = {};
 let yuklendi = false;
 
-function renk(n) { return RENK[(parseInt(n, 10) - 1 + 100) % RENK.length]; }
 function kayit(n) { return TAKIMLAR[n] || {}; }
 function rotaN(n) { return rotaAl(n, TAKIMLAR[n]); }
 function yon(n, k) { return ((YONETIM[n] || {})[k]) || {}; }
@@ -37,8 +35,9 @@ function sirali() {
 function tarih(ts) {
   return ts ? new Date(ts).toLocaleDateString(DIL === "tr" ? "tr-TR" : "ru-RU", { day: "numeric", month: "long", year: "numeric" }) : "";
 }
-function rozet(n) { return '<span class="t-rozet" style="--renk:' + renk(n) + '">' + esc(n) + "</span>"; }
-function takimAdi(n) { const ad = kayit(n).ad; return esc(t("takim")) + " " + esc(n) + (ad ? " · " + esc(ad) : ""); }
+function rozet(n) { return '<span class="t-rozet" style="' + renkStil(n) + '">' + esc(n) + "</span>"; }
+// rozette numara var: yanında «Sarı takım · ad»
+function takimAdi(n) { return esc(takimRenkTamAd(n, kayit(n).ad)); }
 
 // Hatıra fotoğrafları: rota sırasıyla ödül fotoğrafları (eski kayıtlarda varış fotoğrafı), sonra yol görevleri
 function fotolar(n) {
@@ -70,7 +69,7 @@ function takimSayfasi(n) {
   const o = ozet(n), k = o.k;
   if (!k.baslangic) return '<article class="r-sayfa" id="takim-' + esc(n) + '">' + ustBilgi() + '<p class="r-durum">' + rozet(n) + " " + takimAdi(n) + "<br>" + esc(t("raporYok")) + "</p></article>";
   const bitti = o.d.faz === "bitti";
-  let h = '<article class="r-sayfa" id="takim-' + esc(n) + '" style="--renk:' + renk(n) + '">' + ustBilgi(k.baslangic);
+  let h = '<article class="r-sayfa" id="takim-' + esc(n) + '" style="' + renkStil(n) + '">' + ustBilgi(k.baslangic);
   h += '<div class="r-hero"><p class="hero-ust">' + esc(bitti ? t("bitti") : t("raporBaslik")) + "</p><h1>" + esc(bitti ? t("lanetKalkti") : t("raporBaslik")) + "</h1>" +
     '<p class="r-takim">' + rozet(n) + " " + takimAdi(n) + (bitti ? "" : ' <span class="r-uyari">· ' + esc(t("raporBitmedi")) + "</span>") + "</p></div>";
   if (bitti) h += tesekkurHTML(n, k.ad);

@@ -96,6 +96,7 @@ function ekranAc() {
   // gizli ekranlarda eski içerik kalmasın (aynı kimlikli düğmeler yanlış yere bağlanıyordu)
   ["giris", "hazir", "oyun", "bitis"].forEach((b) => { $(b).innerHTML = ""; });
   document.title = TL(VERI.etkinlik.ad) + " · Invibe Global";
+  takimRengiUygula(durum.takim);
   if (!durum.takim) { girisCiz(); goster("giris"); return; }
   if (!durum.baslangic) { hazirCiz(); goster("hazir"); return; }
   const d = durumHesapla(durum, rota());
@@ -106,6 +107,16 @@ function ekranAc() {
   zamanlayici = setInterval(tik, 1000);
 }
 function yenidenCiz() { ekranAc(); }
+// takımın yağmurluk rengi: kapaktaki çizgi, üst şerit ve rozet bu renkle
+function takimRengiUygula(n) {
+  const st = document.documentElement.style;
+  if (!n) { st.removeProperty("--takim"); st.removeProperty("--takim-yazi"); delete document.documentElement.dataset.takim; return; }
+  const c = takimRenk(n);
+  st.setProperty("--takim", c.hex);
+  st.setProperty("--takim-yazi", c.yazi);
+  document.documentElement.dataset.takim = n;
+}
+function takimRozet(n) { return '<span class="takim-rozet" style="' + renkStil(n) + '">' + esc(n) + "</span>"; }
 function aktifeKaydir(yumusak) {
   const k = $("aktifKart");
   if (k) k.scrollIntoView({ behavior: yumusak ? "smooth" : "auto", block: "start" });
@@ -114,10 +125,10 @@ document.addEventListener("click", (e) => { const b = e.target.closest && e.targ
 
 function geriDugme() { return '<button type="button" class="hero-geri" data-geri="1">' + ikon("ok", "ters") + "<span>" + esc(t("geri")) + "</span></button>"; }
 // Geri ve RU/TR kapağın altında: iPhone'da tam ekranda üst köşeler saat/pil satırının altında kalıp dokunulamıyordu
-function heroHTML(baslik, sayi, geri) {
+function heroHTML(baslik, sayi, geri, renkli) {
   return '<div class="hero"><div class="marka"><img src="medya/logo-mini.webp" alt="Invibe Global" width="64" height="60"></div>' + kemerSVG() +
     '<p class="hero-ust">' + esc(TL(VERI.etkinlik.alt)) + "</p>" +
-    '<h1 class="hero-baslik">' + esc(baslik) + (sayi ? ' <span class="sayi">' + esc(sayi) + "</span>" : "") + '</h1><div class="altin-cizgi"></div>' +
+    '<h1 class="hero-baslik">' + esc(baslik) + (sayi ? ' <span class="sayi">' + esc(sayi) + "</span>" : "") + '</h1><div class="altin-cizgi' + (renkli ? " takim-cizgi" : "") + '"></div>' +
     '<div class="hero-alt">' + (geri ? geriDugme() : "<span></span>") + '<div class="dil" id="dilKutu"></div></div></div>';
 }
 
@@ -128,14 +139,14 @@ function girisCiz() {
   h += '<h2 class="bolum-baslik">' + esc(t("takimSec")) + '</h2><div class="takimlar">';
   takimNolari().forEach((n) => {
     const ilk = VERI.rotalar[n][0];
-    h += '<button type="button" class="takim-btn" data-takim="' + esc(n) + '"><span class="tb-ust"><b>' + esc(t("takim")) + " " + esc(n) +
-      "</b>" + noktaIkon(ilk) + "</span><small>" + esc(t("ilkNokta", { x: noktaAdi(ilk) })) + "</small></button>";
+    h += '<button type="button" class="takim-btn" data-takim="' + esc(n) + '" style="' + renkStil(n) + '"><span class="tb-ust"><span class="tb-ad">' + takimRozet(n) + "<b>" + esc(takimRenkAdi(n)) +
+      "</b></span>" + noktaIkon(ilk) + "</span><small>" + esc(t("ilkNokta", { x: noktaAdi(ilk) })) + "</small></button>";
   });
   h += "</div>";
   h += '<div class="kart lider-kart"><h3>' + ikon("yildiz") + " " + esc(t("liderMisin")) + '</h3><p class="soluk">' + esc(t("liderAcik")) + "</p>" +
     '<button type="button" class="btn ikincil kucuk" id="liderAcBtn">' + esc(t("kodGir")) + "</button>" +
     '<form id="liderForm" hidden><label class="alan">' + esc(t("takim")) + '<select id="liderTakim">' +
-    takimNolari().map((n) => '<option value="' + esc(n) + '">' + esc(t("takim")) + " " + esc(n) + "</option>").join("") + "</select></label>" +
+    takimNolari().map((n) => '<option value="' + esc(n) + '">' + esc(takimEtiket(n)) + "</option>").join("") + "</select></label>" +
     '<label class="alan">' + esc(t("kod")) + '<input id="liderKod" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>' +
     '<p class="hata" id="liderHata" role="alert"></p><button type="submit" class="btn ana">' + esc(t("liderOl")) + "</button></form></div>";
   h += '<div id="yuklemeKart"></div>';
@@ -253,7 +264,7 @@ async function sunucudanAl(n, k) {
 
 function hazirCiz() {
   const s = $("hazir"), r = rota();
-  let h = heroHTML(t("takim"), durum.takim, true);
+  let h = heroHTML(takimEtiket(durum.takim), null, true, true);
   h += '<div class="kart hikaye-kart"><p>' + esc(TL(VERI.giris_hikaye)) + "</p>" + dinleBtn(TL(VERI.giris_hikaye)) + "</div>";
   // Başlamadan önce önizleme: noktaya dokununca hikâyesi ve görevi açılır (konum bağlantısı oyun başlayınca)
   h += '<h2 class="bolum-baslik">' + esc(t("rota")) + '</h2><p class="soluk onizleme-not">' + esc(t("onizlemeNot")) + '</p><div class="rota-liste">';
@@ -344,7 +355,8 @@ function ustCiz() {
   $("geriBtn").setAttribute("aria-label", t("geri"));
   $("geriBtn").onclick = geriGit;
   // çok dar ekranda (≈320 px) "Команда" yerine "№": takım numarası kesilmesin
-  $("ustTakim").innerHTML = (lider() ? "★ " : "") + '<span class="ust-et">' + esc(t("takim")) + ' </span><span class="ust-kisa">№</span>' + esc(durum.takim) + (durum.ad ? " · " + esc(durum.ad) : "");
+  // renk noktası + «1 · Жёлтая» (dar üst şeritte kısa; tam ad kapakta); çok dar ekranda yalnız «№1»
+  $("ustTakim").innerHTML = '<span class="ust-renk" aria-hidden="true"></span>' + (lider() ? "★ " : "") + '<span class="ust-et">' + esc(durum.takim) + " · " + esc(TL(takimRenk(durum.takim))) + '</span><span class="ust-kisa">№' + esc(durum.takim) + "</span>" + (durum.ad ? " · " + esc(durum.ad) : "");
   $("ustToplamE").textContent = t("toplam");
   senkronGoster();
 }
@@ -704,7 +716,7 @@ function bitisCiz() {
   const alinan = r.filter(artefaktVar);
   let h = '<div class="final-hero">' + geriDugme() + '<div class="dil" id="dilKutu"></div>' + kemerSVG("orta") +
     '<p class="hero-ust">' + esc(t("bitti")) + '</p><h1 class="hero-baslik">' + esc(t("lanetKalkti")) + "</h1>" +
-    '<p class="fh-takim">' + esc(t("takim")) + ' <span class="sayi">' + esc(durum.takim) + "</span>" + (durum.ad ? " · " + esc(durum.ad) : "") + "</p>" +
+    '<p class="fh-takim">' + takimRozet(durum.takim) + " " + esc(takimRenkTamAd(durum.takim, durum.ad)) + "</p>" +
     '<div class="ozet-koyu"><div><small>' + esc(t("toplamSure")) + "</small><b>" + sureYaz(durum.final - durum.baslangic) + "</b></div>" +
     "<div><small>" + esc(t("artefaktlar")) + "</small><b>" + alinan.length + "/" + r.length + "</b></div>" +
     "<div><small>" + esc(t("puan")) + '</small><b id="bitisPuan">' + elmasYaz(toplamPuan()) + "</b></div></div></div>";
@@ -898,7 +910,10 @@ async function hatiraKarti() {
     if (sat.length > 1) { const yari = Math.ceil(sat.length / 2); x.fillText(sat.slice(0, yari).join(" "), W / 2, 230); x.fillText(sat.slice(yari).join(" "), W / 2, 330); }
     else x.fillText(baslik, W / 2, 280);
     x.font = '800 44px "Nunito", sans-serif';
-    x.fillText(t("takim") + " " + durum.takim + (durum.ad ? " · " + durum.ad : ""), W / 2, 420);
+    x.fillText(takimTamAd(durum.takim, durum.ad), W / 2, 420, W - 120);
+    // takım rengi: başlığın altında renkli şerit
+    x.fillStyle = takimRenk(durum.takim).hex; x.fillRect(W / 2 - 90, 448, 180, 8);
+    x.strokeStyle = "rgba(243,235,223,.5)"; x.lineWidth = 1.5; x.strokeRect(W / 2 - 90, 448, 180, 8);
     // fotoğraf kolajı
     const fotolar = rota().map((id) => (kucukler[id + "_tamam"] ? id + "_tamam" : kucukler[id] ? id : null)).filter(Boolean).slice(0, 6);
     const kx = 150, ky = 470, ks = 260, kg = 10;
