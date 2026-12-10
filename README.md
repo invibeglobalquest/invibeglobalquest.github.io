@@ -6,7 +6,7 @@
 |---|---|---|
 | Tüm katılımcılar | Ortak link `https://invibeglobalquest.github.io/` | Takımını seçer (ya da takım kartındaki üye QR'ını okutur); **kendi oyun ekranı**: rota, «Konuma git», görevler, sayaç, süre uyarısı, noktaya uzaklık. Fotoğrafı yalnızca lider yükler |
 | Takım lideri | Kendi lider linki `…/?t=3&k=KOD` (veya ortak linkte "Lider kodunu gir") | Başlatır, **Noktaya vardık**'a basar, ödül fotoğrafını yükler |
-| Ana yönetici | Ortak linkin altındaki **🔒 Yönetici paneli** (PIN) | Tüm takımları canlı izler, puan verir, konumları düzeltir |
+| Ana yönetici | Ortak linkin altındaki **🔒 Yönetici paneli** (PIN) | Tüm takımları canlı izler, puan verir |
 
 Lider linkleri ve QR kodları yönetici panelinde **Linkler** sekmesinde. Etkinliğin bütün basılı malzemesi **Baskı paketi**nde: https://invibeglobalquest.github.io/baski.html (yönetici PIN'i).
 
@@ -74,7 +74,7 @@ Lider telefon değiştirirse lider linkini yeni telefonda açar; takım kaldığ
 - Takım kartına basınca **detay**: her nokta için plan / varış / bitiş saatleri, yol ve görev süreleri (aşanlar kırmızı), fotoğraflar (basınca büyük hali), **★ artefakt** düzeltme ve **puan** girişi, bonus fotoğrafları, **Takımı sıfırla**.
 - **Sıralama:** artefakt → puan → bitiş süresi. Altında **Tüm takımların raporu** (aşağıya bakın).
 - **Linkler:** ortak link + 10 lider linki, QR kodlarıyla; **🖨 Yazdır** ile 1. sayfa ortak link, sonraki sayfalar lider kartları.
-- **Ayarlar:** nokta konumlarını düzeltme (aşağıya bakın), tüm verileri silme.
+- **Ayarlar:** nokta konumları yalnız görüntülenir (🔒 kilitli, «Haritada aç»), güvenlik kuralları, tüm verileri silme.
 
 ## Deneyim ve görünüm
 - **Artefakt koleksiyonu:** Oyun ekranının üstünde 10 yuvalı şerit; her görevde biri altınla dolar. «Görev tamamlandı»ya basınca liderde ve takım üyelerinin telefonlarında «Artefakt kazanıldı» animasyonu açılır.
@@ -179,7 +179,7 @@ Depo → **Settings → Pages → Deploy from a branch → main / (root)**. `mai
 
 | Ne değişecek | Nereden | Ne zaman görünür |
 |---|---|---|
-| Nokta konumları | Yönetici paneli → **Ayarlar** → konum → **Kaydet** (ya da noktadayken **Buradayım**) | Anında, etkinlik günü bile |
+| Nokta konumları | Kilitli: panelden değiştirilemez. Yalnız `data.json` → `istasyonlar.<nokta>.lat/lng` düzenlenip yayınlanır (organizatörün onayıyla) | Yayından ~1 dk sonra |
 | Metinler, görevler, başlıklar | `data.json` (GitHub'da dosya → kalem → **Commit changes**) | ~1–2 dakika |
 | Yeni nokta, rota sırası, nokta sayısı | `data.json` → `istasyonlar` + `rotalar` | ~1–2 dakika · **oyun başladıktan sonra değiştirmeyin** |
 
@@ -189,6 +189,7 @@ Depo → **Settings → Pages → Deploy from a branch → main / (root)**. `mai
 - Kod dosyası (`.js`, `.css`, `.html`) değişince `common.js` içindeki `UYGULAMA_SURUM`, HTML'lerdeki `?v=` ve `sw.js` içindeki `SURUM` artırılır (telefonlar yeni sürümü alsın). Yalnızca `data.json` değişirse gerekmez.
 
 ## Etkinlik öncesi kontrol listesi
+- [x] **Konumlar kilitlendi (10 Aralık, organizatör):** yönetici panelinde «Bulunduğum yer / Kaydet» düğmeleri, koordinat kutusu ve haritada işaret sürükleme kaldırıldı; Ayarlar'da konumlar 🔒 ile yalnız görüntülenir. Veritabanında `ayarlar/konumlar` kaydı olsa bile uygulama, panel ve baskı onu okumaz: koordinatlar yalnız `data.json`'dan gelir (eski sürümün telefonda sakladığı konum önbelleği de silinir). 1. takımın 9 Aralık deneme oyunu sıfırlandı; 10 takım boş.
 - [x] **Takım renkleri ve arkalı önlü takım setleri (9 Aralık, organizatör):** yağmurluk renkleri takımlara verildi (1 Sarı, 2 Kırmızı, 3 Mavi, 4 Yeşil, 5 Mor, 6 Pembe, 7 Bordo, 8 Lacivert, 9 Gri, 10 Siyah; yukarıda «Takım renkleri»); uygulama, panel, final ekranı ve rapor takımları «N. Renk takım» diye gösterir, teşekkür mektubu «Sevgili Sarı takım!» diye başlar. Koordinatör paketi tek ortak deste (fotokopiyle 10) yerine **10 takım seti**: her biri kendi renginde ve kendi rota sırasıyla, arkalı önlü (uzun kenar), her istasyon kendi kartlarında (1/2, 3/4, 5 + boş arka), takıma verilen kartların arkası boş; her kartın altında «takım · istasyon · sayfa» etiketi. Mariia paketindeki «Для координаторов» sayfası kalktı (içeriği takım setlerinin başlangıcında). Bütün paketler arkalı önlü: toplam 97 A4 karton. Lider kartları yine **canlı sayfadan PIN ile** basılır.
 - [x] **Atasözleri belgedeki gibi (8 Aralık, organizatör):** `materyal.json → atasozleri` artık yalnız son senaryo belgesindeki 10 atasözü; metin belgeden birebir alındı (Türkçe baş + «Продолжение», Rusça satır — noktalar belgedeki yerinde ve sayıda —, «Смысл» tam metin). Eski 11 yedek atasözü çıktı. 10 Türkçe tekerleme kısa bir süre çıkarıldıktan sonra organizatörün isteğiyle geri kondu (takım kartı, Kiril okunuşu ve anlamıyla; takım 3 tanesini seçer). Uygulamadaki örnek «Aç ayı…» yerine belgedeki ilk atasözünün başı. Belgede 3 ve 10 aynı atasözü (Tavşan dağa küsmüş…), ikisi de belgedeki gibi duruyor.
 - [x] **Baskı 4 pakete göre yeniden düzenlendi (8 Aralık, organizatör):** 1 · koordinatör paketi yalnız istasyon kartları (10 nokta + 3 bonus = 13 numaralı kart) ve her birinin ardından o noktada verilecek el kartları («Отдать команде / Показать команде / Только координатору» etiketli); 2 · Mariia paketi (hazırlık, ortak link, başlangıç ve final konuşması, Gölge oyunları + 10 kopya çekilecek «Для координаторов» sayfası); 3 · lider ve oyuncu kartları; 4 · Okay paketi (1 ve 2'nin Türkçesi). Hepsi A6 (dikey yazılı, yatay fotoğraflı); A4 afişler, A5 «büyük» düzen, «bölüm bölüm» düzeni ve RU+TR karışık dil kaldırıldı. Ayrı ajan Murat cümle kartları ve amfitiyatro sunucusu listeleri artık koordinatör paketinde (ilgili noktanın el kartı). Tadım cevaplarında ürün fotoğrafları büyüdü; kediler için 8 fotoğraflı yatay kart. Koordinatörün görevlerine «kart etiketleri» maddesi eklendi (21 madde); `materyal.json → gorevli` malzeme notları «пакет координатора» diye güncellendi.
@@ -215,7 +216,7 @@ Depo → **Settings → Pages → Deploy from a branch → main / (root)**. `mai
 - [x] **Gülhane fark fotoğrafı** `medya/gulhane-fark.jpg` (1 Aralık, park içi): fıskiye yanındaki yolun fotoğrafına 5 kalıcı fark eklendi (ahşap bank→yeşil, direkteki iki fener→siyah, gri elektrik kutusu→mavi, sağdaki çöp kutusu→kırmızı, yoldaki mazgal silindi). Fotoğraftaki insanlar, şemsiyeler ve çöp torbaları fark değildir. Cevaplar görevli kartında (`materyal.json → gulhane_farklar`); baskı paketi ve uygulama bu fotoğrafı kendiliğinden kullanır. Girişteki eski fotoğraf (30 Kasım) git geçmişinde duruyor.
 - [x] **Gülhane = park içi, fıskiye yanı (1 Aralık).** Nokta 41.011225, 28.978998 (girişin ~80 m içinde; organizatörün konumu). **B planı:** kötü havada park kapanırsa görev yapılamaz: o zaman nokta yönetici paneli → Ayarlar → Gülhane satırından girişe (41.010537, 28.978664) alınır, ama fark fotoğrafı da girişin fotoğrafı olmalıdır (eski fotoğraf git geçmişinde) — hava kötü görünüyorsa **baskıdan önce** karar verin.
 - [x] **Konumlar kesinleşti (26 Kasım).** Organizatörün Google Maps linklerinden: Sarnıç, amfitiyatro alanı, Gülhane noktası, Dikilitaş, Palude, Kuşbakışı Sultanahmet (Hanımın Oyunu), dondurmacı, simitçi, baharatçı, çantacı; Arasta Çarşısı Google'ın çarşı noktasından. Amfitiyatro alanı da organizatörün linkinden — bütün noktalar kesin.
-  **Düzeltme:** Yönetici paneli → **Ayarlar** → noktanın yanında durup **📍 Bulunduğum yer** → **Kaydet**; ya da koordinat / Google Maps bağlantısı yapıştırın; ya da "Noktaları haritada sürükle"yi açıp işareti taşıyın. Takımlar yeni konumu otomatik alır.
+  **Düzeltme:** 10 Aralık'tan beri panelden yapılamaz (konumlar kilitli); gerekirse yalnız `data.json` düzeltilip yayınlanır.
 - [ ] **Linkler** sekmesinden QR kodlarını yazdırın; her lidere yalnızca kendi kartını verin. Ortak linki herkese gönderin.
 - [ ] Bir telefonla bir takımı baştan sona deneyin, sonra panelden **Takımı sıfırla** (veya Ayarlar → tüm verileri sil).
 - [ ] Takım liderlerine söyleyin: sayfayı açık tutun, istendiğinde **konum izni** verin, lider linkini kimseyle paylaşmayın.

@@ -664,7 +664,6 @@ function yaziTipleri() {
 (async function () {
   try {
     await veriYukle();
-    await KONUM_TAZE;
     const r = await fetch("materyal.json?t=" + Date.now());
     M = await r.json();
     await yaziTipleri();

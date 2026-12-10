@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zp";
+const UYGULAMA_SURUM = "24.12zq";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -67,13 +67,12 @@ const METIN = {
     kNokta: "Точка", kPlan: "План", kVaris: "Прибытие", kBitis: "Готово", kYol: "В пути", kGorev: "На точке",
     sifirla: "Сбросить команду", sifirlaOnay: "Удалить все данные команды {n} (время, фото)? Это нельзя отменить.",
     tumunuSifirla: "Удалить данные всех команд", tumunuOnay: "Удалить данные ВСЕХ команд? Это нельзя отменить.",
-    konumlar: "Координаты точек", buradayim: "📍 Я здесь", kaydet: "Сохранить", kaydedildi: "Сохранено",
-    tasi: "Перетаскивать точки на карте", tasiOnay: "Сохранить новое место для «{x}»?",
-    dogrula: "уточните место", konumHata: "Введите координаты как «41.0075, 28.9743» или вставьте ссылку Google Maps.",
+    konumlar: "Координаты точек",
+    dogrula: "уточните место",
     dbYok: "Общая база не настроена (data.json → senkron_url). Видны только данные этого устройства.",
     bagli: "онлайн", kopuk: "нет связи", kapat: "Закрыть", takimEkrani: "← Экран команды",
     sira: "#", tamamNokta: "Точки", sure: "Время", gpsYok: "нет GPS", haritadaAc: "Открыть карту",
-    konumAciklama: "Встаньте у точки и нажмите «Я здесь», введите координаты или включите перетаскивание и передвиньте метку на карте. Команды получат новое место автоматически.",
+    konumAciklama: "Координаты закреплены и здесь не меняются — только просмотр. «Открыть на карте» показывает точку в Google Maps.",
     baslaOnay: "Начать квест? Таймер команды запустится сразу.", geriAl: "Отменить", geriAlOnay: "Отменить последнюю отметку команды {n}: «{x}»?",
     sureDolduUyari: "Время на эту точку вышло — заканчивайте и идите дальше.",
     pinNot: "PIN меняется в data.json (yonetici_pin).", pinNotGuvenli: "PIN и коды лидеров хранятся в Firebase Authentication; чтобы изменить — напишите разработчику.", ozet: "Сводка", dakikaFmt: "{m} мин",
@@ -152,13 +151,12 @@ const METIN = {
     kNokta: "Nokta", kPlan: "Plan", kVaris: "Varış", kBitis: "Bitiş", kYol: "Yol", kGorev: "Görev",
     sifirla: "Takımı sıfırla", sifirlaOnay: "Takım {n} için tüm veriler (zamanlar, fotoğraflar) silinsin mi? Geri alınamaz.",
     tumunuSifirla: "Tüm takımların verilerini sil", tumunuOnay: "TÜM takımların verileri silinsin mi? Geri alınamaz.",
-    konumlar: "Nokta konumları", buradayim: "📍 Bulunduğum yer", kaydet: "Kaydet", kaydedildi: "Kaydedildi",
-    tasi: "Noktaları haritada sürükle", tasiOnay: "«{x}» için yeni konum kaydedilsin mi?",
-    dogrula: "konumu doğrulayın", konumHata: "Koordinatı «41.0075, 28.9743» biçiminde yazın veya Google Maps bağlantısı yapıştırın.",
+    konumlar: "Nokta konumları",
+    dogrula: "konumu doğrulayın",
     dbYok: "Ortak veritabanı ayarlı değil (data.json → senkron_url). Yalnızca bu cihazdaki veriler görünür.",
     bagli: "canlı", kopuk: "bağlantı yok", kapat: "Kapat", takimEkrani: "← Takım ekranı",
     sira: "#", tamamNokta: "Nokta", sure: "Süre", gpsYok: "GPS yok", haritadaAc: "Haritada aç",
-    konumAciklama: "Noktanın yanında durup «Bulunduğum yer»e basın, koordinat yazın ya da sürüklemeyi açıp haritadaki işareti taşıyın. Takımlar yeni konumu otomatik alır.",
+    konumAciklama: "Konumlar kilitli, burada değiştirilemez — yalnız görüntülenir. «Haritada aç» noktayı Google Maps'te gösterir.",
     baslaOnay: "Quest başlasın mı? Takımın sayacı hemen başlar.", geriAl: "Geri al", geriAlOnay: "Takım {n} için son işaret geri alınsın mı: «{x}»?",
     sureDolduUyari: "Bu noktanın süresi doldu — bitirip devam edin.",
     pinNot: "PIN, data.json içindeki yonetici_pin alanından değiştirilir.", pinNotGuvenli: "PIN ve lider kodları Firebase Authentication'da; değiştirmek için geliştiriciye yazın.", ozet: "Özet", dakikaFmt: "{m} dk",
@@ -262,42 +260,10 @@ async function veriYukle() {
     VERI_SORUN = icerik ? { hatalar, yedek: v === yedek } : null;
   }
   VERI = v;
-  // Panelden kaydedilen konumlar: son bilinen anında (çevrimdışı da), tazesi arka planda;
-  // ilk ekran Firebase'i beklemez
-  let onceki = null;
-  try { onceki = JSON.parse(localStorage.getItem(A_KONUM) || "null"); } catch (e) {}
-  if (onceki) await konumlariUygula(onceki);
-  KONUM_TAZE = konumlariTazele();
+  // Nokta konumları kilitli: yalnız data.json'daki koordinatlar geçerli (panelden değiştirilemez,
+  // veritabanındaki ayarlar/konumlar okunmaz). Eski sürümün sakladığı konum önbelleği temizlenir.
+  try { localStorage.removeItem("kv_konumlar"); } catch (e) {}
   return VERI;
-}
-const A_KONUM = "kv_konumlar";
-let KONUM_TAZE = Promise.resolve(false);
-async function konumlariTazele() {
-  if (!DB.var()) return false;
-  let k;
-  try { k = await DB.get("ayarlar/konumlar"); } catch (e) { return false; }
-  const yeni = JSON.stringify(k || null);
-  let eski = "null";
-  try { eski = localStorage.getItem(A_KONUM) || "null"; localStorage.setItem(A_KONUM, yeni); } catch (e) {}
-  if (yeni === eski) return false;
-  await konumlariUygula(k || null);
-  if (typeof window.konumlarDegisti === "function") window.konumlarDegisti();
-  return true;
-}
-// Yöneticinin panelden kaydettiği konumlar data.json'dakileri ezer
-async function konumlariUygula(hazir) {
-  let k = hazir;
-  if (k === undefined) {
-    if (!DB.var()) return;
-    try { k = await DB.get("ayarlar/konumlar"); } catch (e) { return; }
-  }
-  if (!k) return;
-  for (const id in k) {
-    const n = nokta(id);
-    if (n && k[id] && isFinite(k[id].lat) && isFinite(k[id].lng)) {
-      n.lat = +k[id].lat; n.lng = +k[id].lng; n.dogrula = false;
-    }
-  }
 }
 function nokta(id) {
   if (!VERI) return null;

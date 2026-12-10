@@ -68,7 +68,6 @@ function panelMetinleri() {
   $("akisBaslik").textContent = t("akis");
   $("konumBaslik").textContent = t("konumlar");
   $("konumAciklama").textContent = t("konumAciklama");
-  $("tasiEtiket").textContent = t("tasi");
   $("pinNot").textContent = t(GUVEN.aktif() ? "pinNotGuvenli" : "pinNot");
   $("tumunuSilBtn").textContent = t("tumunuSifirla");
   const u = $("dbUyari");
@@ -85,7 +84,6 @@ function panelBaslat() {
   $("detay").onclick = (e) => { if (e.target.id === "detay") detayKapat(); };
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") detayKapat(); });
   $("tumunuSilBtn").onclick = tumunuSil;
-  $("tasiKutu").onchange = tasimaAyarla;
   haritaKur();
   ayarlarCiz();
   veriIzle();
@@ -119,7 +117,6 @@ function veriIzle() {
     DB.izle("takimlar", (v) => { TAKIMLAR = v || {}; cizimIste(); }, baglantiGoster);
     DB.izle("kucuk", (v) => { KUCUK = v || {}; cizimIste(); });
     DB.izle("yonetim", (v) => { YONETIM = v || {}; cizimIste(); });
-    DB.izle("ayarlar/konumlar", (v) => { konumlariUygula(v || null).then(() => { noktaIsaretleri(); if (sekme === "ayarlar") ayarlarCiz(); }); });
   } else {
     // Ortak veritabanı yok: yalnızca bu cihazdaki takım (deneme için)
     const yerelOku = () => {
@@ -283,7 +280,6 @@ function noktaIsaretleri() {
       noktaIsaret[id].setTooltipContent(ad);
     } else {
       const m = Lf.marker([n.lat, n.lng], { icon: ikon, zIndexOffset: -100 }).addTo(harita).bindTooltip(ad);
-      m.on("dragend", () => tasindi(id, m));
       noktaIsaret[id] = m;
     }
   };
@@ -292,7 +288,6 @@ function noktaIsaretleri() {
     const s = VERI.istasyonlar[id];
     ekle(id, s, noktaIkon(id), TL(s.baslik) + " — " + TL(s.yer) + (s.dogrula ? " ⚠ " + t("dogrula") : ""));
   }
-  tasimaAyarla();
   haritaGuncelle();
 }
 function haritaGuncelle() {
@@ -321,19 +316,6 @@ function haritaGuncelle() {
       takimIsaret[n].on("click", () => detayAc(n));
     }
   });
-}
-function tasimaAyarla() {
-  const ac = $("tasiKutu").checked;
-  for (const id in noktaIsaret) {
-    const m = noktaIsaret[id];
-    if (m.dragging) ac ? m.dragging.enable() : m.dragging.disable();
-  }
-  if (ac && sekme !== "canli") sekmeAc("canli");
-}
-async function tasindi(id, m) {
-  const p = m.getLatLng(), n = nokta(id);
-  if (!confirm(t("tasiOnay", { x: noktaAdi(id) }))) { m.setLatLng([n.lat, n.lng]); return; }
-  await konumKaydet(id, +p.lat.toFixed(6), +p.lng.toFixed(6));
 }
 
 // ---------- Takım detayı ----------
@@ -599,43 +581,18 @@ async function guvenlikKurulumu() {
   }
 }
 
-// ---------- Ayarlar: konumlar ----------
+// ---------- Ayarlar: konumlar (kilitli, yalnız görüntüleme) ----------
+// Koordinatlar yalnız data.json'dan gelir; panelden değiştirilemez (yanlışlıkla basılmasın diye düğme yok).
 function ayarlarCiz() {
   if (!$("guvenlikKutu").innerHTML) guvenlikCiz();
   const idler = [VERI.baslangic.id].concat(Object.keys(VERI.istasyonlar));
   $("konumListe").innerHTML = idler.map((id) => {
     const n = nokta(id), bas = id === VERI.baslangic.id;
-    return '<div class="kart konum-satir" data-id="' + esc(id) + '"><div class="konum-ad"><b>' + (bas ? ikon("sarnic") + " " + esc(TL(n.ad)) : noktaIkon(id) + " " + esc(TL(n.baslik))) + "</b>" +
-      "<small>" + (bas ? esc(t("baslangicN")) + " / " + esc(t("finalN")) : esc(TL(n.yer))) + (n.dogrula ? ' · <span class="kirmizi-yazi">⚠ ' + esc(t("dogrula")) + "</span>" : "") + "</small></div>" +
-      '<input class="konum-girdi" value="' + n.lat + ", " + n.lng + '" aria-label="lat, lng">' +
-      '<div class="konum-btnlar"><button type="button" class="btn ikincil kucuk burada">' + esc(t("buradayim")) + "</button>" +
-      '<button type="button" class="btn ana kucuk kaydet">' + esc(t("kaydet")) + "</button>" +
+    return '<div class="kart konum-satir kilitli" data-id="' + esc(id) + '"><div class="konum-ad"><b>' + (bas ? ikon("sarnic") + " " + esc(TL(n.ad)) : noktaIkon(id) + " " + esc(TL(n.baslik))) + "</b>" +
+      "<small>" + (bas ? esc(t("baslangicN")) + " / " + esc(t("finalN")) : esc(TL(n.yer))) + "</small></div>" +
+      '<div class="konum-kilit"><span class="konum-deger">🔒 ' + n.lat + ", " + n.lng + "</span>" +
       '<a class="metin-btn" target="_blank" rel="noopener" href="https://www.google.com/maps?q=' + n.lat + "," + n.lng + '">' + esc(t("haritadaAc")) + "</a></div></div>";
   }).join("");
-  $("konumListe").querySelectorAll(".konum-satir").forEach((sat) => {
-    const id = sat.dataset.id, inp = sat.querySelector(".konum-girdi");
-    sat.querySelector(".burada").onclick = () => {
-      if (!navigator.geolocation) return;
-      navigator.geolocation.getCurrentPosition(
-        (p) => { inp.value = p.coords.latitude.toFixed(6) + ", " + p.coords.longitude.toFixed(6) + "  (±" + Math.round(p.coords.accuracy) + " m)"; },
-        (e) => alert(e.message), { enableHighAccuracy: true, timeout: 20000 });
-    };
-    sat.querySelector(".kaydet").onclick = async () => {
-      const m = /(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/.exec(inp.value);
-      if (!m) { alert(t("konumHata")); return; }
-      await konumKaydet(id, +m[1], +m[2]);
-    };
-  });
-}
-async function konumKaydet(id, lat, lng) {
-  if (!DB.var()) { alert(t("dbYok")); noktaIsaretleri(); return; }
-  try {
-    await DB.put("ayarlar/konumlar/" + id, { lat, lng });
-    const o = {}; o[id] = { lat, lng };
-    await konumlariUygula(o);
-    noktaIsaretleri();
-    if (sekme === "ayarlar") ayarlarCiz();
-  } catch (e) { alert(t("kopuk")); noktaIsaretleri(); }
 }
 
 // ---------- Başlat ----------

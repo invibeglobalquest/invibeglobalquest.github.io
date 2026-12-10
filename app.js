@@ -1054,7 +1054,7 @@ function konumBaslat() {
 }
 
 // ---------- Yöneticiyle eşitleme ----------
-let sonKonumAyar, sonYenileme = 0, yoklamaSay = 0;
+let sonYenileme = 0;
 // Ekranı yeniden çizer; kaydırma yerini ve açık noktaları korur
 function yerindeCiz() {
   const y = window.scrollY;
@@ -1067,16 +1067,6 @@ function yerindeCiz() {
     if (x) { x.querySelector(".nokta-detay").hidden = false; x.querySelector(".nokta-bas").setAttribute("aria-expanded", "true"); }
   });
   window.scrollTo(0, y);
-}
-// Yöneticinin değiştirdiği nokta konumlarını alır; değiştiyse true
-async function konumAyarKontrol(kn) {
-  if (kn === undefined) { try { kn = await DB.get("ayarlar/konumlar"); } catch (e) { return false; } }
-  const kj = JSON.stringify(kn || null);
-  if (kj === sonKonumAyar) return false;
-  const ilk = sonKonumAyar === undefined;
-  sonKonumAyar = kj;
-  await konumlariUygula(kn || null);
-  return !ilk;
 }
 function yenile() { if (lider()) yokla(); else izleyiciYenile(); }
 
@@ -1128,7 +1118,6 @@ async function izleyiciYenileIc() {
       if (JSON.stringify(yn) !== JSON.stringify(yonetim)) { yonetim = yn; degisti = true; }
     } catch (e) {}
   }
-  if (yoklamaSay++ % 4 === 0 && await konumAyarKontrol()) degisti = true;
   if (degisti) yerindeCiz(); else senkronGoster();
   if (durum.baslangic) { konumBaslat(); ekranAcikTut(); }
   // lider yeni bir görevi tamamladıysa izleyicilere de kutlama
@@ -1144,12 +1133,11 @@ async function yokla() {
   if (!DB.var() || !durum.takim || !durum.baslangic || !lider()) return;
   try {
     const n = durum.takim;
-    const [ot, yn, kn, dz] = await Promise.all([DB.get("takimlar/" + n + "/oturum"), DB.get("yonetim/" + n), DB.get("ayarlar/konumlar"), DB.get("takimlar/" + n + "/duzeltme")]);
+    const [ot, yn, dz] = await Promise.all([DB.get("takimlar/" + n + "/oturum"), DB.get("yonetim/" + n), DB.get("takimlar/" + n + "/duzeltme")]);
     if (dz && dz > (durum.duzeltme || 0) && kuyruk.length === 0 && !isleniyor) {
       const k = await DB.get("takimlar/" + n);
       if (k) { await sunucudanAl(n, k); return; }
     }
-    if (await konumAyarKontrol(kn) && !$("oyun").classList.contains("gizli")) yerindeCiz();
     if (ot === null && durum.sunucuda && kuyruk.length === 0 && !isleniyor) {
       alert(t("sifirlandi"));
       sifirlaYerel(true);
@@ -1174,7 +1162,6 @@ async function yokla() {
     return;
   }
   dilDegistir(DIL);
-  window.konumlarDegisti = () => { if (!$("oyun").classList.contains("gizli")) yerindeCiz(); };
   if (durum.takim && (!VERI.rotalar[durum.takim] || !durum.rol)) durum = {};
   // Güvenli moda geçmeden önce lider olmuş telefon: oturumu yoksa izlemeye geçer, ilerlemesi saklanır;
   // "Liderim" ile kodu girince kaldığı yerden devam eder

@@ -361,9 +361,8 @@ body.yonetici main { max-width: none; }
 .konum-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0 12px; }
 .konum-satir { display: flex; flex-direction: column; gap: 8px; margin: 6px 0; }
 .konum-ad small { display: block; color: var(--soluk); }
-.konum-girdi { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--cizgi); border-radius: 10px; background: var(--bg); color: var(--yazi); font: 600 .95rem ui-monospace, Menlo, monospace; }
-.konum-btnlar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.konum-btnlar .btn { width: auto; margin: 0; flex: 1 1 120px; }
+.konum-kilit { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between; }
+.konum-deger { font: 600 .9rem ui-monospace, Menlo, monospace; color: var(--soluk); user-select: all; }
 .tehlike { border-color: var(--kirmizi); margin-top: 24px; }
 
 /* linkler */
