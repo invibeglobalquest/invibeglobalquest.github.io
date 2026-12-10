@@ -648,3 +648,8 @@ details.tadim > summary { cursor: pointer; color: var(--altin-y); font-weight: 8
   background: linear-gradient(45deg, #f58529, #dd2a7b 45%, #8134af 75%, #515bd4); }
 .paylas-btn .ik { width: 20px; height: 20px; }
 @media (prefers-color-scheme: dark) { .paylas-bas { color: #ff6fa8; } }
+
+/* Yeni sürüm şeridi: açık kalan sayfada yeni sürüm yayınlanınca altta çıkar, dokununca yenilenir */
+.surum-serit { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 120;
+  padding: 14px 16px; border: 0; border-radius: 14px; background: var(--altin); color: #1b1420; font: inherit; font-weight: 800;
+  font-size: 1rem; line-height: 1.3; text-align: center; cursor: pointer; box-shadow: 0 8px 28px rgba(0, 0, 0, .4); }

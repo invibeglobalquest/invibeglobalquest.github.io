@@ -608,6 +608,7 @@ function ayarlarCiz() {
     u.classList.remove("gizli");
   }
   pinCiz();
+  surumIzle();
   if (await yoneticiOturumu()) { girisYap(); return; }
   pinFormuBagla($("pinForm"), async () => {
     let ok = false;

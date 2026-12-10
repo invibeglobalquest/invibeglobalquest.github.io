@@ -1207,6 +1207,7 @@ async function yokla() {
     else ekranAc();
   } else ekranAc();
   swKaydet();
+  surumIzle();
   if (durum.baslangic) setTimeout(() => aktifeKaydir(false), 50);
   gorulenBitis = bitisSayisi();
   konumBaslat();

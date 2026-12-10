@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zr";
+const UYGULAMA_SURUM = "24.12zs";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -33,7 +33,7 @@ const METIN = {
     yolaCik: "Пора выходить к следующей точке!", dBekle: "Раньше плана, дальше: {x}",
     toplam: "Всего", nokta: "Точка", konumaGit: "Как дойти", hikaye: "Легенда", gorevB: "Задание",
     artefakt: "Артефакт", kosul: "Условие",
-    instaAc: "Скопировать подпись и открыть @{h}", instaYazi: "Подпись к публикации (вставьте её в Instagram под фото):", adimFoto: "Когда придёте на место, нажмите кнопку — это отметка о прибытии.", varisBtn: "Мы на точке", gorselBuyut: "Нажмите на фото, чтобы увеличить", gorselYakin: "нажмите на фото, чтобы приблизить", varisOnay: "Вы на точке?", varisUzak: "По GPS вы примерно в {m} м от точки.",
+    yeniSurum: "Доступна новая версия приложения — нажмите, чтобы обновить", instaAc: "Скопировать подпись и открыть @{h}", instaYazi: "Подпись к публикации (вставьте её в Instagram под фото):", adimFoto: "Когда придёте на место, нажмите кнопку — это отметка о прибытии.", varisBtn: "Мы на точке", gorselBuyut: "Нажмите на фото, чтобы увеличить", gorselYakin: "нажмите на фото, чтобы приблизить", varisOnay: "Вы на точке?", varisUzak: "По GPS вы примерно в {m} м от точки.",
     adim1Baslik: "Прибытие на точку", adim2Baslik: "Фото с наградой", adim2Acik: "Задание выполнено? Сфотографируйте команду с наградой — фото завершит точку.",
     odulFoto: "Загрузить фото с наградой", fotoYok: "Завершить без фото", fotoYokOnay: "Завершить точку без фото?", kilitli: "Откроется после точки {n}",
     geri: "Назад", foto1: "Точка", foto2: "Награда", liderimBtn: "Я лидер",
@@ -118,7 +118,7 @@ const METIN = {
     yolaCik: "Sıradaki noktaya yola çıkma zamanı!", dBekle: "Erken bitirdi, sıradaki: {x}",
     toplam: "Toplam", nokta: "Nokta", konumaGit: "Konuma git", hikaye: "Hikâye", gorevB: "Görev",
     artefakt: "Artefakt", kosul: "Koşul",
-    instaAc: "Yazıyı kopyala ve @{h} hesabını aç", instaYazi: "Paylaşım yazısı (Instagram'da gönderinin açıklamasına yapıştırın):", adimFoto: "Noktaya varınca düğmeye basın — bu varış kaydınızdır.", varisBtn: "Noktaya vardık", gorselBuyut: "Büyütmek için fotoğrafa dokunun", gorselYakin: "yakınlaştırmak için fotoğrafa dokunun", varisOnay: "Noktaya vardınız mı?", varisUzak: "Konumunuz noktaya yaklaşık {m} m uzak görünüyor.",
+    yeniSurum: "Uygulamanın yeni sürümü var — yenilemek için dokunun", instaAc: "Yazıyı kopyala ve @{h} hesabını aç", instaYazi: "Paylaşım yazısı (Instagram'da gönderinin açıklamasına yapıştırın):", adimFoto: "Noktaya varınca düğmeye basın — bu varış kaydınızdır.", varisBtn: "Noktaya vardık", gorselBuyut: "Büyütmek için fotoğrafa dokunun", gorselYakin: "yakınlaştırmak için fotoğrafa dokunun", varisOnay: "Noktaya vardınız mı?", varisUzak: "Konumunuz noktaya yaklaşık {m} m uzak görünüyor.",
     adim1Baslik: "Noktaya varış", adim2Baslik: "Ödül fotoğrafı", adim2Acik: "Görev bitti mi? Takımı ödülle birlikte fotoğraflayın — nokta bu fotoğrafla tamamlanır.",
     odulFoto: "Ödül fotoğrafını yükle", fotoYok: "Fotoğrafsız bitir", fotoYokOnay: "Nokta fotoğrafsız tamamlansın mı?", kilitli: "{n}. noktadan sonra açılır",
     geri: "Geri", foto1: "Nokta", foto2: "Ödül", liderimBtn: "Liderim",
@@ -238,6 +238,32 @@ function veriDenetle(v) {
     if (new Set(x).size !== x.length) h.push("rota " + t + ": aynı nokta iki kez");
   }
   return h;
+}
+// Yeni sürüm uyarısı: açık kalan sayfa (arka planda bekleyen uygulama) eski kodla çalışmaya devam eder.
+// sw.js'teki sürüm (?v=…) bu sayfanınkinden farklıysa altta «yenile» şeridi çıkar. Kendiliğinden yenilemez
+// (fotoğraf yüklenirken sayfa gitmesin); dokununca yenilenir. Ağ yoksa sessizce geçer.
+let surumSon = 0;
+async function surumKontrol() {
+  if (document.hidden || Date.now() - surumSon < 60000 || document.getElementById("surumSerit")) return;
+  surumSon = Date.now();
+  try {
+    const r = await fetch("sw.js?surum=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) return;
+    const m = (await r.text()).match(/\?v=([\w.-]+)/);
+    if (!m || m[1] === UYGULAMA_SURUM || document.getElementById("surumSerit")) return;
+    const s = document.createElement("button");
+    s.type = "button";
+    s.id = "surumSerit";
+    s.className = "surum-serit";
+    s.textContent = "⟳ " + t("yeniSurum");
+    s.onclick = () => { s.disabled = true; location.reload(); };
+    document.body.appendChild(s);
+  } catch (e) {}
+}
+function surumIzle() {
+  setTimeout(surumKontrol, 5000);
+  setInterval(surumKontrol, 5 * 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) surumKontrol(); });
 }
 async function veriYukle() {
   let v = null, hatalar = [], icerik = false;
