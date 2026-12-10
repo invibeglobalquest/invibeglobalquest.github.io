@@ -207,8 +207,9 @@ function sifreAfisi() {
     '<div class="ob-kelimeler">' + kelimeler.map((k) => "<div>" + Array.from(k).map((h) => (harita[h] ? simge(harita[h], 0.2) : E(h))).join("") + "</div>").join("") + "</div>" +
     '<p class="tr">' + ik("Покажите у ограды обелиска (не прикрепляйте к памятнику). Расшифровать — по карточке с символами.", "Dikilitaşın parmaklığı yanında gösterin (anıta yapıştırmayın). Simge kartıyla çözülür.") + "</p></div>";
 }
-// tadım (Palude, Türk kahvaltısı): 10 ürün fotoğraflı, içindekilerle; koordinatör doğruları işaretler. Lider de oyuncu: cevaplar yalnız koordinatörde.
-function tadimMenu() { return ist("ziyafet").menu || []; }
+// tadım (Palude, Türk kahvaltısı): 12 yemek (Yemek 1–12) fotoğraflı, içindekilerle; koordinatör doğruları işaretler.
+// Cevaplar materyal.json → tadim: oyuncu uygulaması (data.json) bilmez; yalnız bu kart ve yönetici paneli.
+function tadimMenu() { return M.tadim || []; }
 function tadimKart() {
   const m = tadimMenu();
   const bas = (i, n) => elUst("koord", "ziyafet", i, n) + '<div class="td-bas"><h2>' + ik("Дегустация: ответы", "Tadım: cevaplar") + "</h2></div>";
@@ -293,8 +294,8 @@ function ozelBolum(id) {
     case "simit": return '<div class="cevap"><b>' + ik("Фраза", "Cümle") + ":</b> " + E(M.simit_cumle.kelimeler.map((k) => k[0]).join(" ")) + (PDIL === "tr" ? "" : '<br><span class="tr">' + E(M.simit_cumle.ru) + "</span>") +
       '<br><span class="tr">' + ik("Карточку с фразой передайте агенту Мурату для конверта (или отдайте команде сами); монеты — у Мурата.", "Cümle kartını zarfa koyması için ajan Murat'a verin (ya da takıma kendiniz verin); altın paralar Murat'ta.") + "</span></div>";
     case "ziyafet":
-      return '<p class="kutu-not">' + ik("Ответы (10 продуктов с фото и ингредиентами) — в дегустационном чек-листе дальше: отмечайте верные, команде не показывайте.",
-        "Cevaplar (10 ürün, fotoğraf ve içindekilerle) sonraki tadım listesinde: doğruları işaretleyin, takıma göstermeyin.") + "</p>";
+      return '<p class="kutu-not">' + ik("Ответы (" + tadimMenu().length + " блюд с фото и ингредиентами, номера как «Блюдо 1…» в приложении) — в дегустационном чек-листе дальше: отмечайте верные, команде не показывайте.",
+        "Cevaplar (" + tadimMenu().length + " yemek, fotoğraf ve içindekilerle; numaralar uygulamadaki «Yemek 1…» ile aynı) sonraki tadım listesinde: doğruları işaretleyin, takıma göstermeyin.") + "</p>";
     default: return "";
   }
 }

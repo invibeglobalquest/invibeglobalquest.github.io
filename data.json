@@ -269,37 +269,26 @@
       "baslik": { "ru": "Последний пир Гевхерли", "tr": "Gevherli'nin Son Ziyafeti" },
       "yer": { "ru": "Ресторан Palude", "tr": "Palude Restoran" },
       "hikaye": {
-        "ru": "Гевхерли Ханым славилась не только красотой, но и роскошными приёмами. На её столе всегда были лучшие угощения: редкие сладости, ароматные сыры, оливки, мёд и пряности… Говорят, однажды на пиру она потеряла одну из жемчужин, украшавших её браслет; слуги обыскали всё, но так и не нашли. Спустя годы жемчужина обнаружилась среди старинных вещей из её особняка. Чтобы получить её, докажите, что узнаёте изысканные угощения даже с закрытыми глазами.",
-        "tr": "Gevherli Hanım yalnızca güzelliğiyle değil, görkemli davetleriyle de tanınırdı. Sofrasında hep en seçkin lezzetler olurdu: nadir tatlılar, kokulu peynirler, zeytin, bal ve baharatlar… Anlatılanlara göre bir ziyafette bileziğini süsleyen incilerden birini kaybetti; hizmetkârları her yeri aradı ama bulamadı. Yıllar sonra inci, konakla bağlantılı eski eşyaların arasında ortaya çıktı. İnciyi almak için en seçkin lezzetleri gözleriniz kapalıyken de tanıyabildiğinizi kanıtlayın."
+        "ru": "Гевхерли Ханым славилась не только красотой, но и роскошными приёмами. На её столе всегда были лучшие угощения… Говорят, однажды на пиру она потеряла одну из жемчужин, украшавших её браслет; слуги обыскали всё, но так и не нашли. Спустя годы жемчужина обнаружилась среди старинных вещей из её особняка. Чтобы получить её, докажите, что узнаёте изысканные угощения даже с закрытыми глазами.",
+        "tr": "Gevherli Hanım yalnızca güzelliğiyle değil, görkemli davetleriyle de tanınırdı. Sofrasında hep en seçkin lezzetler olurdu… Anlatılanlara göre bir ziyafette bileziğini süsleyen incilerden birini kaybetti; hizmetkârları her yeri aradı ama bulamadı. Yıllar sonra inci, konakla bağlantılı eski eşyaların arasında ortaya çıktı. İnciyi almak için en seçkin lezzetleri gözleriniz kapalıyken de tanıyabildiğinizi kanıtlayın."
       },
       "gorev": {
         "ru": [
-          "Координатор находит официанта и говорит, что команда пришла на задание. Сначала он спрашивает про пищевую аллергию: такие участники не пробуют, или перед ними ставят безопасную тарелку (например, варёное яйцо).",
+          "Координатор находит официанта и говорит, что команда пришла на задание. Сначала он спрашивает про пищевую аллергию: такие участники не пробуют, или перед ними ставят безопасную тарелку.",
           "На втором этаже — длинный стол без стульев: встаньте вокруг стола и наденьте повязки на глаза (они лежат на столе вместе с песочными часами).",
-          "Когда все в повязках, официант приносит тарелочки с продуктами традиционного османского завтрака. Попробуйте и определите главный ингредиент — на всё 1 минута.",
-          "«Стоп» — и, не снимая повязок, по очереди назовите, что вы съели. Координатор записывает ответы в чек-лист, а когда повязки сняты, считает верные."
+          "Когда все в повязках, официант приносит 12 тарелочек традиционного османского завтрака: блюдо 1 … блюдо 12. Попробуйте каждое и определите главный ингредиент — на всё 1 минута.",
+          "«Стоп» — и, не снимая повязок, по очереди назовите, что вы съели: блюдо 1, блюдо 2 и так далее. Координатор записывает ответы в чек-лист, а когда повязки сняты, считает верные."
         ],
         "tr": [
-          "Koordinatör garsonu bulur ve görev için geldiklerini söyler. Önce gıda alerjisini sorar: alerjisi olanlar tatmaz ya da önlerine güvenli bir tabak (ör. haşlanmış yumurta) konur.",
+          "Koordinatör garsonu bulur ve görev için geldiklerini söyler. Önce gıda alerjisini sorar: alerjisi olanlar tatmaz ya da önlerine güvenli bir tabak konur.",
           "2. katta sandalyesiz uzun bir masa var: masanın çevresinde durun ve göz bağlarını takın (masada kum saatiyle birlikte duruyorlar).",
-          "Herkesin gözü bağlanınca garson geleneksel Osmanlı kahvaltısından ürünlerin olduğu tabakları getirir. Tadın ve ana malzemeyi bulun — hepsi için 1 dakika.",
-          "«Dur» denince göz bağlarını çıkarmadan sırayla ne yediğinizi söyleyin. Koordinatör cevapları kontrol listesine yazar, göz bağları çıkınca doğruları sayar."
+          "Herkesin gözü bağlanınca garson geleneksel Osmanlı kahvaltısından 12 tabak getirir: Yemek 1 … Yemek 12. Her birini tadın ve ana malzemesini bulun — hepsi için 1 dakika.",
+          "«Dur» denince göz bağlarını çıkarmadan sırayla ne yediğinizi söyleyin: Yemek 1, Yemek 2 ve devamı. Koordinatör cevapları kontrol listesine yazar, göz bağları çıkınca doğruları sayar."
         ]
       },
-      "kosul": { "ru": "Не менее 5 верных ответов — жемчужина ваша (её вручает официант). 8 верных — 1 бонусный алмаз, 10 верных — 2 алмаза.", "tr": "En az 5 doğru — inci sizin (garson teslim eder). 8 doğru — 1 bonus elmas, 10 doğru — 2 elmas." },
+      "kosul": { "ru": "Из 12 блюд не менее 5 верных ответов — жемчужина ваша (её вручает официант). 8 верных — 1 бонусный алмаз, 10 верных — 2 алмаза.", "tr": "12 yemekten en az 5 doğru — inci sizin (garson teslim eder). 8 doğru — 1 bonus elmas, 10 doğru — 2 elmas." },
       "artefakt": { "ru": "Жемчужина из ожерелья", "tr": "Gerdanlıktan inci" },
-      "menu": [
-        { "ad": { "ru": "Семсек", "tr": "Semsek" }, "icerik": { "ru": "зелёный лук, сыр антеп, свежая мята, свежая петрушка, сушёная мята, сладкий перец (пул бибер)", "tr": "yeşil soğan, Antep peyniri, taze nane, taze maydanoz, kuru nane, tatlı pul biber" }, "foto": "medya/tadim/01.webp" },
-        { "ad": { "ru": "Клубничное варенье", "tr": "Çilek reçeli" }, "icerik": { "ru": "клубника, мёд", "tr": "çilek, bal" }, "foto": "medya/tadim/02.webp" },
-        { "ad": { "ru": "Айвовое варенье", "tr": "Ayva reçeli" }, "icerik": { "ru": "айва, мёд", "tr": "ayva, bal" }, "foto": "medya/tadim/03.webp" },
-        { "ad": { "ru": "Закуска с перечной пастой", "tr": "Salçalı başlangıç" }, "icerik": { "ru": "перечная паста, маринованный заатар, грецкий орех, оливковое масло, гранатовый соус (нар экшиси), кунжут", "tr": "biber salçası, salamura zahter, ceviz, zeytinyağı, nar ekşisi, susam" }, "foto": "medya/tadim/04.webp" },
-        { "ad": { "ru": "Сырная паста", "tr": "Peynir ezmesi" }, "icerik": { "ru": "белый сыр сюзме, оливковое масло, чёрный тмин (нигелла), свежий розмарин", "tr": "beyaz süzme peynir, zeytinyağı, çörek otu, taze biberiye" }, "foto": "medya/tadim/05.webp" },
-        { "ad": { "ru": "Суджук", "tr": "Sucuk" }, "icerik": { "ru": "суджук, помидоры черри, халлуми, маринованный заатар", "tr": "sucuk, çeri domates, hellim, salamura zahter" }, "foto": "medya/tadim/06.webp" },
-        { "ad": { "ru": "Лор махлута", "tr": "Lor mahluta" }, "icerik": { "ru": "сыр лор, тёртые помидоры, зелёный перец, зелёный лук, розмарин, соль, чёрный перец, сладкий перец (пул бибер)", "tr": "lor, domates rendesi, yeşil biber, yeşil soğan, biberiye, tuz, karabiber, tatlı pul biber" }, "foto": "medya/tadim/07.webp" },
-        { "ad": { "ru": "Халва", "tr": "Helva" }, "icerik": { "ru": "фисташковая халва", "tr": "fıstıklı helva" }, "foto": "medya/tadim/08.webp" },
-        { "ad": { "ru": "Мёд с каймаком", "tr": "Bal–kaymak" }, "icerik": { "ru": "мёд, каймак, фисташки (антеп)", "tr": "bal, kaymak, Antep fıstığı" }, "foto": "medya/tadim/09.webp" },
-        { "ad": { "ru": "Варёное яйцо", "tr": "Haşlanmış yumurta" }, "icerik": { "ru": "яйцо", "tr": "yumurta" }, "foto": "medya/tadim/10.webp" }
-      ]
+      "tabak": 12
     },
 
     "oyun": {

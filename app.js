@@ -402,22 +402,18 @@ function noktaDetayHTML(id, onizleme) {
   h += gorselHTML(n);
   h += paylasHTML(n);
   if (n.kosul) h += '<p class="kosul">' + esc(TL(n.kosul)) + "</p>";
-  h += tadimHTML(id, onizleme);
+  h += tadimHTML(id);
   h += '<div class="artefakt-kutu">' + ikon("yildiz") + "<span><b>" + esc(t("artefakt")) + ":</b> " + esc(TL(n.artefakt)) + "</span></div>";
   return h;
 }
-// Tadım menüsü (ürün + içindekiler). Tadım gözler bağlı yapıldığı için liste önizlemede yoktur;
-// noktaya varınca yalnız lider görür (cevapları kontrol için), nokta tamamlanınca herkes görür.
-function tadimHTML(id, onizleme) {
-  const m = VERI.istasyonlar[id].menu;
-  if (onizleme || !m || !m.length) return "";
-  // Lider de oyuncu: cevaplar yalnız koordinatörün kartında; menü nokta bitince herkese açılır
-  const a = (durum.adimlar || {})[id] || {};
-  if (!a.bitis) return "";
-  return '<details class="tadim" data-ac="tadim-' + esc(id) + '"><summary>' + esc(t("tadimB", { n: m.length })) + "</summary>" +
-    '<ol class="tadim-liste">' + m.map((u) => "<li>" +
-      (u.foto ? '<button type="button" class="gorsel-btn tadim-foto" data-gorsel="' + esc(u.foto) + '" data-baslik="' + esc(TL(u.ad)) + '" aria-label="' + esc(t("gorselBuyut")) + '"><img src="' + esc(u.foto) + '" alt="" loading="lazy" decoding="async"></button>' : "") +
-      "<div><b>" + esc(TL(u.ad)) + "</b><small>" + esc(TL(u.icerik)) + "</small></div></li>").join("") + "</ol></details>";
+// Tadım: gözler bağlı yapıldığı için oyuncular yemeklerin adını ve içindekileri hiç görmez (nokta bitince de);
+// uygulamada yalnız numaralar (Yemek 1 … 12). Cevaplar materyal.json → tadim: yönetici paneli ve koordinatörün baskı kartı.
+function tadimHTML(id) {
+  const n = VERI.istasyonlar[id].tabak;
+  if (!n) return "";
+  let h = '<div class="tabaklar"><p class="tabak-bas">' + esc(t("tabakB", { n })) + '</p><ol class="tabak-liste">';
+  for (let i = 1; i <= n; i++) h += "<li>" + esc(t("tabakNo", { n: i })) + "</li>";
+  return h + "</ol></div>";
 }
 
 // açılır satır: başlıkta numara/ikon/ad, altında gizli ayrıntı (oyundaki nokta listesiyle aynı yapı)

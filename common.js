@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zs";
+const UYGULAMA_SURUM = "24.12zt";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -96,7 +96,8 @@ const METIN = {
     kolListe: "Список артефактов", kutArtefakt: "Артефакт получен!", kutGorev: "Задание выполнено", kutDevam: "Дальше",
     kutAlt: "«{x}» · артефактов: {n} из {m}", dinle: "Слушать легенду", durdur: "Остановить", lanetKalkti: "Проклятие снято",
     kartKaydet: "Сохранить открытку", kartHazirlaniyor: "Готовим открытку…", organizator: "Организатор квеста", atla: "Пропустить",
-    tadimB: "Дегустационное меню ({n})",
+    tabakB: "Тарелочки · {n}", tabakNo: "Блюдо {n}",
+    tadimY: "Дегустация: ответы · {n} блюд", tadimUyari: "Только для организатора и координаторов: участникам не показывайте — они пробуют с завязанными глазами. Номера совпадают с «Блюдо 1…» в приложении.",
     fvBaslik: "Послание от Гевхерли Ханым", fvOynat: "Смотреть со звуком", fvTekrar: "Видеопослание Гевхерли Ханым",
     fotolarimiz: "Наши фото", kutBonus: "Бонусное фото добавлено", ekranLink: "Экран для финала",
     guvenlik: "Безопасность", acikMod: "Открытый режим: коды и PIN проверяются на телефоне.", guvenliMod: "Защищённый режим: коды и PIN проверяет Firebase.",
@@ -180,7 +181,8 @@ const METIN = {
     kolListe: "Artefakt listesi", kutArtefakt: "Artefakt kazanıldı!", kutGorev: "Görev tamamlandı", kutDevam: "Devam",
     kutAlt: "«{x}» · artefakt: {n}/{m}", dinle: "Hikâyeyi dinle", durdur: "Durdur", lanetKalkti: "Lanet kaldırıldı",
     kartKaydet: "Hatıra kartını kaydet", kartHazirlaniyor: "Kart hazırlanıyor…", organizator: "Quest organizatörü", atla: "Geç",
-    tadimB: "Tadım menüsü · {n} ürün",
+    tabakB: "Tabaklar · {n}", tabakNo: "Yemek {n}",
+    tadimY: "Tadım cevapları · {n} yemek", tadimUyari: "Yalnız organizatör ve koordinatörler için: oyunculara göstermeyin, gözleri bağlı tadıyorlar. Numaralar uygulamadaki «Yemek 1…» ile aynı.",
     fvBaslik: "Gevherli Hanım'dan bir mesaj", fvOynat: "Sesli izle", fvTekrar: "Gevherli Hanım'ın video mesajı",
     fotolarimiz: "Fotoğraflarımız", kutBonus: "Bonus fotoğraf eklendi", ekranLink: "Final ekranı",
     guvenlik: "Güvenlik", acikMod: "Açık mod: kodlar ve PIN telefonda kontrol edilir.", guvenliMod: "Güvenli mod: kodları ve PIN'i Firebase kontrol eder.",
@@ -227,6 +229,7 @@ function veriDenetle(v) {
     const n = ist[id] || {};
     if (!isFinite(n.lat) || !isFinite(n.lng)) h.push(id + ": konum (lat/lng) hatalı");
     if (n.gorsel !== undefined && typeof n.gorsel !== "string") h.push(id + ": gorsel bir dosya yolu olmalı");
+    if (n.tabak !== undefined && !(Number.isInteger(n.tabak) && n.tabak > 0 && n.tabak <= 30)) h.push(id + ": tabak 1–30 arası tam sayı olmalı");
     for (const a of ["baslik", "gorev"]) for (const d of ["ru", "tr"]) if (!n[a] || !n[a][d] || !n[a][d].length) h.push(id + ": " + a + "." + d + " eksik");
   }
   const r = v.rotalar;

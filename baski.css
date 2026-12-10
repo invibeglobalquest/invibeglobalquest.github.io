@@ -182,9 +182,9 @@ p { margin: 0 0 2mm; }
 /* tadım (koordinatör): ürün fotoğraflı satırlar */
 .td-bas h2 { font: 600 14pt/1.05 var(--serif); margin-bottom: .6mm; }
 .td .giris { margin: 0 0 .8mm; }
-.td-sat, .kl-sat { display: flex; align-items: center; gap: 2mm; padding: .8mm 0; border-bottom: .6pt solid var(--altin-acik); break-inside: avoid; }
+.td-sat, .kl-sat { display: flex; align-items: center; gap: 2mm; padding: .6mm 0; border-bottom: .6pt solid var(--altin-acik); break-inside: avoid; }
 .td-no, .kl-no { flex: none; width: 4.6mm; height: 4.6mm; border-radius: 50%; background: var(--murdum); color: #fff; font-size: 6.6pt; font-weight: 800; display: grid; place-items: center; }
-.td-foto { flex: none; width: 17mm; height: 17mm; object-fit: cover; border-radius: 1.5mm; }
+.td-foto { flex: none; width: 14mm; height: 14mm; object-fit: cover; border-radius: 1.5mm; }  /* 12 yemek iki A6 karta sığsın */
 .kl-foto { flex: none; width: 11mm; height: 9mm; object-fit: cover; border-radius: 1.2mm; }
 .td-ic, .kl-ic { flex: 1; min-width: 0; font-size: 8pt; line-height: 1.2; }
 .td-ic small, .kl-ic small { display: block; font-size: 6.6pt; color: var(--soluk); line-height: 1.22; margin-top: .3mm; }

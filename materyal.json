@@ -35,8 +35,8 @@
   "gorevli": {
     "ziyafet": {
       "malzeme": {
-        "ru": "На столе (2-й этаж, без стульев): повязки на глаза ×15 и песочные часы (1 минута). Официант приносит тарелочки: 10 продуктов турецкого завтрака на команду (+ безопасная тарелка для аллергиков — варёное яйцо). Салфетки, зубочистки; дегустационный чек-лист с ответами (в пакете координатора, после карточки точки); жемчужины ×12 (у официанта), алмазы",
-        "tr": "Masada (2. kat, sandalyesiz): göz bağı ×15 ve kum saati (1 dakika). Garson tabakları getirir: takım başı 10 kahvaltı ürünü (+ alerjisi olanlar için güvenli tabak — haşlanmış yumurta). Peçete, kürdan; cevaplı tadım kontrol listesi (koordinatör paketinde, nokta kartından sonra); inci ×12 (garsonda), elmas"
+        "ru": "На столе (2-й этаж, без стульев): повязки на глаза ×15 и песочные часы (1 минута). Официант приносит тарелочки: 12 продуктов турецкого завтрака на команду (+ безопасная тарелка для аллергиков — варёное яйцо). Салфетки, зубочистки; дегустационный чек-лист с ответами (в пакете координатора, после карточки точки); жемчужины ×12 (у официанта), алмазы",
+        "tr": "Masada (2. kat, sandalyesiz): göz bağı ×15 ve kum saati (1 dakika). Garson tabakları getirir: takım başı 12 kahvaltı ürünü (+ alerjisi olanlar için güvenli tabak — haşlanmış yumurta). Peçete, kürdan; cevaplı tadım kontrol listesi (koordinatör paketinde, nokta kartından sonra); inci ×12 (garsonda), elmas"
       },
       "puan": {
         "ru": "Сначала спросите про аллергию. Все пробуют одновременно — 1 минута; потом, не снимая повязок, по очереди называют. Ответы — в дегустационный чек-лист (команде не показывайте). Не менее 5 верных → жемчужина (вручает официант). 8 верных → 1 алмаз, 10 верных → 2 алмаза.",
@@ -166,6 +166,22 @@
     { "tr": "Karabiber", "ru": "Чёрный перец", "g": 5 },
     { "tr": "Tarçın", "ru": "Корица", "g": 5 },
     { "tr": "Kırmızı toz biber", "ru": "Молотый красный перец", "g": 10 }
+  ],
+
+  "tadim_not": "Gevherli'nin Son Ziyafeti (Palude) tadımı: Yemek 1–12, organizatörün fotoğrafındaki sırayla. Yalnız yönetici paneli ve koordinatörün baskı kartı okur; oyuncu uygulaması (data.json) bilmez.",
+  "tadim": [
+    { "ad": { "ru": "Клубничное варенье", "tr": "Çilek reçeli" }, "icerik": { "ru": "клубника, мёд", "tr": "çilek, bal" }, "foto": "medya/tadim/y01.webp" },
+    { "ad": { "ru": "Суджук", "tr": "Sucuk" }, "icerik": { "ru": "суджук, помидоры черри, халлуми, маринованный заатар", "tr": "sucuk, çeri domates, hellim, salamura zahter" }, "foto": "medya/tadim/y02.webp" },
+    { "ad": { "ru": "Закуска с перечной пастой", "tr": "Salçalı başlangıç" }, "icerik": { "ru": "перечная паста, маринованный заатар, грецкий орех, оливковое масло, гранатовый соус (нар экшиси), кунжут", "tr": "biber salçası, salamura zahter, ceviz, zeytinyağı, nar ekşisi, susam" }, "foto": "medya/tadim/y03.webp" },
+    { "ad": { "ru": "Семсек", "tr": "Semsek" }, "icerik": { "ru": "зелёный лук, сыр антеп, свежая мята, свежая петрушка, сушёная мята, сладкий перец (пул бибер)", "tr": "yeşil soğan, Antep peyniri, taze nane, taze maydanoz, kuru nane, tatlı pul biber" }, "foto": "medya/tadim/y04.webp" },
+    { "ad": { "ru": "Айвовое варенье", "tr": "Ayva reçeli" }, "icerik": { "ru": "айва, мёд", "tr": "ayva, bal" }, "foto": "medya/tadim/y05.webp" },
+    { "ad": { "ru": "Лор махлута", "tr": "Lor mahluta" }, "icerik": { "ru": "сыр лор, тёртые помидоры, зелёный перец, зелёный лук, розмарин, соль, чёрный перец, сладкий перец (пул бибер)", "tr": "lor, domates rendesi, yeşil biber, yeşil soğan, biberiye, tuz, karabiber, tatlı pul biber" }, "foto": "medya/tadim/y06.webp" },
+    { "ad": { "ru": "Халва", "tr": "Helva" }, "icerik": { "ru": "фисташковая халва", "tr": "fıstıklı helva" }, "foto": "medya/tadim/y07.webp" },
+    { "ad": { "ru": "Мёд с каймаком", "tr": "Bal–kaymak" }, "icerik": { "ru": "мёд, каймак, фисташки (антеп)", "tr": "bal, kaymak, Antep fıstığı" }, "foto": "medya/tadim/y08.webp" },
+    { "ad": { "ru": "Баклажаны в томатном соусе", "tr": "Domates soslu patlıcan" }, "icerik": { "ru": "баклажан, томатный соус, петрушка", "tr": "patlıcan, domates sosu, maydanoz" }, "foto": "medya/tadim/y09.webp" },
+    { "ad": { "ru": "Варёное яйцо", "tr": "Haşlanmış yumurta" }, "icerik": { "ru": "яйцо", "tr": "yumurta" }, "foto": "medya/tadim/y10.webp" },
+    { "ad": { "ru": "Сырная паста", "tr": "Peynir ezmesi" }, "icerik": { "ru": "белый сыр сюзме, оливковое масло, чёрный тмин (нигелла), свежий розмарин", "tr": "beyaz süzme peynir, zeytinyağı, çörek otu, taze biberiye" }, "foto": "medya/tadim/y11.webp" },
+    { "ad": { "ru": "Зелёные оливки", "tr": "Yeşil zeytin" }, "icerik": { "ru": "зелёные оливки", "tr": "yeşil zeytin" }, "foto": "medya/tadim/y12.webp" }
   ],
 
   "alisveris": {

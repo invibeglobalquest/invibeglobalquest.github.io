@@ -513,8 +513,10 @@ function linklerCiz() {
       "<p>" + esc(t("kod")) + ': <b class="kod">' + esc(kodlar[n]) + "</b></p>", n);
   });
   h += "</div>";
+  h += '<div id="tadimCevap"></div>';
   const s = $("s-linkler");
   s.innerHTML = h;
+  tadimYukle().then((m) => { const k = $("tadimCevap"); if (k) k.innerHTML = tadimCevapHTML(m); });
   $("yazdirBtn").onclick = () => window.print();
   s.querySelectorAll(".kopyala").forEach((b) => (b.onclick = async () => {
     try { await navigator.clipboard.writeText(b.dataset.link); }
@@ -522,6 +524,24 @@ function linklerCiz() {
     b.textContent = t("kopyalandi");
     setTimeout(() => (b.textContent = t("kopyala")), 1600);
   }));
+}
+
+// Tadım cevapları (materyal.json → tadim): yalnız yönetici panelinde ve koordinatörün baskı kartında; oyuncu uygulaması bilmez
+let TADIM = null;
+async function tadimYukle() {
+  if (TADIM) return TADIM;
+  try { const r = await fetch("materyal.json?t=" + Date.now()); TADIM = (await r.json()).tadim || []; }
+  catch (e) { return []; }
+  return TADIM;
+}
+function tadimCevapHTML(m) {
+  if (!m.length) return "";
+  const z = VERI.istasyonlar.ziyafet || {};
+  return '<h2 class="bolum-baslik sayfa-kir">' + esc(t("tadimY", { n: m.length })) + "</h2>" +
+    '<p class="uyari-yazi">⚠ ' + esc(t("tadimUyari")) + "</p>" + (z.kosul ? '<p class="soluk">' + esc(TL(z.kosul)) + "</p>" : "") +
+    '<div class="kart"><ol class="tadim-liste">' + m.map((u) => "<li>" +
+      (u.foto ? '<a class="tadim-foto" href="' + esc(u.foto) + '" target="_blank" rel="noopener"><img src="' + esc(u.foto) + '" alt="" loading="lazy" decoding="async"></a>' : "") +
+      "<div><b>" + esc(TL(u.ad)) + "</b><small>" + esc(TL(u.icerik)) + "</small></div></li>").join("") + "</ol></div>";
 }
 
 // ---------- Ayarlar: güvenlik ----------
