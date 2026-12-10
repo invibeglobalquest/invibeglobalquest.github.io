@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zq";
+const UYGULAMA_SURUM = "24.12zr";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -33,7 +33,7 @@ const METIN = {
     yolaCik: "Пора выходить к следующей точке!", dBekle: "Раньше плана, дальше: {x}",
     toplam: "Всего", nokta: "Точка", konumaGit: "Как дойти", hikaye: "Легенда", gorevB: "Задание",
     artefakt: "Артефакт", kosul: "Условие",
-    adimFoto: "Когда придёте на место, нажмите кнопку — это отметка о прибытии.", varisBtn: "Мы на точке", gorselBuyut: "Нажмите на фото, чтобы увеличить", gorselYakin: "нажмите на фото, чтобы приблизить", varisOnay: "Вы на точке?", varisUzak: "По GPS вы примерно в {m} м от точки.",
+    instaAc: "Скопировать подпись и открыть @{h}", instaYazi: "Подпись к публикации (вставьте её в Instagram под фото):", adimFoto: "Когда придёте на место, нажмите кнопку — это отметка о прибытии.", varisBtn: "Мы на точке", gorselBuyut: "Нажмите на фото, чтобы увеличить", gorselYakin: "нажмите на фото, чтобы приблизить", varisOnay: "Вы на точке?", varisUzak: "По GPS вы примерно в {m} м от точки.",
     adim1Baslik: "Прибытие на точку", adim2Baslik: "Фото с наградой", adim2Acik: "Задание выполнено? Сфотографируйте команду с наградой — фото завершит точку.",
     odulFoto: "Загрузить фото с наградой", fotoYok: "Завершить без фото", fotoYokOnay: "Завершить точку без фото?", kilitli: "Откроется после точки {n}",
     geri: "Назад", foto1: "Точка", foto2: "Награда", liderimBtn: "Я лидер",
@@ -118,7 +118,7 @@ const METIN = {
     yolaCik: "Sıradaki noktaya yola çıkma zamanı!", dBekle: "Erken bitirdi, sıradaki: {x}",
     toplam: "Toplam", nokta: "Nokta", konumaGit: "Konuma git", hikaye: "Hikâye", gorevB: "Görev",
     artefakt: "Artefakt", kosul: "Koşul",
-    adimFoto: "Noktaya varınca düğmeye basın — bu varış kaydınızdır.", varisBtn: "Noktaya vardık", gorselBuyut: "Büyütmek için fotoğrafa dokunun", gorselYakin: "yakınlaştırmak için fotoğrafa dokunun", varisOnay: "Noktaya vardınız mı?", varisUzak: "Konumunuz noktaya yaklaşık {m} m uzak görünüyor.",
+    instaAc: "Yazıyı kopyala ve @{h} hesabını aç", instaYazi: "Paylaşım yazısı (Instagram'da gönderinin açıklamasına yapıştırın):", adimFoto: "Noktaya varınca düğmeye basın — bu varış kaydınızdır.", varisBtn: "Noktaya vardık", gorselBuyut: "Büyütmek için fotoğrafa dokunun", gorselYakin: "yakınlaştırmak için fotoğrafa dokunun", varisOnay: "Noktaya vardınız mı?", varisUzak: "Konumunuz noktaya yaklaşık {m} m uzak görünüyor.",
     adim1Baslik: "Noktaya varış", adim2Baslik: "Ödül fotoğrafı", adim2Acik: "Görev bitti mi? Takımı ödülle birlikte fotoğraflayın — nokta bu fotoğrafla tamamlanır.",
     odulFoto: "Ödül fotoğrafını yükle", fotoYok: "Fotoğrafsız bitir", fotoYokOnay: "Nokta fotoğrafsız tamamlansın mı?", kilitli: "{n}. noktadan sonra açılır",
     geri: "Geri", foto1: "Nokta", foto2: "Ödül", liderimBtn: "Liderim",

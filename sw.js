@@ -1,9 +1,9 @@
 // Çevrimdışı destek: önce ağ (her zaman güncel), ağ yavaş/yoksa önbellek.
 // Firebase ve diğer sitelere giden isteklere dokunmaz.
-const SURUM = "kv-70";
+const SURUM = "kv-71";
 const KABUK = [
-  "./", "index.html", "style.css?v=24.12zq", "ikonlar.js?v=24.12zq", "common.js?v=24.12zq", "app.js?v=24.12zq", "data.json", "manifest.webmanifest",
-  "medya/logo-kucuk.png", "medya/logo-mini.webp", "medya/favicon.png", "vendor/fonts/fonts.css?v=24.12zq",
+  "./", "index.html", "style.css?v=24.12zr", "ikonlar.js?v=24.12zr", "common.js?v=24.12zr", "app.js?v=24.12zr", "data.json", "manifest.webmanifest",
+  "medya/logo-kucuk.png", "medya/logo-mini.webp", "medya/favicon.png", "vendor/fonts/fonts.css?v=24.12zr",
   "vendor/fonts/cormorant-garamond-cyrillic-600-normal.woff2",  "vendor/fonts/cormorant-garamond-cyrillic-700-normal.woff2",  "vendor/fonts/cormorant-garamond-latin-600-normal.woff2",  "vendor/fonts/cormorant-garamond-latin-700-normal.woff2",  "vendor/fonts/cormorant-garamond-latin-ext-600-normal.woff2",  "vendor/fonts/cormorant-garamond-latin-ext-700-normal.woff2",  "vendor/fonts/nunito-cyrillic-400-normal.woff2",  "vendor/fonts/nunito-cyrillic-600-normal.woff2",  "vendor/fonts/nunito-cyrillic-700-normal.woff2",  "vendor/fonts/nunito-cyrillic-800-normal.woff2",  "vendor/fonts/nunito-latin-400-normal.woff2",  "vendor/fonts/nunito-latin-600-normal.woff2",  "vendor/fonts/nunito-latin-700-normal.woff2",  "vendor/fonts/nunito-latin-800-normal.woff2",  "vendor/fonts/nunito-latin-ext-400-normal.woff2",  "vendor/fonts/nunito-latin-ext-600-normal.woff2",  "vendor/fonts/nunito-latin-ext-700-normal.woff2",  "vendor/fonts/nunito-latin-ext-800-normal.woff2",
 ];
 self.addEventListener("install", (e) => {

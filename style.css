@@ -633,3 +633,18 @@ details.tadim > summary { cursor: pointer; color: var(--altin-y); font-weight: 8
 .ust-renk { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: .02em;
   background: var(--takim, var(--altin)); box-shadow: 0 0 0 1.5px rgba(243, 235, 223, .6); }
 .fh-takim { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* Instagram paylaşımı (görevin zorunlu parçası): dikkat çeken renkli çerçeve */
+.paylas-kutu { margin: 12px 0; padding: 12px 14px; border-radius: 14px; border: 2px solid transparent;
+  background: linear-gradient(var(--kart), var(--kart)) padding-box, linear-gradient(45deg, #f58529, #dd2a7b 45%, #8134af 75%, #515bd4) border-box; }
+.paylas-bas { display: flex; align-items: center; gap: 8px; font-size: 1.02rem; margin-bottom: 4px; color: #c1306b; }
+.paylas-bas .ik { width: 22px; height: 22px; }
+.paylas-kutu p { margin: 6px 0; }
+.paylas-etiket { font-size: .82rem; color: var(--soluk); }
+.paylas-yazi { display: flex; gap: 10px; align-items: center; justify-content: space-between; background: var(--kart2); border-radius: 10px; padding: 8px 10px; font-size: .9rem; }
+.paylas-yazi span { flex: 1; user-select: all; }
+.paylas-yazi .metin-btn { flex: none; }
+.paylas-btn { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; color: #fff !important; border: 0;
+  background: linear-gradient(45deg, #f58529, #dd2a7b 45%, #8134af 75%, #515bd4); }
+.paylas-btn .ik { width: 20px; height: 20px; }
+@media (prefers-color-scheme: dark) { .paylas-bas { color: #ff6fa8; } }

@@ -78,6 +78,8 @@ p { margin: 0 0 2mm; }
 .qr svg { width: 100%; height: auto; display: block; }
 .kutu-not { background: var(--krem); border-left: 2pt solid var(--altin); padding: 1.5mm 2.5mm; border-radius: 0 2mm 2mm 0; margin-top: 1.5mm !important; }
 .cerceve .kutu-not { font-size: 7.2pt; }
+.insta-not { background: #fff0f6; border: .8pt solid #dd2a7b; border-left: 3pt solid #dd2a7b; padding: 1.5mm 2.5mm; border-radius: 0 2mm 2mm 0; margin-top: 1.5mm !important; font-size: 7.2pt; }
+.insta-not b { color: #b0245f; }
 .cevap { border: 1.2pt solid var(--kirmizi); border-radius: 2mm; padding: 1.5mm 2.5mm; margin-top: 1.5mm !important; font-size: 7.2pt; line-height: 1.3; }
 .cevap b { color: var(--kirmizi); }
 .cevap-simge { display: flex; gap: 3mm; align-items: flex-end; margin: 1.5mm 0 .5mm; }

@@ -85,16 +85,26 @@
           "Координатор передаст вам распечатанную старинную фотографию (она есть и ниже, в приложении).",
           "Найдите это место и встаньте там, откуда сделан снимок: та же точка, тот же ракурс.",
           "Повторите фото точь-в-точь: на снимке 9 человек — займите их места и повторите позы, ещё один участник фотографирует.",
+          "Обязательно: хотя бы один участник публикует снимок в Instagram с отметкой @giper.team и показывает публикацию координатору.",
           "Лидер загружает получившийся снимок как фото с наградой."
         ],
         "tr": [
           "Koordinatör size basılı eski fotoğrafı verir (aşağıda uygulamada da var).",
           "Yeri bulun ve fotoğrafın çekildiği noktada durun: aynı yer, aynı açı.",
           "Fotoğrafı birebir canlandırın: fotoğrafta 9 kişi var — onların yerine geçin ve aynı pozları verin; bir kişi de fotoğrafı çeker.",
+          "Zorunlu: en az bir takım üyesi fotoğrafı Instagram'da @giper.team etiketiyle paylaşır ve gönderiyi koordinatöre gösterir.",
           "Lider bu fotoğrafı ödül fotoğrafı olarak yükler."
         ]
       },
-      "kosul": { "ru": "Чем точнее совпадут место, ракурс и позы, тем лучше. Воссоздали снимок — старинная фотография ваша.", "tr": "Yer, açı ve pozlar ne kadar tutarsa o kadar iyi. Fotoğrafı yeniden canlandıran takım eski fotoğrafı kazanır." },
+      "kosul": { "ru": "Чем точнее совпадут место, ракурс и позы, тем лучше. Воссоздали снимок и опубликовали его с отметкой @giper.team — старинная фотография ваша.", "tr": "Yer, açı ve pozlar ne kadar tutarsa o kadar iyi. Fotoğrafı yeniden canlandırıp @giper.team etiketiyle paylaşan takım eski fotoğrafı kazanır." },
+      "paylas": {
+        "hesap": "giper.team",
+        "url": "https://www.instagram.com/giper.team/",
+        "baslik": { "ru": "Обязательно: фото в Instagram", "tr": "Zorunlu: Instagram'da paylaşım" },
+        "kural": { "ru": "Это часть задания: хотя бы один участник команды публикует воссозданный снимок в Instagram и отмечает @giper.team. Без публикации задание не засчитывается.", "tr": "Görevin bir parçası: en az bir takım üyesi yeniden çekilen fotoğrafı Instagram'da paylaşır ve @giper.team hesabını etiketler. Paylaşım olmadan görev sayılmaz." },
+        "yazi": { "ru": "Мы воссоздали старинный снимок Стамбула на квесте «Проклятье 1001 колонны» 📸 @giper.team", "tr": "«1001 Direğin Laneti» quest'inde İstanbul'un eski bir fotoğrafını yeniden canlandırdık 📸 @giper.team" },
+        "koord": { "ru": "Обязательная часть задания: хотя бы один участник публикует снимок в Instagram с отметкой @giper.team. Проверьте публикацию на его телефоне — только после этого вручайте старинную фотографию.", "tr": "Görevin zorunlu parçası: en az bir takım üyesi fotoğrafı Instagram'da @giper.team etiketiyle paylaşır. Gönderiyi onun telefonunda kontrol edin — eski fotoğrafı ancak ondan sonra verin." }
+      },
       "artefakt": { "ru": "Старинная фотография", "tr": "Eski fotoğraf" },
       "gorsel": "medya/eski-sokak-9.jpg",
       "bugun_gorsel": "medya/iz-bugun.jpg",

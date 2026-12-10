@@ -334,6 +334,7 @@ function istasyonKartlari(id, etiket) {
   const bas = (i, n) => kartUst(id, etiket || ik("Карточка координатора", "Koordinatör kartı"), i, n, !etiket);
   return akis(bas, [
     "<h3>" + ik("Легенда — прочитайте команде", "Hikâye — takıma okuyun") + '</h3><p class="efsane">' + E(L(s.hikaye)) + "</p>",
+    s.paylas ? '<p class="insta-not"><b>📸 Instagram @' + E(s.paylas.hesap) + "</b> — " + E(L(s.paylas.koord)) + "</p>" : "",
     "<h3>" + ik("Задание", "Görev") + "</h3><ul>" + li(L(s.gorev)) + "</ul>" + (s.kosul ? '<p class="kutu-not">' + E(L(s.kosul)) + "</p>" : ""),
     ...(id === "oyun" ? oyunBloklari() : []),
     g.malzeme ? "<h3>" + ik("Реквизит", "Malzeme") + "</h3><p>" + E(L(g.malzeme)) + "</p>" : "",

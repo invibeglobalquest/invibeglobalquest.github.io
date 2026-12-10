@@ -371,6 +371,28 @@ function gorselHTML(n) {
     '<img src="' + esc(n.gorsel) + '" alt="" loading="lazy" decoding="async"><span class="gorsel-ikon">' + ikon("goz") + "</span></button>" +
     "<figcaption>" + esc(n.gorsel_not ? TL(n.gorsel_not) : t("gorselBuyut")) + "</figcaption></figure>";
 }
+// Görevin parçası olan Instagram paylaşımı (data.json → paylas): kural, hazır yazı (kopyala), hesabı açan düğme.
+// Düğmeye basınca yazı panoya kopyalanır ve Instagram'da hesap açılır; paylaşım uygulamada kaydedilmez, koordinatör kontrol eder.
+function paylasHTML(n) {
+  const p = n.paylas;
+  if (!p || !p.url) return "";
+  const yazi = TL(p.yazi) || "@" + p.hesap;
+  return '<div class="paylas-kutu" role="note"><div class="paylas-bas">' + ikon("instagram") + "<b>" + esc(TL(p.baslik)) + "</b></div>" +
+    "<p>" + esc(TL(p.kural)) + "</p>" +
+    '<p class="paylas-etiket">' + esc(t("instaYazi")) + "</p>" +
+    '<div class="paylas-yazi"><span>' + esc(yazi) + '</span><button type="button" class="metin-btn" data-kopya="' + esc(yazi) + '">' + esc(t("kopyala")) + "</button></div>" +
+    '<a class="btn paylas-btn" target="_blank" rel="noopener" href="' + esc(p.url) + '" data-kopya-ac="' + esc(yazi) + '">' + ikon("instagram") + " " + esc(t("instaAc", { h: p.hesap })) + "</a></div>";
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("[data-kopya], [data-kopya-ac]");
+  if (!b) return;
+  const metin = b.dataset.kopya !== undefined ? b.dataset.kopya : b.dataset.kopyaAc;
+  try { if (navigator.clipboard) navigator.clipboard.writeText(metin).catch(() => {}); } catch (err) {}
+  if (b.dataset.kopya !== undefined) {
+    b.textContent = t("kopyalandi");
+    setTimeout(() => (b.textContent = t("kopyala")), 1800);
+  }
+});
 // onizleme: oyun başlamadan inceleme (konum bağlantısı yok)
 function noktaDetayHTML(id, onizleme) {
   const n = VERI.istasyonlar[id];
@@ -378,6 +400,7 @@ function noktaDetayHTML(id, onizleme) {
   h += '<details class="hikaye"><summary>' + esc(t("hikaye")) + "</summary><p>" + esc(TL(n.hikaye)) + "</p>" + dinleBtn(TL(n.hikaye)) + "</details>";
   h += '<h3 class="kucuk-baslik">' + esc(t("gorevB")) + "</h3>" + gorevListesi(n);
   h += gorselHTML(n);
+  h += paylasHTML(n);
   if (n.kosul) h += '<p class="kosul">' + esc(TL(n.kosul)) + "</p>";
   h += tadimHTML(id, onizleme);
   h += '<div class="artefakt-kutu">' + ikon("yildiz") + "<span><b>" + esc(t("artefakt")) + ":</b> " + esc(TL(n.artefakt)) + "</span></div>";
