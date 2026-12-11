@@ -509,8 +509,10 @@ function onizlemeSatir(id, no, n, detay) {
     (n.yer ? "<small>" + esc(TL(n.yer)) + "</small>" : "") + '</span><span class="nokta-sag ac-ok">' + ikon("asagi") + "</span></button>" +
     '<div class="nokta-detay" hidden>' + detay + "</div></div>";
 }
+// Başlamadan önce düğme yok: fotoğraf düğmesinin oyun başlayınca liderin ekranında çıkacağı yazılır
+function bonusNot(anahtar) { return '<p class="bonus-not">' + ikon("foto") + "<span>" + esc(t(anahtar, { f: t("fotoEkle") })) + "</span></p>"; }
 function yolGorevOnizleme(g) {
-  return "<p>" + esc(TL(g.aciklama)) + "</p>" + gorselHTML(g) + (g.kediler ? kediIzgara("", g, {}, true) : "") + '<div class="artefakt-kutu kucuk">' + ikon("yildiz") + "<span>" + esc(TL(g.artefakt)) + "</span></div>";
+  return "<p>" + esc(TL(g.aciklama)) + "</p>" + bonusNot(g.kediler ? "onizlemeKedi" : "onizlemeBonus") + gorselHTML(g) + (g.kediler ? kediIzgara("", g, {}, true) : "") + '<div class="artefakt-kutu kucuk">' + ikon("yildiz") + "<span>" + esc(TL(g.artefakt)) + "</span></div>";
 }
 function satirlariBagla(s) {
   s.querySelectorAll(".nokta-bas").forEach((b) => {
@@ -614,6 +616,8 @@ function bonusHTML() {
     // kedi türleri gibi alt öğeli bonusta her fotoğraf kendi örneğinin altında; öğesiz eski fotoğraflar genel ızgarada
     const ts = Object.keys(kayit).sort().filter((x) => !(g.kediler && bonusOge(bid, kayit[x])));
     h += '<div class="kart bonus-kart"><h3>' + noktaIkon(bid) + " " + esc(TL(g.baslik)) + "</h3><p>" + esc(TL(g.aciklama)) + "</p>";
+    // üyenin ekranında düğme yok: fotoğrafı liderin eklediği yazılır
+    if (!lider()) h += bonusNot(g.kediler ? "uyeKedi" : "uyeBonus");
     // belirli bir yeri olan yol görevi (ör. Yukarıdan Bakış → Kuşbakışı Sultanahmet)
     if (isFinite(g.lat) && isFinite(g.lng)) {
       if (g.yer) h += '<p class="yer">' + ikon("konum") + " " + esc(TL(g.yer)) + "</p>";

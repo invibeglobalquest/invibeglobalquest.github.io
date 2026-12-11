@@ -157,8 +157,8 @@ button { font: inherit; color: inherit; }
 .ipucu-no { font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--altin-y); }
 .btn.ipucu-btn { margin-top: 10px; width: 100%; background: var(--koyu); color: var(--altin); }
 .cumle-alt { margin: 8px 2px 0; font-size: .88rem; line-height: 1.4; color: #3a3046; font-style: italic; }
-.onizleme-adim { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0 2px; padding: 8px 12px; border: 1px dashed var(--cizgi); border-radius: 10px; color: var(--soluk); font-size: .9rem; line-height: 1.4; }
-.onizleme-adim > .ik { flex: none; margin-top: .15em; color: var(--altin-y); }
+.onizleme-adim, .bonus-not { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0 2px; padding: 8px 12px; border: 1px dashed var(--cizgi); border-radius: 10px; color: var(--soluk); font-size: .9rem; line-height: 1.4; }
+.onizleme-adim > .ik, .bonus-not > .ik { flex: none; margin-top: .15em; color: var(--altin-y); }
 .rota-liste .rota-uc { display: flex; gap: 12px; align-items: center; margin: 8px 0; padding: 4px 12px; font-weight: 700; }
 .rota-liste .rota-uc .no { flex: none; width: 30px; text-align: center; color: var(--altin-y); }
 .rota-liste .nokta-bas .no { background: var(--koyu2); color: var(--krem); font-size: .9rem; }
