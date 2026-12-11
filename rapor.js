@@ -45,13 +45,18 @@ function fotolar(n) {
   rotaN(n).forEach((id) => {
     const key = kc[id + "_tamam"] ? id + "_tamam" : kc[id] ? id : null;
     if (key) L.push({ key, src: kc[key], et: noktaAdi(id) });
+    // noktanın eşya fotoğrafları (Kaderle Pazarlık: alınan her eşya)
+    const es = (kayit(n).bonus || {})[id] || {};
+    if ((VERI.istasyonlar[id] || {}).esyalar) Object.keys(es).sort().forEach((ts) => {
+      const k2 = "b_" + id + "_" + ts;
+      if (kc[k2]) L.push({ key: k2, src: kc[k2], et: bonusEtiket(id, es[ts]) });
+    });
   });
   const bonus = kayit(n).bonus || {};
   for (const bid in VERI.yol_gorevleri) {
     Object.keys(bonus[bid] || {}).sort().forEach((ts) => {
       const key = "b_" + bid + "_" + ts;
-      const o = bonusOge(bid, bonus[bid][ts]);
-      if (kc[key]) L.push({ key, src: kc[key], et: TL(VERI.yol_gorevleri[bid].baslik) + (o ? " · " + TL(o.ad) : "") });
+      if (kc[key]) L.push({ key, src: kc[key], et: bonusEtiket(bid, bonus[bid][ts]) });
     });
   }
   return L;

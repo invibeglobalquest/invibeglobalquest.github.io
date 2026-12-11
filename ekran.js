@@ -123,7 +123,7 @@ function fotoListesiKur() {
     for (const key in KUCUK[n] || {}) {
       let ts = 0, ad = "";
       const m = /^b_(.+)_(\d+)$/.exec(key);
-      if (m) { ts = +m[2]; ad = TL((VERI.yol_gorevleri[m[1]] || {}).baslik); }
+      if (m) { ts = +m[2]; ad = bonusEtiket(m[1], ((k.bonus || {})[m[1]] || {})[m[2]]); }
       else {
         const tam = /_tamam$/.test(key), id = key.replace(/_tamam$/, ""), a = (k.adimlar || {})[id] || {};
         ts = tam ? (a.foto2 || a.bitis || 0) : (a.foto || a.varis || 0);

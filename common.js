@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zze";
+const UYGULAMA_SURUM = "24.12zzf";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -44,7 +44,11 @@ const METIN = {
     artefaktAldik: "Мы получили артефакт: {a}", tamamlandi: "Выполнено · {s}", plan: "План",
     tumNoktalar: "Все точки маршрута", yolGorevleri: "Бонусные задания",
     onizlemeNot: "Нажмите на точку, чтобы прочитать её историю и задание. Ссылки на карту откроются после старта.",
-    yolGorevAcik: "Можно выполнить по пути или после всех основных заданий — за них дают алмазы. В финале алмазы суммируются: ими можно восполнить недостающий артефакт.", fotoEkle: "Добавить фото", kediBulundu: "Найдено: {n} из {m}", kediYeniden: "Переснять", fotoSayisi: "Фото: {n}",
+    yolGorevAcik: "Можно выполнить по пути или после всех основных заданий — за них дают алмазы. В финале алмазы суммируются: ими можно восполнить недостающий артефакт.", fotoEkle: "Добавить фото", kediBulundu: "Найдено: {n} из {m}", kediYeniden: "Переснять",
+    esyaB: "Фото покупок — каждый предмет отдельно", esyaSayac: "Сфотографировано: {n} из {m}",
+    esyaNotOnizleme: "Когда команда нажмёт «{v}», у лидера рядом с каждым предметом появится кнопка «{f}»: сфотографируйте каждую покупку отдельно.",
+    esyaNotVaris: "После «{v}» рядом с каждым предметом появится кнопка «{f}».", esyaNotUye: "Фото предметов добавляет лидер; добавленные появятся здесь.",
+    oEsya: "фото покупки · {x}", fotoSayisi: "Фото: {n}",
     finalBaslik: "Все точки пройдены!", finaleVardik: "Мы в цистерне", bitisteSiniz: "Ваша последняя точка была в цистерне — вы уже на финише.",
     bitti: "Квест завершён!", toplamSure: "Общее время", artefaktlar: "Артефакты", puan: "Алмазы", elmasGir: "Алмазы (физ.)",
     mektupBaslik: "Письмо от Гевхерли", raporBtn: "Отчёт об игре", raporBaslik: "Отчёт об игре", raporTum: "Отчёт по всем командам",
@@ -137,7 +141,11 @@ const METIN = {
     artefaktAldik: "Artefaktı aldık: {a}", tamamlandi: "Tamamlandı · {s}", plan: "Plan",
     tumNoktalar: "Rotadaki tüm noktalar", yolGorevleri: "Bonus görevler",
     onizlemeNot: "Bir noktaya dokunup hikâyesini ve görevini inceleyebilirsiniz. Konum bağlantıları oyun başlayınca açılır.",
-    yolGorevAcik: "Yolda ya da bütün ana görevlerden sonra yapılabilir; elmas kazandırır. Finalde elmaslar toplanır: eksik bir artefaktın yerine sayılabilir.", fotoEkle: "Fotoğraf ekle", kediBulundu: "Bulunan: {n}/{m}", kediYeniden: "Yeniden çek", fotoSayisi: "{n} fotoğraf",
+    yolGorevAcik: "Yolda ya da bütün ana görevlerden sonra yapılabilir; elmas kazandırır. Finalde elmaslar toplanır: eksik bir artefaktın yerine sayılabilir.", fotoEkle: "Fotoğraf ekle", kediBulundu: "Bulunan: {n}/{m}", kediYeniden: "Yeniden çek",
+    esyaB: "Alınan eşyaların fotoğrafları — her biri ayrı", esyaSayac: "Fotoğraflanan: {n}/{m}",
+    esyaNotOnizleme: "«{v}»a basınca liderin ekranında her eşyanın yanında «{f}» düğmesi çıkar: aldığınız her şeyi ayrı ayrı fotoğraflayın.",
+    esyaNotVaris: "«{v}»a bastıktan sonra her eşyanın yanında «{f}» düğmesi çıkar.", esyaNotUye: "Eşyaların fotoğraflarını lider ekler; eklenenler burada görünür.",
+    oEsya: "eşya fotoğrafı · {x}", fotoSayisi: "{n} fotoğraf",
     finalBaslik: "Tüm noktalar tamam!", finaleVardik: "Sarnıca vardık", bitisteSiniz: "Son noktanız Sarnıç'taydı; zaten bitiş noktasındasınız.",
     bitti: "Quest tamamlandı!", toplamSure: "Toplam süre", artefaktlar: "Artefaktlar", puan: "Elmas", elmasGir: "Elmas (fiziksel)",
     mektupBaslik: "Gevherli'den mektup", raporBtn: "Oyun raporu", raporBaslik: "Oyun raporu", raporTum: "Tüm takımların raporu",
@@ -218,10 +226,15 @@ function TL(o) {
   return o[DIL] ?? o.tr ?? o.ru ?? "";
 }
 // Alt öğeli bonus (ör. kedi türleri): fotoğraf kaydındaki değer öğenin id'si; eski kayıtlarda true (öğesiz)
+// Alt öğeli fotoğraflar: kedi bonusunun türleri (yol_gorevleri.X.kediler) ve Kaderle Pazarlık'ın eşyaları
+// (istasyonlar.X.esyalar). Kayıt her ikisinde de bonus/X/<zaman> = öğe id; fotoğraf anahtarı b_X_<zaman>.
+function bonusKaynak(bid) { const V = VERI || {}; return (V.yol_gorevleri || {})[bid] || (V.istasyonlar || {})[bid] || {}; }
 function bonusOge(bid, v) {
-  const g = ((VERI || {}).yol_gorevleri || {})[bid] || {};
-  return typeof v === "string" ? (g.kediler || []).find((x) => x.id === v) || null : null;
+  const g = bonusKaynak(bid);
+  return typeof v === "string" ? (g.kediler || g.esyalar || []).find((x) => x.id === v) || null : null;
 }
+// «Mahallenin Koruyucuları · Tekir», «Kaderle Pazarlık · Tatlı bir şey»
+function bonusEtiket(bid, v) { const o = bonusOge(bid, v); return TL(bonusKaynak(bid).baslik) + (o ? " · " + TL(o.ad) : ""); }
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }

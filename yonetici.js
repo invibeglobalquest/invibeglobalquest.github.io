@@ -36,11 +36,22 @@ function fotoSay() {
   for (const n in KUCUK) s += Object.keys(KUCUK[n] || {}).length;
   return s;
 }
+// Kaderle Pazarlık gibi eşyalı noktada: kaç eşya fotoğraflandı + küçük resimler (üstünde eşya adı)
+function esyaPanel(n, k, id) {
+  const s = VERI.istasyonlar[id];
+  if (!s || !s.esyalar) return "";
+  const kayit = (k.bonus || {})[id] || {}, tsler = Object.keys(kayit).sort();
+  if (!tsler.length) return "";
+  const turler = new Set(tsler.map((x) => (bonusOge(id, kayit[x]) || {}).id).filter(Boolean));
+  return "<small>" + esc(t("esyaSayac", { n: turler.size, m: s.esyalar.length })) + '</small><div class="foto-izgara">' + tsler.map((x) => {
+    const kk = "b_" + id + "_" + x, kc = (KUCUK[n] || {})[kk], o = bonusOge(id, kayit[x]);
+    return kc ? '<img class="foto-mini" data-n="' + esc(n) + '" data-k="' + esc(kk) + '" src="' + kc + '" alt="' + esc(o ? TL(o.ad) : "") + '"' + (o ? ' title="' + esc(TL(o.ad)) + '"' : "") + ">" : "";
+  }).join("") + "</div>";
+}
 function bonusBaslik(k, n) {
   const m = /^b_(.+)_(\d+)$/.exec(k);
   if (m) {
-    const o = bonusOge(m[1], ((((TAKIMLAR[n] || {}).bonus) || {})[m[1]] || {})[m[2]]);
-    return TL((VERI.yol_gorevleri[m[1]] || {}).baslik) + (o ? " · " + TL(o.ad) : "");
+    return bonusEtiket(m[1], ((((TAKIMLAR[n] || {}).bonus) || {})[m[1]] || {})[m[2]]);
   }
   return noktaAdi(k.replace(/_tamam$/, "")) + (/_tamam$/.test(k) ? " · " + t("foto2") : "");
 }
@@ -218,7 +229,8 @@ function olaylar() {
       if (a.varis) L2.push({ ts: a.varis, n, tur: "varis", id, a });
       if (a.bitis) L2.push({ ts: a.bitis, n, tur: "bitis", id, a });
     }
-    for (const b in k.bonus || {}) for (const ts in k.bonus[b] || {}) L2.push({ ts: +ts, n, tur: "bonus", id: b, key: "b_" + b + "_" + ts });
+    // istasyon eşyası (Kaderle Pazarlık) bonus değil: akışta «eşya fotoğrafı» yazar
+    for (const b in k.bonus || {}) for (const ts in k.bonus[b] || {}) L2.push({ ts: +ts, n, tur: VERI.yol_gorevleri[b] ? "bonus" : "esya", id: b, key: "b_" + b + "_" + ts });
     if (k.final) L2.push({ ts: k.final, n, tur: "final" });
   }
   return L2.sort((a, b) => b.ts - a.ts).slice(0, 80);
@@ -238,8 +250,8 @@ function akisCiz() {
       const sure = o.a.varis ? " (" + dakika(o.a.bitis - o.a.varis) + ")" : "";
       metin = ikon("tamam") + " " + esc(t("oBitis", { x: ad }) + sure) + (artefaktVar(o.n, o.id) ? " " + ikon("yildiz", "altin") : "");
       foto = (KUCUK[o.n] || {})[o.id + "_tamam"] ? o.id + "_tamam" : "";
-    } else if (o.tur === "bonus") {
-      metin = ikon("yildiz") + " " + esc(t("oBonus", { x: bonusBaslik(o.key, o.n) }));
+    } else if (o.tur === "bonus" || o.tur === "esya") {
+      metin = ikon(o.tur === "bonus" ? "yildiz" : "foto") + " " + esc(t(o.tur === "bonus" ? "oBonus" : "oEsya", { x: bonusBaslik(o.key, o.n) }));
       foto = (KUCUK[o.n] || {})[o.key] ? o.key : "";
     } else metin = ikon("bayrak") + " " + esc(t("oFinal"));
     return '<li><span class="a-saat">' + saat(o.ts) + "<small>" + esc(onceYaz(o.ts, simdi)) + "</small></span>" +
@@ -373,7 +385,7 @@ function detayCiz() {
       (yolSure != null ? ' <span class="' + (yolGec ? "kirmizi-yazi" : "") + '">(' + esc(t("kYol")) + " " + dakika(yolSure) + ")</span>" : "") +
       " · " + esc(t("kBitis")) + " " + saat(a.bitis) +
       (gorevSure != null ? ' <span class="' + (gorevGec ? "kirmizi-yazi" : "") + '">(' + esc(t("kGorev")) + " " + dakika(gorevSure) + ")</span>" : "") +
-      (a.mesafe != null ? ' · <span class="' + (a.mesafe > 150 ? "kirmizi-yazi" : "") + '">📍 ' + a.mesafe + " m</span>" : "") + "</small></div>" +
+      (a.mesafe != null ? ' · <span class="' + (a.mesafe > 150 ? "kirmizi-yazi" : "") + '">📍 ' + a.mesafe + " m</span>" : "") + "</small>" + esyaPanel(n, k, id) + "</div>" +
       '<div class="d-islem">' + geriBtn("bitis", id) + geriBtn("varis", id) + '<button type="button" class="yildiz' + (art ? " var" : "") + '" data-n="' + esc(n) + '" data-k="' + esc(id) + '" data-v="' + (art ? 1 : 0) + '" title="' + esc(TL(s.artefakt)) + '" aria-label="' + esc(t("artefakt")) + '">' + (art ? "★" : "☆") + "</button>" +
       puanGirdi(n, id) + "</div></div>";
     if (a.bitis) onceki = a.bitis;

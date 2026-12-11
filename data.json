@@ -262,6 +262,14 @@
         ]
       },
       "kosul": { "ru": "Уложились меньше чем в 10 минут — 1 бонусный алмаз. Пять символов участвуют в финальном ритуале.", "tr": "Görevi 10 dakikadan kısa sürede bitirirseniz 1 bonus elmas. Beş sembol final ritüelinde kullanılır." },
+      "esya_gorev": { "sira": 1, "ru": "Купите 5 предметов:", "tr": "5 eşya alın:" },
+      "esyalar": [
+        { "id": "tatli", "emoji": "🍬", "ad": { "ru": "Что-нибудь сладкое", "tr": "Tatlı bir şey" } },
+        { "id": "guzel", "emoji": "✨", "ad": { "ru": "Что-нибудь красивое", "tr": "Güzel bir şey" } },
+        { "id": "nazar", "emoji": "🧿", "ad": { "ru": "Что-нибудь от сглаза", "tr": "Nazardan koruyan bir şey" } },
+        { "id": "kedili", "emoji": "🐈", "ad": { "ru": "Что-нибудь с изображением котиков", "tr": "Üzerinde kedi resmi olan bir şey" } },
+        { "id": "yumusak", "emoji": "🧸", "ad": { "ru": "Что-нибудь приятное на ощупь", "tr": "Dokunması hoş bir şey" } }
+      ],
       "artefakt": { "ru": "Пять символов", "tr": "Beş sembol" }
     },
 

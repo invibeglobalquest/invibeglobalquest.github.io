@@ -401,8 +401,13 @@ function ustCiz() {
   senkronGoster();
 }
 
+// esya_gorev (Kaderle Pazarlık): görevin «5 eşya alın: …» maddesi uygulamada kısa giriş + eşyalar alt madde olarak yazılır
+// (basılı kart data.json'daki tam cümleyi kullanır, değişmez)
 function gorevListesi(n) {
-  return '<ul class="gorev-liste">' + TL(n.gorev).map((g) => "<li>" + esc(g) + "</li>").join("") + "</ul>";
+  const e = n.esyalar && n.esya_gorev;
+  return '<ul class="gorev-liste">' + TL(n.gorev).map((g, i) => "<li>" + (e && i === e.sira
+    ? esc(TL(e)) + '<ul class="gorev-alt">' + n.esyalar.map((x) => '<li><span class="gorev-alt-emoji" aria-hidden="true">' + esc(x.emoji || "") + "</span>" + esc(TL(x.ad)) + "</li>").join("") + "</ul>"
+    : esc(g)) + "</li>").join("") + "</ul>";
 }
 // görev fotoğrafı (ör. eski fotoğraf, Gülhane farkları); dokununca büyür
 function gorselHTML(n) {
@@ -441,7 +446,7 @@ function noktaDetayHTML(id, onizleme) {
   let h = onizleme ? "" : '<a class="btn harita" target="_blank" rel="noopener" href="' + haritaLink(n.lat, n.lng) + '">' + etiketli("konum", t("konumaGit")) + "</a>";
   h += '<details class="hikaye"><summary>' + esc(t("hikaye")) + "</summary><p>" + esc(TL(n.hikaye)) + "</p>" + dinleBtn(TL(n.hikaye)) + "</details>";
   h += '<h3 class="kucuk-baslik">' + esc(t("gorevB")) + "</h3>" + gorevListesi(n);
-  h += nasilHTML(n) + alfabeHTML(n) + cumleHTML(n) + ipucuHTML(id, n, onizleme);
+  h += nasilHTML(n) + alfabeHTML(n) + cumleHTML(n) + ipucuHTML(id, n, onizleme) + esyaHTML(id, n, onizleme);
   h += gorselHTML(n);
   h += paylasHTML(n);
   if (n.kosul) h += '<p class="kosul">' + esc(TL(n.kosul)) + "</p>";
@@ -450,6 +455,33 @@ function noktaDetayHTML(id, onizleme) {
   // başlamadan önce düğme yok: oyun başlayınca nerede ne çıkacağı yazılır
   if (onizleme) h += '<p class="onizleme-adim">' + ikon("foto") + "<span>" + esc(t("onizlemeAdim", { v: t("varisBtn"), f: t("odulFoto") })) + "</span></p>";
   return h;
+}
+// Kaderle Pazarlık: alınan her eşyanın kendi fotoğrafı (data.json → istasyonlar.X.esyalar; kayıt bonus/X/<zaman> = eşya id,
+// kedi bonusuyla aynı yapı). Fotoğrafı lider ekler, «Noktaya vardık»tan sonra (nokta bitince de eklenir/değiştirilir).
+// Önizlemede yalnız liste ve not; üyede eklenen fotoğraflar görünür.
+function esyaHTML(id, n, onizleme) {
+  if (!n.esyalar || !n.esyalar.length) return "";
+  const kayit = onizleme ? {} : (durum.bonus || {})[id] || {}, a = onizleme ? {} : (durum.adimlar || {})[id] || {};
+  const son = {}; // eşya → en son fotoğrafın zamanı
+  Object.keys(kayit).sort().forEach((x) => { const o = bonusOge(id, kayit[x]); if (o) son[o.id] = x; });
+  const say = Object.keys(son).length, m = n.esyalar.length, dugme = !onizleme && lider() && !!a.varis;
+  let h = '<div class="esya-kutu"><h3 class="kucuk-baslik">' + esc(t("esyaB")) + "</h3>";
+  if (!onizleme) h += '<p class="esya-sayac' + (say === m ? " tamam" : "") + '">' + (say === m ? ikon("tamam") + " " : "") + esc(t("esyaSayac", { n: say, m })) + "</p>";
+  const not = onizleme ? "esyaNotOnizleme" : !lider() ? "esyaNotUye" : !a.varis ? "esyaNotVaris" : "";
+  if (not) h += '<p class="bonus-not">' + ikon("foto") + "<span>" + esc(t(not, { f: t("fotoEkle"), v: t("varisBtn") })) + "</span></p>";
+  h += '<ol class="esya-liste">';
+  n.esyalar.forEach((e, i) => {
+    const x = son[e.id], k = x ? "b_" + id + "_" + x : "";
+    h += '<li class="esya-satir' + (x ? " bulundu" : "") + (dugme ? " dugmeli" : "") + '" data-esya="' + esc(e.id) + '">' +
+      (x ? '<span class="esya-foto">' + (kucukler[k] ? '<img class="foto-mini" data-foto="' + esc(k) + '" src="' + kucukler[k] + '" alt="">' : '<span class="foto-mini bos">📷</span>') +
+        '<span class="kedi-tik esya-tik">' + ikon("tamam") + "</span></span>"
+        : '<span class="esya-yer" aria-hidden="true">' + esc(e.emoji || "") + "</span>") +
+      '<span class="esya-ad"><span class="esya-no">' + (i + 1) + ".</span> " + esc(TL(e.ad)) + "</span>";
+    if (dugme) h += '<label class="btn ikincil foto-btn kucuk">' + etiketli("foto", t(x ? "kediYeniden" : "fotoEkle")) +
+      '<input type="file" accept="image/*" class="foto-input" data-tur="bonus" data-id="' + esc(id) + '" data-alt="' + esc(e.id) + '"></label>';
+    h += "</li>";
+  });
+  return h + "</ol></div>";
 }
 // Oynama adımları (data.json → istasyonlar.X.nasil), ör. Dikilitaş şifresi nasıl çözülür
 function nasilHTML(n) {
@@ -692,10 +724,7 @@ function kediIzgara(bid, g, kayit, onizleme) {
 
 function fotoBaslik(k) {
   const m = /^b_(.+)_(\d+)$/.exec(k);
-  if (m) {
-    const o = bonusOge(m[1], ((durum.bonus || {})[m[1]] || {})[m[2]]);
-    return TL((VERI.yol_gorevleri[m[1]] || {}).baslik) + (o ? " · " + TL(o.ad) : "");
-  }
+  if (m) return bonusEtiket(m[1], ((durum.bonus || {})[m[1]] || {})[m[2]]);
   return noktaAdi(k.replace(/_tamam$/, "")) + (/_tamam$/.test(k) ? " · " + t("foto2") : "");
 }
 function fotoBagla(s) {
@@ -791,6 +820,8 @@ async function fotoSecildi(inp, dosya, tur, id) {
       kuyrukEkle("PUT", "foto/" + n + "/" + k, f.buyuk, true);
     }
   }
+  // istasyon eşyası (ör. Kaderle Pazarlık): bitmiş noktanın açık satırı kapanmasın diye yerinde çizilir
+  if (tur === "bonus" && VERI.istasyonlar[id]) { yerindeCiz(); tik(); return; }
   const y = window.scrollY;
   if ($("bitis").classList.contains("gizli")) oyunCiz(); else bitisCiz();
   window.scrollTo(0, y);
