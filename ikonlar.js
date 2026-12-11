@@ -38,6 +38,7 @@ const IKON = {
   indir: '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>',
   ekran: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
   baslat: '<path d="M8 5l11 7-11 7z"/>',
+  video: '<rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/>',
   kalkan: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>'
 };
 

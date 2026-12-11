@@ -516,7 +516,7 @@ function linklerCiz() {
   const kok = siteKok(), kodlar = VERI.lider_kodlari || {};
   let h = '<div class="link-ust"><p class="soluk">' + esc(t("linkAcik")) + '</p><a class="btn ikincil kucuk" href="ekran.html" target="_blank" rel="noopener">' + ikon("ekran") + " " + esc(t("ekranLink")) + '</a><a class="btn ikincil kucuk" href="baski.html">' + esc(t("baskiPaketi")) + '</a><button type="button" class="btn ana kucuk" id="yazdirBtn">' + esc(t("yazdir")) + "</button></div>";
   h += '<h2 class="bolum-baslik">' + esc(t("ortakLink")) + "</h2>";
-  h += '<div class="link-izgara">' + linkKart(TL(VERI.etkinlik.ad), t("ortakAcik"), kok) + "</div>";
+  h += '<div class="link-izgara">' + linkKart(TL(VERI.etkinlik.ad), t("ortakAcik"), kok) + linkKart(t("vgBaslik"), t("vgLinkAcik"), kok + "videograf.html") + "</div>";
   h += '<h2 class="bolum-baslik sayfa-kir">' + esc(t("liderLinkleri")) + '</h2><p class="uyari-yazi">⚠ ' + esc(t("liderUyari")) + '</p><div class="link-izgara">';
   takimNolari().forEach((n) => {
     if (!kodlar[n]) return;

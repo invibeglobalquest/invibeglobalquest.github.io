@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zzf";
+const UYGULAMA_SURUM = "24.12zzg";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -115,7 +115,16 @@ const METIN = {
     kurulumBtn: "Настроить защищённый режим", kurulumTamam: "Аккаунты созданы. Теперь вставьте правила ниже в Firebase и сообщите, что готово.",
     kurallarKopyala: "Скопировать правила", kurallarGoster: "Правила базы данных (Firebase)", kurallarNot: "Firebase → Realtime Database → Rules: вставьте весь текст вместо старого и нажмите Publish. Версия 11.12: участники команды могут добавлять фото котов.", girisHata: "Не удалось войти. Проверьте интернет.",
     ekBaslat: "Начать показ", ekTamEkran: "Полный экран", ekFinalVideo: "Финальное видео", ekSiralama: "Таблица команд", ekFotolar: "Фото квеста", ekFotoYok: "Ждём первые фото…",
-    ekOlaylar: "Последние события", ekArtefakt: "{n} получила артефакт", ekFinal: "{n} вернулась в цистерну!", ekBasladi: "с начала квеста"
+    ekOlaylar: "Последние события", ekArtefakt: "{n} получила артефакт", ekFinal: "{n} вернулась в цистерну!", ekBasladi: "с начала квеста",
+    vgLink: "Вход для видеографа", vgBaslik: "Видеограф", vgKod: "Код видеографа", vgKodHata: "Неверный код.",
+    vgPinAcik: "Только для видеографа. Введите свой код — панель покажет, где сейчас каждая команда и на каком она задании.",
+    vgNot: "Панель только показывает, где каждая команда и что она делает, — ничего не меняет. «Маршрут» откроет путь пешком до точки.",
+    vgLinkAcik: "Открывается по отдельному коду. Код сообщите видеографу лично.",
+    vgTakimlar: "Команды", vgNoktalar: "Точки", vgNokta: "Точка {n}", vgNoktaya: "Маршрут", vgTakimaGit: "Где команда", vgHaritada: "На карте",
+    vgSonra: "Дальше: {x}", vgVaris: "пришла в {s}", vgIlk: "Первая точка: {x}", vgBaslangic: "На старте: {x}", vgFinalYer: "Финал: {x}",
+    vgSimdi: "Сейчас", vgKimseYok: "Сейчас здесь нет команды", vgSira: "Очередь команд", vgFinalBaslik: "Старт и финал",
+    vgFinaleGiden: "Идут на финал", vgBitiren: "Финишировали", vgBaslamayan: "Ещё не стартовали",
+    vgBen: "Где я", vgBenAcik: "Я на карте", vgUzak: "≈ {m} от вас", vgKonumIzin: "Нет доступа к геолокации телефона.", vgM: "м", vgKm: "км"
   },
   tr: {
     takimSec: "Takımınızı seçin", takim: "Takım", ilkNokta: "İlk nokta: {x}",
@@ -211,7 +220,16 @@ const METIN = {
     kurulumBtn: "Güvenli modu kur", kurulumTamam: "Hesaplar oluşturuldu. Şimdi aşağıdaki kuralları Firebase'e yapıştırın ve bana haber verin.",
     kurallarKopyala: "Kuralları kopyala", kurallarGoster: "Veritabanı kuralları (Firebase)", kurallarNot: "Firebase → Realtime Database → Rules: metnin tamamını eskisinin yerine yapıştırıp Publish'e basın. 11 Aralık sürümü: takım oyuncuları kedi fotoğrafı ekleyebilir.", girisHata: "Giriş yapılamadı. İnterneti kontrol edin.",
     ekBaslat: "Gösterimi başlat", ekTamEkran: "Tam ekran", ekFinalVideo: "Final videosu", ekSiralama: "Takım sıralaması", ekFotolar: "Quest fotoğrafları", ekFotoYok: "İlk fotoğraflar bekleniyor…",
-    ekOlaylar: "Son olaylar", ekArtefakt: "{n} artefakt kazandı", ekFinal: "{n} sarnıca döndü!", ekBasladi: "başlangıçtan beri"
+    ekOlaylar: "Son olaylar", ekArtefakt: "{n} artefakt kazandı", ekFinal: "{n} sarnıca döndü!", ekBasladi: "başlangıçtan beri",
+    vgLink: "Videograf girişi", vgBaslik: "Videograf", vgKod: "Videograf kodu", vgKodHata: "Kod yanlış.",
+    vgPinAcik: "Yalnız videograf için. Kodunuzu girin: panel her takımın şu an nerede ve hangi görevde olduğunu gösterir.",
+    vgNot: "Panel yalnız gösterir: her takım nerede ve ne yapıyor. Hiçbir şeyi değiştirmez. «Yol tarifi» noktaya yürüyüş yolunu açar.",
+    vgLinkAcik: "Ayrı bir kodla açılır. Kodu videografa kendiniz söyleyin.",
+    vgTakimlar: "Takımlar", vgNoktalar: "Noktalar", vgNokta: "Nokta {n}", vgNoktaya: "Yol tarifi", vgTakimaGit: "Takımın konumu", vgHaritada: "Haritada",
+    vgSonra: "Sonra: {x}", vgVaris: "varış {s}", vgIlk: "İlk nokta: {x}", vgBaslangic: "Başlangıçta: {x}", vgFinalYer: "Final: {x}",
+    vgSimdi: "Şimdi", vgKimseYok: "Şu an burada takım yok", vgSira: "Takımların sırası", vgFinalBaslik: "Başlangıç ve final",
+    vgFinaleGiden: "Finale gidenler", vgBitiren: "Bitirenler", vgBaslamayan: "Henüz başlamayanlar",
+    vgBen: "Neredeyim", vgBenAcik: "Ben haritada", vgUzak: "≈ {m} uzakta", vgKonumIzin: "Telefonun konum izni yok.", vgM: "m", vgKm: "km"
   }
 };
 function t(k, v) {

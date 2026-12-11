@@ -8,7 +8,8 @@
     "site_url": "https://invibeglobalquest.github.io/",
     "firebase_api_key": "AIzaSyDmNpAMlFohCDmOWEWzY1x7nVHyFlISKPg",
     "guvenli": true,
-    "hesap_alani": "invibequest.app"
+    "hesap_alani": "invibequest.app",
+    "videograf": { "tuz": "41680e9d37973e622e606438", "tur": 150000, "ozet": "2488f7a6fd68a84e776357db5ecd61a1d7bcb7181ff179849b15750977c54d54" }
   },
 
   "giris_hikaye": {

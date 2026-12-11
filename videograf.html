@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16121f">
+<title>Видеограф · Проклятье 1001 колонны</title>
+<link rel="icon" type="image/png" href="medya/favicon.png">
+<link rel="apple-touch-icon" href="medya/apple-touch-icon.png">
+<link rel="stylesheet" href="vendor/fonts/fonts.css?v=24.12zzg">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=24.12zzg">
+<link rel="stylesheet" href="style.css?v=24.12zzg">
+</head>
+<body class="yonetici videograf">
+<section id="pinEkran" class="pin-ekran">
+  <div class="hero">
+    <div class="dil" id="dilKutuPin"></div>
+    <p class="hero-ust" id="pinAlt"></p>
+    <h1 class="hero-baslik" id="pinBaslik"></h1>
+    <div class="altin-cizgi"></div>
+  </div>
+  <form id="pinForm" class="kart pin-kart" onsubmit="window.pinBekliyor=true;return false">
+    <p class="soluk" id="pinAciklama"></p>
+    <label class="alan"><span id="kodEtiket"></span><input id="pinGir" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" required></label>
+    <p id="pinHata" class="hata" role="alert"></p>
+    <button class="btn ana" id="pinBtn" type="submit"></button>
+    <p class="alt-link"><a href="index.html" id="pinGeri"></a></p>
+  </form>
+</section>
+
+<div id="panel" class="gizli">
+  <header class="y-ust">
+    <a href="index.html" class="geri-link" aria-label="index"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <img src="medya/logo-mini.webp" alt="Invibe Global" class="y-logo" width="48" height="45">
+    <div class="y-ust-sol">
+      <b id="yBaslik"></b>
+      <span id="baglanti" class="baglanti"><i></i><span></span></span>
+    </div>
+    <nav class="sekmeler" role="tablist">
+      <button type="button" class="sekme secili" data-sekme="takimlar"></button>
+      <button type="button" class="sekme" data-sekme="noktalar"></button>
+    </nav>
+    <div class="y-ust-sag"><span id="saatSimdi" class="saat-simdi"></span><div class="dil" id="dilKutu"></div><button type="button" id="cikisBtn" class="metin-btn acik"></button></div>
+  </header>
+  <div id="dbUyari" class="uyari gizli"></div>
+
+  <main class="y-ana">
+    <p class="soluk vg-not" id="vgNot"></p>
+    <div class="y-izgara">
+      <div class="harita-kutu"><div id="harita"></div></div>
+      <div class="vg-sag">
+        <div class="vg-arac"><button type="button" class="btn ikincil kucuk" id="benBtn"></button><span id="benDurum" class="soluk"></span></div>
+        <div id="s-takimlar" class="vg-liste"></div>
+        <div id="s-noktalar" class="vg-liste gizli"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="vendor/leaflet/leaflet.js?v=24.12zzg"></script>
+<script src="ikonlar.js?v=24.12zzg"></script>
+<script src="common.js?v=24.12zzg"></script>
+<script src="videograf.js?v=24.12zzg"></script>
+</body>
+</html>

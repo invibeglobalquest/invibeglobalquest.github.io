@@ -178,7 +178,8 @@ function girisCiz() {
     '<label class="alan">' + esc(t("kod")) + '<input id="liderKod" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>' +
     '<p class="hata" id="liderHata" role="alert"></p><button type="submit" class="btn ana">' + esc(t("liderOl")) + "</button></form></div>";
   h += '<div id="yuklemeKart"></div>';
-  h += '<p class="alt-link"><a href="yonetici.html">' + ikon("kilit") + " " + esc(t("yoneticiLink")) + "</a></p>" + markaAlt();
+  h += '<p class="alt-link"><a href="yonetici.html">' + ikon("kilit") + " " + esc(t("yoneticiLink")) + "</a></p>";
+  h += '<p class="alt-link"><a href="videograf.html">' + ikon("video") + " " + esc(t("vgLink")) + "</a></p>" + markaAlt();
   s.innerHTML = h;
   yuklemeKartiGuncelle();
   dilDugmeleri($("dilKutu"), yenidenCiz);
