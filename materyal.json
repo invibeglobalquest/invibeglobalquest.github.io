@@ -187,60 +187,6 @@
     ]
   },
 
-  "simit_cumle": {
-    "kelimeler": [
-      [
-        "Geçmişin",
-        "Гечмишин"
-      ],
-      [
-        "kayıp",
-        "кайып"
-      ],
-      [
-        "hazinesi",
-        "хазинеси"
-      ],
-      [
-        "sokaklarda",
-        "сокакларда"
-      ],
-      [
-        "saklıdır,",
-        "саклыдыр"
-      ],
-      [
-        "onu",
-        "ону"
-      ],
-      [
-        "yalnızca",
-        "ялнызджа"
-      ],
-      [
-        "eski",
-        "эски"
-      ],
-      [
-        "sırları",
-        "сырлары"
-      ],
-      [
-        "bilenler",
-        "биленлер"
-      ],
-      [
-        "geri",
-        "гери"
-      ],
-      [
-        "getirebilir.",
-        "гетиребилир"
-      ]
-    ],
-    "ru": "Утерянное сокровище прошлого спрятано на улицах, и вернуть его могут лишь те, кто знает древние тайны."
-  },
-
   "canta_ipuclari": [
     { "ru": "Этот кот отличался от всех остальных и внешне, и душой: он любил предаваться фантазиям и наблюдать за «этим» — но не как все, в ночи, а каждый день, ровно в 4 часа.", "tr": "Bu kedi hem görünüşüyle hem ruhuyla ötekilerden farklıydı: hayallere dalmayı ve «onu» seyretmeyi severdi — ama herkes gibi gece değil, her gün tam saat 4'te." },
     { "ru": "Если бы Челеби летел с Галатской башни в направлении юго-запада, то прилетел бы в нужное место в восемь вечера, ориентируясь в пространстве как заправский моряк.", "tr": "Çelebi Galata Kulesi'nden güneybatıya doğru uçsaydı, usta bir denizci gibi yön bularak doğru yere akşam saat sekizde varırdı." },

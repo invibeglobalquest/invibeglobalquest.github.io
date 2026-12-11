@@ -151,9 +151,11 @@ function izBugunKart() {
     ik("Так место старинного снимка выглядит сегодня. По нему вы узнаете точку и поможете команде, если она ищет не там.", "Eski fotoğrafın çekildiği yer bugün böyle görünüyor. Noktayı bununla tanır, takım yanlış yerde ararsa yardım edersiniz.") +
     '</p><p class="tr">' + ik("Команде не показывайте: место она находит сама по старинной фотографии.", "Takıma göstermeyin: yeri eski fotoğraftan kendisi bulur.") + "</p></div></div></div>";
 }
-// simitçi: 12 kelimelik Türkçe cümle, her kelimenin altında okunuşu (kişi başı en fazla bir kelime) — yatay
+// simitçi: 12 kelimelik Türkçe cümle, her kelimenin altında okunuşu (kişi başı en fazla bir kelime) — yatay.
+// Cümle data.json → istasyonlar.simit.cumle (oyuncu uygulaması da aynı kelimeleri gösterir)
+function simitCumle() { return (ist("simit") || {}).cumle || { kelimeler: [], ru: "" }; }
 function simitKart() {
-  const c = M.simit_cumle;
+  const c = simitCumle();
   return '<div class="cerceve sk">' + elUst("takim", "simit") + "<h2>" + ik("Тайная фраза для продавца симитов", "Simitçi için şifreli cümle") + "</h2>" +
     '<p class="giris">' + ik("Каждый говорит <b>не больше одного слова</b>: распределите слова и скажите фразу продавцу по цепочке, затем купите симиты и вежливо попрощайтесь. 3 попытки; с первой — алмаз.",
       "Herkes <b>en fazla bir kelime</b> söyler: kelimeleri paylaşın, cümleyi simitçiye zincirleme söyleyin, sonra simit alın ve kibarca vedalaşın. 3 deneme; ilkinde elmas.") + "</p>" +
@@ -294,7 +296,7 @@ function ozelBolum(id) {
       return '<div class="cevap"><b>' + ik("Рецепт", "Tarif") + ":</b> " + M.baharatlar.map((b) => E(L(b)) + " " + b.g + gr()).join(", ") + " = " + baharatToplam() + gr() + "</div>";
     case "amfi": return '<p class="kutu-not">' + ik("Пословицы передайте ведущему задания (его нет — читайте начало сами), скороговорки отдайте команде. Бонус: 3 скороговорки на выбор команды — 1 алмаз, его выдаёте вы.",
       "Atasözü kartlarını görev sunucusuna verin (sunucu yoksa başlarını siz okuyun), tekerlemeleri takıma verin. Bonus: takımın seçtiği 3 tekerleme — 1 elmas, siz verirsiniz.") + "</p>";
-    case "simit": return '<div class="cevap"><b>' + ik("Фраза", "Cümle") + ":</b> " + E(M.simit_cumle.kelimeler.map((k) => k[0]).join(" ")) + (PDIL === "tr" ? "" : '<br><span class="tr">' + E(M.simit_cumle.ru) + "</span>") +
+    case "simit": return '<div class="cevap"><b>' + ik("Фраза", "Cümle") + ":</b> " + E(simitCumle().kelimeler.map((k) => k[0]).join(" ")) + (PDIL === "tr" ? "" : '<br><span class="tr">' + E(simitCumle().ru) + "</span>") +
       '<br><span class="tr">' + ik("Карточку с фразой передайте агенту Мурату для конверта (или отдайте команде сами); монеты — у Мурата.", "Cümle kartını zarfa koyması için ajan Murat'a verin (ya da takıma kendiniz verin); altın paralar Murat'ta.") + "</span></div>";
     case "ziyafet":
       return '<p class="kutu-not">' + ik("Ответы (" + tadimMenu().length + " блюд с фото и ингредиентами, номера как «Блюдо 1…» в приложении) — в дегустационном чек-листе дальше: отмечайте верные, команде не показывайте.",

@@ -413,7 +413,7 @@ function noktaDetayHTML(id, onizleme) {
   let h = onizleme ? "" : '<a class="btn harita" target="_blank" rel="noopener" href="' + haritaLink(n.lat, n.lng) + '">' + etiketli("konum", t("konumaGit")) + "</a>";
   h += '<details class="hikaye"><summary>' + esc(t("hikaye")) + "</summary><p>" + esc(TL(n.hikaye)) + "</p>" + dinleBtn(TL(n.hikaye)) + "</details>";
   h += '<h3 class="kucuk-baslik">' + esc(t("gorevB")) + "</h3>" + gorevListesi(n);
-  h += nasilHTML(n) + alfabeHTML(n);
+  h += nasilHTML(n) + alfabeHTML(n) + cumleHTML(n);
   h += gorselHTML(n);
   h += paylasHTML(n);
   if (n.kosul) h += '<p class="kosul">' + esc(TL(n.kosul)) + "</p>";
@@ -427,6 +427,16 @@ function noktaDetayHTML(id, onizleme) {
 function nasilHTML(n) {
   if (!n.nasil) return "";
   return '<div class="nasil-kutu"><h3 class="kucuk-baslik">' + esc(t("nasilB")) + '</h3><ol class="nasil-liste">' + TL(n.nasil).map((x) => "<li>" + esc(x) + "</li>").join("") + "</ol></div>";
+}
+// Simitçi cümlesi: takıma zarfta verilen kartın aynısı (12 Türkçe kelime, altında Kiril okunuşu, kartla aynı numaralar).
+// Rusça arayüzde cümlenin anlamı, Türkçede cümlenin tamamı altta yazar.
+function cumleHTML(n) {
+  const c = n.cumle;
+  if (!c || !Array.isArray(c.kelimeler) || !c.kelimeler.length) return "";
+  const alt = DIL === "ru" ? (c.ru ? t("cumleAnlam") + ": " + c.ru : "") : t("cumleTam") + ": " + c.kelimeler.map((k) => k[0]).join(" ");
+  return '<div class="alfabe-kutu cumle-kutu"><h3 class="kucuk-baslik">' + esc(t("cumleB", { n: c.kelimeler.length })) + '</h3><p class="alfabe-not">' + esc(t("cumleNot")) + '</p><ol class="cumle-liste">' +
+    c.kelimeler.map((k, i) => '<li><span class="no">' + (i + 1) + "</span><b>" + esc(k[0]) + "</b><small>" + esc(k[1]) + "</small></li>").join("") + "</ol>" +
+    (alt ? '<p class="cumle-alt">' + esc(alt) + "</p>" : "") + "</div>";
 }
 // Simge alfabesi: takıma zarfta verilen kartın aynısı (her simgenin altında Rus harfi). Cevap kelime burada yok.
 // Simgeler kaynaktaki boy oranlarıyla (baskıdaki gibi) çizilir; x = [harf, svg, kaynak genişlik, kaynak yükseklik]

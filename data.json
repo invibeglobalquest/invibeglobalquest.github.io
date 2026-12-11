@@ -158,7 +158,25 @@
         ]
       },
       "kosul": { "ru": "Фраза сказана и симиты куплены — горсть старинных золотых монет (выдаёт агент Мурат). С первой попытки — ещё 1 бонусный алмаз от координатора.", "tr": "Cümle söylendi ve simit alındı — bir avuç eski altın para (ajan Murat verir). İlk denemede başarırsanız koordinatörden 1 bonus elmas daha." },
-      "artefakt": { "ru": "Горсть старинных золотых монет", "tr": "Bir avuç eski altın para" }
+      "artefakt": { "ru": "Горсть старинных золотых монет", "tr": "Bir avuç eski altın para" },
+      "cumle_not": "takıma verilen şifreli cümle kartı: [Türkçe kelime, Kiril okunuşu]; ru = cümlenin Rusça anlamı — uygulama ve baskı buradan okur",
+      "cumle": {
+        "ru": "Утерянное сокровище прошлого спрятано на улицах, и вернуть его могут лишь те, кто знает древние тайны.",
+        "kelimeler": [
+          ["Geçmişin", "Гечмишин"],
+          ["kayıp", "кайып"],
+          ["hazinesi", "хазинеси"],
+          ["sokaklarda", "сокакларда"],
+          ["saklıdır,", "саклыдыр"],
+          ["onu", "ону"],
+          ["yalnızca", "ялнызджа"],
+          ["eski", "эски"],
+          ["sırları", "сырлары"],
+          ["bilenler", "биленлер"],
+          ["geri", "гери"],
+          ["getirebilir.", "гетиребилир"]
+        ]
+      }
     },
 
     "baharat": {

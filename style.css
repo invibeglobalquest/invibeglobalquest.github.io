@@ -143,6 +143,12 @@ button { font: inherit; color: inherit; }
 .sa-simge { height: 38px; display: flex; align-items: center; justify-content: center; max-width: 100%; }
 .sa-simge img { max-width: 100%; height: auto; max-height: 36px; }
 .sa-hucre b { font-size: 1rem; line-height: 1.1; margin-top: 3px; color: #241b2f; }
+.cumle-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 6px; }
+.cumle-liste li { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; padding: 14px 2px 6px; border-radius: 8px; background: #fff; border: 1px solid #ece2cf; text-align: center; }
+.cumle-liste .no { position: absolute; top: 3px; left: 6px; font-size: .7rem; font-weight: 700; color: #8a6a2a; }
+.cumle-liste b { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; line-height: 1.1; color: #241b2f; overflow-wrap: anywhere; }
+.cumle-liste small { margin-top: 2px; font-size: .8rem; color: #5a5064; overflow-wrap: anywhere; }
+.cumle-alt { margin: 8px 2px 0; font-size: .88rem; line-height: 1.4; color: #3a3046; font-style: italic; }
 .onizleme-adim { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0 2px; padding: 8px 12px; border: 1px dashed var(--cizgi); border-radius: 10px; color: var(--soluk); font-size: .9rem; line-height: 1.4; }
 .onizleme-adim > .ik { flex: none; margin-top: .15em; color: var(--altin-y); }
 .rota-liste .rota-uc { display: flex; gap: 12px; align-items: center; margin: 8px 0; padding: 4px 12px; font-weight: 700; }

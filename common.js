@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zz";
+const UYGULAMA_SURUM = "24.12zza";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -57,6 +57,7 @@ const METIN = {
     sifirlandi: "Организатор сбросил данные вашей команды. Выберите команду заново.",
     zatenBasladi: "Квест этой команды уже начат на другом телефоне — продолжаем с того же места.",
     nasilB: "Как играть", alfabeB: "Алфавит символов", alfabeNot: "Такой же, как на карточке из конверта: под каждым символом — его русская буква.",
+    cumleB: "Тайная фраза — {n} слов", cumleNot: "Такая же, как на карточке из конверта: под каждым турецким словом — как его произносить. Каждый говорит не больше одного слова, по порядку номеров.", cumleAnlam: "Смысл", cumleTam: "Вся фраза",
     veriYok: "Не удалось загрузить data.json. Откройте сайт по ссылке (не как файл).",
     sirada: "Дальше", gecikme: "опоздание",
     // yönetici
@@ -146,6 +147,7 @@ const METIN = {
     sifirlandi: "Yönetici takımınızın verilerini sıfırladı. Takımı yeniden seçin.",
     zatenBasladi: "Bu takımın oyunu başka bir telefonda zaten başlatıldı — kaldığı yerden devam ediliyor.",
     nasilB: "Nasıl oynanır", alfabeB: "Simge alfabesi", alfabeNot: "Zarftaki kartın aynısı: her simgenin altında onun Rus harfi var.",
+    cumleB: "Şifreli cümle — {n} kelime", cumleNot: "Zarftaki kartın aynısı: her Türkçe kelimenin altında okunuşu var. Herkes en fazla bir kelime söyler, numara sırasıyla.", cumleAnlam: "Anlamı", cumleTam: "Cümlenin tamamı",
     veriYok: "data.json yüklenemedi. Siteyi dosya olarak değil, bağlantıdan açın.",
     sirada: "Sırada", gecikme: "gecikme",
     pinBaslik: "Yönetici girişi", giris: "Giriş", pinHata: "PIN yanlış", cikis: "Çıkış",
