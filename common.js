@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zx";
+const UYGULAMA_SURUM = "24.12zy";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -593,8 +593,9 @@ function durumHesapla(k, rota, simdi = Date.now()) {
       const plan = k.baslangic + i * noktaMs();
       if (slotBekle() && onceki < plan) {
         if (!a.varis && simdi < plan) return { faz: "bekle", i, id: rota[i], bas: onceki, plan, limit: plan - onceki, kalan: plan - simdi, tamam: i };
-        const bas = a.varis && a.varis < plan ? a.varis : plan;
-        return { faz: a.varis ? "gorev" : "yol", i, id: rota[i], bas, limit: noktaMs(), kalan: noktaMs() - (simdi - bas), tamam: i };
+        // Erken varan takımın süresi de plan saatinde başlar: kendi dilimi (Plan HH:MM–HH:MM) bitmeden «gecikme» yazmaz
+        // (eskiden varıştan başlıyordu: 14:09'da varan takım, dilimi 14:31'de başlarken «+7 dk gecikme» görüyordu)
+        return { faz: a.varis ? "gorev" : "yol", i, id: rota[i], bas: plan, limit: noktaMs(), kalan: noktaMs() - (simdi - plan), tamam: i };
       }
       return { faz: a.varis ? "gorev" : "yol", i, id: rota[i], bas: onceki, limit: noktaMs(), kalan: noktaMs() - (simdi - onceki), tamam: i };
     }
