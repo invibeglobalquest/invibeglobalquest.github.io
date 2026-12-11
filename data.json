@@ -226,7 +226,16 @@
         ]
       },
       "kosul": { "ru": "Рискнули и нашли с первой попытки — кулон и 1 бонусный алмаз. Со второй или третьей — только кулон.", "tr": "İlk denemede bulursanız kolye ve 1 bonus elmas. İkinci ya da üçüncü denemede — yalnızca kolye." },
-      "artefakt": { "ru": "Зеркальный кулон", "tr": "Aynalı kolye" }
+      "artefakt": { "ru": "Зеркальный кулон", "tr": "Aynalı kolye" },
+      "gorsel": "medya/canta-dukkan.jpg",
+      "gorsel_oran": "2000 / 873",
+      "gorsel_not": { "ru": "Лавка с сумками сегодня — нажмите на фото, чтобы увеличить.", "tr": "Çantacı dükkânı bugün — büyütmek için fotoğrafa dokunun." },
+      "ipuclari_not": "çanta ipuçları sırayla: uygulamada ilki açık, sonrakiler «İpucu iste» ile birer birer açılır; koordinatör kartı da buradan okur. « / » şiirde satır sonu. Cevap materyal.json → canta_cevap",
+      "ipuclari": [
+          { "ru": "Этот кот отличался от всех остальных и внешне, и душой: он любил предаваться фантазиям и наблюдать за «этим» — но не как все, в ночи, а каждый день, ровно в 4 часа.", "tr": "Bu kedi hem görünüşüyle hem ruhuyla ötekilerden farklıydı: hayallere dalmayı ve «onu» seyretmeyi severdi — ama herkes gibi gece değil, her gün tam saat 4'te." },
+          { "ru": "Если бы Челеби летел с Галатской башни в направлении юго-запада, то прилетел бы в нужное место в восемь вечера, ориентируясь в пространстве как заправский моряк.", "tr": "Çelebi Galata Kulesi'nden güneybatıya doğru uçsaydı, usta bir denizci gibi yön bularak doğru yere akşam saat sekizde varırdı." },
+          { "ru": "Не на алом флаге, с полумесяцем спорит за высь, / и не та, что летит, исполняя желания, в вечность, срываясь вниз. / В тёплых нитях она притаилась, сплетённых руками людей, / кто её разглядит, тот откроет заветный ключ к тайне вещей.", "tr": "Al bayrakta hilalle yükseklik yarışında değil, / dilekleri yerine getirip sonsuzluğa düşen de değil. / İnsan eliyle örülmüş sıcak ipliklerde saklanıyor; / onu gören, eşyaların sırrının anahtarını bulur." }
+      ]
     },
 
     "pazar": {

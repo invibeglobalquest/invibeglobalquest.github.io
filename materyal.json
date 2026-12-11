@@ -187,14 +187,6 @@
     ]
   },
 
-  "canta_ipuclari": [
-    { "ru": "Этот кот отличался от всех остальных и внешне, и душой: он любил предаваться фантазиям и наблюдать за «этим» — но не как все, в ночи, а каждый день, ровно в 4 часа.", "tr": "Bu kedi hem görünüşüyle hem ruhuyla ötekilerden farklıydı: hayallere dalmayı ve «onu» seyretmeyi severdi — ama herkes gibi gece değil, her gün tam saat 4'te." },
-    { "ru": "Если бы Челеби летел с Галатской башни в направлении юго-запада, то прилетел бы в нужное место в восемь вечера, ориентируясь в пространстве как заправский моряк.", "tr": "Çelebi Galata Kulesi'nden güneybatıya doğru uçsaydı, usta bir denizci gibi yön bularak doğru yere akşam saat sekizde varırdı." },
-    {
-      "ru": "Не на алом флаге, с полумесяцем спорит за высь, / и не та, что летит, исполняя желания, в вечность, срываясь вниз. / В тёплых нитях она притаилась, сплетённых руками людей, / кто её разглядит, тот откроет заветный ключ к тайне вещей.",
-      "tr": "Al bayrakta hilalle yükseklik yarışında değil, / dilekleri yerine getirip sonsuzluğa düşen de değil. / İnsan eliyle örülmüş sıcak ipliklerde saklanıyor; / onu gören, eşyaların sırrının anahtarını bulur."
-    }
-  ],
   "canta_cevap": { "ru": "По фото из сценария: от вязаного кота на стеллаже «на 8 часов» (вниз-влево) — рюкзак с вышитой восьмиконечной звездой. Сверьте с продавцом до начала.", "tr": "Senaryodaki fotoğrafa göre: raftaki örgü kediden «saat 8 yönünde» (sol aşağı) işlemeli sekiz köşeli yıldızlı sırt çantası. Başlamadan satıcıyla teyit edin." },
   "bonus_cevap": { "kubbe": { "ru": "Ответ: миниатюрная модель мечети в стеклянной витрине во дворе — сфотографировать её сверху.", "tr": "Cevap: avludaki cam vitrinde caminin minyatür maketi — yukarıdan fotoğraflanır." }, "kaptan": { "ru": "Ответ: 1306.", "tr": "Cevap: 1306." } },
 

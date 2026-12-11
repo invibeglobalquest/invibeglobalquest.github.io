@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zza";
+const UYGULAMA_SURUM = "24.12zzb";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -58,6 +58,7 @@ const METIN = {
     zatenBasladi: "Квест этой команды уже начат на другом телефоне — продолжаем с того же места.",
     nasilB: "Как играть", alfabeB: "Алфавит символов", alfabeNot: "Такой же, как на карточке из конверта: под каждым символом — его русская буква.",
     cumleB: "Тайная фраза — {n} слов", cumleNot: "Такая же, как на карточке из конверта: под каждым турецким словом — как его произносить. Каждый говорит не больше одного слова, по порядку номеров.", cumleAnlam: "Смысл", cumleTam: "Вся фраза",
+    ipucuB: "Подсказки", ipucuNo: "Подсказка {n} из {t}", ipucuIste: "Попросить подсказку {n} из {t}", ipucuNot: "Первая подсказка открыта. Если сумка оказалась не та — нажмите «Попросить подсказку»: откроется следующая (всего {t}). Нашли с первой попытки — алмаз.", ipucuOnizleme: "Первая подсказка — ниже; остальные откроются во время игры кнопкой «Попросить подсказку», по одной.", ipucuOnay: "Открыть подсказку {n} из {t}? Правило: следующую подсказку берут только после неудачной попытки.",
     veriYok: "Не удалось загрузить data.json. Откройте сайт по ссылке (не как файл).",
     sirada: "Дальше", gecikme: "опоздание",
     // yönetici
@@ -148,6 +149,7 @@ const METIN = {
     zatenBasladi: "Bu takımın oyunu başka bir telefonda zaten başlatıldı — kaldığı yerden devam ediliyor.",
     nasilB: "Nasıl oynanır", alfabeB: "Simge alfabesi", alfabeNot: "Zarftaki kartın aynısı: her simgenin altında onun Rus harfi var.",
     cumleB: "Şifreli cümle — {n} kelime", cumleNot: "Zarftaki kartın aynısı: her Türkçe kelimenin altında okunuşu var. Herkes en fazla bir kelime söyler, numara sırasıyla.", cumleAnlam: "Anlamı", cumleTam: "Cümlenin tamamı",
+    ipucuB: "İpuçları", ipucuNo: "İpucu {n}/{t}", ipucuIste: "İpucu iste ({n}/{t})", ipucuNot: "İlk ipucu açık. Seçtiğiniz çanta yanlış çıkarsa «İpucu iste»ye basın: sıradaki ipucu açılır (toplam {t}). İlk denemede bulursanız elmas.", ipucuOnizleme: "İlk ipucu aşağıda; ötekiler oyun sırasında «İpucu iste» düğmesiyle birer birer açılır.", ipucuOnay: "{n}. ipucu açılsın mı? Kural: sıradaki ipucu yalnızca başarısız bir denemeden sonra alınır.",
     veriYok: "data.json yüklenemedi. Siteyi dosya olarak değil, bağlantıdan açın.",
     sirada: "Sırada", gecikme: "gecikme",
     pinBaslik: "Yönetici girişi", giris: "Giriş", pinHata: "PIN yanlış", cikis: "Çıkış",

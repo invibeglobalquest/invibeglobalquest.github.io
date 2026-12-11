@@ -312,9 +312,10 @@ function oyunBloklari() {
     (o.bulmaca ? '<div class="kibrit">' + o.bulmaca.map((b) => '<span class="s">' + E(b.soru) + "</span><span>→ <b>" + E(b.cevap) + "</b>" + (b.not ? ' <small>(' + E(L(b.not)) + ")</small>" : "") + "</span>").join("") + "</div>" : "") + "</div>");
 }
 // Çantacı: koordinatörün okuyacağı üç ipucu (ilki ilk denemeden önce) ve cevap
+// ipuçları data.json → istasyonlar.canta.ipuclari (oyuncu uygulaması da aynılarını kademeli açar); cevap materyal.json'da
 function cantaIpuclari() {
   const satirlar = (x) => x.split(" / ").map(E).join("<br>");
-  return "<h3>" + ik("Подсказки — читайте по одной", "İpuçları — birer birer okuyun") + '</h3><ol class="cevaplar">' + (M.canta_ipuclari || []).map((p) => "<li>" + satirlar(L(p)) + "</li>").join("") + "</ol>" +
+  return "<h3>" + ik("Подсказки — читайте по одной", "İpuçları — birer birer okuyun") + '</h3><ol class="cevaplar">' + ((ist("canta") || {}).ipuclari || []).map((p) => "<li>" + satirlar(L(p)) + "</li>").join("") + "</ol>" +
     (M.canta_cevap ? '<p class="cevap">' + E(L(M.canta_cevap)) + "</p>" : "");
 }
 function bonusCevap(id) {

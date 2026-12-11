@@ -381,7 +381,9 @@ function gorevListesi(n) {
 // görev fotoğrafı (ör. eski fotoğraf, Gülhane farkları); dokununca büyür
 function gorselHTML(n) {
   if (!n.gorsel) return "";
-  return '<figure class="gorev-gorsel"><button type="button" class="gorsel-btn" data-gorsel="' + esc(n.gorsel) + '" data-baslik="' + esc(TL(n.baslik)) + '" aria-label="' + esc(t("gorselBuyut")) + '">' +
+  // gorsel_oran: fotoğrafın en/boy oranı (ör. geniş açılı dükkân fotoğrafı "2000 / 873"); yoksa 4:3 çerçeve
+  const oran = /^\d+(\.\d+)? \/ \d+(\.\d+)?$/.test(n.gorsel_oran || "") ? ' style="aspect-ratio: ' + n.gorsel_oran + '"' : "";
+  return '<figure class="gorev-gorsel"><button type="button" class="gorsel-btn"' + oran + ' data-gorsel="' + esc(n.gorsel) + '" data-baslik="' + esc(TL(n.baslik)) + '" aria-label="' + esc(t("gorselBuyut")) + '">' +
     '<img src="' + esc(n.gorsel) + '" alt="" loading="lazy" decoding="async"><span class="gorsel-ikon">' + ikon("goz") + "</span></button>" +
     "<figcaption>" + esc(n.gorsel_not ? TL(n.gorsel_not) : t("gorselBuyut")) + "</figcaption></figure>";
 }
@@ -413,7 +415,7 @@ function noktaDetayHTML(id, onizleme) {
   let h = onizleme ? "" : '<a class="btn harita" target="_blank" rel="noopener" href="' + haritaLink(n.lat, n.lng) + '">' + etiketli("konum", t("konumaGit")) + "</a>";
   h += '<details class="hikaye"><summary>' + esc(t("hikaye")) + "</summary><p>" + esc(TL(n.hikaye)) + "</p>" + dinleBtn(TL(n.hikaye)) + "</details>";
   h += '<h3 class="kucuk-baslik">' + esc(t("gorevB")) + "</h3>" + gorevListesi(n);
-  h += nasilHTML(n) + alfabeHTML(n) + cumleHTML(n);
+  h += nasilHTML(n) + alfabeHTML(n) + cumleHTML(n) + ipucuHTML(id, n, onizleme);
   h += gorselHTML(n);
   h += paylasHTML(n);
   if (n.kosul) h += '<p class="kosul">' + esc(TL(n.kosul)) + "</p>";
@@ -428,6 +430,47 @@ function nasilHTML(n) {
   if (!n.nasil) return "";
   return '<div class="nasil-kutu"><h3 class="kucuk-baslik">' + esc(t("nasilB")) + '</h3><ol class="nasil-liste">' + TL(n.nasil).map((x) => "<li>" + esc(x) + "</li>").join("") + "</ol></div>";
 }
+// Kademeli ipuçları (data.json → istasyonlar.X.ipuclari; çanta): ilki hep açık, sonrakiler «İpucu iste» ile birer birer açılır.
+// Kural: sonraki ipucu başarısız bir denemeden sonra istenir. Açılan sayı bu telefonda saklanır (takım + oyunun başlangıcı başına;
+// takım sıfırlanınca ya da yeniden başlayınca kendiliğinden 1'e döner). Önizlemede yalnız ilki görünür, düğme oyunda çıkar.
+const IPUCU_ANAHTAR = "kv_ipucu";
+function ipucuKimlik() { return (durum.takim || "") + ":" + (durum.baslangic || ""); }
+function ipucuSayi(id, toplam) {
+  let k = null;
+  try { k = JSON.parse(localStorage.getItem(IPUCU_ANAHTAR) || "null"); } catch (e) {}
+  const n = k && k.kimlik === ipucuKimlik() && k.v ? k.v[id] || 1 : 1;
+  return Math.min(Math.max(1, n), toplam);
+}
+function ipucuAc(id, n) {
+  let k = null;
+  try { k = JSON.parse(localStorage.getItem(IPUCU_ANAHTAR) || "null"); } catch (e) {}
+  if (!k || k.kimlik !== ipucuKimlik()) k = { kimlik: ipucuKimlik(), v: {} };
+  k.v[id] = n;
+  try { localStorage.setItem(IPUCU_ANAHTAR, JSON.stringify(k)); } catch (e) {}
+}
+function ipucuHTML(id, n, onizleme) {
+  const l = Array.isArray(n.ipuclari) ? n.ipuclari : [];
+  if (!l.length) return "";
+  const acik = onizleme ? 1 : ipucuSayi(id, l.length);
+  const satir = (x) => TL(x).split(" / ").map(esc).join("<br>");
+  let h = '<div class="ipucu-kutu"><h3 class="kucuk-baslik">' + esc(t("ipucuB")) + '</h3><p class="ipucu-not">' + esc(t(onizleme ? "ipucuOnizleme" : "ipucuNot", { t: l.length })) + "</p><ol class=\"ipucu-liste\">";
+  for (let i = 0; i < acik; i++) h += '<li><span class="ipucu-no">' + esc(t("ipucuNo", { n: i + 1, t: l.length })) + "</span><p>" + satir(l[i]) + "</p></li>";
+  h += "</ol>";
+  if (!onizleme && acik < l.length) h += '<button type="button" class="btn ipucu-btn" data-ipucu="' + esc(id) + '" data-sonraki="' + (acik + 1) + '">' + ikon("goz") + " " + esc(t("ipucuIste", { n: acik + 1, t: l.length })) + "</button>";
+  return h + "</div>";
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("[data-ipucu]");
+  if (!b) return;
+  const id = b.dataset.ipucu, n = +b.dataset.sonraki, l = ((VERI.istasyonlar[id] || {}).ipuclari || []).length;
+  if (!n || n > l || n <= ipucuSayi(id, l)) { yerindeCiz(); return; }
+  if (!confirm(t("ipucuOnay", { n, t: l }))) return;
+  ipucuAc(id, n);
+  yerindeCiz();
+  const son = document.querySelectorAll('.ipucu-liste li:nth-child(' + n + ')');
+  const g = Array.from(son).find((x) => x.offsetParent);
+  if (g) g.scrollIntoView({ block: "center", behavior: "smooth" });
+});
 // Simitçi cümlesi: takıma zarfta verilen kartın aynısı (12 Türkçe kelime, altında Kiril okunuşu, kartla aynı numaralar).
 // Rusça arayüzde cümlenin anlamı, Türkçede cümlenin tamamı altta yazar.
 function cumleHTML(n) {
