@@ -411,6 +411,20 @@ function gorevListesi(n) {
     : esc(g)) + "</li>").join("") + "</ul>";
 }
 // görev fotoğrafı (ör. eski fotoğraf, Gülhane farkları); dokununca büyür
+// Artefaktın fotoğrafı (elsiz, şeffaf zemin): data.json → istasyonlar.<id>.artefakt_gorsel; elmas: etkinlik.elmas_gorsel
+function artResim(src, alt, sinif) {
+  return src ? '<img class="' + sinif + '" data-art src="' + esc(src) + '" alt="' + esc(alt || "") + '" loading="lazy" decoding="async">' : "";
+}
+function elmasResim(sinif) { return artResim((VERI.etkinlik || {}).elmas_gorsel, "", sinif || "elmas-mini"); }
+// görsel inmezse (çevrimdışı, eksik dosya) kırık resim yerine hiçbir şey görünmesin
+document.addEventListener("error", (e) => { const x = e.target; if (x && x.tagName === "IMG" && x.hasAttribute("data-art")) x.remove(); }, true);
+function artefaktKutu(id, n) {
+  const src = n.artefakt_gorsel, kazandi = !!(durum.baslangic && artefaktVar(id));
+  if (!src) return '<div class="artefakt-kutu">' + ikon("yildiz") + "<span><b>" + esc(t("artefakt")) + ":</b> " + esc(TL(n.artefakt)) + "</span></div>";
+  return '<div class="artefakt-kutu gorselli' + (kazandi ? " kazanildi" : "") + '"><span class="art-cerceve">' + artResim(src, TL(n.artefakt), "art-gorsel") + "</span>" +
+    "<span>" + (kazandi ? '<b class="art-kazandi">' + ikon("tamam") + " " + esc(t("kazandiniz")) + "</b>" : "<b>" + esc(t("artefakt")) + ":</b>") +
+    '<span class="art-ad">' + esc(TL(n.artefakt)) + "</span></span></div>";
+}
 function gorselHTML(n) {
   if (!n.gorsel) return "";
   // gorsel_oran: fotoğrafın en/boy oranı (ör. geniş açılı dükkân fotoğrafı "2000 / 873"); yoksa 4:3 çerçeve
@@ -452,7 +466,7 @@ function noktaDetayHTML(id, onizleme) {
   h += paylasHTML(n);
   if (n.kosul) h += '<p class="kosul">' + esc(TL(n.kosul)) + "</p>";
   h += tadimHTML(id);
-  h += '<div class="artefakt-kutu">' + ikon("yildiz") + "<span><b>" + esc(t("artefakt")) + ":</b> " + esc(TL(n.artefakt)) + "</span></div>";
+  h += artefaktKutu(id, n);
   // başlamadan önce düğme yok: oyun başlayınca nerede ne çıkacağı yazılır
   if (onizleme) h += '<p class="onizleme-adim">' + ikon("foto") + "<span>" + esc(t("onizlemeAdim", { v: t("varisBtn"), f: t("odulFoto") })) + "</span></p>";
   return h;
@@ -599,7 +613,7 @@ function onizlemeSatir(id, no, n, detay) {
 // Başlamadan önce düğme yok: fotoğraf düğmesinin oyun başlayınca liderin ekranında çıkacağı yazılır
 function bonusNot(anahtar) { return '<p class="bonus-not">' + ikon("foto") + "<span>" + esc(t(anahtar, { f: t("fotoEkle") })) + "</span></p>"; }
 function yolGorevOnizleme(g) {
-  return "<p>" + esc(TL(g.aciklama)) + "</p>" + bonusNot(g.kediler ? "onizlemeKedi" : "onizlemeBonus") + gorselHTML(g) + (g.kediler ? kediIzgara("", g, {}, true) : "") + '<div class="artefakt-kutu kucuk">' + ikon("yildiz") + "<span>" + esc(TL(g.artefakt)) + "</span></div>";
+  return "<p>" + esc(TL(g.aciklama)) + "</p>" + bonusNot(g.kediler ? "onizlemeKedi" : "onizlemeBonus") + gorselHTML(g) + (g.kediler ? kediIzgara("", g, {}, true) : "") + '<div class="artefakt-kutu kucuk">' + (elmasResim() || ikon("yildiz")) + "<span>" + esc(TL(g.artefakt)) + "</span></div>";
 }
 function satirlariBagla(s) {
   s.querySelectorAll(".nokta-bas").forEach((b) => {
@@ -713,7 +727,7 @@ function bonusHTML() {
     }
     h += gorselHTML(g);
     if (g.kediler) h += kediIzgara(bid, g, kayit);
-    h += '<div class="artefakt-kutu kucuk">' + ikon("yildiz") + "<span>" + esc(TL(g.artefakt)) + "</span></div>";
+    h += '<div class="artefakt-kutu kucuk">' + (elmasResim() || ikon("yildiz")) + "<span>" + esc(TL(g.artefakt)) + "</span></div>";
     if (ts.length) {
       h += '<div class="foto-izgara">';
       ts.forEach((x) => {
@@ -927,7 +941,7 @@ function bitisCiz() {
     '<p class="fh-takim">' + takimRozet(durum.takim) + " " + esc(takimRenkTamAd(durum.takim, durum.ad)) + "</p>" +
     '<div class="ozet-koyu"><div><small>' + esc(t("toplamSure")) + "</small><b>" + sureYaz(durum.final - durum.baslangic) + "</b></div>" +
     "<div><small>" + esc(t("artefaktlar")) + "</small><b>" + alinan.length + "/" + r.length + "</b></div>" +
-    "<div><small>" + esc(t("puan")) + '</small><b id="bitisPuan">' + elmasYaz(toplamPuan()) + "</b></div></div></div>";
+    "<div><small>" + esc(t("puan")) + '</small><b id="bitisPuan">' + elmasYaz(toplamPuan()) + "</b>" + elmasResim("elmas-ozet") + "</div></div></div>";
   // lanet kalktı: finale gitme talimatı yerine Gevherli'nin teşekkür mektubu
   const mk = tesekkurMetni(durum.takim, durum.ad);
   if (fvAcik()) h += '<button type="button" class="btn ikincil fv-btn" id="fvBtn">' + etiketli("baslat", t("fvTekrar")) + "</button>";
@@ -1052,10 +1066,10 @@ function koleksiyonHTML(acik) {
   let h = '<div class="koleksiyon"><div class="kol-ust"><span>' + ikon("yildiz") + " " + esc(t("artefaktlar")) + "</span><b>" + adet + " / " + r.length + '</b></div><div class="kol-slotlar">';
   r.forEach((id) => {
     const n = VERI.istasyonlar[id], var_ = artefaktVar(id);
-    h += '<span class="slot' + (var_ ? " dolu" : "") + '" title="' + esc(TL(n.artefakt)) + '">' + noktaIkon(id) + "</span>";
+    h += '<span class="slot' + (var_ ? " dolu" : "") + (var_ && n.artefakt_gorsel ? " resimli" : "") + '" title="' + esc(TL(n.artefakt)) + '">' + (var_ && n.artefakt_gorsel ? artResim(n.artefakt_gorsel, TL(n.artefakt), "slot-gorsel") : noktaIkon(id)) + "</span>";
   });
   h += "</div><details" + (acik ? " open" : "") + "><summary>" + esc(t("kolListe")) + "</summary><ul>" +
-    r.map((id) => { const n = VERI.istasyonlar[id], v = artefaktVar(id); return '<li class="' + (v ? "var" : "yok") + '">' + noktaIkon(id) + "<span>" + esc(TL(n.artefakt)) + " <small>· " + esc(TL(n.baslik)) + "</small></span></li>"; }).join("") +
+    r.map((id) => { const n = VERI.istasyonlar[id], v = artefaktVar(id); return '<li class="' + (v ? "var" : "yok") + '">' + (n.artefakt_gorsel ? '<span class="li-gorsel">' + artResim(n.artefakt_gorsel, "", "") + "</span>" : noktaIkon(id)) + "<span>" + esc(TL(n.artefakt)) + " <small>· " + esc(TL(n.baslik)) + "</small></span></li>"; }).join("") +
     "</ul></details></div>";
   return h;
 }
@@ -1079,8 +1093,10 @@ function kutlamaGoster(id) {
   k.className = "kutlama";
   k.setAttribute("role", "dialog");
   k.setAttribute("aria-modal", "true");
-  k.innerHTML = '<div class="kut-ic"><div class="kut-isik"></div><div class="kut-ikon">' + noktaIkon(id, "buyuk") + "</div>" +
-    '<p class="kut-ust">' + esc(t(art ? "kutArtefakt" : "kutGorev")) + "</p><h2>" + esc(art ? TL(n.artefakt) : TL(n.baslik)) + "</h2>" +
+  const resim = art && n.artefakt_gorsel;
+  k.innerHTML = '<div class="kut-ic"><div class="kut-isik"></div>' +
+    (resim ? '<div class="kut-gorsel">' + artResim(n.artefakt_gorsel, TL(n.artefakt), "") + "</div>" : '<div class="kut-ikon">' + noktaIkon(id, "buyuk") + "</div>") +
+    '<p class="kut-ust">' + esc(t(resim ? "kazandiniz" : art ? "kutArtefakt" : "kutGorev")) + "</p><h2>" + esc(art ? TL(n.artefakt) : TL(n.baslik)) + "</h2>" +
     '<p class="kut-alt">' + esc(t("kutAlt", { x: TL(n.baslik), n: adet, m: r.length })) + "</p>" +
     '<button type="button" class="btn ana">' + esc(t("kutDevam")) + "</button></div>";
   document.body.appendChild(k);

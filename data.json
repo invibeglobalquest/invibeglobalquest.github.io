@@ -1,5 +1,6 @@
 {
   "etkinlik": {
+    "elmas_gorsel": "medya/artefakt/elmas.webp",
     "ad": { "ru": "Проклятье 1001 колонны", "tr": "1001 Direğin Laneti" },
     "alt": { "ru": "Квест для 10 команд · Султанахмет", "tr": "10 takımlık quest · Sultanahmet" },
     "nokta_dk": 15,
@@ -160,6 +161,7 @@
       },
       "kosul": { "ru": "Фраза сказана и симиты куплены — горсть старинных золотых монет (выдаёт агент Мурат). С первой попытки — ещё 1 бонусный алмаз от координатора.", "tr": "Cümle söylendi ve simit alındı — bir avuç eski altın para (ajan Murat verir). İlk denemede başarırsanız koordinatörden 1 bonus elmas daha." },
       "artefakt": { "ru": "Горсть старинных золотых монет", "tr": "Bir avuç eski altın para" },
+      "artefakt_gorsel": "medya/artefakt/para.webp",
       "cumle_not": "takıma verilen şifreli cümle kartı: [Türkçe kelime, Kiril okunuşu]; ru = cümlenin Rusça anlamı — uygulama ve baskı buradan okur",
       "cumle": {
         "ru": "Утерянное сокровище прошлого спрятано на улицах, и вернуть его могут лишь те, кто знает древние тайны.",
@@ -240,6 +242,7 @@
       },
       "kosul": { "ru": "Рискнули и нашли с первой попытки — кулон и 1 бонусный алмаз. Со второй или третьей — только кулон.", "tr": "İlk denemede bulursanız kolye ve 1 bonus elmas. İkinci ya da üçüncü denemede — yalnızca kolye." },
       "artefakt": { "ru": "Зеркальный кулон", "tr": "Aynalı kolye" },
+      "artefakt_gorsel": "medya/artefakt/kolye.webp",
       "gorsel": "medya/canta-dukkan.jpg",
       "gorsel_oran": "4 / 3",
       "gorsel_not": { "ru": "Полки лавки с сумками — нажмите на фото, чтобы увеличить.", "tr": "Çantacı dükkânının rafları — büyütmek için fotoğrafa dokunun." },
@@ -376,6 +379,7 @@
       },
       "kosul": { "ru": "Из 12 блюд не менее 5 верных ответов — жемчужина ваша (её вручает официант). 8 верных — 1 бонусный алмаз, 10 верных — 2 алмаза.", "tr": "12 yemekten en az 5 doğru — inci sizin (garson teslim eder). 8 doğru — 1 bonus elmas, 10 doğru — 2 elmas." },
       "artefakt": { "ru": "Жемчужина из ожерелья", "tr": "Gerdanlıktan inci" },
+      "artefakt_gorsel": "medya/artefakt/inci.webp",
       "tabak": 12
     },
 
@@ -401,7 +405,8 @@
         ]
       },
       "kosul": { "ru": "Не менее 3 побед из 5 — драгоценная серьга ваша (её вручает Тень). Все 5 игр выиграны вовремя — ещё 1 бонусный алмаз.", "tr": "5 oyundan en az 3'ü kazanılırsa değerli küpe sizin (Gölge verir). 5 oyunun hepsi süresinde kazanılırsa 1 bonus elmas daha." },
-      "artefakt": { "ru": "Серьга Гевхерли", "tr": "Gevherli'nin küpesi" }
+      "artefakt": { "ru": "Серьга Гевхерли", "tr": "Gevherli'nin küpesi" },
+      "artefakt_gorsel": "medya/artefakt/kupe.webp"
     }
   },
 

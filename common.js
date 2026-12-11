@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zzh";
+const UYGULAMA_SURUM = "24.12zzi";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -104,7 +104,7 @@ const METIN = {
     kopyala: "Копировать", kopyalandi: "Скопировано ✓", yazdir: "🖨 Печать", liderLink: "лидер",
     linkAcik: "Распечатайте или отправьте: общую ссылку — всем, личную ссылку — только лидеру своей команды.",
     baskiPaketi: "📄 Все карточки для печати",
-    kolListe: "Список артефактов", kutArtefakt: "Артефакт получен!", kutGorev: "Задание выполнено", kutDevam: "Дальше",
+    kolListe: "Список артефактов", kazandiniz: "Вы получили!", kutArtefakt: "Артефакт получен!", kutGorev: "Задание выполнено", kutDevam: "Дальше",
     kutAlt: "«{x}» · артефактов: {n} из {m}", dinle: "Слушать легенду", durdur: "Остановить", lanetKalkti: "Проклятие снято",
     kartKaydet: "Сохранить открытку", kartHazirlaniyor: "Готовим открытку…", organizator: "Организатор квеста", atla: "Пропустить",
     tabakB: "Тарелочки · {n}", tabakNo: "Блюдо {n}",
@@ -211,7 +211,7 @@ const METIN = {
     kopyala: "Kopyala", kopyalandi: "Kopyalandı ✓", yazdir: "🖨 Yazdır", liderLink: "lider",
     linkAcik: "Yazdırın veya gönderin: ortak linki herkese, lider linkini yalnızca o takımın liderine.",
     baskiPaketi: "📄 Tüm baskı kartları",
-    kolListe: "Artefakt listesi", kutArtefakt: "Artefakt kazanıldı!", kutGorev: "Görev tamamlandı", kutDevam: "Devam",
+    kolListe: "Artefakt listesi", kazandiniz: "Kazandınız!", kutArtefakt: "Artefakt kazanıldı!", kutGorev: "Görev tamamlandı", kutDevam: "Devam",
     kutAlt: "«{x}» · artefakt: {n}/{m}", dinle: "Hikâyeyi dinle", durdur: "Durdur", lanetKalkti: "Lanet kaldırıldı",
     kartKaydet: "Hatıra kartını kaydet", kartHazirlaniyor: "Kart hazırlanıyor…", organizator: "Quest organizatörü", atla: "Geç",
     tabakB: "Tabaklar · {n}", tabakNo: "Yemek {n}",
