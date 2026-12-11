@@ -185,6 +185,18 @@
       "lat": 41.0048449, "lng": 28.9777426,
       "baslik": { "ru": "Последний рецепт Гевхерли", "tr": "Gevherli'nin Son Tarifi" },
       "yer": { "ru": "Лавка специй", "tr": "Baharatçı" },
+      "baharatlar": [
+        { "tr": "Sumak", "ru": "Сумах", "g": 10 },
+        { "tr": "Köri", "ru": "Карри", "g": 10 },
+        { "tr": "Zahter", "ru": "Заатар (затар)", "g": 10 },
+        { "tr": "Zerdeçal", "ru": "Куркума", "g": 5 },
+        { "tr": "Pul biber", "ru": "Красный перец хлопьями", "g": 10 },
+        { "tr": "İsot", "ru": "Исот (тёмный перец из Урфы)", "g": 5 },
+        { "tr": "Kimyon", "ru": "Зира (кумин)", "g": 5 },
+        { "tr": "Karabiber", "ru": "Чёрный перец", "g": 5 },
+        { "tr": "Tarçın", "ru": "Корица", "g": 5 },
+        { "tr": "Kırmızı toz biber", "ru": "Молотый красный перец", "g": 10 }
+      ],
       "hikaye": {
         "ru": "Красоте Гевхерли завидовал весь город. Говорят, она пользовалась собственными ароматными смесями, которые для неё готовили лучшие торговцы специями. В её покоях нашли рецепт особой смеси, но бумага повреждена: часть ингредиентов и их количество стёрлись. Считается, что этот аромат сопровождал Гевхерли всю жизнь — возможно, по нему её дух узнает свои вещи. Воссоздайте рецепт со знанием и точностью старых стамбульских мастеров специй.",
         "tr": "Gevherli'nin güzelliğini bütün şehir kıskanırdı. Anlatılanlara göre en iyi baharatçılara özel olarak hazırlattığı kendi aromatik karışımlarını kullanırdı. Odalarında özel bir karışımın tarifi bulundu, ama kâğıt zarar görmüş; bazı malzemeler ve miktarları silinmiş. Bu kokunun Gevherli'ye ömrü boyunca eşlik ettiği düşünülüyor — belki ruhu eşyalarını bu kokudan tanıyacak. Eski İstanbul baharatçılarının bilgisi ve titizliğiyle tarifi yeniden oluşturun."

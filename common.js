@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zzg";
+const UYGULAMA_SURUM = "24.12zzh";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -124,7 +124,9 @@ const METIN = {
     vgSonra: "Дальше: {x}", vgVaris: "пришла в {s}", vgIlk: "Первая точка: {x}", vgBaslangic: "На старте: {x}", vgFinalYer: "Финал: {x}",
     vgSimdi: "Сейчас", vgKimseYok: "Сейчас здесь нет команды", vgSira: "Очередь команд", vgFinalBaslik: "Старт и финал",
     vgFinaleGiden: "Идут на финал", vgBitiren: "Финишировали", vgBaslamayan: "Ещё не стартовали",
-    vgBen: "Где я", vgBenAcik: "Я на карте", vgUzak: "≈ {m} от вас", vgKonumIzin: "Нет доступа к геолокации телефона.", vgM: "м", vgKm: "км"
+    vgBen: "Где я", vgBenAcik: "Я на карте", vgUzak: "≈ {m} от вас", vgKonumIzin: "Нет доступа к геолокации телефона.", vgM: "м", vgKm: "км",
+    tarifB: "Рецепт: {n} специй", tarifNot: "Как на бумажной карточке. Один участник — одна специя: отмерьте на весах и отметьте ✓. Турецкое название — для продавца. Итого ровно {g}\u00a0г.",
+    tarifBaharat: "Специя", tarifGram: "Вес", tarifToplam: "Итого", gramK: "г", tarifIsaret: "Отмерено: {x}"
   },
   tr: {
     takimSec: "Takımınızı seçin", takim: "Takım", ilkNokta: "İlk nokta: {x}",
@@ -229,7 +231,9 @@ const METIN = {
     vgSonra: "Sonra: {x}", vgVaris: "varış {s}", vgIlk: "İlk nokta: {x}", vgBaslangic: "Başlangıçta: {x}", vgFinalYer: "Final: {x}",
     vgSimdi: "Şimdi", vgKimseYok: "Şu an burada takım yok", vgSira: "Takımların sırası", vgFinalBaslik: "Başlangıç ve final",
     vgFinaleGiden: "Finale gidenler", vgBitiren: "Bitirenler", vgBaslamayan: "Henüz başlamayanlar",
-    vgBen: "Neredeyim", vgBenAcik: "Ben haritada", vgUzak: "≈ {m} uzakta", vgKonumIzin: "Telefonun konum izni yok.", vgM: "m", vgKm: "km"
+    vgBen: "Neredeyim", vgBenAcik: "Ben haritada", vgUzak: "≈ {m} uzakta", vgKonumIzin: "Telefonun konum izni yok.", vgM: "m", vgKm: "km",
+    tarifB: "Tarif: {n} baharat", tarifNot: "Basılı karttaki gibi. Bir oyuncu — bir baharat: terazide tartın ve ✓ ile işaretleyin. Toplam tam {g}\u00a0g.",
+    tarifBaharat: "Baharat", tarifGram: "Gram", tarifToplam: "Toplam", gramK: "g", tarifIsaret: "Tartıldı: {x}"
   }
 };
 function t(k, v) {

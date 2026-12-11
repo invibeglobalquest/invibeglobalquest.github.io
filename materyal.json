@@ -147,19 +147,6 @@
     "anlam": "Покой — «huzur, dinginlik»"
   },
 
-  "baharatlar": [
-    { "tr": "Sumak", "ru": "Сумах", "g": 10 },
-    { "tr": "Köri", "ru": "Карри", "g": 10 },
-    { "tr": "Zahter", "ru": "Заатар (затар)", "g": 10 },
-    { "tr": "Zerdeçal", "ru": "Куркума", "g": 5 },
-    { "tr": "Pul biber", "ru": "Красный перец хлопьями", "g": 10 },
-    { "tr": "İsot", "ru": "Исот (тёмный перец из Урфы)", "g": 5 },
-    { "tr": "Kimyon", "ru": "Зира (кумин)", "g": 5 },
-    { "tr": "Karabiber", "ru": "Чёрный перец", "g": 5 },
-    { "tr": "Tarçın", "ru": "Корица", "g": 5 },
-    { "tr": "Kırmızı toz biber", "ru": "Молотый красный перец", "g": 10 }
-  ],
-
   "tadim_not": "Gevherli'nin Son Ziyafeti (Palude) tadımı: Yemek 1–12, organizatörün fotoğrafındaki sırayla. Yalnız yönetici paneli ve koordinatörün baskı kartı okur; oyuncu uygulaması (data.json) bilmez.",
   "tadim": [
     { "ad": { "ru": "Клубничное варенье", "tr": "Çilek reçeli" }, "icerik": { "ru": "клубника, мёд", "tr": "çilek, bal" }, "foto": "medya/tadim/y01.webp" },

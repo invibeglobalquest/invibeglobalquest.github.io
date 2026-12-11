@@ -749,3 +749,19 @@ details.tadim > summary { cursor: pointer; color: var(--altin-y); font-weight: 8
   .videograf .sekme { padding: 6px 12px; min-height: 38px; }
   .videograf .y-ust-sag { gap: 8px; margin-left: auto; }
 }
+
+/* Baharat tarifi (basılı kartın aynısı; kâğıt görünümü karanlık modda da açık) */
+.tarif-tablo { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid #ece2cf; border-radius: 8px; overflow: hidden; color: #241b2f; }
+.tarif-tablo th { text-align: left; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: #8a6a2a; padding: 7px 8px; border-bottom: 1px solid #ece2cf; background: #fbf6ec; }
+.tarif-tablo td { padding: 6px 8px; border-bottom: 1px solid #f1e8d6; vertical-align: middle; }
+.tarif-tablo td.no { width: 1.4em; padding-right: 0; color: #8a6a2a; font-weight: 800; font-size: .82rem; }
+.tarif-tablo td b { display: block; line-height: 1.2; font-size: 1rem; overflow-wrap: anywhere; }
+.tarif-tablo td small { display: block; margin-top: 1px; font-size: .82rem; font-style: italic; color: #6b5a3a; overflow-wrap: anywhere; }
+.tarif-tablo .g { text-align: right; white-space: nowrap; font-weight: 800; font-variant-numeric: tabular-nums; font-size: 1.05rem; }
+.tarif-tablo th.g { font-size: .72rem; }
+.tarif-tablo .k { width: 46px; text-align: center; padding: 4px 6px; }
+.tarif-isaret { width: 36px; height: 36px; border-radius: 8px; border: 2px solid #c9b48a; background: #fff; color: #2f7d4f; font-weight: 900; font-size: 1.15rem; line-height: 1; cursor: pointer; }
+.tarif-tablo tr.tartildi td { background: #edf6ee; }
+.tarif-tablo tr.tartildi .tarif-isaret { border-color: #2f7d4f; background: #dff0e2; }
+.tarif-tablo tr.toplam td { border-bottom: 0; background: #f7efe0; }
+.tarif-tablo tr.toplam .g { font-size: 1.15rem; }

@@ -162,12 +162,14 @@ function simitKart() {
     '<div class="cumle">' + c.kelimeler.map((k, i) => '<div><span class="no">' + (i + 1) + "</span><b>" + E(k[0]) + "</b><small>" + E(k[1]) + "</small></div>").join("") + "</div>" +
     '<p class="tr">' + E(ik(c.ru, c.kelimeler.map((k) => k[0]).join(" "))) + "</p></div>";
 }
-function baharatToplam() { return M.baharatlar.reduce((t, b) => t + b.g, 0); }
+// tarif tek kaynakta: data.json → istasyonlar.baharat.baharatlar (oyuncu uygulaması da aynı listeyi gösterir)
+function baharatlar() { return ((VERI.istasyonlar.baharat || {}).baharatlar) || []; }
+function baharatToplam() { return baharatlar().reduce((t, b) => t + b.g, 0); }
 function gr() { return ik(" г", " g"); }
 // baharat tarifi: Türkçe adlar Rusça kartta da kalır (oyuncular baharatçıya bu adları söyler)
 function baharatKart() {
   const tr = PDIL === "tr";
-  const satirlar = M.baharatlar.map((b, i) => "<tr><td>" + (i + 1) + "</td><td><b>" + E(tr ? b.tr : b.ru) + '</b></td><td class="tr">' + E(tr ? b.ru : b.tr) + '</td><td class="g">' + b.g + gr() + '</td><td><span class="kare"></span></td></tr>').join("");
+  const satirlar = baharatlar().map((b, i) => "<tr><td>" + (i + 1) + "</td><td><b>" + E(tr ? b.tr : b.ru) + '</b></td><td class="tr">' + E(tr ? b.ru : b.tr) + '</td><td class="g">' + b.g + gr() + '</td><td><span class="kare"></span></td></tr>').join("");
   return '<div class="cerceve">' + elUst("takim", "baharat") + "<h2 class=\"el-bas\">" + ik("Последний рецепт Гевхерли", "Gevherli'nin son tarifi") + "</h2>" +
     '<p class="giris">' + ik("Один участник — одна специя: отмерьте на весах и смешайте. Общий вес — <b>ровно " + baharatToplam() + " граммов</b>: точно — баночка и алмаз, ошибка до 10 г — только баночка.",
       "Bir oyuncu — bir baharat: terazide tartın ve karıştırın. Toplam ağırlık <b>tam " + baharatToplam() + " gram</b>: tam tutarsa kavanoz ve elmas, 10 g'a kadar hata — yalnız kavanoz.") + "</p>" +
@@ -293,7 +295,7 @@ function ozelBolum(id) {
       return '<div class="cevap"><b>' + ik("Ответ", "Cevap") + ":</b> " + E(M.sifre.mesaj) + (PDIL === "tr" && M.sifre.anlam ? ' <span class="tr">(' + E(M.sifre.anlam) + ")</span>" : "") + cevapSimgeleri() + "</div>";
     case "canta": return cantaIpuclari();
     case "baharat":
-      return '<div class="cevap"><b>' + ik("Рецепт", "Tarif") + ":</b> " + M.baharatlar.map((b) => E(L(b)) + " " + b.g + gr()).join(", ") + " = " + baharatToplam() + gr() + "</div>";
+      return '<div class="cevap"><b>' + ik("Рецепт", "Tarif") + ":</b> " + baharatlar().map((b) => E(L(b)) + " " + b.g + gr()).join(", ") + " = " + baharatToplam() + gr() + "</div>";
     case "amfi": return '<p class="kutu-not">' + ik("Пословицы передайте ведущему задания (его нет — читайте начало сами), скороговорки отдайте команде. Бонус: 3 скороговорки на выбор команды — 1 алмаз, его выдаёте вы.",
       "Atasözü kartlarını görev sunucusuna verin (sunucu yoksa başlarını siz okuyun), tekerlemeleri takıma verin. Bonus: takımın seçtiği 3 tekerleme — 1 elmas, siz verirsiniz.") + "</p>";
     case "simit": return '<div class="cevap"><b>' + ik("Фраза", "Cümle") + ":</b> " + E(simitCumle().kelimeler.map((k) => k[0]).join(" ")) + (PDIL === "tr" ? "" : '<br><span class="tr">' + E(simitCumle().ru) + "</span>") +

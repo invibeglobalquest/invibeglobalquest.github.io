@@ -447,7 +447,7 @@ function noktaDetayHTML(id, onizleme) {
   let h = onizleme ? "" : '<a class="btn harita" target="_blank" rel="noopener" href="' + haritaLink(n.lat, n.lng) + '">' + etiketli("konum", t("konumaGit")) + "</a>";
   h += '<details class="hikaye"><summary>' + esc(t("hikaye")) + "</summary><p>" + esc(TL(n.hikaye)) + "</p>" + dinleBtn(TL(n.hikaye)) + "</details>";
   h += '<h3 class="kucuk-baslik">' + esc(t("gorevB")) + "</h3>" + gorevListesi(n);
-  h += nasilHTML(n) + alfabeHTML(n) + cumleHTML(n) + ipucuHTML(id, n, onizleme) + esyaHTML(id, n, onizleme);
+  h += tarifHTML(n) + nasilHTML(n) + alfabeHTML(n) + cumleHTML(n) + ipucuHTML(id, n, onizleme) + esyaHTML(id, n, onizleme);
   h += gorselHTML(n);
   h += paylasHTML(n);
   if (n.kosul) h += '<p class="kosul">' + esc(TL(n.kosul)) + "</p>";
@@ -457,6 +457,34 @@ function noktaDetayHTML(id, onizleme) {
   if (onizleme) h += '<p class="onizleme-adim">' + ikon("foto") + "<span>" + esc(t("onizlemeAdim", { v: t("varisBtn"), f: t("odulFoto") })) + "</span></p>";
   return h;
 }
+// Baharat tarifi: takıma verilen basılı kartın aynısı (data.json → istasyonlar.baharat.baharatlar; baski.js aynı listeyi basar).
+// Türkçe ad Rusça ekranda da yazar (oyuncular baharatçıya Türkçe adı söyler). ✓ kutuları yalnız bu telefonda tutulur
+// (tartılanları işaretlemek için; sunucuya gitmez).
+function tarifAnahtar() { return "kv_tarif_" + (durum.takim || "0"); }
+function tarifIsaretleri() { try { return JSON.parse(localStorage.getItem(tarifAnahtar())) || {}; } catch (e) { return {}; } }
+function tarifHTML(n) {
+  const L = n.baharatlar;
+  if (!Array.isArray(L) || !L.length) return "";
+  const top = L.reduce((x, b) => x + (+b.g || 0), 0), g = t("gramK"), is = tarifIsaretleri();
+  return '<div class="alfabe-kutu tarif-kutu"><h3 class="kucuk-baslik">' + esc(t("tarifB", { n: L.length })) + '</h3><p class="alfabe-not">' + esc(t("tarifNot", { g: top })) + "</p>" +
+    '<table class="tarif-tablo"><thead><tr><th>№</th><th>' + esc(t("tarifBaharat")) + '</th><th class="g">' + esc(t("tarifGram")) + '</th><th class="k">✓</th></tr></thead><tbody>' +
+    L.map((b, i) => {
+      const ad = DIL === "tr" ? b.tr : b.ru, diger = DIL === "tr" ? b.ru : b.tr;
+      return "<tr" + (is[i] ? ' class="tartildi"' : "") + '><td class="no">' + (i + 1) + "</td><td><b>" + esc(ad) + "</b><small" + (DIL === "tr" ? "" : ' lang="tr"') + ">" + esc(diger) + "</small></td>" +
+        '<td class="g">' + esc(b.g + "\u00a0" + g) + '</td><td class="k"><button type="button" class="tarif-isaret" data-tarif="' + i + '" aria-pressed="' + !!is[i] + '" aria-label="' + esc(t("tarifIsaret", { x: ad })) + '">' + (is[i] ? "✓" : "") + "</button></td></tr>";
+    }).join("") +
+    '<tr class="toplam"><td></td><td><b>' + esc(t("tarifToplam")) + '</b></td><td class="g">' + esc(top + "\u00a0" + g) + "</td><td></td></tr></tbody></table></div>";
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("[data-tarif]");
+  if (!b) return;
+  const is = tarifIsaretleri(), i = b.dataset.tarif;
+  if (is[i]) delete is[i]; else is[i] = 1;
+  try { localStorage.setItem(tarifAnahtar(), JSON.stringify(is)); } catch (e2) {}
+  b.textContent = is[i] ? "✓" : "";
+  b.setAttribute("aria-pressed", !!is[i]);
+  b.closest("tr").classList.toggle("tartildi", !!is[i]);
+});
 // Kaderle Pazarlık: alınan her eşyanın kendi fotoğrafı (data.json → istasyonlar.X.esyalar; kayıt bonus/X/<zaman> = eşya id,
 // kedi bonusuyla aynı yapı). Fotoğrafı lider ekler, «Noktaya vardık»tan sonra (nokta bitince de eklenir/değiştirilir).
 // Önizlemede yalnız liste ve not; üyede eklenen fotoğraflar görünür.
