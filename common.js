@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zzd";
+const UYGULAMA_SURUM = "24.12zze";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -58,7 +58,8 @@ const METIN = {
     zatenBasladi: "Квест этой команды уже начат на другом телефоне — продолжаем с того же места.",
     nasilB: "Как играть", alfabeB: "Алфавит символов", alfabeNot: "Такой же, как на карточке из конверта: под каждым символом — его русская буква.",
     cumleB: "Тайная фраза — {n} слов", cumleNot: "Такая же, как на карточке из конверта: под каждым турецким словом — как его произносить. Каждый говорит не больше одного слова, по порядку номеров.", cumleAnlam: "Смысл", cumleTam: "Вся фраза",
-    onizlemeKedi: "После старта у лидера под каждым примером появится кнопка «{f}»; найденные породы отмечаются здесь.", onizlemeBonus: "После старта у лидера здесь появится кнопка «{f}».", uyeKedi: "Фото добавляет лидер команды: у него под каждым примером кнопка «{f}». Найденные породы отмечаются здесь.", uyeBonus: "Фото добавляет лидер команды со своего телефона.",
+    onizlemeKedi: "После старта под каждым примером появится кнопка «{f}»: фото котов может добавить и лидер, и любой участник команды. Найденные породы отмечаются здесь.", onizlemeBonus: "После старта у лидера здесь появится кнопка «{f}».", uyeKedi: "Фото котов может добавить любой участник команды: нажмите «{f}» под найденной породой. Фото увидят лидер и координатор.", liderKedi: "Фото котов могут добавлять и другие участники команды со своих телефонов — все они появятся здесь.", uyeBonus: "Фото добавляет лидер команды со своего телефона.",
+    uyeFotoRed: "Фото не отправлено: сервер его не принял. Попросите лидера добавить это фото.",
     ipucuB: "Подсказки", ipucuNo: "Подсказка {n} из {t}", ipucuIste: "Попросить подсказку {n} из {t}", ipucuNot: "Первая подсказка открыта. Если сумка оказалась не та — нажмите «Попросить подсказку»: откроется следующая (всего {t}). Нашли с первой попытки — алмаз.", ipucuOnizleme: "Первая подсказка — ниже; остальные откроются во время игры кнопкой «Попросить подсказку», по одной.", ipucuOnay: "Открыть подсказку {n} из {t}? Правило: следующую подсказку берут только после неудачной попытки.",
     veriYok: "Не удалось загрузить data.json. Откройте сайт по ссылке (не как файл).",
     sirada: "Дальше", gecikme: "опоздание",
@@ -108,7 +109,7 @@ const METIN = {
     fotolarimiz: "Наши фото", kutBonus: "Бонусное фото добавлено", ekranLink: "Экран для финала",
     guvenlik: "Безопасность", acikMod: "Открытый режим: коды и PIN проверяются на телефоне.", guvenliMod: "Защищённый режим: коды и PIN проверяет Firebase.",
     kurulumBtn: "Настроить защищённый режим", kurulumTamam: "Аккаунты созданы. Теперь вставьте правила ниже в Firebase и сообщите, что готово.",
-    kurallarKopyala: "Скопировать правила", girisHata: "Не удалось войти. Проверьте интернет.",
+    kurallarKopyala: "Скопировать правила", kurallarGoster: "Правила базы данных (Firebase)", kurallarNot: "Firebase → Realtime Database → Rules: вставьте весь текст вместо старого и нажмите Publish. Версия 11.12: участники команды могут добавлять фото котов.", girisHata: "Не удалось войти. Проверьте интернет.",
     ekBaslat: "Начать показ", ekTamEkran: "Полный экран", ekFinalVideo: "Финальное видео", ekSiralama: "Таблица команд", ekFotolar: "Фото квеста", ekFotoYok: "Ждём первые фото…",
     ekOlaylar: "Последние события", ekArtefakt: "{n} получила артефакт", ekFinal: "{n} вернулась в цистерну!", ekBasladi: "с начала квеста"
   },
@@ -150,7 +151,8 @@ const METIN = {
     zatenBasladi: "Bu takımın oyunu başka bir telefonda zaten başlatıldı — kaldığı yerden devam ediliyor.",
     nasilB: "Nasıl oynanır", alfabeB: "Simge alfabesi", alfabeNot: "Zarftaki kartın aynısı: her simgenin altında onun Rus harfi var.",
     cumleB: "Şifreli cümle — {n} kelime", cumleNot: "Zarftaki kartın aynısı: her Türkçe kelimenin altında okunuşu var. Herkes en fazla bir kelime söyler, numara sırasıyla.", cumleAnlam: "Anlamı", cumleTam: "Cümlenin tamamı",
-    onizlemeKedi: "Oyun başlayınca liderin ekranında her örneğin altında «{f}» düğmesi çıkar; bulunan türler burada işaretlenir.", onizlemeBonus: "Oyun başlayınca liderin ekranında burada «{f}» düğmesi çıkar.", uyeKedi: "Fotoğrafları takım lideri ekler: onun ekranında her örneğin altında «{f}» düğmesi var. Bulunan türler burada işaretlenir.", uyeBonus: "Fotoğrafı takım lideri kendi telefonundan ekler.",
+    onizlemeKedi: "Oyun başlayınca her örneğin altında «{f}» düğmesi çıkar: kedi fotoğraflarını lider de, takımın diğer oyuncuları da ekleyebilir. Bulunan türler burada işaretlenir.", onizlemeBonus: "Oyun başlayınca liderin ekranında burada «{f}» düğmesi çıkar.", uyeKedi: "Kedi fotoğraflarını takımdaki herkes ekleyebilir: bulduğunuz türün altındaki «{f}» düğmesine dokunun. Fotoğrafı lider ve koordinatör de görür.", liderKedi: "Kedi fotoğraflarını takımın diğer oyuncuları da kendi telefonlarından ekleyebilir; hepsi burada görünür.", uyeBonus: "Fotoğrafı takım lideri kendi telefonundan ekler.",
+    uyeFotoRed: "Fotoğraf gönderilemedi: sunucu kabul etmedi. Bu fotoğrafı liderin eklemesini isteyin.",
     ipucuB: "İpuçları", ipucuNo: "İpucu {n}/{t}", ipucuIste: "İpucu iste ({n}/{t})", ipucuNot: "İlk ipucu açık. Seçtiğiniz çanta yanlış çıkarsa «İpucu iste»ye basın: sıradaki ipucu açılır (toplam {t}). İlk denemede bulursanız elmas.", ipucuOnizleme: "İlk ipucu aşağıda; ötekiler oyun sırasında «İpucu iste» düğmesiyle birer birer açılır.", ipucuOnay: "{n}. ipucu açılsın mı? Kural: sıradaki ipucu yalnızca başarısız bir denemeden sonra alınır.",
     veriYok: "data.json yüklenemedi. Siteyi dosya olarak değil, bağlantıdan açın.",
     sirada: "Sırada", gecikme: "gecikme",
@@ -199,7 +201,7 @@ const METIN = {
     fotolarimiz: "Fotoğraflarımız", kutBonus: "Bonus fotoğraf eklendi", ekranLink: "Final ekranı",
     guvenlik: "Güvenlik", acikMod: "Açık mod: kodlar ve PIN telefonda kontrol edilir.", guvenliMod: "Güvenli mod: kodları ve PIN'i Firebase kontrol eder.",
     kurulumBtn: "Güvenli modu kur", kurulumTamam: "Hesaplar oluşturuldu. Şimdi aşağıdaki kuralları Firebase'e yapıştırın ve bana haber verin.",
-    kurallarKopyala: "Kuralları kopyala", girisHata: "Giriş yapılamadı. İnterneti kontrol edin.",
+    kurallarKopyala: "Kuralları kopyala", kurallarGoster: "Veritabanı kuralları (Firebase)", kurallarNot: "Firebase → Realtime Database → Rules: metnin tamamını eskisinin yerine yapıştırıp Publish'e basın. 11 Aralık sürümü: takım oyuncuları kedi fotoğrafı ekleyebilir.", girisHata: "Giriş yapılamadı. İnterneti kontrol edin.",
     ekBaslat: "Gösterimi başlat", ekTamEkran: "Tam ekran", ekFinalVideo: "Final videosu", ekSiralama: "Takım sıralaması", ekFotolar: "Quest fotoğrafları", ekFotoYok: "İlk fotoğraflar bekleniyor…",
     ekOlaylar: "Son olaylar", ekArtefakt: "{n} artefakt kazandı", ekFinal: "{n} sarnıca döndü!", ekBasladi: "başlangıçtan beri"
   }
@@ -478,7 +480,12 @@ const DB = {
     const z = ac ? setTimeout(() => ac.abort(), sure || 20000) : 0;
     try {
       const r = await fetch(u + "/" + yol + ".json" + (tk ? "?auth=" + encodeURIComponent(tk) : ""), opt);
-      if (r.status === 401 && !tk && GUVEN.aktif()) { clearTimeout(z); await GUVEN.anonim(); return this.istek(method, yol, govde, sure); }
+      if (r.status === 401 && !tk && GUVEN.aktif()) {
+        clearTimeout(z);
+        // anonim giriş Firebase'de kapalıysa (ya da reddedilirse) izin hatası olarak döner: kuyruk takılmasın; ağ hatası aynen fırlar
+        try { await GUVEN.anonim(); } catch (e) { if (e.kod) throw new Error("HTTP 401 " + e.kod); throw e; }
+        return this.istek(method, yol, govde, sure);
+      }
       if (!r.ok) throw new Error("HTTP " + r.status);
       const txt = await r.text();
       return txt ? JSON.parse(txt) : null;

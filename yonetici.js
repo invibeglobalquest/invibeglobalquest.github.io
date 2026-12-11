@@ -545,26 +545,50 @@ function tadimCevapHTML(m) {
 }
 
 // ---------- Ayarlar: güvenlik ----------
+// Firebase → Realtime Database → Rules için tam metin. davet.js → DAVET_KURALLARI ile birebir aynı olmalı
+// (hangi panelden kopyalanırsa kopyalansın davet dalı da, üyenin kedi fotoğrafı izni de kaybolmasın).
 function kurallarMetni() {
   const a = GUVEN.alan(), Y = "auth != null && auth.token.email == 'yonetici@" + a + "'";
   const T = "auth != null && (auth.token.email == 'takim' + $n + '@" + a + "' || auth.token.email == 'yonetici@" + a + "')";
+  // Lider olmayan oyuncu (giriş yapmadan) yalnız kedi bonusuna fotoğraf ekler: takım başlamış olmalı, yalnız yeni kayıt
+  // (aynısını yeniden göndermek serbest, silmek/değiştirmek yok), tür adı ve resim boyutu sınırlı
+  const bas = "root.child('takimlar/' + $n + '/baslangic').exists()", yeni = "(!data.exists() || data.val() == newData.val())";
+  const UK = bas + " && $ts.matches(/^[0-9]+$/) && $ts.length == 13 && newData.isString() && newData.val().matches(/^[a-z0-9_]+$/) && newData.val().length <= 30 && " + yeni;
+  const UR = (sinir) => bas + " && $k.matches(/^b_kedi_[0-9]+$/) && $k.length == 20 && newData.isString() && newData.val().beginsWith('data:image/') && newData.val().length < " + sinir + " && " + yeni;
   // Okuma açık: izleyiciler hesap açmaz (Firebase aynı IP'den saatte 100 yeni hesap sınırı); yazma ve kodlar korumalı
-  const oku = true;
   return JSON.stringify({ rules: {
     // yönetici her şeye (tümünü sıfırla dahil), lider yalnızca kendi takımına yazar
-    takimlar: { ".read": oku, ".write": Y, "$n": { ".write": T } },
-    kucuk: { ".read": oku, ".write": Y, "$n": { ".write": T } },
-    foto: { ".read": oku, ".write": Y, "$n": { ".write": T } },
-    yonetim: { ".read": oku, ".write": Y },
-    ayarlar: { ".read": oku, ".write": Y },
-    gizli: { ".read": Y, ".write": Y }
+    takimlar: { ".read": true, ".write": Y, "$n": { ".write": T, bonus: { kedi: { "$ts": { ".write": UK } } } } },
+    kucuk: { ".read": true, ".write": Y, "$n": { ".write": T, "$k": { ".write": UR(300000) } } },
+    foto: { ".read": true, ".write": Y, "$n": { ".write": T, "$k": { ".write": UR(4000000) } } },
+    yonetim: { ".read": true, ".write": Y },
+    ayarlar: { ".read": true, ".write": Y },
+    gizli: { ".read": Y, ".write": Y },
+    davet: {
+      ".read": Y, ".write": Y,
+      ayar: { ".read": true },
+      girisler: {
+        "$id": {
+          ".write": "!data.exists() && newData.exists() && root.child('davet/ayar/kapali').val() != true",
+          ".validate": "newData.hasChildren(['ad', 'zaman']) && newData.child('zaman').val() == now",
+          ad: { ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 80" },
+          zaman: { ".validate": "newData.isNumber()" },
+          cihaz: { ".validate": "newData.isString() && newData.val().length <= 40" },
+          kaynak: { ".validate": "newData.isString() && newData.val().length <= 20" },
+          "$diger": { ".validate": false }
+        }
+      }
+    }
   } }, null, 2);
 }
 function guvenlikCiz(mesaj) {
   const k = $("guvenlikKutu");
   if (!k) return;
   let h = "<h3>" + ikon("kalkan") + " " + esc(t("guvenlik")) + "</h3>";
-  if (GUVEN.aktif() && !GUVEN.kurulum) h += '<p class="yesil-yazi">' + esc(t("guvenliMod")) + "</p>";
+  // güvenli modda da kuralların güncel tam metni kopyalanabilir (kurallar değişince Firebase'e yeniden yapıştırılır)
+  if (GUVEN.aktif() && !GUVEN.kurulum) h += '<p class="yesil-yazi">' + esc(t("guvenliMod")) + "</p>" +
+    '<details class="kurallar-ac"><summary>' + esc(t("kurallarGoster")) + '</summary><p class="soluk">' + esc(t("kurallarNot")) + "</p>" +
+    '<textarea id="kurallarAlan" class="kurallar" readonly rows="14">' + esc(kurallarMetni()) + '</textarea><button type="button" class="btn ikincil kucuk" id="kurallarBtn">' + esc(t("kurallarKopyala")) + "</button></details>";
   else {
     h += '<p class="soluk">' + esc(t("acikMod")) + "</p>";
     if (GUVEN.key() && VERI.lider_kodlari && VERI.etkinlik.yonetici_pin) h += '<button type="button" class="btn ana kucuk" id="kurulumBtn">' + esc(t("kurulumBtn")) + "</button>";

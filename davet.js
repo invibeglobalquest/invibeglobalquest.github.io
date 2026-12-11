@@ -523,13 +523,17 @@ const PANEL = {
 };
 
 // Firebase → Realtime Database → Rules: quest kuralları + davet dalı (tamamı)
+// yonetici.js → kurallarMetni ile birebir aynı olmalı (üyenin kedi fotoğrafı izni dahil)
 function DAVET_KURALLARI(a) {
   const Y = "auth != null && auth.token.email == 'yonetici@" + a + "'";
   const T = "auth != null && (auth.token.email == 'takim' + $n + '@" + a + "' || auth.token.email == 'yonetici@" + a + "')";
+  const bas = "root.child('takimlar/' + $n + '/baslangic').exists()", yeni = "(!data.exists() || data.val() == newData.val())";
+  const UK = bas + " && $ts.matches(/^[0-9]+$/) && $ts.length == 13 && newData.isString() && newData.val().matches(/^[a-z0-9_]+$/) && newData.val().length <= 30 && " + yeni;
+  const UR = (sinir) => bas + " && $k.matches(/^b_kedi_[0-9]+$/) && $k.length == 20 && newData.isString() && newData.val().beginsWith('data:image/') && newData.val().length < " + sinir + " && " + yeni;
   return JSON.stringify({ rules: {
-    takimlar: { ".read": true, ".write": Y, "$n": { ".write": T } },
-    kucuk: { ".read": true, ".write": Y, "$n": { ".write": T } },
-    foto: { ".read": true, ".write": Y, "$n": { ".write": T } },
+    takimlar: { ".read": true, ".write": Y, "$n": { ".write": T, bonus: { kedi: { "$ts": { ".write": UK } } } } },
+    kucuk: { ".read": true, ".write": Y, "$n": { ".write": T, "$k": { ".write": UR(300000) } } },
+    foto: { ".read": true, ".write": Y, "$n": { ".write": T, "$k": { ".write": UR(4000000) } } },
     yonetim: { ".read": true, ".write": Y },
     ayarlar: { ".read": true, ".write": Y },
     gizli: { ".read": Y, ".write": Y },

@@ -551,6 +551,7 @@ body.yonetici main { max-width: none; }
 .yesil-yazi { color: var(--yesil); font-weight: 700; }
 .kurulum-log { background: var(--kart2); border-radius: 10px; padding: 10px; font-size: .8rem; white-space: pre-wrap; }
 .kurallar { width: 100%; font: .8rem ui-monospace, Menlo, monospace; border: 1px solid var(--cizgi); border-radius: 10px; padding: 10px; background: var(--bg); color: var(--yazi); }
+.kurallar-ac { margin-top: 8px; } .kurallar-ac summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 .hero > .marka, .final-hero > .marka { position: absolute; left: 14px; top: 10px; }
 
 /* süre doldu uyarısı */

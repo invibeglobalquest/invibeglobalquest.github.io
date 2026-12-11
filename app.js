@@ -27,10 +27,13 @@ function etiketli(ad, metin) { return ikon(ad) + '<span class="et">' + esc(metin
 const hat = { kucuk: false, buyuk: false };
 let isleniyor = false;
 let yazmaNo = 0; // her yerel kayıtta artar: yoklama sürerken yapılan kayıt, eski sunucu cevabıyla ezilmesin
-function kuyrukEkle(m, yol, govde, buyuk, isaret) {
+// uye: lider olmayan oyuncunun kedi fotoğrafı ({ b: bonus, ts }); güvenli modda yalnız bunları gönderebilir
+function kuyrukEkle(m, yol, govde, buyuk, isaret, uye) {
   if (!DB.var()) return;
   yazmaNo++;
-  kuyruk.push({ m, yol, govde, buyuk: !!buyuk, isaret });
+  const k = { m, yol, govde, buyuk: !!buyuk, isaret };
+  if (uye) k.uye = uye;
+  kuyruk.push(k);
   kuyrukYaz();
   kuyrukIsle();
 }
@@ -44,16 +47,19 @@ function kuyruktanCikar(k) {
 }
 // iki istek aynı yeri etkiliyor mu (aynı yol ya da biri ötekinin üst dalı)
 function yolCakisir(a, b) { return a === b || a.startsWith(b + "/") || b.startsWith(a + "/"); }
+// güvenli modda oturumu olan lider her şeyi gönderir (kod yeniden girilince bekleyenler gider);
+// lider olmayan oyuncu yalnız kendi kedi fotoğraflarını (veritabanı kuralları buna izin verir)
+function gonderebilir(x) { return !GUVEN.aktif() || (lider() && liderOturumuVar(durum.takim)) || !!x.uye; }
 async function hatIsle(buyuk) {
   const ad = buyuk ? "buyuk" : "kucuk";
-  // güvenli modda yalnızca oturumu olan lider gönderir (kod yeniden girilince bekleyenler gider)
-  if (hat[ad] || !DB.var() || (GUVEN.aktif() && !(lider() && liderOturumuVar(durum.takim)))) return senkronGoster();
+  const uygun = (x) => !!x.buyuk === buyuk && gonderebilir(x);
+  if (hat[ad] || !DB.var() || !kuyruk.some(uygun)) return senkronGoster();
   hat[ad] = true;
   isleniyor = true;
   senkronGoster();
   let k = null;
   try {
-    while ((k = kuyruk.find((x) => !!x.buyuk === buyuk))) {
+    while ((k = kuyruk.find(uygun))) {
       // Öbür hatta daha önce sıraya girmiş ve aynı yeri etkileyen istek varsa önce o gitsin:
       // ör. Başlat'taki "eski fotoğrafları sil" isteği, yeni fotoğraftan sonra gidip onu silmesin.
       const sira = kuyruk.indexOf(k);
@@ -67,7 +73,7 @@ async function hatIsle(buyuk) {
     }
   } catch (e) {
     // izin hatası (güvenli modda yetkisiz yazma) kuyruğu tıkamasın
-    if (/HTTP 40[13]/.test(e.message || "")) { kuyruktanCikar(k); setTimeout(() => hatIsle(buyuk), 100); }
+    if (/HTTP 40[13]/.test(e.message || "")) { kuyruktanCikar(k); if (k && k.uye) uyeFotoGeriAl(k.uye); setTimeout(() => hatIsle(buyuk), 100); }
     else setTimeout(() => hatIsle(buyuk), 8000);
   } finally {
     hat[ad] = false;
@@ -75,11 +81,31 @@ async function hatIsle(buyuk) {
     senkronGoster();
   }
 }
+// Üyenin kedi fotoğrafını sunucu kabul etmedi (ör. Firebase kuralları güncellenmemiş): telefondan da geri alınır, üyeye söylenir
+const geriAlinan = new Set();
+function uyeFotoGeriAl(u) {
+  kuyruk = kuyruk.filter((x) => !(x.uye && x.uye.b === u.b && x.uye.ts === u.ts));
+  kuyrukYaz();
+  delete kucukler["b_" + u.b + "_" + u.ts];
+  kucukYaz();
+  const kayit = (durum.bonus || {})[u.b];
+  if (kayit) { delete kayit[u.ts]; durumYaz(); }
+  if (durum.baslangic) yerindeCiz();
+  if (!geriAlinan.has(u.ts)) { geriAlinan.add(u.ts); alert(t("uyeFotoRed")); }
+}
+// Üyenin gönderilmeyi bekleyen kedi fotoğrafları: sunucudan gelen kayda eklenir (yenilemede kaybolmasın)
+function bekleyenUyeBonus(n, bonus) {
+  kuyruk.forEach((x) => {
+    const m = x.uye && /^takimlar\/([^/]+)\/bonus\/([^/]+)\/(\d+)$/.exec(x.yol);
+    if (m && m[1] === String(n)) (bonus[m[2]] = bonus[m[2]] || {})[m[3]] = x.govde;
+  });
+  return bonus;
+}
 window.addEventListener("online", kuyrukIsle);
 function senkronGoster() {
   const e = $("ustSenkron");
   if (!e) return;
-  if (!lider()) e.textContent = (sonYenileme ? t("guncellendi", { x: saat(sonYenileme) }) : t("izleme"));
+  if (!lider()) e.textContent = kuyruk.length ? "⟳ " + t("snkBekliyor", { n: kuyruk.length }) : (sonYenileme ? t("guncellendi", { x: saat(sonYenileme) }) : t("izleme"));
   else if (!DB.var()) e.textContent = t("snkYok");
   else if (kuyruk.length) e.textContent = "⟳ " + t("snkBekliyor", { n: kuyruk.length });
   else e.textContent = "✓ " + t("snkTamam");
@@ -616,8 +642,9 @@ function bonusHTML() {
     // kedi türleri gibi alt öğeli bonusta her fotoğraf kendi örneğinin altında; öğesiz eski fotoğraflar genel ızgarada
     const ts = Object.keys(kayit).sort().filter((x) => !(g.kediler && bonusOge(bid, kayit[x])));
     h += '<div class="kart bonus-kart"><h3>' + noktaIkon(bid) + " " + esc(TL(g.baslik)) + "</h3><p>" + esc(TL(g.aciklama)) + "</p>";
-    // üyenin ekranında düğme yok: fotoğrafı liderin eklediği yazılır
-    if (!lider()) h += bonusNot(g.kediler ? "uyeKedi" : "uyeBonus");
+    // kedi fotoğrafını takımdaki herkes ekler; öbür bonuslarda üyenin ekranında düğme yok, fotoğrafı lider ekler
+    if (g.kediler) h += bonusNot(lider() ? "liderKedi" : "uyeKedi");
+    else if (!lider()) h += bonusNot("uyeBonus");
     // belirli bir yeri olan yol görevi (ör. Yukarıdan Bakış → Kuşbakışı Sultanahmet)
     if (isFinite(g.lat) && isFinite(g.lng)) {
       if (g.yer) h += '<p class="yer">' + ikon("konum") + " " + esc(TL(g.yer)) + "</p>";
@@ -639,7 +666,9 @@ function bonusHTML() {
   }
   return h;
 }
-// Kedi bonusu: 8 tür; her örneğin altında takımın fotoğrafı ve (liderde) kendi «Fotoğraf ekle» düğmesi. onizleme: yalnız örnekler
+// Kedi bonusu: 8 tür; her örneğin altında takımın fotoğrafı ve kendi «Fotoğraf ekle» düğmesi (lider de üyeler de ekler). onizleme: yalnız örnekler
+// Lider olmayan oyuncu oyun başladıktan sonra yalnız kedi fotoğrafı ekleyebilir (sunucu varsa)
+function uyeKediEkler(bid) { return !lider() && !!durum.takim && !!durum.baslangic && DB.var() && !!(VERI.yol_gorevleri[bid] || {}).kediler; }
 function kediIzgara(bid, g, kayit, onizleme) {
   const son = {}; // tür → en son fotoğrafın zamanı
   Object.keys(kayit || {}).sort().forEach((x) => { const o = bonusOge(bid, kayit[x]); if (o) son[o.id] = x; });
@@ -654,7 +683,7 @@ function kediIzgara(bid, g, kayit, onizleme) {
       '<b class="kedi-ad">' + esc(TL(c.ad)) + "</b><small>" + esc(TL(c.not)) + "</small>";
     if (x) h += '<div class="kedi-foto">' + (kucukler[k] ? '<img class="foto-mini" data-foto="' + esc(k) + '" src="' + kucukler[k] + '" alt="">' : '<span class="foto-mini bos">📷</span>') +
       '<span class="kedi-tik">' + ikon("tamam") + "</span></div>";
-    if (!onizleme && lider()) h += '<label class="btn ikincil foto-btn kucuk">' + etiketli("foto", t(x ? "kediYeniden" : "fotoEkle")) +
+    if (!onizleme && (lider() || uyeKediEkler(bid))) h += '<label class="btn ikincil foto-btn kucuk">' + etiketli("foto", t(x ? "kediYeniden" : "fotoEkle")) +
       '<input type="file" accept="image/*" class="foto-input" data-tur="bonus" data-id="' + esc(bid) + '" data-alt="' + esc(c.id) + '"></label>';
     h += "</div>";
   });
@@ -702,7 +731,8 @@ function oyunBagla() {
 }
 
 async function fotoSecildi(inp, dosya, tur, id) {
-  if (!lider()) return;
+  const uye = !lider();
+  if (uye && (tur !== "bonus" || !uyeKediEkler(id) || !inp.dataset.alt)) return;
   const etiket = inp.parentElement, yazi = etiket.querySelector(".et") || etiket;
   const eski = yazi.textContent;
   etiket.classList.add("yukleniyor");
@@ -746,11 +776,20 @@ async function fotoSecildi(inp, dosya, tur, id) {
     kucukler[k] = f.kucuk;
     kucukYaz();
     durumYaz();
-    const p = { guncel: ts };
-    p["bonus/" + id + "/" + ts] = deger;
-    kuyrukEkle("PATCH", takimYolu(), p);
-    kuyrukEkle("PUT", "kucuk/" + n + "/" + k, f.kucuk);
-    kuyrukEkle("PUT", "foto/" + n + "/" + k, f.buyuk, true);
+    if (uye) {
+      // üyenin kedi fotoğrafı: kurallar üyeye yalnız bu üç yeri açar; küçük resim kayıttan önce gider ki
+      // kaydı gören lider/koordinatör resmi hemen bulsun
+      const u = { b: id, ts };
+      kuyrukEkle("PUT", "kucuk/" + n + "/" + k, f.kucuk, false, null, u);
+      kuyrukEkle("PUT", "takimlar/" + n + "/bonus/" + id + "/" + ts, deger, false, null, u);
+      kuyrukEkle("PUT", "foto/" + n + "/" + k, f.buyuk, true, null, u);
+    } else {
+      const p = { guncel: ts };
+      p["bonus/" + id + "/" + ts] = deger;
+      kuyrukEkle("PATCH", takimYolu(), p);
+      kuyrukEkle("PUT", "kucuk/" + n + "/" + k, f.kucuk);
+      kuyrukEkle("PUT", "foto/" + n + "/" + k, f.buyuk, true);
+    }
   }
   const y = window.scrollY;
   if ($("bitis").classList.contains("gizli")) oyunCiz(); else bitisCiz();
@@ -1209,7 +1248,7 @@ async function izleyiciYenileIc() {
   k = k || {};
   const yeni = {
     takim: n, rol: "izleyici", ad: k.ad || "", rota: Array.isArray(k.rota) ? k.rota : undefined, oturum: k.oturum || null,
-    baslangic: k.baslangic || null, adimlar: k.adimlar || {}, final: k.final || null, bonus: k.bonus || {}
+    baslangic: k.baslangic || null, adimlar: k.adimlar || {}, final: k.final || null, bonus: bekleyenUyeBonus(n, k.bonus || {})
   };
   let degisti = izOzet(yeni) !== izOzet(durum);
   if (yeni.oturum !== durum.oturum) kucukler = {};
@@ -1277,14 +1316,16 @@ async function yokla() {
       durum.bonus = k.bonus || {};
       durum.final = k.final || null;
       durumYaz();
-      const eksik = gerekenFotolar().filter((x) => !kucukler[x]);
-      if (eksik.length) {
-        const gelen = await Promise.all(eksik.map((x) => DB.get("kucuk/" + n + "/" + x).catch(() => null)));
-        gelen.forEach((v, i) => { if (v) kucukler[eksik[i]] = v; });
-        kucukYaz();
-      }
       gorulenBitis = bitisSayisi();
       ciz = true;
+    }
+    // başka telefondan gelen fotoğrafın (ör. üyenin kedi fotoğrafı) küçük resmi eksikse her yoklamada yeniden istenir
+    const eksik = gerekenFotolar().filter((x) => !kucukler[x]);
+    if (eksik.length) {
+      const gelen = await Promise.all(eksik.map((x) => DB.get("kucuk/" + n + "/" + x).catch(() => null)));
+      if (durum.takim !== n || !lider()) return;
+      gelen.forEach((v, i) => { if (v) { kucukler[eksik[i]] = v; ciz = true; } });
+      kucukYaz();
     }
     const eski = JSON.stringify(yonetim);
     yonetim = yn || {};
