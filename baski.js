@@ -1,7 +1,8 @@
 // Baskı paketi: data.json + materyal.json'dan A6 kartlar (A4'e 4 kart, kesik çizgilerden kesilir), arkalı önlü.
-// 4 paket: 1 · koordinatör (10 takımın her biri için ayrı set: başlangıç kartları, takımın rota sırasıyla 10 nokta + bonuslar,
+// 5 paket: 1 · koordinatör (10 takımın her biri için ayrı set: başlangıç kartları, takımın rota sırasıyla 10 nokta + bonuslar,
 // noktada verilecek el kartlarıyla), 2 · Mariia (hazırlık, ortak link, başlangıç ve final metni, Gölge oyunları),
-// 3 · lider kartları ve oyuncu link kartları, 4 · Okay (koordinatör kartlarının ve Mariia paketinin Türkçesi).
+// 3 · lider kartları ve oyuncu link kartları, 4 · Okay (koordinatör kartlarının ve Mariia paketinin Türkçesi),
+// 5 · amfitiyatro sunucusu (atasözü noktasında bekleyen kişi; RU ve TR).
 "use strict";
 GUVEN.anahtar = "kv_oturum_y";
 
@@ -427,7 +428,7 @@ function mHazirlik() {
     ]) + "<h3>" + ik("Остальным", "Diğerlerine") + "</h3>" + maddeListe([
       s("Агенту Мурату (симиты): старинные золотые монеты — по горсти на команду", "Ajan Murat'a (simitçi): eski altın paralar — takım başı bir avuç"),
       s("Тени (точка 10): серьги ×12 и реквизит для игр", "Gölge'ye (nokta 10): küpe ×12 ve oyun malzemeleri"),
-      s("Ведущему в амфитеатре: пословицы — у координатора команды", "Amfitiyatro sunucusuna: atasözleri takımın koordinatöründe"),
+      s("Ведущему в амфитеатре — пакет ведущего (пакет 5)", "Amfitiyatro sunucusuna sunucu paketi (paket 5)"),
       s("Лидерам — карточки лидера, командам — карточки участников (пакет 3)", "Liderlere lider kartı, takımlara oyuncu kartı (paket 3)")
     ]) + '<p class="kutu-not">' + ik("1 физический алмаз = 1 000 алмазов в игре. Количество реквизита — в карточках точек (на все 10 команд).", "1 fiziksel elmas = oyunda 1.000 elmas. Malzeme sayıları nokta kartlarında (10 takımın toplamı).") + "</p></div>";
 }
@@ -593,6 +594,108 @@ function rotaKart(n) {
     '<div class="uye-qr"><div class="qr">' + qr(SITE + "?t=" + n) + "</div><div><b>Участникам команды: ваш экран игры</b><br>Отсканируйте — увидите маршрут, задания и таймер.</div></div></div>";
 }
 
+// ---------- Paket 5: amfitiyatro sunucusu (atasözü noktasında oyun boyunca bekleyen kişi; RU ve TR ayrı paket) ----------
+// Takımlar bu noktaya rota sırasıyla tek tek gelir (her zaman diliminde bir takım). Sunucu atasözünün başını okur, takım devam ettirir.
+const SUNUCU_ID = "amfi";
+// okunacak baş ve cevap. Türkçe: «devam» varsa tr baştır; yoksa ilk «kes» kelime baş, kalanı cevap.
+// Rusça satır noktalarla (…… ya da ....) ya da « — » ile bölünür (senaryo belgesindeki gibi).
+function atasozuBol(a) {
+  let trBas = a.tr.replace(/…$/, ""), trSon = a.devam || "";
+  if (!a.devam && a.kes) { const k = a.tr.split(" "); trBas = k.slice(0, a.kes).join(" ").replace(/,$/, ""); trSon = k.slice(a.kes).join(" "); }
+  const m = a.ru.match(/^(.*?)\s*(?:[.…]{2,}|\s—\s)\s*(.*)$/);
+  return { trBas: trBas, trSon: trSon, ruBas: m ? m[1] : a.ru, ruSon: m ? m[2] : "" };
+}
+// takımların bu noktaya geliş sırası (rotadaki sırasına göre) ve zaman dilimi
+function sunucuSira() {
+  return takimNolari().map((n) => ({ n: n, i: VERI.rotalar[n].indexOf(SUNUCU_ID) })).filter((x) => x.i >= 0).sort((a, b) => a.i - b.i);
+}
+function sunucuUst(baslik, i, n) {
+  return '<div class="gk-ust"><div><div class="ust-etiket">' + ik("Ведущий · точка ", "Sunucu · nokta ") + kartNo(SUNUCU_ID) + sira(i || 1, n || 1) + "</div><h1>" + baslik + "</h1></div></div>";
+}
+function sunucuRolKartlari() {
+  const s = ist(SUNUCU_ID), d = noktaDk(), sr = sunucuSira();
+  const harita = "https://www.google.com/maps/search/?api=1&query=" + s.lat + "," + s.lng;
+  const adim = ik([
+    "Команда пришла: узнайте её по цвету дождевиков и найдите строку в листе результатов. Лидер нажимает в приложении «Мы на точке».",
+    "Поздоровайтесь, прочитайте легенду и объясните правила (следующая карточка).",
+    "Читайте пословицы по порядку, 1–" + M.atasozleri.length + ": начало по-турецки, затем по-русски — до многоточия. На каждую — 15 секунд, засекайте.",
+    "Верное или близкое по смыслу продолжение — 1 балл. После 15 секунд можно назвать ответ и коротко смысл.",
+    "Скажите результат координатору (он запишет его в лист команды) и запишите у себя. 5 и больше — задание выполнено, фрагмент артефакта команда получает в приложении. Меньше 5 — скажите координатору, дальше решает он.",
+    "Команда фотографируется (можно с вами) — лидер загружает фото, точка завершена. Бонус со скороговорками проводит координатор."
+  ], [
+    "Takım geldi: yağmurluklarının renginden tanıyın, sonuç listesinde satırını bulun. Lider uygulamada «Noktaya vardık»a basar.",
+    "Takımı karşılayın; hikâyeyi ve kuralları koordinatör Rusça okur (sonraki kartta Türkçesi var). Rusça biliyorsanız siz de okuyabilirsiniz.",
+    "Atasözlerini sırayla okuyun (1–" + M.atasozleri.length + "): Türkçe başını siz okuyun, Rusçasını (… işaretine kadar) koordinatör okusun. Her birine 15 saniye, kronometreyle.",
+    "Doğru ya da anlamca yakın devam 1 puan. 15 saniye dolunca cevabı söyleyebilirsiniz.",
+    "Sonucu koordinatöre söyleyin (takım listesine o yazar) ve kendi listenize de yazın. 5 ve üstü: görev tamam, artefakt parçası uygulamada açılır. 5'ten az: koordinatöre söyleyin, kararı o verir.",
+    "Takım fotoğraf çekilir (sizinle de olabilir); lider fotoğrafı yükler, nokta tamamlanır. Tekerleme bonusunu koordinatör yürütür."
+  ]);
+  return akis((i, n) => sunucuUst(i === 1 ? '<span class="emo">' + E(s.emoji || "") + "</span> " + E(L(s.baslik)) : ik("Ведущий задания", "Görev sunucusu"), i, n), [
+    '<div class="su-yer"><div class="qr">' + qr(harita) + "</div><div><b>" + E(L(s.yer)) + "</b><br>" + ik("QR — место на карте.", "QR: haritada yer.") + "</div></div>",
+    "<h3>" + ik("Ваша роль", "Göreviniz") + "</h3><p>" + ik("Весь квест вы на этой точке и проводите задание для всех " + sr.length + " команд. Команды приходят по одной, примерно каждые " + d + " минут, каждая — со своим координатором. Порядок и время — в листе результатов (последняя карточка).",
+      "Oyun boyunca bu noktadasınız ve görevi " + sr.length + " takımın hepsine siz yaptırırsınız. Takımlar tek tek, yaklaşık " + d + " dakikada bir gelir; her birinin yanında kendi koordinatörü vardır. Sıra ve saatler sonuç listesinde (son kart).") + "</p>",
+    "<h3>" + ik("С собой", "Yanınızda") + "</h3>" + maddeListe([
+      ik("Эти карточки: пословицы с ответами — только у вас", "Bu kartlar: cevaplı atasözleri yalnız sizde"),
+      ik("Заряженный телефон с секундомером", "Şarjlı telefon ve kronometre"),
+      ik("Ручка — записывать результаты", "Kalem: sonuçları yazmak için")]),
+    "<h3>" + ik("Как проходит", "Nasıl yapılır") + '</h3><ol class="su-adim">' + li(adim) + "</ol>",
+    '<p class="kutu-not">' + ik("Не показывайте карточки команде и не подсказывайте до конца 15 секунд. Пришла следующая команда, а вы заняты — попросите подождать в стороне. Вопросы и проблемы — к координатору команды или организатору.",
+      "Kartları takıma göstermeyin, 15 saniye dolmadan ipucu vermeyin. Siz meşgulken sıradaki takım gelirse kenarda beklemesini rica edin. Soru ve sorunlar için takımın koordinatörüne ya da organizatöre başvurun.") + "</p>"
+  ], "gk su");
+}
+// karşılama, hikâye ve kurallar (RU: sunucu okur; TR: koordinatör Rusça okur, sunucu Türkçesini bilir)
+function sunucuHikayeKartlari() {
+  const s = ist(SUNUCU_ID), n = M.atasozleri.length;
+  return akis((i, k) => sunucuUst(ik("Легенда и правила", "Hikâye ve kurallar"), i, k), [
+    "<h3>" + ik("Приветствие — можно своими словами", "Karşılama — kendi sözlerinizle de olur") + '</h3><p class="efsane">' +
+      ik("«Добро пожаловать, путники! Я — хранитель мудрости старого Стамбула. Гевхерли Ханым любила отвечать пословицами. Послушайте её историю…»",
+        "«Hoş geldiniz yolcular! Ben eski İstanbul'un bilgeliğinin bekçisiyim. Gevherli Hanım sorulara atasözleriyle cevap verirdi. Hikâyesini dinleyin…»") + "</p>",
+    "<h3>" + ik("Легенда — прочитайте команде", "Hikâye — takıma Rusça okunur (koordinatörün kartında var)") + '</h3><p class="efsane">' + E(L(s.hikaye)) + "</p>",
+    "<h3>" + ik("Правила — скажите команде", "Kurallar — koordinatör Rusçaya çevirir") + "</h3><ul>" + li(ik([
+      "Я читаю начало турецкой пословицы — по-турецки и по-русски. Всего " + n + " пословиц.",
+      "На каждую — 15 секунд: продолжите её и, если сможете, объясните смысл.",
+      "Верное или близкое по смыслу продолжение — 1 балл. 5 баллов — фрагмент артефакта."
+    ], [
+      "Bir Türk atasözünün başını Türkçe ve Rusça okuyorum. Toplam " + n + " atasözü.",
+      "Her birine 15 saniye: devamını getirin, yapabilirseniz anlamını açıklayın.",
+      "Doğru ya da anlamca yakın devam 1 puan. 5 puan: artefakt parçası."
+    ])) + "</ul>"
+  ], "gk su");
+}
+// atasözü: okunacak baş (TR + RU) ve cevap; anlamı (yalnız Rusça var)
+function sunucuAtasozuOge(a, i) {
+  const b = atasozuBol(a);
+  const sat = (et, tr, ru) => '<span class="su-sat"><span class="su-et">' + et + "</span><b>" + E(tr) + "</b>" + (ru ? ' <span class="su-ru">' + E(ru) + "</span>" : "") + "</span>";
+  return '<div class="k-as su-as"><span class="no">' + (i + 1) + "</span><div>" +
+    sat(ik("Читайте", "Okuyun"), b.trBas + (b.trSon ? "…" : ""), b.ruSon ? b.ruBas + "…" : b.ruBas) +
+    (b.trSon || b.ruSon ? sat(ik("Ответ", "Cevap"), b.trSon, b.ruSon) : "") +
+    (PDIL === "tr" ? "" : "<small>Смысл: " + E(a.anlam) + "</small>") + "</div></div>";
+}
+function sunucuAtasozuKartlari() {
+  return akis((i, n) => sunucuUst(ik("Пословицы с ответами", "Cevaplı atasözleri"), i, n) +
+    (i === 1 ? '<p class="tr">' + ik("Только для ведущего, команде не показывать. Читайте по порядку; 15 секунд на каждую.", "Yalnız sunucu için, takıma göstermeyin. Sırayla okuyun; her birine 15 saniye.") + "</p>" : ""),
+  M.atasozleri.map(sunucuAtasozuOge), "gk su k-lst");
+}
+// sonuç listesi: takımlar geliş sırasıyla, zaman dilimi (ortak başlangıçtan), geliş saati, puan, ✓
+function sunucuListe() {
+  const d = noktaDk(), th = (x) => "<th>" + x + "</th>";
+  const satir = (x, j) => {
+    const c = takimRenk(x.n);
+    return '<tr><td class="no">' + (j + 1) + '</td><td><span class="rt-nokta" style="background:' + c.hex + '"></span><b>' + E(x.n) + "</b> " + E(L(c).toLowerCase()) +
+      '</td><td class="sure">+' + dk(x.i * d) + '</td><td class="yaz"></td><td class="yaz"></td><td><span class="kare"></span></td></tr>';
+  };
+  return '<div class="cerceve su-liste">' + sunucuUst(ik("Лист результатов", "Sonuç listesi")) +
+    '<p class="k-toplam">' + ik("Общий старт в", "Ortak başlangıç saati") + " ____:____</p>" +
+    '<table class="liste-tablo sik"><thead><tr>' + th("№") + th(ik("Команда", "Takım")) + th(ik("Время", "Saat")) + th(ik("Пришли", "Geldi")) + th(ik("Баллы", "Puan")) + th("≥5") + "</tr></thead><tbody>" +
+    sunucuSira().map(satir).join("") + "</tbody></table>" +
+    '<p class="tr">' + ik("Команды приходят в этом порядке. «+0:15» — через 15 минут после общего старта; команда может прийти чуть раньше или позже. Баллы — из " + M.atasozleri.length + ".",
+      "Takımlar bu sırayla gelir. «+0:15»: ortak başlangıçtan 15 dakika sonra; takım biraz erken ya da geç gelebilir. Puan " + M.atasozleri.length + " üzerinden.") + "</p></div>";
+}
+// rol, hikâye, atasözleri art arda (önlü arkalı); sonuç listesi ayrı kartta (arkası boş, üzerine yazılır)
+function sunucuPaketi() {
+  return ciftYuz([grup(ik("Ведущий амфитеатра", "Amfitiyatro sunucusu"), null, [sunucuRolKartlari().concat(sunucuHikayeKartlari(), sunucuAtasozuKartlari()), [a6(sunucuListe())]])]);
+}
+
 // ---------- Paketler ----------
 // takım başına tek kart (lider, oyuncu): alt şeritte takımın adı, renginde
 function takimKartlari(tur, f) { return ciftYuz(takimNolari().map((n) => grup(takimEtiket(n, PDIL) + " · " + tur, takimRenk(n), [[a6(f(n))]]))); }
@@ -606,7 +709,11 @@ const PAKETLER = [
   { id: "oyuncu", ad: "3 · Oyuncu link kartları (10 takım)",
     f: () => dilIle("ru", () => takimKartlari("карточка участников", rotaKart)) },
   { id: "okay", ad: "4 · Okay paketi (TR) — koordinatör kartları (nokta sırasıyla) ve Mariia paketinin Türkçesi",
-    f: () => dilIle("tr", () => okayKoordinator().concat(ciftYuz([mariiaGrubu("Okay · Mariia paketi")]))) }
+    f: () => dilIle("tr", () => okayKoordinator().concat(ciftYuz([mariiaGrubu("Okay · Mariia paketi")]))) },
+  { id: "amfi", ad: "5 · Amfitiyatro sunucusu (RU) — atasözü noktasında oyun boyunca bekleyen kişi: görev, hikâye, cevaplı atasözleri, sonuç listesi",
+    f: () => dilIle("ru", sunucuPaketi) },
+  { id: "amfitr", ad: "5 · Amfitiyatro sunucusu (TR) — aynısının Türkçesi (hikâyeyi ve Rusça satırları koordinatör okur)",
+    f: () => dilIle("tr", sunucuPaketi) }
 ];
 
 // ---------- Arayüz ----------
