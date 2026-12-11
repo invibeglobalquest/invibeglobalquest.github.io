@@ -413,6 +413,7 @@ function noktaDetayHTML(id, onizleme) {
   let h = onizleme ? "" : '<a class="btn harita" target="_blank" rel="noopener" href="' + haritaLink(n.lat, n.lng) + '">' + etiketli("konum", t("konumaGit")) + "</a>";
   h += '<details class="hikaye"><summary>' + esc(t("hikaye")) + "</summary><p>" + esc(TL(n.hikaye)) + "</p>" + dinleBtn(TL(n.hikaye)) + "</details>";
   h += '<h3 class="kucuk-baslik">' + esc(t("gorevB")) + "</h3>" + gorevListesi(n);
+  h += nasilHTML(n) + alfabeHTML(n);
   h += gorselHTML(n);
   h += paylasHTML(n);
   if (n.kosul) h += '<p class="kosul">' + esc(TL(n.kosul)) + "</p>";
@@ -421,6 +422,22 @@ function noktaDetayHTML(id, onizleme) {
   // başlamadan önce düğme yok: oyun başlayınca nerede ne çıkacağı yazılır
   if (onizleme) h += '<p class="onizleme-adim">' + ikon("foto") + "<span>" + esc(t("onizlemeAdim", { v: t("varisBtn"), f: t("odulFoto") })) + "</span></p>";
   return h;
+}
+// Oynama adımları (data.json → istasyonlar.X.nasil), ör. Dikilitaş şifresi nasıl çözülür
+function nasilHTML(n) {
+  if (!n.nasil) return "";
+  return '<div class="nasil-kutu"><h3 class="kucuk-baslik">' + esc(t("nasilB")) + '</h3><ol class="nasil-liste">' + TL(n.nasil).map((x) => "<li>" + esc(x) + "</li>").join("") + "</ol></div>";
+}
+// Simge alfabesi: takıma zarfta verilen kartın aynısı (her simgenin altında Rus harfi). Cevap kelime burada yok.
+// Simgeler kaynaktaki boy oranlarıyla (baskıdaki gibi) çizilir; x = [harf, svg, kaynak genişlik, kaynak yükseklik]
+function alfabeHTML(n) {
+  if (!Array.isArray(n.alfabe) || !n.alfabe.length) return "";
+  const k = 0.27, tavan = 36;
+  return '<div class="alfabe-kutu"><h3 class="kucuk-baslik">' + esc(t("alfabeB")) + '</h3><p class="alfabe-not">' + esc(t("alfabeNot")) + '</p><div class="sifre-alfabe">' +
+    n.alfabe.map((x) => {
+      const y = Math.min(x[3] * k, tavan), en = x[2] * (y / x[3]);
+      return '<div class="sa-hucre"><span class="sa-simge"><img src="' + esc(x[1]) + '" alt="" width="' + en.toFixed(1) + '" height="' + y.toFixed(1) + '" loading="lazy" decoding="async"></span><b>' + esc(x[0]) + "</b></div>";
+    }).join("") + "</div></div>";
 }
 // Tadım: gözler bağlı yapıldığı için oyuncular yemeklerin adını ve içindekileri hiç görmez (nokta bitince de);
 // uygulamada yalnız numaralar (Yemek 1 … 12). Cevaplar materyal.json → tadim: yönetici paneli ve koordinatörün baskı kartı.
@@ -611,7 +628,7 @@ let gorselIndi = false;
 function gorselleriIndir() {
   if (gorselIndi) return;
   gorselIndi = true;
-  const l = rota().map((id) => (VERI.istasyonlar[id] || {}).gorsel).concat(Object.values(VERI.yol_gorevleri).flatMap((g) => [g.gorsel].concat((g.kediler || []).map((c) => c.foto)))).filter(Boolean);
+  const l = rota().flatMap((id) => [(VERI.istasyonlar[id] || {}).gorsel].concat(((VERI.istasyonlar[id] || {}).alfabe || []).map((x) => x[1]))).concat(Object.values(VERI.yol_gorevleri).flatMap((g) => [g.gorsel].concat((g.kediler || []).map((c) => c.foto)))).filter(Boolean);
   if (l.length) setTimeout(() => l.forEach((src) => { const i = new Image(); i.decoding = "async"; i.src = src; }), 5000);
 }
 function oyunBagla() {

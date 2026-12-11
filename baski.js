@@ -185,10 +185,12 @@ function simge(x, mmPx, enFazla) {
   const y = Math.min(x[3] * mmPx, enFazla || 999);
   return '<img src="' + E(x[1]) + '" alt="" style="height:' + y.toFixed(1) + 'mm">';
 }
+// simge alfabesi data.json → istasyonlar.dikilitas.alfabe (oyuncu uygulaması da aynısını gösterir); cevap kelime materyal.json'da
+function sifreAlfabe() { return (ist("dikilitas") || {}).alfabe || []; }
 function sifreParca() {
   const harita = {};
-  M.sifre.alfabe.forEach((x) => (harita[x[0]] = x));
-  const alfabe = '<div class="alfabe">' + M.sifre.alfabe.map((x) => '<div><span class="h">' + simge(x, 0.072, 9.6) + '</span><span class="l">' + E(x[0]) + "</span></div>").join("") + "</div>";
+  sifreAlfabe().forEach((x) => (harita[x[0]] = x));
+  const alfabe = '<div class="alfabe">' + sifreAlfabe().map((x) => '<div><span class="h">' + simge(x, 0.072, 9.6) + '</span><span class="l">' + E(x[0]) + "</span></div>").join("") + "</div>";
   const kelimeler = M.sifre.mesaj.split(/\s+/);
   const kutular = '<div class="kutular">' + kelimeler.map((k) => '<div class="kelime">' + "<span></span>".repeat(Array.from(k).length) + "</div>").join("") + "</div>";
   return { harita, alfabe, kutular, kelimeler };

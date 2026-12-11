@@ -260,7 +260,47 @@
         ]
       },
       "kosul": { "ru": "Слово разгадано и записано — заклинание ваше; свёрток понадобится в финале.", "tr": "Kelime çözülüp yazıldıysa büyü sözü sizin; rulo finalde gerekecek." },
-      "artefakt": { "ru": "Заклинание", "tr": "Büyü sözü" }
+      "artefakt": { "ru": "Заклинание", "tr": "Büyü sözü" },
+      "nasil": {
+        "ru": ["У ограды обелиска координатор покажет карточку «Послание обелиска»: на ней слово, записанное старинными символами.", "Найдите каждый символ в алфавите ниже (он такой же, как на карточке из конверта): буква под символом — это его русская буква.", "Выпишите буквы по порядку, слева направо, — получится слово.", "Запишите слово на листке, сверните его и сохраните: в финале этот свёрток кладут в сундук."],
+        "tr": ["Dikilitaşın parmaklığı yanında koordinatör «Dikilitaşın mesajı» kartını gösterir: üzerinde eski simgelerle yazılmış bir kelime var.", "Her simgeyi aşağıdaki alfabede bulun (zarftaki kartın aynısı): simgenin altındaki harf, onun Rus harfidir.", "Harfleri soldan sağa sırayla yazın — kelime ortaya çıkar.", "Kelimeyi kâğıda yazıp rulo yapın ve saklayın: finalde bu rulo sandığa konur."]
+      },
+      "alfabe_not": "takımın simge kartı: [harf, simge dosyası, kaynak genişlik px, kaynak yükseklik px] — organizatörün çizdiği alfabe; uygulama ve baskı buradan okur",
+      "alfabe": [
+        ["А", "medya/sifre/01.svg", 119, 55],
+        ["Б", "medya/sifre/02.svg", 90, 102],
+        ["В", "medya/sifre/03.svg", 78, 76],
+        ["Г", "medya/sifre/04.svg", 73, 93],
+        ["Д", "medya/sifre/05.svg", 54, 102],
+        ["Е", "medya/sifre/06.svg", 58, 107],
+        ["Ё", "medya/sifre/07.svg", 53, 108],
+        ["Ж", "medya/sifre/08.svg", 95, 105],
+        ["З", "medya/sifre/09.svg", 75, 94],
+        ["И", "medya/sifre/10.svg", 88, 106],
+        ["Й", "medya/sifre/11.svg", 86, 109],
+        ["К", "medya/sifre/12.svg", 94, 121],
+        ["Л", "medya/sifre/13.svg", 56, 112],
+        ["М", "medya/sifre/14.svg", 129, 61],
+        ["Н", "medya/sifre/15.svg", 58, 98],
+        ["О", "medya/sifre/16.svg", 123, 53],
+        ["П", "medya/sifre/17.svg", 80, 197],
+        ["Р", "medya/sifre/18.svg", 66, 107],
+        ["С", "medya/sifre/19.svg", 97, 83],
+        ["Т", "medya/sifre/20.svg", 64, 94],
+        ["У", "medya/sifre/21.svg", 90, 116],
+        ["Ф", "medya/sifre/22.svg", 117, 88],
+        ["Х", "medya/sifre/23.svg", 84, 127],
+        ["Ц", "medya/sifre/24.svg", 61, 122],
+        ["Ч", "medya/sifre/25.svg", 90, 116],
+        ["Ш", "medya/sifre/26.svg", 77, 102],
+        ["Щ", "medya/sifre/27.svg", 52, 126],
+        ["Ъ", "medya/sifre/28.svg", 50, 111],
+        ["Ы", "medya/sifre/29.svg", 53, 75],
+        ["Ь", "medya/sifre/30.svg", 77, 47],
+        ["Э", "medya/sifre/31.svg", 102, 89],
+        ["Ю", "medya/sifre/32.svg", 101, 117],
+        ["Я", "medya/sifre/33.svg", 33, 104]
+      ]
     },
 
     "ziyafet": {
