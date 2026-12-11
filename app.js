@@ -26,8 +26,10 @@ function etiketli(ad, metin) { return ikon(ad) + '<span class="et">' + esc(metin
 // zayıf şebekede yavaş yüklenen bir fotoğraf, sıradaki noktanın kaydını bekletmez.
 const hat = { kucuk: false, buyuk: false };
 let isleniyor = false;
+let yazmaNo = 0; // her yerel kayıtta artar: yoklama sürerken yapılan kayıt, eski sunucu cevabıyla ezilmesin
 function kuyrukEkle(m, yol, govde, buyuk, isaret) {
   if (!DB.var()) return;
+  yazmaNo++;
   kuyruk.push({ m, yol, govde, buyuk: !!buyuk, isaret });
   kuyrukYaz();
   kuyrukIsle();
@@ -259,6 +261,7 @@ async function sunucudanAl(n, k) {
   durumYaz();
   konumBaslat();
   ekranAc();
+  ekranAcikTut();
   window.scrollTo(0, 0);
 }
 
@@ -300,13 +303,24 @@ function hazirCiz() {
   $("degistirBtn").onclick = takimDegistir;
 }
 
-function baslat() {
+async function baslat() {
   if (!lider()) return;
   if (!confirm(t("baslaOnay"))) return;
   sesAc();
+  // takım başka bir lider telefonunda zaten başladıysa yeniden başlatma: kaldığı yerden devam
+  // (yeniden başlatmak takımın kaydını ve fotoğraflarını silerdi; sunucuya ulaşılamazsa eskisi gibi başlar)
+  const n = durum.takim, ad = $("takimAdi").value.trim(), konumPaylas = $("konumPaylas").checked;
+  if (DB.var()) {
+    const btn = $("baslaBtn");
+    if (btn) btn.disabled = true;
+    let k = null;
+    try { k = await DB.istek("GET", "takimlar/" + n, undefined, 6000); } catch (e) {} // zayıf şebekede uzun bekletmesin
+    if (durum.takim !== n || !lider() || durum.baslangic) return;
+    if (k && k.baslangic) { await sunucudanAl(n, k); alert(t("zatenBasladi")); return; }
+  }
   const simdi = Date.now();
-  durum.ad = $("takimAdi").value.trim();
-  durum.konumPaylas = $("konumPaylas").checked;
+  durum.ad = ad;
+  durum.konumPaylas = konumPaylas;
   durum.oturum = simdi.toString(36) + Math.random().toString(36).slice(2, 7);
   durum.baslangic = simdi;
   durum.adimlar = {};
@@ -1066,7 +1080,7 @@ function konumBaslat() {
     const simdi = Date.now();
     sonKonum = { lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6), acc: Math.round(p.coords.accuracy), ts: simdi };
     const uzak = sonGonderilen ? mesafe(sonGonderilen, sonKonum) : Infinity;
-    if (lider() && DB.var() && durum.takim && (simdi - sonGonderim > 20000 || (uzak > 30 && simdi - sonGonderim > 5000))) {
+    if (lider() && DB.var() && durum.takim && durum.baslangic && !durum.final && (simdi - sonGonderim > 20000 || (uzak > 30 && simdi - sonGonderim > 5000))) {
       sonGonderim = simdi;
       sonGonderilen = sonKonum;
       DB.put(takimYolu("konum"), sonKonum).catch(() => {});
@@ -1150,28 +1164,57 @@ async function izleyiciYenileIc() {
   gorulenBitis = b;
 }
 
+// İlerleme karşılaştırması: anahtar sırası ve boş alanlar fark sayılmaz (sunucu boşları siler, anahtarları sıralar)
+function kanonik(v) {
+  if (v === null || v === undefined) return undefined;
+  if (typeof v !== "object") return v;
+  const o = {};
+  Object.keys(v).sort().forEach((k) => { const x = kanonik(v[k]); if (x !== undefined) o[k] = x; });
+  return Object.keys(o).length ? o : undefined;
+}
+function ilerlemeOzet(d) { return JSON.stringify([kanonik(d.adimlar) || {}, kanonik(d.bonus) || {}, d.final || null]); }
 async function yokla() {
-  if (!DB.var() || !durum.takim || !durum.baslangic || !lider()) return;
+  if (!DB.var() || !durum.takim || !lider()) return;
+  // başlamadan bekleyen lider: takım başka bir lider telefonunda başlatıldıysa bu telefon da oyuna geçer
+  if (!durum.baslangic) {
+    try {
+      const n = durum.takim, k = await DB.get("takimlar/" + n);
+      if (k && k.baslangic && durum.takim === n && lider() && !durum.baslangic) await sunucudanAl(n, k);
+    } catch (e) {}
+    return;
+  }
   try {
-    const n = durum.takim;
-    const [ot, yn, dz] = await Promise.all([DB.get("takimlar/" + n + "/oturum"), DB.get("yonetim/" + n), DB.get("takimlar/" + n + "/duzeltme")]);
-    if (dz && dz > (durum.duzeltme || 0) && kuyruk.length === 0 && !isleniyor) {
-      const k = await DB.get("takimlar/" + n);
-      if (k) { await sunucudanAl(n, k); return; }
-    }
+    const n = durum.takim, no = yazmaNo;
+    const [k, yn] = await Promise.all([DB.get("takimlar/" + n), DB.get("yonetim/" + n)]);
+    if (durum.takim !== n || !lider()) return;
+    const ot = (k && k.oturum) || null, dz = k && k.duzeltme;
+    if (dz && dz > (durum.duzeltme || 0) && kuyruk.length === 0 && !isleniyor) { await sunucudanAl(n, k); return; }
     if (ot === null && durum.sunucuda && kuyruk.length === 0 && !isleniyor) {
       alert(t("sifirlandi"));
       sifirlaYerel(true);
       return;
     }
-    if (ot && durum.oturum && ot !== durum.oturum) {
-      const k = await DB.get("takimlar/" + n);
-      if (k) await sunucudanAl(n, k);
-      return;
+    if (ot && durum.oturum && ot !== durum.oturum) { await sunucudanAl(n, k); return; }
+    // Aynı takımın başka bir lider telefonu (ör. yedek telefon) kayıt yaptıysa bu telefon da görür:
+    // bu telefonun gönderilecek kaydı kalmadıysa sunucudaki ilerleme doğrudur
+    let ciz = false;
+    if (k && ot === durum.oturum && kuyruk.length === 0 && !isleniyor && no === yazmaNo && ilerlemeOzet(k) !== ilerlemeOzet(durum)) {
+      durum.adimlar = k.adimlar || {};
+      durum.bonus = k.bonus || {};
+      durum.final = k.final || null;
+      durumYaz();
+      const eksik = gerekenFotolar().filter((x) => !kucukler[x]);
+      if (eksik.length) {
+        const gelen = await Promise.all(eksik.map((x) => DB.get("kucuk/" + n + "/" + x).catch(() => null)));
+        gelen.forEach((v, i) => { if (v) kucukler[eksik[i]] = v; });
+        kucukYaz();
+      }
+      gorulenBitis = bitisSayisi();
+      ciz = true;
     }
     const eski = JSON.stringify(yonetim);
     yonetim = yn || {};
-    if (eski !== JSON.stringify(yonetim)) yerindeCiz();
+    if (ciz || eski !== JSON.stringify(yonetim)) yerindeCiz();
   } catch (e) {}
 }
 

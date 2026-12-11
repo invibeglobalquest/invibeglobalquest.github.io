@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zw";
+const UYGULAMA_SURUM = "24.12zx";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -55,6 +55,7 @@ const METIN = {
     snkTamam: "сохранено", snkBekliyor: "отправка… ({n})", snkYok: "только на телефоне",
     sureDoldu: "Время вышло!", uzak: "{m} м от точки",
     sifirlandi: "Организатор сбросил данные вашей команды. Выберите команду заново.",
+    zatenBasladi: "Квест этой команды уже начат на другом телефоне — продолжаем с того же места.",
     veriYok: "Не удалось загрузить data.json. Откройте сайт по ссылке (не как файл).",
     sirada: "Дальше", gecikme: "опоздание",
     // yönetici
@@ -142,6 +143,7 @@ const METIN = {
     snkTamam: "kaydedildi", snkBekliyor: "gönderiliyor… ({n})", snkYok: "yalnızca bu telefonda",
     sureDoldu: "Süre doldu!", uzak: "noktaya {m} m",
     sifirlandi: "Yönetici takımınızın verilerini sıfırladı. Takımı yeniden seçin.",
+    zatenBasladi: "Bu takımın oyunu başka bir telefonda zaten başlatıldı — kaldığı yerden devam ediliyor.",
     veriYok: "data.json yüklenemedi. Siteyi dosya olarak değil, bağlantıdan açın.",
     sirada: "Sırada", gecikme: "gecikme",
     pinBaslik: "Yönetici girişi", giris: "Giriş", pinHata: "PIN yanlış", cikis: "Çıkış",
