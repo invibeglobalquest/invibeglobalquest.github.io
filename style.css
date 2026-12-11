@@ -131,6 +131,8 @@ button { font: inherit; color: inherit; }
 .takim-btn:active { border-color: var(--altin); }
 .hikaye-kart p { margin: 0; font-size: 1rem; }
 .onizleme-not { margin: -2px 0 8px; font-size: .92rem; }
+.onizleme-adim { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0 2px; padding: 8px 12px; border: 1px dashed var(--cizgi); border-radius: 10px; color: var(--soluk); font-size: .9rem; line-height: 1.4; }
+.onizleme-adim > .ik { flex: none; margin-top: .15em; color: var(--altin-y); }
 .rota-liste .rota-uc { display: flex; gap: 12px; align-items: center; margin: 8px 0; padding: 4px 12px; font-weight: 700; }
 .rota-liste .rota-uc .no { flex: none; width: 30px; text-align: center; color: var(--altin-y); }
 .rota-liste .nokta-bas .no { background: var(--koyu2); color: var(--krem); font-size: .9rem; }

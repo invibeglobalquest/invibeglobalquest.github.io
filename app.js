@@ -404,6 +404,8 @@ function noktaDetayHTML(id, onizleme) {
   if (n.kosul) h += '<p class="kosul">' + esc(TL(n.kosul)) + "</p>";
   h += tadimHTML(id);
   h += '<div class="artefakt-kutu">' + ikon("yildiz") + "<span><b>" + esc(t("artefakt")) + ":</b> " + esc(TL(n.artefakt)) + "</span></div>";
+  // başlamadan önce düğme yok: oyun başlayınca nerede ne çıkacağı yazılır
+  if (onizleme) h += '<p class="onizleme-adim">' + ikon("foto") + "<span>" + esc(t("onizlemeAdim", { v: t("varisBtn"), f: t("odulFoto") })) + "</span></p>";
   return h;
 }
 // Tadım: gözler bağlı yapıldığı için oyuncular yemeklerin adını ve içindekileri hiç görmez (nokta bitince de);

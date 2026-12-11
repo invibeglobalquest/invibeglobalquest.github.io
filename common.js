@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zv";
+const UYGULAMA_SURUM = "24.12zw";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -33,6 +33,7 @@ const METIN = {
     yolaCik: "Пора выходить к следующей точке!", dBekle: "Раньше плана, дальше: {x}",
     toplam: "Всего", nokta: "Точка", konumaGit: "Как дойти", hikaye: "Легенда", gorevB: "Задание",
     artefakt: "Артефакт", kosul: "Условие",
+    onizlemeAdim: "После старта здесь у лидера появятся кнопки: «{v}» — по прибытии, затем «{f}» — точка завершена.",
     yeniSurum: "Доступна новая версия приложения — нажмите, чтобы обновить", instaAc: "Скопировать подпись и открыть @{h}", instaYazi: "Подпись к публикации (вставьте её в Instagram под фото):", adimFoto: "Когда придёте на место, нажмите кнопку — это отметка о прибытии.", varisBtn: "Мы на точке", gorselBuyut: "Нажмите на фото, чтобы увеличить", gorselYakin: "нажмите на фото, чтобы приблизить", varisOnay: "Вы на точке?", varisUzak: "По GPS вы примерно в {m} м от точки.",
     adim1Baslik: "Прибытие на точку", adim2Baslik: "Фото с наградой", adim2Acik: "Задание выполнено? Сфотографируйте команду с наградой — фото завершит точку.",
     odulFoto: "Загрузить фото с наградой", fotoYok: "Завершить без фото", fotoYokOnay: "Завершить точку без фото?", kilitli: "Откроется после точки {n}",
@@ -119,6 +120,7 @@ const METIN = {
     yolaCik: "Sıradaki noktaya yola çıkma zamanı!", dBekle: "Erken bitirdi, sıradaki: {x}",
     toplam: "Toplam", nokta: "Nokta", konumaGit: "Konuma git", hikaye: "Hikâye", gorevB: "Görev",
     artefakt: "Artefakt", kosul: "Koşul",
+    onizlemeAdim: "Oyun başlayınca burada liderin ekranında düğmeler çıkar: varınca «{v}», görev bitince «{f}» — nokta tamamlanır.",
     yeniSurum: "Uygulamanın yeni sürümü var — yenilemek için dokunun", instaAc: "Yazıyı kopyala ve @{h} hesabını aç", instaYazi: "Paylaşım yazısı (Instagram'da gönderinin açıklamasına yapıştırın):", adimFoto: "Noktaya varınca düğmeye basın — bu varış kaydınızdır.", varisBtn: "Noktaya vardık", gorselBuyut: "Büyütmek için fotoğrafa dokunun", gorselYakin: "yakınlaştırmak için fotoğrafa dokunun", varisOnay: "Noktaya vardınız mı?", varisUzak: "Konumunuz noktaya yaklaşık {m} m uzak görünüyor.",
     adim1Baslik: "Noktaya varış", adim2Baslik: "Ödül fotoğrafı", adim2Acik: "Görev bitti mi? Takımı ödülle birlikte fotoğraflayın — nokta bu fotoğrafla tamamlanır.",
     odulFoto: "Ödül fotoğrafını yükle", fotoYok: "Fotoğrafsız bitir", fotoYokOnay: "Nokta fotoğrafsız tamamlansın mı?", kilitli: "{n}. noktadan sonra açılır",
