@@ -46,6 +46,7 @@ body.rapor-sayfa { background: var(--bg); }
 .r-rota li.tamam .sa + .sa { color: var(--yazi); }
 .r-rota .yz { color: var(--altin); }
 .r-rota .dk { font-variant-numeric: tabular-nums; color: var(--soluk); font-size: .74rem; text-align: right; white-space: nowrap; }
+.r-rota .dk.gec { color: var(--kirmizi); font-weight: 700; }
 .r-kaydir { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .r-not { margin: 2px 0 0; font-size: .74rem; color: var(--soluk); }
 .r-ist td, .r-ist th { padding: 5px 5px; font-size: .8rem; }
@@ -55,6 +56,8 @@ body.rapor-sayfa { background: var(--bg); }
 .r-matris th:first-child, .r-matris td:first-child { width: 30%; text-align: left; white-space: normal; padding-left: 4px; }
 .r-matris td.gec { color: var(--kirmizi); font-weight: 800; }
 .r-matris td.ort { font-weight: 800; }
+.r-matris th:last-child, .r-matris td:last-child { width: 10%; }
+.r-matris th { letter-spacing: 0; }
 .r-matris i { font-style: normal; margin-left: 1px; }
 .r-matris .yz { color: var(--altin); }
 .r-matris .el { color: #3f9fc4; }
@@ -104,7 +107,6 @@ body.rapor-sayfa { background: var(--bg); }
   .r-hero h1 { font-size: 27pt; }
   .mektup-kart { margin: 3mm 0; padding: 4mm 6mm 2mm; font-size: 11.5pt; box-shadow: none; break-inside: avoid; }
   .r-ozet, .r-fotolar figure, .r-tablo tr { break-inside: avoid; }
-  .r-fotolar figure:nth-child(n+25) { display: none; }
   .r-fotolar.sik7 figcaption, .r-fotolar.sik8 figcaption { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .r-kapak .r-tablo th:nth-child(5), .r-kapak .r-tablo td:nth-child(5) { display: table-cell; }
   .r-kaydir { overflow: visible; }
@@ -114,6 +116,8 @@ body.rapor-sayfa { background: var(--bg); }
   .r-fotolar.sik figure { width: 16.6666%; }
   .r-fotolar.sik7 figure { width: 14.2857%; }
   .r-fotolar.sik8 figure { width: 12.5%; }
+  .r-fotolar.cok figure { width: 10%; padding: 0 2px 3px; }
+  .r-fotolar.cok figcaption { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 5.5pt; }
 }
 /* iPhone/Safari A4'ü daha dar ölçüyor (içerik ≈ 487×706 px): rapor oranlı küçülür, yine tek A4'e sığar */
 @media print and (max-width: 699px) { .r-sayfa { zoom: .88; } }

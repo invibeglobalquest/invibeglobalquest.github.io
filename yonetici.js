@@ -514,7 +514,8 @@ function raporMetinleri() {
   $("rpSiraBaslik").textContent = t("siralama");
   $("rpIstBaslik").textContent = RP.rt("istasyonlar");
   $("rpMatrisBaslik").textContent = RP.rt("matris");
-  $("rpMatrisAcik").textContent = RP.rt("matrisAcik");
+  $("rpIstAcik").textContent = RP.rt("istAcik", { dk: noktaDk() });
+  $("rpMatrisAcik").textContent = RP.rt("matrisAcik", { dk: noktaDk() });
   $("rpBonusBaslik").textContent = t("yolGorevleri");
   $("rpAkisBaslik").textContent = RP.rt("akisTum");
 }
@@ -573,8 +574,8 @@ function raporCiz() {
     h += "<tr><td>" + noktaIkon(x.id) + " " + esc(noktaAdi(x.id)) + "</td>" + nolar.map((n) => {
       const a = x.hucre[n];
       if (!a) return "<td></td>";
-      if (a.gorevMs == null) return '<td class="bos">' + (a.varis ? "…" : "") + "</td>";
-      return '<td class="' + (a.gec ? "gec" : "") + '" title="' + esc(takimEtiket(n) + " · " + t("kVaris") + " " + saat(a.varis) + " · " + t("kBitis") + " " + saat(a.bitis)) + '">' + RP.dk(a.gorevMs) +
+      if (a.topMs == null) return '<td class="bos">' + (a.varis ? "…" : "") + "</td>";
+      return '<td class="' + (a.gec ? "gec" : "") + '" title="' + esc(takimEtiket(n) + " · " + t("kVaris") + " " + saat(a.varis) + " · " + t("kBitis") + " " + saat(a.bitis) + (a.gorevMs != null ? " · " + t("kGorev") + " " + RP.dk(a.gorevMs) + " " + t("dk") : "")) + '">' + RP.dk(a.topMs) +
         (a.art ? ' <i class="yz">★</i>' : "") + (a.elmas ? ' <i class="el">◆</i>' : "") + "</td>";
     }).join("") + '<td class="ort">' + (x.ort != null ? RP.dk(x.ort) : "—") + "</td></tr>";
   });

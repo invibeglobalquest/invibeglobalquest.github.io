@@ -83,17 +83,19 @@ function takimSayfasi(n) {
     kutu(t("raporNokta"), o.d.tamam + "/" + o.r.length) + kutu(t("artefaktlar"), artYaz(o)) + kutu(t("puan"), elmasYaz(o.puan)) + "</div>";
   const F = fotolar(n);
   if (F.length) {
-    // fotoğraf çoğaldıkça ızgara sıklaşır: sayfa her durumda tek A4'e sığsın (baskıda en çok 24 fotoğraf)
-    const sik = F.length > 14 ? " sik sik8" : F.length > 12 ? " sik sik7" : F.length > 10 ? " sik" : "";
+    // fotoğraf çoğaldıkça ızgara sıklaşır: sayfa tek A4'e sığsın (24'ten çoksa baskıda satırda 10 fotoğraf; hepsi basılır)
+    const sik = F.length > 24 ? " sik sik8 cok" : F.length > 14 ? " sik sik8" : F.length > 12 ? " sik sik7" : F.length > 10 ? " sik" : "";
     h += '<h2 class="r-bolum">' + esc(t("raporFotolar")) + '</h2><div class="r-fotolar' + sik + '">' +
       F.map((f) => '<figure><button type="button" class="r-foto" data-takim="' + esc(n) + '" data-key="' + esc(f.key) + '" data-et="' + esc(f.et) + '" aria-label="' + esc(f.et) + '"><img src="' + f.src + '" alt="" decoding="async"></button><figcaption>' + esc(f.et) + "</figcaption></figure>").join("") + "</div>";
   }
   const ad = k.adimlar || {};
-  h += '<h2 class="r-bolum">' + esc(t("raporRota")) + " <small>" + esc(t("raporVaris") + " / " + t("raporTamam") + " / " + t("kGorev")) + '</small></h2><ol class="r-rota">' + o.r.map((id) => {
-    const a = ad[id] || {}, g = a.bitis && a.varis ? RP.dk(a.bitis - a.varis) : null;
+  // noktaya dakika: yol dahil (önceki noktanın bitişinden bu noktanın bitişine), istasyon sayfasıyla aynı
+  const AD = Object.fromEntries(RP.adimlar(n).map((x) => [x.id, x]));
+  h += '<h2 class="r-bolum">' + esc(t("raporRota")) + " <small>" + esc(t("raporVaris") + " / " + t("raporTamam") + " / " + RP.rt("rotaDk")) + '</small></h2><ol class="r-rota">' + o.r.map((id) => {
+    const a = ad[id] || {}, x = AD[id] || {}, g = x.topMs != null ? RP.dk(x.topMs) : null;
     return "<li" + (a.bitis ? ' class="tamam"' : "") + '><span class="ad">' + esc(noktaAdi(id)) + "</span>" +
       '<span class="sa" title="' + esc(t("raporVaris")) + '">' + saat(a.varis) + '</span><span class="sa" title="' + esc(t("raporTamam")) + '">' + saat(a.bitis) + "</span>" +
-      '<span class="dk" title="' + esc(t("kGorev")) + '">' + (g != null ? g + "\u00a0" + esc(t("dk")) : "") + "</span>" +
+      '<span class="dk' + (x.gec ? " gec" : "") + '" title="' + esc(RP.rt("rotaDk")) + '">' + (g != null ? g + "\u00a0" + esc(t("dk")) : "") + "</span>" +
       '<span class="yz">' + (artVar(n, id) ? "★" : "") + "</span></li>";
   }).join("") + "</ol>";
   return h + altBilgi() + "</article>";
@@ -122,7 +124,7 @@ function istasyonSayfasi() {
   if (!nolar.length) return "";
   const ilk = Math.min(...nolar.map((n) => kayit(n).baslangic));
   const dkY = (ms) => (ms == null ? "—" : RP.dk(ms) + "\u00a0" + t("dk"));
-  let h = '<article class="r-sayfa r-istasyon">' + ustBilgi(ilk) + '<h2 class="r-bolum">' + esc(RP.rt("istasyonlar")) + "</h2>" +
+  let h = '<article class="r-sayfa r-istasyon">' + ustBilgi(ilk) + '<h2 class="r-bolum">' + esc(RP.rt("istasyonlar")) + '</h2><p class="r-not">' + esc(RP.rt("istAcik", { dk: noktaDk() })) + "</p>" +
     '<div class="r-kaydir"><table class="r-tablo r-ist"><thead><tr><th>' + esc(RP.rt("nokta")) + "</th><th>" + esc(RP.rt("bitti")) + "</th><th>" + esc(RP.rt("ort")) + "</th><th>" + esc(RP.rt("enHizli")) +
     "</th><th>" + esc(RP.rt("enYavas")) + "</th><th>★</th><th>" + esc(t("puan")) + "</th><th>" + esc(RP.rt("foto")) + "</th></tr></thead><tbody>";
   I.forEach((x) => {
@@ -130,13 +132,13 @@ function istasyonSayfasi() {
       "</td><td>" + (x.enYavas ? rozet(x.enYavas.n) + " " + esc(dkY(x.enYavas.ms)) : "—") + "</td><td>" + x.art + "</td><td>" + elmasYaz(x.elmas) + "</td><td>" + x.foto + "</td></tr>";
   });
   h += "</tbody></table></div>";
-  h += '<h2 class="r-bolum">' + esc(RP.rt("matris")) + '</h2><p class="r-not">' + esc(RP.rt("matrisAcik")) + "</p>" +
+  h += '<h2 class="r-bolum">' + esc(RP.rt("matris")) + '</h2><p class="r-not">' + esc(RP.rt("matrisAcik", { dk: noktaDk() })) + "</p>" +
     '<div class="r-kaydir"><table class="r-tablo r-matris"><thead><tr><th>' + esc(RP.rt("nokta")) + "</th>" + nolar.map((n) => "<th>" + rozet(n) + "</th>").join("") + "<th>" + esc(RP.rt("ort")) + "</th></tr></thead><tbody>";
   I.forEach((x) => {
     h += "<tr><td>" + esc(noktaAdi(x.id)) + "</td>" + nolar.map((n) => {
       const a = x.hucre[n];
-      if (!a || a.gorevMs == null) return "<td>" + (a && a.varis ? "…" : "") + "</td>";
-      return '<td class="' + (a.gec ? "gec" : "") + '">' + RP.dk(a.gorevMs) + (a.art ? '<i class="yz">★</i>' : "") + (a.elmas ? '<i class="el">◆</i>' : "") + "</td>";
+      if (!a || a.topMs == null) return "<td>" + (a && a.varis ? "…" : "") + "</td>";
+      return '<td class="' + (a.gec ? "gec" : "") + '">' + RP.dk(a.topMs) + (a.art ? '<i class="yz">★</i>' : "") + (a.elmas ? '<i class="el">◆</i>' : "") + "</td>";
     }).join("") + '<td class="ort">' + (x.ort != null ? RP.dk(x.ort) : "—") + "</td></tr>";
   });
   return h + "</tbody></table></div>" + altBilgi() + "</article>";

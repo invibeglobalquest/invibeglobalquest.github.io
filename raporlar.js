@@ -8,8 +8,10 @@ const RP = (() => {
       acik: "Полный отчёт по всей игре: итоги, рейтинг, станции, время каждой команды на каждой точке, бонусы и хронология. Его можно распечатать (PDF), скачать в Excel или скачать всё вместе с фото (ZIP).",
       pdf: "PDF-отчёт (печать)", excel: "Скачать Excel", zip: "Скачать всё: Excel + все фото (ZIP)",
       zipNot: "Фото в полном размере: файл может быть большим. Лучше скачивать с компьютера по Wi‑Fi.",
-      ozet: "Итоги игры", istasyonlar: "Станции", matris: "Время на точках (мин)",
-      matrisAcik: "Минуты от прибытия до «Готово». ★ — артефакт, ◆ — алмазы. Красным — команда не уложилась в слот точки.",
+      ozet: "Итоги игры", istasyonlar: "Станции", matris: "Минуты на каждую точку (с дорогой)",
+      yolDahil: "с дорогой", rotaDk: "мин на точку (с дорогой)",
+      istAcik: "Время на точку считается вместе с дорогой: от «Готово» на прошлой точке (на первой — от старта) до «Готово» на этой. Слот точки — {dk} мин.",
+      matrisAcik: "★ — артефакт, ◆ — алмазы. Красным — дольше слота точки ({dk} мин).",
       geldi: "Пришли", bitti: "Выполнили", ort: "Среднее", enHizli: "Быстрее всех", enYavas: "Дольше всех", foto: "Фото",
       toplamElmas: "Алмазов всего", toplamArt: "Артефактов всего", enHizliTakim: "Самая быстрая команда", ortSure: "Среднее время",
       ilkBas: "Первый старт", sonFinal: "Последний финиш", bulunan: "Найдено", turler: "Что сфотографировали",
@@ -26,8 +28,10 @@ const RP = (() => {
       acik: "Bütün oyunun tam raporu: sonuçlar, sıralama, istasyonlar, her takımın her noktadaki süresi, bonuslar ve olay akışı. Yazdırabilir (PDF), Excel olarak ya da tüm fotoğraflarla birlikte (ZIP) indirebilirsiniz.",
       pdf: "PDF raporu (yazdır)", excel: "Excel indir", zip: "Hepsini indir: Excel + tüm fotoğraflar (ZIP)",
       zipNot: "Fotoğraflar tam boyutta: dosya büyük olabilir. Bilgisayardan ve Wi‑Fi ile indirmek daha iyi.",
-      ozet: "Oyunun özeti", istasyonlar: "İstasyonlar", matris: "Noktalardaki süreler (dk)",
-      matrisAcik: "Varıştan «Bitiş»e kadar dakika. ★ artefakt, ◆ elmas. Kırmızı: takım noktanın süresini aştı.",
+      ozet: "Oyunun özeti", istasyonlar: "İstasyonlar", matris: "Her noktaya harcanan dakika (yol dahil)",
+      yolDahil: "yol dahil", rotaDk: "noktaya dk (yol dahil)",
+      istAcik: "Noktanın süresi yol dahil sayılır: önceki noktanın «Bitiş»inden (ilk noktada başlangıçtan) bu noktanın «Bitiş»ine. Noktanın süresi {dk} dk.",
+      matrisAcik: "★ artefakt, ◆ elmas. Kırmızı: noktanın süresini ({dk} dk) aştı.",
       geldi: "Gelen", bitti: "Biten", ort: "Ortalama", enHizli: "En hızlı", enYavas: "En uzun", foto: "Foto",
       toplamElmas: "Toplam elmas", toplamArt: "Toplam artefakt", enHizliTakim: "En hızlı takım", ortSure: "Ortalama süre",
       ilkBas: "İlk başlangıç", sonFinal: "Son bitiş", bulunan: "Bulunan", turler: "Fotoğraflananlar",
@@ -110,11 +114,12 @@ const RP = (() => {
     nolar.forEach((n) => adimlar(n).forEach((a) => (A[n + "/" + a.id] = a)));
     return Object.keys(VERI.istasyonlar).map((id) => {
       const L = nolar.map((n) => ({ n, a: A[n + "/" + id] })).filter((x) => x.a);
-      const sureli = L.filter((x) => x.a.gorevMs != null).sort((x, y) => x.a.gorevMs - y.a.gorevMs);
+      // süre: yol dahil (önceki noktanın bitişinden bu noktanın bitişine); «Noktaya vardık» geç basılsa da doğru kalır
+      const sureli = L.filter((x) => x.a.topMs != null).sort((x, y) => x.a.topMs - y.a.topMs);
       return { id, geldi: L.filter((x) => x.a.varis).length, bitti: L.filter((x) => x.a.bitis).length, takim: L.length,
-        ort: sureli.length ? sureli.reduce((t2, x) => t2 + x.a.gorevMs, 0) / sureli.length : null,
-        enHizli: sureli[0] ? { n: sureli[0].n, ms: sureli[0].a.gorevMs } : null,
-        enYavas: sureli.length ? { n: sureli[sureli.length - 1].n, ms: sureli[sureli.length - 1].a.gorevMs } : null,
+        ort: sureli.length ? sureli.reduce((t2, x) => t2 + x.a.topMs, 0) / sureli.length : null,
+        enHizli: sureli[0] ? { n: sureli[0].n, ms: sureli[0].a.topMs } : null,
+        enYavas: sureli.length ? { n: sureli[sureli.length - 1].n, ms: sureli[sureli.length - 1].a.topMs } : null,
         art: L.filter((x) => x.a.art).length, elmas: L.reduce((t2, x) => t2 + x.a.elmas, 0), foto: L.reduce((t2, x) => t2 + x.a.foto, 0),
         hucre: Object.fromEntries(L.map((x) => [x.n, x.a])) };
     });
@@ -219,7 +224,8 @@ const RP = (() => {
       dk(a.yolMs) ?? "", dk(a.gorevMs) ?? "", dk(a.topMs) ?? "", a.gec ? rt("evet") : "", a.mesafe ?? "", a.art ? "★" : "", a.elmas ? a.elmas * ELMAS_KAT : "", a.foto || ""])));
 
     const I = istasyonlar();
-    const ist = [[rt("nokta"), rt("geldi"), rt("bitti"), rt("ort") + ", " + t("dk"), rt("enHizli"), rt("enHizli") + ", " + t("dk"), rt("enYavas"), rt("enYavas") + ", " + t("dk"), t("artefaktlar"), t("puan"), rt("foto")]];
+    const yd = " (" + rt("yolDahil") + "), " + t("dk");
+    const ist = [[rt("nokta"), rt("geldi"), rt("bitti"), rt("ort") + yd, rt("enHizli"), rt("enHizli") + yd, rt("enYavas"), rt("enYavas") + yd, t("artefaktlar"), t("puan"), rt("foto")]];
     I.forEach((x) => ist.push([noktaAdi(x.id), x.geldi, x.bitti, dk(x.ort) ?? "", x.enHizli ? takimEtiket(x.enHizli.n) : "", x.enHizli ? dk(x.enHizli.ms) : "",
       x.enYavas ? takimEtiket(x.enYavas.n) : "", x.enYavas ? dk(x.enYavas.ms) : "", x.art, x.elmas * ELMAS_KAT, x.foto]));
 
@@ -227,8 +233,8 @@ const RP = (() => {
     const matris = [[rt("nokta")].concat(nolar.map((n) => takimEtiket(n)))];
     I.forEach((x) => matris.push([noktaAdi(x.id)].concat(nolar.map((n) => {
       const a = x.hucre[n];
-      if (!a || a.gorevMs == null) return a && a.varis ? "…" : "";
-      return dk(a.gorevMs) + (a.art ? " ★" : "") + (a.elmas ? " ◆" : "");
+      if (!a || a.topMs == null) return a && a.varis ? "…" : "";
+      return dk(a.topMs) + (a.art ? " ★" : "") + (a.elmas ? " ◆" : "");
     }))));
 
     const bonus = [[rt("takimNo"), t("takim"), rt("gorev"), rt("foto"), rt("bulunan"), rt("turler"), t("artefakt"), t("puan")]];
