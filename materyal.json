@@ -174,7 +174,7 @@
     ]
   },
 
-  "canta_cevap": { "ru": "По фото из сценария: от вязаного кота на стеллаже «на 8 часов» (вниз-влево) — рюкзак с вышитой восьмиконечной звездой. Сверьте с продавцом до начала.", "tr": "Senaryodaki fotoğrafa göre: raftaki örgü kediden «saat 8 yönünde» (sol aşağı) işlemeli sekiz köşeli yıldızlı sırt çantası. Başlamadan satıcıyla teyit edin." },
+  "canta_cevap": { "ru": "Где спрятан кулон, организатор скажет вам лично перед началом игры (здесь не пишем: этот файл виден в интернете).", "tr": "Kolyenin hangi çantada olduğunu organizatör oyundan önce size kendisi söyler (burada yazılmaz: bu dosya internette görünür)." },
   "bonus_cevap": { "kubbe": { "ru": "Ответ: миниатюрная модель мечети в стеклянной витрине во дворе — сфотографировать её сверху.", "tr": "Cevap: avludaki cam vitrinde caminin minyatür maketi — yukarıdan fotoğraflanır." }, "kaptan": { "ru": "Ответ: 1306.", "tr": "Cevap: 1306." } },
 
   "final": {
