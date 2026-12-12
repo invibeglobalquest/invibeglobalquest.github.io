@@ -243,7 +243,7 @@
       "kosul": { "ru": "Рискнули и нашли с первой попытки — кулон и 1 бонусный алмаз. Со второй или третьей — только кулон.", "tr": "İlk denemede bulursanız kolye ve 1 bonus elmas. İkinci ya da üçüncü denemede — yalnızca kolye." },
       "artefakt": { "ru": "Зеркальный кулон", "tr": "Aynalı kolye" },
       "artefakt_gorsel": "medya/artefakt/kolye.webp",
-      "gorsel": "medya/canta-dukkan.jpg",
+      "gorsel": "medya/canta-dukkan-12aralik.jpg",
       "gorsel_oran": "4 / 3",
       "gorsel_not": { "ru": "Полки лавки с сумками — нажмите на фото, чтобы увеличить.", "tr": "Çantacı dükkânının rafları — büyütmek için fotoğrafa dokunun." },
       "ipuclari_not": "çanta ipuçları sırayla: uygulamada ilki açık, sonrakiler «İpucu iste» ile birer birer açılır; koordinatör kartı da buradan okur. « / » şiirde satır sonu. Cevap materyal.json → canta_cevap",
