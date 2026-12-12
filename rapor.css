@@ -38,13 +38,27 @@ body.rapor-sayfa { background: var(--bg); }
 .r-foto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--kart2); }
 .r-fotolar figcaption { margin-top: 2px; font-size: .66rem; line-height: 1.2; color: var(--soluk); text-align: center; overflow-wrap: anywhere; }
 .r-rota { list-style: none; counter-reset: r; margin: 0; padding: 0; columns: 2; column-gap: 20px; font-size: .82rem; }
-.r-rota li { counter-increment: r; display: grid; grid-template-columns: 1.5em 1fr auto auto 1em; gap: 6px; align-items: baseline;
+.r-rota li { counter-increment: r; display: grid; grid-template-columns: 1.5em 1fr auto auto 3.3em 1em; gap: 6px; align-items: baseline;
   padding: 3px 0; border-bottom: 1px dotted var(--cizgi); break-inside: avoid; }
 .r-rota li::before { content: counter(r) "."; color: var(--soluk); font-weight: 800; }
 .r-rota .ad { font-weight: 700; min-width: 0; }
 .r-rota .sa { font-variant-numeric: tabular-nums; color: var(--soluk); }
 .r-rota li.tamam .sa + .sa { color: var(--yazi); }
 .r-rota .yz { color: var(--altin); }
+.r-rota .dk { font-variant-numeric: tabular-nums; color: var(--soluk); font-size: .74rem; text-align: right; white-space: nowrap; }
+.r-kaydir { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.r-not { margin: 2px 0 0; font-size: .74rem; color: var(--soluk); }
+.r-ist td, .r-ist th { padding: 5px 5px; font-size: .8rem; }
+.r-ist td:nth-child(n+2), .r-ist th:nth-child(n+2) { text-align: center; white-space: nowrap; }
+.r-matris { table-layout: fixed; }
+.r-matris th, .r-matris td { padding: 5px 2px; text-align: center; font-size: .8rem; white-space: nowrap; }
+.r-matris th:first-child, .r-matris td:first-child { width: 30%; text-align: left; white-space: normal; padding-left: 4px; }
+.r-matris td.gec { color: var(--kirmizi); font-weight: 800; }
+.r-matris td.ort { font-weight: 800; }
+.r-matris i { font-style: normal; margin-left: 1px; }
+.r-matris .yz { color: var(--altin); }
+.r-matris .el { color: #3f9fc4; }
+.r-istasyon .t-rozet, .r-matris .t-rozet { font-size: .72rem; }
 .r-tablo { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: .92rem; }
 .r-tablo th { text-align: left; font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: var(--altin-y); border-bottom: 2px solid var(--altin); padding: 6px; }
 .r-tablo td { padding: 7px 6px; border-bottom: 1px solid var(--cizgi); font-variant-numeric: tabular-nums; }
@@ -70,7 +84,9 @@ body.rapor-sayfa { background: var(--bg); }
   .r-fotolar, .r-fotolar.sik, .r-fotolar.sik7, .r-fotolar.sik8 { grid-template-columns: repeat(3, 1fr); }
   .r-rota { columns: 1; }
   .r-tablo { font-size: .85rem; }
-  .r-tablo th:nth-child(5), .r-tablo td:nth-child(5) { display: none; }
+  .r-kapak .r-tablo th:nth-child(5), .r-kapak .r-tablo td:nth-child(5) { display: none; }
+  .r-matris { table-layout: auto; min-width: 560px; }
+  .r-ist { min-width: 520px; }
   .r-yazdir span { display: none; }
 }
 
@@ -90,7 +106,8 @@ body.rapor-sayfa { background: var(--bg); }
   .r-ozet, .r-fotolar figure, .r-tablo tr { break-inside: avoid; }
   .r-fotolar figure:nth-child(n+25) { display: none; }
   .r-fotolar.sik7 figcaption, .r-fotolar.sik8 figcaption { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .r-tablo th:nth-child(5), .r-tablo td:nth-child(5) { display: table-cell; }
+  .r-kapak .r-tablo th:nth-child(5), .r-kapak .r-tablo td:nth-child(5) { display: table-cell; }
+  .r-kaydir { overflow: visible; }
   /* fotoğraflar satır satır (inline-block): sayfa sonunda bir fotoğraf asla ikiye bölünmez (Safari ızgarada bölebiliyor) */
   .r-fotolar { display: block; margin: 0 -3px; font-size: 0; }
   .r-fotolar figure { display: inline-block; vertical-align: top; box-sizing: border-box; width: 20%; padding: 0 3px 5px; font-size: 10.5pt; }

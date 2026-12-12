@@ -89,10 +89,11 @@ function takimSayfasi(n) {
       F.map((f) => '<figure><button type="button" class="r-foto" data-takim="' + esc(n) + '" data-key="' + esc(f.key) + '" data-et="' + esc(f.et) + '" aria-label="' + esc(f.et) + '"><img src="' + f.src + '" alt="" decoding="async"></button><figcaption>' + esc(f.et) + "</figcaption></figure>").join("") + "</div>";
   }
   const ad = k.adimlar || {};
-  h += '<h2 class="r-bolum">' + esc(t("raporRota")) + " <small>" + esc(t("raporVaris") + " / " + t("raporTamam")) + '</small></h2><ol class="r-rota">' + o.r.map((id) => {
-    const a = ad[id] || {};
+  h += '<h2 class="r-bolum">' + esc(t("raporRota")) + " <small>" + esc(t("raporVaris") + " / " + t("raporTamam") + " / " + t("kGorev")) + '</small></h2><ol class="r-rota">' + o.r.map((id) => {
+    const a = ad[id] || {}, g = a.bitis && a.varis ? RP.dk(a.bitis - a.varis) : null;
     return "<li" + (a.bitis ? ' class="tamam"' : "") + '><span class="ad">' + esc(noktaAdi(id)) + "</span>" +
       '<span class="sa" title="' + esc(t("raporVaris")) + '">' + saat(a.varis) + '</span><span class="sa" title="' + esc(t("raporTamam")) + '">' + saat(a.bitis) + "</span>" +
+      '<span class="dk" title="' + esc(t("kGorev")) + '">' + (g != null ? g + "\u00a0" + esc(t("dk")) : "") + "</span>" +
       '<span class="yz">' + (artVar(n, id) ? "★" : "") + "</span></li>";
   }).join("") + "</ol>";
   return h + altBilgi() + "</article>";
@@ -115,6 +116,32 @@ function ozetSayfasi() {
   return h + "</tbody></table>" + altBilgi() + "</article>";
 }
 
+// Tüm takımlar raporunun 2. sayfası: istasyon istatistikleri + takım × nokta süre tablosu (dakika)
+function istasyonSayfasi() {
+  const I = RP.istasyonlar(), nolar = takimNolari().filter((n) => kayit(n).baslangic);
+  if (!nolar.length) return "";
+  const ilk = Math.min(...nolar.map((n) => kayit(n).baslangic));
+  const dkY = (ms) => (ms == null ? "—" : RP.dk(ms) + "\u00a0" + t("dk"));
+  let h = '<article class="r-sayfa r-istasyon">' + ustBilgi(ilk) + '<h2 class="r-bolum">' + esc(RP.rt("istasyonlar")) + "</h2>" +
+    '<div class="r-kaydir"><table class="r-tablo r-ist"><thead><tr><th>' + esc(RP.rt("nokta")) + "</th><th>" + esc(RP.rt("bitti")) + "</th><th>" + esc(RP.rt("ort")) + "</th><th>" + esc(RP.rt("enHizli")) +
+    "</th><th>" + esc(RP.rt("enYavas")) + "</th><th>★</th><th>" + esc(t("puan")) + "</th><th>" + esc(RP.rt("foto")) + "</th></tr></thead><tbody>";
+  I.forEach((x) => {
+    h += "<tr><td>" + esc(noktaAdi(x.id)) + "</td><td>" + x.bitti + "/" + x.takim + "</td><td>" + esc(dkY(x.ort)) + "</td><td>" + (x.enHizli ? rozet(x.enHizli.n) + " " + esc(dkY(x.enHizli.ms)) : "—") +
+      "</td><td>" + (x.enYavas ? rozet(x.enYavas.n) + " " + esc(dkY(x.enYavas.ms)) : "—") + "</td><td>" + x.art + "</td><td>" + elmasYaz(x.elmas) + "</td><td>" + x.foto + "</td></tr>";
+  });
+  h += "</tbody></table></div>";
+  h += '<h2 class="r-bolum">' + esc(RP.rt("matris")) + '</h2><p class="r-not">' + esc(RP.rt("matrisAcik")) + "</p>" +
+    '<div class="r-kaydir"><table class="r-tablo r-matris"><thead><tr><th>' + esc(RP.rt("nokta")) + "</th>" + nolar.map((n) => "<th>" + rozet(n) + "</th>").join("") + "<th>" + esc(RP.rt("ort")) + "</th></tr></thead><tbody>";
+  I.forEach((x) => {
+    h += "<tr><td>" + esc(noktaAdi(x.id)) + "</td>" + nolar.map((n) => {
+      const a = x.hucre[n];
+      if (!a || a.gorevMs == null) return "<td>" + (a && a.varis ? "…" : "") + "</td>";
+      return '<td class="' + (a.gec ? "gec" : "") + '">' + RP.dk(a.gorevMs) + (a.art ? '<i class="yz">★</i>' : "") + (a.elmas ? '<i class="el">◆</i>' : "") + "</td>";
+    }).join("") + '<td class="ort">' + (x.ort != null ? RP.dk(x.ort) : "—") + "</td></tr>";
+  });
+  return h + "</tbody></table></div>" + altBilgi() + "</article>";
+}
+
 function ciz() {
   document.documentElement.lang = DIL;
   // dil değişince adres de değişsin: paylaşılan/yazdırılan link seçilen dilde açılır
@@ -128,7 +155,7 @@ function ciz() {
   if (!yuklendi) return;
   let h;
   if (TEK) h = VERI.rotalar[TEK] ? takimSayfasi(TEK) : '<p class="r-durum">' + esc(t("raporYok")) + "</p>";
-  else h = ozetSayfasi() + takimNolari().filter((n) => kayit(n).baslangic).map(takimSayfasi).join("");
+  else h = ozetSayfasi() + istasyonSayfasi() + takimNolari().filter((n) => kayit(n).baslangic).map(takimSayfasi).join("");
   $("rapor").innerHTML = h;
   $("yazdirBtn").disabled = !fotolarGeldi;
 }

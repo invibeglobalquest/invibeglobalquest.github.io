@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zzi";
+const UYGULAMA_SURUM = "24.12zzj";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -69,7 +69,7 @@ const METIN = {
     sirada: "Дальше", gecikme: "опоздание",
     // yönetici
     pinBaslik: "Вход для организатора", giris: "Войти", pinHata: "Неверный PIN", cikis: "Выйти",
-    canli: "Онлайн", siralama: "Рейтинг", ayarlar: "Настройки",
+    canli: "Онлайн", siralama: "Рейтинг", rapor: "Отчёт", ayarlar: "Настройки",
     sBasladi: "Стартовали", sBitirdi: "Финиш", sGecikme: "Опаздывают", sFoto: "Фото",
     dBaslamadi: "Не стартовала", dYol: "Идёт к: {x}", dGorev: "На точке: {x}", dFinal: "Идёт на финал", dBitti: "Финишировала",
     once: "{x} назад", azOnce: "только что", dk: "мин", sn: "с",
@@ -176,7 +176,7 @@ const METIN = {
     veriYok: "data.json yüklenemedi. Siteyi dosya olarak değil, bağlantıdan açın.",
     sirada: "Sırada", gecikme: "gecikme",
     pinBaslik: "Yönetici girişi", giris: "Giriş", pinHata: "PIN yanlış", cikis: "Çıkış",
-    canli: "Canlı", siralama: "Sıralama", ayarlar: "Ayarlar",
+    canli: "Canlı", siralama: "Sıralama", rapor: "Rapor", ayarlar: "Ayarlar",
     sBasladi: "Başlayan", sBitirdi: "Bitiren", sGecikme: "Gecikmede", sFoto: "Fotoğraf",
     dBaslamadi: "Başlamadı", dYol: "Yolda: {x}", dGorev: "Noktada: {x}", dFinal: "Finale gidiyor", dBitti: "Bitirdi",
     once: "{x} önce", azOnce: "az önce", dk: "dk", sn: "sn",

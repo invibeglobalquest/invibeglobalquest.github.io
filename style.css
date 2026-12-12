@@ -439,6 +439,38 @@ body.yonetici main { max-width: none; }
   .link-izgara { grid-template-columns: 1fr; }
   .qr { width: 104px; }
 }
+/* Yönetici: Rapor sekmesi (bütün oyunun raporu) */
+.rp-arac { display: grid; gap: 10px; margin-top: 14px; }
+.rp-arac p { margin: 0; }
+.rp-dugmeler { display: flex; flex-wrap: wrap; gap: 8px; }
+.rp-dugmeler .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: auto; margin: 0; }
+@media (max-width: 560px) { .rp-dugmeler .btn { width: 100%; } }
+.rp-dugmeler .btn:disabled { opacity: .55; cursor: progress; }
+.rp-not { font-size: .85rem; }
+.rp-durum { font-weight: 800; color: var(--altin); min-height: 1.2em; }
+.rp-durum:empty { display: none; }
+.rp-durum.hata { color: var(--kirmizi); }
+.rp-ist { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.rp-ist .ist b { display: flex; align-items: center; gap: 6px; font-size: 1.35rem; }
+.rp-ist .ist b small { display: inline; font-size: .85rem; color: var(--soluk); }
+.rp-bos { grid-column: 1 / -1; margin: 0; }
+.rp-tablo th, .rp-tablo td, .rp-matris th, .rp-matris td { padding: 8px 6px; }
+.tablo.sag2 th:nth-child(2) { text-align: right; }
+.rp-matris th, .rp-matris td { text-align: center !important; font-variant-numeric: tabular-nums; }
+.rp-matris th:first-child, .rp-matris td:first-child { text-align: left !important; position: sticky; left: 0; z-index: 1; background: var(--kart); }
+.rp-matris td.gec { color: var(--kirmizi); font-weight: 800; }
+.rp-matris td.ort { font-weight: 800; }
+.rp-matris td.bos { color: var(--soluk); }
+.rp-matris tbody tr, .rp-akis tbody tr, #rpIst tbody tr { cursor: default; }
+.rp-matris i, .rp-tablo i { font-style: normal; }
+.rp-matris .yz, .rp-tablo .yz { color: var(--altin); }
+.rp-matris .el { color: #3f9fc4; }
+.rp-akis { margin-top: 18px; padding: 10px 14px; }
+.rp-akis summary { cursor: pointer; font-weight: 800; padding: 4px 0; }
+.rp-akis .tablo-kart { padding: 4px 0; }
+.rp-akis .tablo th { text-align: left !important; }
+.rp-akis .tablo td { white-space: normal; }
+.rp-akis .tablo td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }

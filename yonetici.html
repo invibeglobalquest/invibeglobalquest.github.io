@@ -8,9 +8,9 @@
 <title>Yönetici · 1001 Direk Quest</title>
 <link rel="icon" type="image/png" href="medya/favicon.png">
 <link rel="apple-touch-icon" href="medya/apple-touch-icon.png">
-<link rel="stylesheet" href="vendor/fonts/fonts.css?v=24.12zzi">
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=24.12zzi">
-<link rel="stylesheet" href="style.css?v=24.12zzi">
+<link rel="stylesheet" href="vendor/fonts/fonts.css?v=24.12zzj">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=24.12zzj">
+<link rel="stylesheet" href="style.css?v=24.12zzj">
 </head>
 <body class="yonetici">
 <section id="pinEkran" class="pin-ekran">
@@ -39,6 +39,7 @@
     <nav class="sekmeler" role="tablist">
       <button type="button" class="sekme secili" data-sekme="canli"></button>
       <button type="button" class="sekme" data-sekme="siralama"></button>
+      <button type="button" class="sekme" data-sekme="rapor"></button>
       <button type="button" class="sekme" data-sekme="linkler"></button>
       <button type="button" class="sekme" data-sekme="ayarlar"></button>
     </nav>
@@ -61,6 +62,30 @@
       <div class="kart tablo-kart"><table class="tablo" id="siraTablo"></table></div>
       <a class="btn ikincil" id="raporLink" href="rapor.html" target="_blank" rel="noopener"></a>
     </section>
+    <section id="s-rapor" class="sekme-ic gizli">
+      <div class="kart rp-arac">
+        <p class="soluk" id="rpAcik"></p>
+        <div class="rp-dugmeler">
+          <a class="btn ana kucuk" id="rpPdf" href="rapor.html" target="_blank" rel="noopener"></a>
+          <button type="button" class="btn ikincil kucuk" id="rpExcel"></button>
+          <button type="button" class="btn ikincil kucuk" id="rpZip"></button>
+        </div>
+        <p class="soluk rp-not" id="rpZipNot"></p>
+        <p class="rp-durum" id="rpDurum" role="status" aria-live="polite"></p>
+      </div>
+      <h2 class="bolum-baslik" id="rpOzetBaslik"></h2>
+      <div class="istatistik rp-ist" id="rpGenel"></div>
+      <h2 class="bolum-baslik" id="rpSiraBaslik"></h2>
+      <div class="kart tablo-kart"><table class="tablo rp-tablo" id="rpSira"></table></div>
+      <h2 class="bolum-baslik" id="rpIstBaslik"></h2>
+      <div class="kart tablo-kart"><table class="tablo rp-tablo sag2" id="rpIst"></table></div>
+      <h2 class="bolum-baslik" id="rpMatrisBaslik"></h2>
+      <p class="soluk rp-not" id="rpMatrisAcik"></p>
+      <div class="kart tablo-kart"><table class="tablo rp-matris" id="rpMatris"></table></div>
+      <h2 class="bolum-baslik" id="rpBonusBaslik"></h2>
+      <div class="kart tablo-kart"><table class="tablo rp-tablo sag2" id="rpBonus"></table></div>
+      <details class="kart rp-akis" id="rpAkisKutu"><summary id="rpAkisBaslik"></summary><div class="tablo-kart"><table class="tablo rp-tablo" id="rpAkis"></table></div></details>
+    </section>
     <section id="s-linkler" class="sekme-ic gizli"></section>
     <section id="s-ayarlar" class="sekme-ic gizli">
       <h2 class="bolum-baslik" id="konumBaslik"></h2>
@@ -82,10 +107,11 @@
   </div>
 </div>
 
-<script src="vendor/leaflet/leaflet.js?v=24.12zzi"></script>
-<script src="vendor/qrcode/qrcode.js?v=24.12zzi"></script>
-<script src="ikonlar.js?v=24.12zzi"></script>
-<script src="common.js?v=24.12zzi"></script>
-<script src="yonetici.js?v=24.12zzi"></script>
+<script src="vendor/leaflet/leaflet.js?v=24.12zzj"></script>
+<script src="vendor/qrcode/qrcode.js?v=24.12zzj"></script>
+<script src="ikonlar.js?v=24.12zzj"></script>
+<script src="common.js?v=24.12zzj"></script>
+<script src="raporlar.js?v=24.12zzj"></script>
+<script src="yonetici.js?v=24.12zzj"></script>
 </body>
 </html>

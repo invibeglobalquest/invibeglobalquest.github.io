@@ -84,6 +84,7 @@ function panelMetinleri() {
   const u = $("dbUyari");
   u.classList.toggle("gizli", DB.var());
   u.textContent = t("dbYok");
+  raporMetinleri();
   dilDugmeleri($("dilKutu"), () => { panelMetinleri(); hepsiniCiz(); ayarlarCiz(); noktaIsaretleri(); if (sekme === "linkler") linklerCiz(); });
 }
 
@@ -99,13 +100,15 @@ function panelBaslat() {
   ayarlarCiz();
   veriIzle();
   setInterval(() => { $("saatSimdi").textContent = new Date().toLocaleTimeString(DIL === "tr" ? "tr-TR" : "ru-RU"); kartlarCiz(); istatistikCiz(); }, 1000);
-  setInterval(() => { akisCiz(); haritaGuncelle(); if (sekme === "siralama") siralamaCiz(); }, 15000);
+  setInterval(() => { akisCiz(); haritaGuncelle(); if (sekme === "siralama") siralamaCiz(); if (sekme === "rapor") raporCiz(); }, 15000);
+  raporDugmeleri();
 }
 function sekmeAc(s) {
   sekme = s;
   document.querySelectorAll(".sekme").forEach((b) => b.classList.toggle("secili", b.dataset.sekme === s));
-  ["canli", "siralama", "linkler", "ayarlar"].forEach((x) => $("s-" + x).classList.toggle("gizli", x !== s));
+  ["canli", "siralama", "rapor", "linkler", "ayarlar"].forEach((x) => $("s-" + x).classList.toggle("gizli", x !== s));
   if (s === "siralama") siralamaCiz();
+  if (s === "rapor") raporCiz();
   if (s === "linkler") linklerCiz();
   if (s === "ayarlar") ayarlarCiz();
   if (s === "canli" && harita) setTimeout(() => harita.invalidateSize(), 50);
@@ -149,6 +152,7 @@ function hepsiniCiz() {
   akisCiz();
   haritaGuncelle();
   if (sekme === "siralama") siralamaCiz();
+  if (sekme === "rapor") raporCiz();
   const ae = document.activeElement;
   if (acikTakim && !(ae && ae.tagName === "INPUT" && $("detay").contains(ae))) detayCiz();
 }
@@ -495,6 +499,110 @@ function siralamaCiz() {
   $("raporLink").innerHTML = ikon("rapor") + " " + esc(t("raporTum"));
   $("raporLink").href = "rapor.html?dil=" + DIL;
   $("siraTablo").querySelectorAll("tr[data-takim]").forEach((tr) => (tr.onclick = () => detayAc(tr.dataset.takim)));
+}
+
+// ---------- Rapor: bütün oyunun raporu (özet, sıralama, istasyonlar, süre matrisi, bonuslar, olay akışı; PDF / Excel / ZIP) ----------
+function raporMetinleri() {
+  if (!$("rpAcik")) return;
+  $("rpAcik").textContent = RP.rt("acik");
+  $("rpPdf").innerHTML = ikon("rapor") + " " + esc(RP.rt("pdf"));
+  $("rpPdf").href = "rapor.html?dil=" + DIL;
+  $("rpExcel").innerHTML = ikon("indir") + " " + esc(RP.rt("excel"));
+  $("rpZip").innerHTML = ikon("indir") + " " + esc(RP.rt("zip"));
+  $("rpZipNot").textContent = RP.rt("zipNot");
+  $("rpOzetBaslik").textContent = RP.rt("ozet");
+  $("rpSiraBaslik").textContent = t("siralama");
+  $("rpIstBaslik").textContent = RP.rt("istasyonlar");
+  $("rpMatrisBaslik").textContent = RP.rt("matris");
+  $("rpMatrisAcik").textContent = RP.rt("matrisAcik");
+  $("rpBonusBaslik").textContent = t("yolGorevleri");
+  $("rpAkisBaslik").textContent = RP.rt("akisTum");
+}
+let raporMesgul = false;
+function raporDugmeleri() {
+  const durum = (s, hata) => { $("rpDurum").textContent = s; $("rpDurum").classList.toggle("hata", !!hata); };
+  $("rpExcel").onclick = () => {
+    try { RP.excelIndir(); durum(RP.rt("excelHazir")); } catch (e) { durum(RP.rt("hata", { x: e.message }), true); }
+  };
+  $("rpZip").onclick = async () => {
+    if (raporMesgul) return;
+    raporMesgul = true;
+    $("rpZip").disabled = $("rpExcel").disabled = true;
+    try { await RP.hepsiniIndir((s) => durum(s)); } catch (e) { durum(RP.rt("hata", { x: e.message }), true); }
+    raporMesgul = false;
+    $("rpZip").disabled = $("rpExcel").disabled = false;
+  };
+}
+function raporCiz() {
+  const G = RP.genel(), simdi = Date.now();
+  const kutu = (et, de) => '<div class="ist"><small>' + esc(et) + "</small><b>" + de + "</b></div>";
+  const rozet = (n) => '<span class="t-no kucuk" style="' + renkStil(n) + '">' + esc(n) + "</span>";
+  const dkY = (ms) => (ms == null ? "—" : RP.dk(ms) + " " + esc(t("dk")));
+  $("rpGenel").innerHTML = (G.basladi ? "" : '<p class="soluk rp-bos">' + esc(RP.rt("bos")) + "</p>") +
+    kutu(t("sBasladi"), G.basladi + "/" + G.takim) + kutu(t("sBitirdi"), G.bitti + "/" + G.takim) +
+    kutu(RP.rt("ilkBas"), saat(G.ilk)) + kutu(RP.rt("sonFinal"), saat(G.son)) +
+    kutu(RP.rt("enHizliTakim"), G.enHizli ? rozet(G.enHizli.n) + " " + sureYaz(G.enHizli.sure) : "—") + kutu(RP.rt("ortSure"), G.ortSure != null ? sureYaz(G.ortSure) : "—") +
+    kutu(RP.rt("toplamArt"), G.art + (G.artToplam ? "<small>/" + G.artToplam + "</small>" : "")) + kutu(RP.rt("toplamElmas"), elmasYaz(G.elmas)) + kutu(t("sFoto"), G.foto);
+
+  // sıralama
+  let h = "<thead><tr><th>" + esc(t("sira")) + "</th><th>" + esc(t("takim")) + "</th><th>★</th><th>" + esc(t("puan")) + "</th><th>" + esc(t("tamamNokta")) + "</th><th>" + esc(t("raporBaslangic")) +
+    "</th><th>" + esc(t("raporBitis")) + "</th><th>" + esc(t("toplamSure")) + "</th><th>" + esc(RP.rt("foto")) + "</th></tr></thead><tbody>";
+  RP.sirali().forEach((s, i) => {
+    const sure = s.sure != null ? sureYaz(s.sure) + " " + ikon("bayrak") : s.k.baslangic ? sureYaz(simdi - s.k.baslangic) : "—";
+    h += '<tr data-takim="' + esc(s.n) + '"><td>' + (i + 1) + "</td><td>" + rozet(s.n) + " " + esc(takimRenkTamAd(s.n, s.k.ad)) + '</td><td class="sayi">' + s.art +
+      '</td><td class="sayi">' + elmasYaz(s.puan) + '</td><td class="sayi">' + s.d.tamam + "/" + s.r.length + '</td><td class="sayi">' + saat(s.k.baslangic) +
+      '</td><td class="sayi">' + saat(s.k.final) + '</td><td class="sayi">' + sure + '</td><td class="sayi">' + s.foto + "</td></tr>";
+  });
+  $("rpSira").innerHTML = h + "</tbody>";
+
+  // istasyonlar
+  const I = RP.istasyonlar();
+  h = "<thead><tr><th>" + esc(RP.rt("nokta")) + "</th><th>" + esc(RP.rt("bitti")) + "</th><th>" + esc(RP.rt("ort")) + "</th><th>" + esc(RP.rt("enHizli")) + "</th><th>" + esc(RP.rt("enYavas")) +
+    "</th><th>★</th><th>" + esc(t("puan")) + "</th><th>" + esc(RP.rt("foto")) + "</th></tr></thead><tbody>";
+  I.forEach((x) => {
+    h += "<tr><td>" + noktaIkon(x.id) + " " + esc(noktaAdi(x.id)) + '</td><td class="sayi">' + x.bitti + "/" + x.takim + '</td><td class="sayi">' + dkY(x.ort) +
+      '</td><td class="sayi">' + (x.enHizli ? rozet(x.enHizli.n) + " " + dkY(x.enHizli.ms) : "—") + '</td><td class="sayi">' + (x.enYavas ? rozet(x.enYavas.n) + " " + dkY(x.enYavas.ms) : "—") +
+      '</td><td class="sayi">' + x.art + '</td><td class="sayi">' + elmasYaz(x.elmas) + '</td><td class="sayi">' + x.foto + "</td></tr>";
+  });
+  $("rpIst").innerHTML = h + "</tbody>";
+
+  // süre matrisi: satır istasyon, sütun takım
+  const nolar = takimNolari();
+  h = "<thead><tr><th>" + esc(RP.rt("nokta")) + "</th>" + nolar.map((n) => "<th>" + rozet(n) + "</th>").join("") + "<th>" + esc(RP.rt("ort")) + "</th></tr></thead><tbody>";
+  I.forEach((x) => {
+    h += "<tr><td>" + noktaIkon(x.id) + " " + esc(noktaAdi(x.id)) + "</td>" + nolar.map((n) => {
+      const a = x.hucre[n];
+      if (!a) return "<td></td>";
+      if (a.gorevMs == null) return '<td class="bos">' + (a.varis ? "…" : "") + "</td>";
+      return '<td class="' + (a.gec ? "gec" : "") + '" title="' + esc(takimEtiket(n) + " · " + t("kVaris") + " " + saat(a.varis) + " · " + t("kBitis") + " " + saat(a.bitis)) + '">' + RP.dk(a.gorevMs) +
+        (a.art ? ' <i class="yz">★</i>' : "") + (a.elmas ? ' <i class="el">◆</i>' : "") + "</td>";
+    }).join("") + '<td class="ort">' + (x.ort != null ? RP.dk(x.ort) : "—") + "</td></tr>";
+  });
+  $("rpMatris").innerHTML = h + "</tbody>";
+
+  // bonuslar: satır takım, sütun görev
+  const B = RP.bonuslar(), bidler = Object.keys(VERI.yol_gorevleri);
+  h = "<thead><tr><th>" + esc(t("takim")) + "</th>" + bidler.map((b) => "<th>" + noktaIkon(b) + " " + esc(TL(VERI.yol_gorevleri[b].baslik)) + "</th>").join("") + "</tr></thead><tbody>";
+  nolar.filter((n) => takimKaydi(n).baslangic).forEach((n) => {
+    h += '<tr data-takim="' + esc(n) + '"><td>' + rozet(n) + " " + esc(takimRenkAdi(n)) + "</td>" + bidler.map((b) => {
+      const x = B.find((y) => y.n === n && y.b === b);
+      if (!x || (!x.foto && !x.art && !x.elmas)) return '<td class="sayi soluk">—</td>';
+      return '<td class="sayi"' + (x.turler.length ? ' title="' + esc(x.turler.map((o) => TL(o.ad)).join(", ")) + '"' : "") + ">" + ikon("foto") + " " + x.foto +
+        (x.turSay ? " · " + esc(x.turSay) : "") + (x.art ? ' <i class="yz">★</i>' : "") + (x.elmas ? " · ◆ " + elmasYaz(x.elmas) : "") + "</td>";
+    }).join("") + "</tr>";
+  });
+  $("rpBonus").innerHTML = h + "</tbody>";
+
+  // olay akışı (açılınca çizilir; açık kalır)
+  if ($("rpAkisKutu").open) akisTabloCiz();
+  else $("rpAkisKutu").ontoggle = () => { if ($("rpAkisKutu").open) akisTabloCiz(); };
+  ["rpSira", "rpBonus"].forEach((id) => $(id).querySelectorAll("tr[data-takim]").forEach((tr) => (tr.onclick = () => detayAc(tr.dataset.takim))));
+}
+function akisTabloCiz() {
+  const L = RP.akis();
+  $("rpAkis").innerHTML = "<thead><tr><th>" + esc(RP.rt("saat")) + "</th><th>" + esc(t("takim")) + "</th><th>" + esc(RP.rt("olay")) + "</th><th>" + esc(RP.rt("ayrinti")) + "</th></tr></thead><tbody>" +
+    (L.length ? L.map((o) => "<tr><td>" + saat(o.ts) + '</td><td><span class="t-no kucuk" style="' + renkStil(o.n) + '">' + esc(o.n) + "</span> " + esc(takimRenkAdi(o.n)) + "</td><td>" + esc(o.olay) + "</td><td>" + esc(o.ayrinti) + "</td></tr>").join("")
+      : '<tr><td colspan="4" class="soluk">' + esc(t("akisBos")) + "</td></tr>") + "</tbody>";
 }
 
 // ---------- Linkler (QR) ----------
