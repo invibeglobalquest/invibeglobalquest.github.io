@@ -167,10 +167,11 @@ function kapaliCiz() {
   s.classList.remove("gizli");
   let h = heroHTML(TL(VERI.etkinlik.ad));
   h += '<div class="kart kapali-kart"><h2>' + ikon("bayrak") + " " + esc(t("kapaliBaslik")) + "</h2><p>" + esc(t("kapaliMetin")) + "</p>" +
-    '<a class="btn ana" href="referanslar/?dil=' + DIL + '">' + ikon("yildiz") + " " + esc(t("refLink")) + "</a>" +
+    (siteSurumu() ? "" : '<a class="btn ana" href="referanslar/?dil=' + DIL + '">' + ikon("yildiz") + " " + esc(t("refLink")) + "</a>") +
     '<p class="kapali-yaz">' + esc(t("kapaliYaz")) + "</p>" +
     '<a class="btn ikincil" href="' + ILETISIM_TELEGRAM + '" target="_blank" rel="noopener">' + esc(t("kapaliTelegram")) + "</a></div>";
-  h += '<p class="alt-link"><a href="yonetici.html">' + ikon("kilit") + " " + esc(t("yoneticiLink")) + "</a></p>" + markaAlt();
+  if (!siteSurumu()) h += '<p class="alt-link"><a href="yonetici.html">' + ikon("kilit") + " " + esc(t("yoneticiLink")) + "</a></p>";
+  h += markaAlt();
   s.innerHTML = h;
   dilDugmeleri($("dilKutu"), kapaliCiz);
   document.title = TL(VERI.etkinlik.ad) + " · Invibe Global";
@@ -179,7 +180,8 @@ function kapaliCiz() {
 function girisCiz() {
   const s = $("giris");
   let h = heroHTML(TL(VERI.etkinlik.ad));
-  h += '<p class="not ikonlu">' + ikon("goz") + "<span>" + esc(t("izleAcik")) + "</span></p>";
+  const site = siteSurumu();
+  h += '<p class="not ikonlu">' + ikon(site ? "oyun" : "goz") + "<span>" + esc(t(site ? "siteNot" : "izleAcik")) + "</span></p>";
   h += '<h2 class="bolum-baslik">' + esc(t("takimSec")) + '</h2><div class="takimlar">';
   takimNolari().forEach((n) => {
     const ilk = VERI.rotalar[n][0];
@@ -187,6 +189,14 @@ function girisCiz() {
       "</b></span>" + noktaIkon(ilk) + "</span><small>" + esc(t("ilkNokta", { x: noktaAdi(ilk) })) + "</small></button>";
   });
   h += "</div>";
+  if (site) {
+    h += '<div id="yuklemeKart"></div>' + markaAlt();
+    s.innerHTML = h;
+    yuklemeKartiGuncelle();
+    dilDugmeleri($("dilKutu"), yenidenCiz);
+    s.querySelectorAll(".takim-btn").forEach((b) => (b.onclick = () => liderGiris(b.dataset.takim)));
+    return;
+  }
   h += '<div class="kart lider-kart"><h3>' + ikon("yildiz") + " " + esc(t("liderMisin")) + '</h3><p class="soluk">' + esc(t("liderAcik")) + "</p>" +
     '<button type="button" class="btn ikincil kucuk" id="liderAcBtn">' + esc(t("kodGir")) + "</button>" +
     '<form id="liderForm" hidden><label class="alan">' + esc(t("takim")) + '<select id="liderTakim">' +
@@ -224,7 +234,7 @@ function yuklemeKartiGuncelle() {
   const k = $("yuklemeKart");
   if (!k) return;
   const kart = (ic) => '<div class="kart yukle-kart"><h3>' + ikon("indir") + " " + esc(t("yukleBaslik")) + "</h3>" + ic + "</div>";
-  const apk = androidCihaz() ? '<p class="apk-link"><a href="' + APK_YOLU + '" download>' + esc(t("yukleApk")) + "</a></p>" : "";
+  const apk = androidCihaz() && !siteSurumu() ? '<p class="apk-link"><a href="' + APK_YOLU + '" download>' + esc(t("yukleApk")) + "</a></p>" : "";
   if (uygulamaModu()) k.innerHTML = "";
   else if (yuklemeIstegi) {
     k.innerHTML = kart('<p class="soluk">' + esc(t("yukleAcik")) + '</p><button type="button" class="btn ikincil kucuk" id="yukleBtn">' + esc(t("yukleBtn")) + "</button>" + apk);
@@ -334,11 +344,13 @@ function hazirCiz() {
     $("degistirBtn").onclick = takimDegistir;
     return;
   }
-  h += '<div class="izle-bant lider">' + ikon("yildiz") + " " + esc(t("liderBant")) + "</div>";
+  const site = siteSurumu();
+  if (!site) h += '<div class="izle-bant lider">' + ikon("yildiz") + " " + esc(t("liderBant")) + "</div>";
   h += '<label class="alan">' + esc(t("takimAdi")) + '<input id="takimAdi" maxlength="40" autocomplete="off" value="' + esc(durum.ad || "") + '"></label>';
-  h += '<label class="onay"><input type="checkbox" id="konumPaylas"' + (durum.konumPaylas !== false ? " checked" : "") + "> " + esc(t("konumPaylas")) + "</label>";
+  // site sürümünde konum yalnız bu telefonda (hedefe uzaklık); kimseye gönderilmez, onay kutusu gerekmez
+  if (!site) h += '<label class="onay"><input type="checkbox" id="konumPaylas"' + (durum.konumPaylas !== false ? " checked" : "") + "> " + esc(t("konumPaylas")) + "</label>";
   h += '<button type="button" class="btn ana" id="baslaBtn">' + etiketli("baslat", t("basla")) + "</button>";
-  h += bonusOn + '<button type="button" class="btn ikincil kucuk" id="degistirBtn">' + esc(t("liderCikis")) + "</button>";
+  h += bonusOn + '<button type="button" class="btn ikincil kucuk" id="degistirBtn">' + esc(t(site ? "degistir" : "liderCikis")) + "</button>";
   s.innerHTML = h;
   dilDugmeleri($("dilKutu"), () => { durum.ad = $("takimAdi").value; yerindeCiz(); });
   dinleBagla(s);
@@ -354,7 +366,7 @@ async function baslat() {
   sesAc();
   // takım başka bir lider telefonunda zaten başladıysa yeniden başlatma: kaldığı yerden devam
   // (yeniden başlatmak takımın kaydını ve fotoğraflarını silerdi; sunucuya ulaşılamazsa eskisi gibi başlar)
-  const n = durum.takim, ad = $("takimAdi").value.trim(), konumPaylas = $("konumPaylas").checked;
+  const n = durum.takim, ad = $("takimAdi").value.trim(), konumPaylas = $("konumPaylas") ? $("konumPaylas").checked : true;
   if (DB.var()) {
     const btn = $("baslaBtn");
     if (btn) btn.disabled = true;
@@ -724,7 +736,7 @@ function oyunCiz() {
   if (d.faz === "final") h += aktifHTML;
 
   h += bonusHTML();
-  h += '<button type="button" class="btn ikincil kucuk" id="degistirBtn">' + esc(t(lider() ? "liderCikis" : "degistir")) + "</button>" + markaAlt();
+  h += '<button type="button" class="btn ikincil kucuk" id="degistirBtn">' + esc(t(lider() && !siteSurumu() ? "liderCikis" : "degistir")) + "</button>" + markaAlt();
   s.innerHTML = h;
   oyunBagla();
   gorselleriIndir();
@@ -739,7 +751,7 @@ function bonusHTML() {
     const ts = Object.keys(kayit).sort().filter((x) => !(g.kediler && bonusOge(bid, kayit[x])));
     h += '<div class="kart bonus-kart"><h3>' + noktaIkon(bid) + " " + esc(TL(g.baslik)) + "</h3><p>" + esc(TL(g.aciklama)) + "</p>";
     // kedi fotoğrafını takımdaki herkes ekler; öbür bonuslarda üyenin ekranında düğme yok, fotoğrafı lider ekler
-    if (g.kediler) h += bonusNot(lider() ? "liderKedi" : "uyeKedi");
+    if (g.kediler && !siteSurumu()) h += bonusNot(lider() ? "liderKedi" : "uyeKedi"); // site sürümünde başka telefon yok
     else if (!lider()) h += bonusNot("uyeBonus");
     // belirli bir yeri olan yol görevi (ör. Yukarıdan Bakış → Kuşbakışı Sultanahmet)
     if (isFinite(g.lat) && isFinite(g.lng)) {
@@ -976,9 +988,9 @@ function bitisCiz() {
       fotolar.map((id) => '<img data-foto="' + esc(id) + '" src="' + kucukler[id] + '" alt="">').join("") + "</div>";
   }
   h += '<button type="button" class="btn ana" id="kartBtn">' + etiketli("paylas", t("kartKaydet")) + "</button>";
-  h += '<a class="btn ikincil" id="raporBtn" href="rapor.html?t=' + encodeURIComponent(durum.takim) + "&dil=" + DIL + '" target="_blank" rel="noopener">' + etiketli("rapor", t("raporBtn")) + "</a>";
+  if (!siteSurumu()) h += '<a class="btn ikincil" id="raporBtn" href="rapor.html?t=' + encodeURIComponent(durum.takim) + "&dil=" + DIL + '" target="_blank" rel="noopener">' + etiketli("rapor", t("raporBtn")) + "</a>";
   h += bonusHTML();
-  h += '<button type="button" class="btn ikincil kucuk" id="degistirBtn">' + esc(t(lider() ? "liderCikis" : "degistir")) + "</button>" + markaAlt();
+  h += '<button type="button" class="btn ikincil kucuk" id="degistirBtn">' + esc(t(lider() && !siteSurumu() ? "liderCikis" : "degistir")) + "</button>" + markaAlt();
   s.innerHTML = h;
   dilDugmeleri($("dilKutu"), yenidenCiz);
   fotoBagla(s);
@@ -1478,7 +1490,7 @@ async function yokla() {
   const q = new URLSearchParams(location.search);
   const qn = q.get("t"), qk = q.get("k");
   if (qn) history.replaceState(null, "", location.pathname);
-  if (qn && VERI.rotalar[qn]) {
+  if (qn && VERI.rotalar[qn] && !siteSurumu()) {
     let dogru = false;
     if (qk) { try { dogru = await liderDogrula(qn, qk); } catch (e) { dogru = durum.takim === qn && lider(); } }
     if (qk && dogru) { await liderGiris(qn); }

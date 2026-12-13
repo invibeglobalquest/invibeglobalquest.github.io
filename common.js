@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zzn";
+const UYGULAMA_SURUM = "24.12zzo";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -119,6 +119,12 @@ const METIN = {
     refLink: "Наши игры и отзывы",
     kapaliBaslik: "Игра завершена", kapaliMetin: "Спасибо всем командам! Сейчас активной игры нет — следующий квест откроется по этой же ссылке.",
     kapaliYaz: "Хотите квест для своей команды?", kapaliTelegram: "Написать в Telegram", kapaliAnaSayfa: "На главную",
+    siteNot: "Выберите команду — и вперёд! Каждая команда играет с одного телефона: прогресс и фото сохраняются на нём.",
+    kurallarSite: "На каждую точку — {d} минут: дорога и задание вместе. Таймер стартует, когда вы завершаете предыдущую точку. На точке нажмите «Мы на точке», а после задания сфотографируйте команду с наградой.",
+    onizlemeAdimSite: "После старта здесь появятся кнопки: «{v}» — по прибытии, затем «{f}» — точка завершена.",
+    esyaNotOnizlemeSite: "Когда вы нажмёте «{v}», рядом с каждым предметом появится кнопка «{f}»: сфотографируйте каждую покупку отдельно.",
+    onizlemeKediSite: "После старта под каждым примером появится кнопка «{f}». Найденные породы отмечаются здесь.",
+    onizlemeBonusSite: "После старта здесь появится кнопка «{f}».",
     vgLink: "Вход для видеографа", vgBaslik: "Видеограф", vgKod: "Код видеографа", vgKodHata: "Неверный код.",
     vgPinAcik: "Только для видеографа. Введите свой код — панель покажет, где сейчас каждая команда и на каком она задании.",
     vgNot: "Панель только показывает, где каждая команда и что она делает, — ничего не меняет. «Маршрут» откроет путь пешком до точки.",
@@ -229,6 +235,12 @@ const METIN = {
     refLink: "Referans oyunlar",
     kapaliBaslik: "Oyun sona erdi", kapaliMetin: "Tüm takımlara teşekkürler! Şu an aktif bir oyun yok; bir sonraki quest yine bu adreste açılacak.",
     kapaliYaz: "Ekibiniz için bir quest ister misiniz?", kapaliTelegram: "Telegram'dan yazın", kapaliAnaSayfa: "Ana sayfa",
+    siteNot: "Takımınızı seçin ve başlayın! Her takım tek telefondan oynar: ilerleme ve fotoğraflar o telefonda saklanır.",
+    kurallarSite: "Her nokta için {d} dakika: yol ve görev birlikte. Sayaç önceki noktayı bitirdiğiniz an başlar. Noktaya varınca «Noktaya vardık» düğmesine basın; görev bitince ödülle takım fotoğrafını çekin.",
+    onizlemeAdimSite: "Oyun başlayınca burada düğmeler çıkar: varınca «{v}», görev bitince «{f}» — nokta tamamlanır.",
+    esyaNotOnizlemeSite: "«{v}»a basınca her eşyanın yanında «{f}» düğmesi çıkar: aldığınız her şeyi ayrı ayrı fotoğraflayın.",
+    onizlemeKediSite: "Oyun başlayınca her örneğin altında «{f}» düğmesi çıkar. Bulunan türler burada işaretlenir.",
+    onizlemeBonusSite: "Oyun başlayınca burada «{f}» düğmesi çıkar.",
     vgLink: "Videograf girişi", vgBaslik: "Videograf", vgKod: "Videograf kodu", vgKodHata: "Kod yanlış.",
     vgPinAcik: "Yalnız videograf için. Kodunuzu girin: panel her takımın şu an nerede ve hangi görevde olduğunu gösterir.",
     vgNot: "Panel yalnız gösterir: her takım nerede ve ne yapıyor. Hiçbir şeyi değiştirmez. «Yol tarifi» noktaya yürüyüş yolunu açar.",
@@ -242,7 +254,9 @@ const METIN = {
     tarifBaharat: "Baharat", tarifGram: "Gram", tarifToplam: "Toplam", gramK: "g", tarifIsaret: "Tartıldı: {x}"
   }
 };
+// Site sürümünde «…Site» adlı metin varsa o kullanılır (lider/takım üyesi geçmeyen, tek telefonlu anlatım)
 function t(k, v) {
+  if (typeof siteSurumu === "function" && siteSurumu() && METIN.tr[k + "Site"] != null) k += "Site";
   let s = (METIN[DIL] && METIN[DIL][k]) ?? METIN.tr[k] ?? k;
   if (v) for (const a in v) s = s.split("{" + a + "}").join(v[a]);
   return s;
@@ -330,6 +344,9 @@ function surumIzle() {
 // Kapalı mod (oyunlar arası): data.json → etkinlik.kapali = true iken oyuncu sayfaları «Oyun sona erdi» gösterir;
 // sunucuya bağlanmaz, konum almaz. Yönetici paneli, baskı ve referans sayfası açık kalır.
 const ILETISIM_TELEGRAM = "https://t.me/invibeglobalistanbul";
+// Site sürümü (data.json → etkinlik.site_surumu: true; questinvibe.com kopyası): lider kodu, takım üyesi izleme, ortak veritabanı,
+// yönetici/rapor/videograf bağlantıları yok. Takımı seçen telefon oyunu oynar; ilerleme ve fotoğraflar o telefonda kalır.
+function siteSurumu() { return !!(VERI && VERI.etkinlik && VERI.etkinlik.site_surumu === true); }
 function oyunKapali() { return !!(VERI && VERI.etkinlik && VERI.etkinlik.kapali === true); }
 // Basit sürüm (videograf, takım raporu): ana sayfaya yönlendiren kart
 function kapaliKart() {
@@ -412,7 +429,7 @@ const GUVEN = {
   kurulum: false,
   oturum: null,
   key() { return ((VERI && VERI.etkinlik.firebase_api_key) || "").trim(); },
-  aktif() { return !!this.key() && (!!VERI.etkinlik.guvenli || this.kurulum); },
+  aktif() { return !siteSurumu() && !!this.key() && (!!VERI.etkinlik.guvenli || this.kurulum); },
   alan() { return VERI.etkinlik.hesap_alani || "invibequest.app"; },
   oku() { if (this.oturum) return this.oturum; try { this.oturum = JSON.parse(localStorage.getItem(this.anahtar)); } catch (e) {} return this.oturum; },
   yaz(o) { this.oturum = o; try { o ? localStorage.setItem(this.anahtar, JSON.stringify(o)) : localStorage.removeItem(this.anahtar); } catch (e) {} },
@@ -519,6 +536,7 @@ function yoneticiCikis() {
 // ---------- Sunucu (Firebase Realtime Database REST API) ----------
 const DB = {
   url() {
+    if (siteSurumu()) return null; // site sürümü ortak veritabanına hiç yazmaz/okumaz
     const u = (VERI && VERI.etkinlik.senkron_url || "").trim().replace(/\/+$/, "");
     return u || null;
   },
