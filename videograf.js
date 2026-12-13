@@ -359,6 +359,7 @@ function panelBaslat() {
   try { await veriYukle(); }
   catch (e) { document.body.innerHTML = '<main><div class="kart"><p>' + esc(t("veriYok")) + "</p><p><b>" + esc(e.message) + "</b></p></div></main>"; return; }
   dilDegistir(DIL);
+  if (oyunKapali()) { document.body.innerHTML = kapaliKart(); return; }
   pinCiz();
   surumIzle();
   if (vgOturum()) { girisYap(); return; }

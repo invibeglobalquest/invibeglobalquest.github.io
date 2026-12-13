@@ -160,6 +160,22 @@ function heroHTML(baslik, sayi, geri, renkli) {
     '<div class="hero-alt">' + (geri ? geriDugme() : "<span></span>") + '<div class="dil" id="dilKutu"></div></div></div>';
 }
 
+function kapaliCiz() {
+  const s = $("giris");
+  ["hazir", "oyun", "bitis"].forEach((id) => $(id).classList.add("gizli"));
+  $("ust").classList.add("gizli");
+  s.classList.remove("gizli");
+  let h = heroHTML(TL(VERI.etkinlik.ad));
+  h += '<div class="kart kapali-kart"><h2>' + ikon("bayrak") + " " + esc(t("kapaliBaslik")) + "</h2><p>" + esc(t("kapaliMetin")) + "</p>" +
+    '<a class="btn ana" href="referanslar/?dil=' + DIL + '">' + ikon("yildiz") + " " + esc(t("refLink")) + "</a>" +
+    '<p class="kapali-yaz">' + esc(t("kapaliYaz")) + "</p>" +
+    '<a class="btn ikincil" href="' + ILETISIM_TELEGRAM + '" target="_blank" rel="noopener">' + esc(t("kapaliTelegram")) + "</a></div>";
+  h += '<p class="alt-link"><a href="yonetici.html">' + ikon("kilit") + " " + esc(t("yoneticiLink")) + "</a></p>" + markaAlt();
+  s.innerHTML = h;
+  dilDugmeleri($("dilKutu"), kapaliCiz);
+  document.title = TL(VERI.etkinlik.ad) + " · Invibe Global";
+}
+
 function girisCiz() {
   const s = $("giris");
   let h = heroHTML(TL(VERI.etkinlik.ad));
@@ -1443,6 +1459,12 @@ async function yokla() {
     return;
   }
   dilDegistir(DIL);
+  // Oyunlar arası kapalı mod: hiçbir oyun akışı, sunucu yoklaması ya da konum başlamaz
+  if (oyunKapali()) {
+    if (location.search) history.replaceState(null, "", location.pathname);
+    kapaliCiz(); swKaydet(); surumIzle();
+    return;
+  }
   if (durum.takim && (!VERI.rotalar[durum.takim] || !durum.rol)) durum = {};
   // Güvenli moda geçmeden önce lider olmuş telefon: oturumu yoksa izlemeye geçer, ilerlemesi saklanır;
   // "Liderim" ile kodu girince kaldığı yerden devam eder

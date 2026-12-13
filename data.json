@@ -1,5 +1,6 @@
 {
   "etkinlik": {
+    "kapali": true,
     "elmas_gorsel": "medya/artefakt/elmas.webp",
     "ad": { "ru": "Проклятье 1001 колонны", "tr": "1001 Direğin Laneti" },
     "alt": { "ru": "Квест для 10 команд · Султанахмет", "tr": "10 takımlık quest · Sultanahmet" },

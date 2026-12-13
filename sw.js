@@ -1,10 +1,10 @@
 // Çevrimdışı destek: önce ağ (her zaman güncel), ağ yavaş/yoksa önbellek.
 // Firebase ve diğer sitelere giden isteklere dokunmaz.
-const SURUM = "kv-92";
+const SURUM = "kv-93";
 const KABUK = [
-  "./", "index.html", "style.css?v=24.12zzm", "ikonlar.js?v=24.12zzm", "common.js?v=24.12zzm", "app.js?v=24.12zzm", "data.json", "manifest.webmanifest",
+  "./", "index.html", "style.css?v=24.12zzn", "ikonlar.js?v=24.12zzn", "common.js?v=24.12zzn", "app.js?v=24.12zzn", "data.json", "manifest.webmanifest",
   "medya/logo-kucuk.png", "medya/logo-mini.webp", "medya/favicon.png",
-  "medya/artefakt/para.webp", "medya/artefakt/inci.webp", "medya/artefakt/kupe.webp", "medya/artefakt/kolye.webp", "medya/artefakt/elmas.webp", "vendor/fonts/fonts.css?v=24.12zzm",
+  "medya/artefakt/para.webp", "medya/artefakt/inci.webp", "medya/artefakt/kupe.webp", "medya/artefakt/kolye.webp", "medya/artefakt/elmas.webp", "vendor/fonts/fonts.css?v=24.12zzn",
   "vendor/fonts/cormorant-garamond-cyrillic-600-normal.woff2",  "vendor/fonts/cormorant-garamond-cyrillic-700-normal.woff2",  "vendor/fonts/cormorant-garamond-latin-600-normal.woff2",  "vendor/fonts/cormorant-garamond-latin-700-normal.woff2",  "vendor/fonts/cormorant-garamond-latin-ext-600-normal.woff2",  "vendor/fonts/cormorant-garamond-latin-ext-700-normal.woff2",  "vendor/fonts/nunito-cyrillic-400-normal.woff2",  "vendor/fonts/nunito-cyrillic-600-normal.woff2",  "vendor/fonts/nunito-cyrillic-700-normal.woff2",  "vendor/fonts/nunito-cyrillic-800-normal.woff2",  "vendor/fonts/nunito-latin-400-normal.woff2",  "vendor/fonts/nunito-latin-600-normal.woff2",  "vendor/fonts/nunito-latin-700-normal.woff2",  "vendor/fonts/nunito-latin-800-normal.woff2",  "vendor/fonts/nunito-latin-ext-400-normal.woff2",  "vendor/fonts/nunito-latin-ext-600-normal.woff2",  "vendor/fonts/nunito-latin-ext-700-normal.woff2",  "vendor/fonts/nunito-latin-ext-800-normal.woff2",
 ];
 self.addEventListener("install", (e) => {

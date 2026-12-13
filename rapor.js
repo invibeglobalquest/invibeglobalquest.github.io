@@ -203,6 +203,7 @@ async function yukle() {
   dilDegistir(q === "tr" || q === "ru" ? q : "ru");
   $("yazdirBtn").onclick = () => window.print();
   ciz();
+  if (TEK && oyunKapali()) { document.body.innerHTML = kapaliKart(); return; }
   if (TEK) { yukle(); return; }
   // tüm takımların raporu yalnız yönetici için
   $("panelLink").classList.remove("gizli");

@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zzm";
+const UYGULAMA_SURUM = "24.12zzn";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -117,6 +117,8 @@ const METIN = {
     ekBaslat: "Начать показ", ekTamEkran: "Полный экран", ekFinalVideo: "Финальное видео", ekSiralama: "Таблица команд", ekFotolar: "Фото квеста", ekFotoYok: "Ждём первые фото…",
     ekOlaylar: "Последние события", ekArtefakt: "{n} получила артефакт", ekFinal: "{n} вернулась в цистерну!", ekBasladi: "с начала квеста",
     refLink: "Наши игры и отзывы",
+    kapaliBaslik: "Игра завершена", kapaliMetin: "Спасибо всем командам! Сейчас активной игры нет — следующий квест откроется по этой же ссылке.",
+    kapaliYaz: "Хотите квест для своей команды?", kapaliTelegram: "Написать в Telegram", kapaliAnaSayfa: "На главную",
     vgLink: "Вход для видеографа", vgBaslik: "Видеограф", vgKod: "Код видеографа", vgKodHata: "Неверный код.",
     vgPinAcik: "Только для видеографа. Введите свой код — панель покажет, где сейчас каждая команда и на каком она задании.",
     vgNot: "Панель только показывает, где каждая команда и что она делает, — ничего не меняет. «Маршрут» откроет путь пешком до точки.",
@@ -225,6 +227,8 @@ const METIN = {
     ekBaslat: "Gösterimi başlat", ekTamEkran: "Tam ekran", ekFinalVideo: "Final videosu", ekSiralama: "Takım sıralaması", ekFotolar: "Quest fotoğrafları", ekFotoYok: "İlk fotoğraflar bekleniyor…",
     ekOlaylar: "Son olaylar", ekArtefakt: "{n} artefakt kazandı", ekFinal: "{n} sarnıca döndü!", ekBasladi: "başlangıçtan beri",
     refLink: "Referans oyunlar",
+    kapaliBaslik: "Oyun sona erdi", kapaliMetin: "Tüm takımlara teşekkürler! Şu an aktif bir oyun yok; bir sonraki quest yine bu adreste açılacak.",
+    kapaliYaz: "Ekibiniz için bir quest ister misiniz?", kapaliTelegram: "Telegram'dan yazın", kapaliAnaSayfa: "Ana sayfa",
     vgLink: "Videograf girişi", vgBaslik: "Videograf", vgKod: "Videograf kodu", vgKodHata: "Kod yanlış.",
     vgPinAcik: "Yalnız videograf için. Kodunuzu girin: panel her takımın şu an nerede ve hangi görevde olduğunu gösterir.",
     vgNot: "Panel yalnız gösterir: her takım nerede ve ne yapıyor. Hiçbir şeyi değiştirmez. «Yol tarifi» noktaya yürüyüş yolunu açar.",
@@ -322,6 +326,15 @@ function surumIzle() {
   setTimeout(surumKontrol, 5000);
   setInterval(surumKontrol, 5 * 60000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) surumKontrol(); });
+}
+// Kapalı mod (oyunlar arası): data.json → etkinlik.kapali = true iken oyuncu sayfaları «Oyun sona erdi» gösterir;
+// sunucuya bağlanmaz, konum almaz. Yönetici paneli, baskı ve referans sayfası açık kalır.
+const ILETISIM_TELEGRAM = "https://t.me/invibeglobalistanbul";
+function oyunKapali() { return !!(VERI && VERI.etkinlik && VERI.etkinlik.kapali === true); }
+// Basit sürüm (videograf, takım raporu): ana sayfaya yönlendiren kart
+function kapaliKart() {
+  return '<main class="kapali-sayfa"><div class="kart kapali-kart"><h2>' + esc(t("kapaliBaslik")) + "</h2><p>" + esc(t("kapaliMetin")) + "</p>" +
+    '<a class="btn ana" href="./">' + esc(t("kapaliAnaSayfa")) + "</a></div></main>";
 }
 async function veriYukle() {
   let v = null, hatalar = [], icerik = false;

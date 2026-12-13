@@ -819,3 +819,10 @@ details.tadim > summary { cursor: pointer; color: var(--altin-y); font-weight: 8
 .li-gorsel img { display: block; width: 34px; height: 34px; object-fit: contain; }
 .artefakt-kutu.kucuk .elmas-mini { flex: 0 0 auto; width: 36px; height: 36px; object-fit: contain; margin: -7px 0; }
 .ozet-koyu .elmas-ozet { display: block; width: 34px; height: 34px; object-fit: contain; margin: 4px auto 0; }
+
+/* kapalı mod (oyunlar arası) */
+.kapali-kart h2 { font-family: var(--serif); font-size: 1.7rem; display: flex; align-items: center; gap: 8px; }
+.kapali-kart p { color: var(--soluk); }
+.kapali-kart .btn { width: 100%; text-decoration: none; margin-top: 6px; }
+.kapali-yaz { margin: 18px 0 4px; font-weight: 700; color: var(--yazi) !important; }
+.kapali-sayfa { max-width: 520px; margin: 0 auto; padding: 40px 16px; }
