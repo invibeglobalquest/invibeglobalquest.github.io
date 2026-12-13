@@ -8,6 +8,8 @@ html, body { margin: 0; height: 100%; background: var(--zemin); color: var(--kre
 .kapi { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.4vmin;
   background: radial-gradient(70% 70% at 50% 30%, #2c2038 0%, transparent 70%), var(--zemin); }
 .kapi-logo { width: 22vmin; height: auto; }
+.kapi .musteri-logo { width: auto; height: 16vmin; }
+.e-ust .musteri-logo { width: auto; height: 7vmin; }
 .kapi h1 { font: 600 6vmin var(--serif); margin: 0; }
 .kapi form { display: flex; gap: 1vmin; flex-wrap: wrap; justify-content: center; }
 .kapi input { height: 6vmin; font-size: 2.6vmin; padding: 0 2vmin; border-radius: 1vmin; border: 1px solid var(--cizgi); background: var(--kart); color: var(--krem); width: 24vmin; }

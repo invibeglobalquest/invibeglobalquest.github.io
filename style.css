@@ -488,6 +488,8 @@ body.yonetici main { max-width: none; }
 .hero { overflow: hidden; }
 .hero .marka, .final-hero .marka { position: absolute; left: 14px; top: 10px; z-index: 1; }
 .hero .marka img, .final-hero .marka img { display: block; height: 38px; width: auto; }
+.hero .marka { display: flex; align-items: center; gap: 10px; }
+.musteri-rozet { background: #fff; }
 .hero { padding-top: 66px; }
 .kemer { fill: none; stroke: var(--altin); stroke-width: 1.3; pointer-events: none; }
 .hero .kemer { position: absolute; right: -6px; bottom: -70px; width: 150px; height: 225px; opacity: .5; }

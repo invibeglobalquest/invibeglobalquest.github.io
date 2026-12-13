@@ -154,7 +154,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest && e.targ
 function geriDugme() { return '<button type="button" class="hero-geri" data-geri="1">' + ikon("ok", "ters") + "<span>" + esc(t("geri")) + "</span></button>"; }
 // Geri ve RU/TR kapağın altında: iPhone'da tam ekranda üst köşeler saat/pil satırının altında kalıp dokunulamıyordu
 function heroHTML(baslik, sayi, geri, renkli) {
-  return '<div class="hero"><div class="marka"><img src="medya/logo-mini.webp" alt="Invibe Global" width="64" height="60"></div>' + kemerSVG() +
+  return '<div class="hero"><div class="marka">' + musteriLogo() + '<img src="medya/logo-mini.webp" alt="Invibe Global" width="64" height="60"></div>' + kemerSVG() +
     '<p class="hero-ust">' + esc(TL(VERI.etkinlik.alt)) + "</p>" +
     '<h1 class="hero-baslik">' + esc(baslik) + (sayi ? ' <span class="sayi">' + esc(sayi) + "</span>" : "") + '</h1><div class="altin-cizgi' + (renkli ? " takim-cizgi" : "") + '"></div>' +
     '<div class="hero-alt">' + (geri ? geriDugme() : "<span></span>") + '<div class="dil" id="dilKutu"></div></div></div>';
@@ -283,6 +283,7 @@ async function sunucudanAl(n, k) {
     takim: n, rol: "lider", oturum: k.oturum || null, duzeltme: k.duzeltme || 0, ad: k.ad || "", rota: Array.isArray(k.rota) ? k.rota : undefined,
     baslangic: k.baslangic, adimlar: k.adimlar || {}, final: k.final || null, bonus: k.bonus || {}, konumPaylas: true, sunucuda: true
   };
+  sunucuFinal = !!k.final;
   try { kucukler = (await DB.get("kucuk/" + n)) || {}; } catch (e) { kucukler = {}; }
   kucukYaz();
   durumYaz();
@@ -353,6 +354,7 @@ async function baslat() {
   durum.adimlar = {};
   durum.bonus = {};
   durum.final = null;
+  sunucuFinal = false;
   durum.rota = VERI.rotalar[durum.takim].slice();
   kucukler = {};
   kucukYaz();
@@ -376,6 +378,8 @@ function takimDegistir() {
 // kuyrukSil=false: gönderilmemiş kayıtlar yine de sunucuya gider
 function sifirlaYerel(kuyrukSil) {
   clearInterval(zamanlayici);
+  konumDurdur();
+  sunucuFinal = false;
   durum = {};
   kucukler = {};
   if (kuyrukSil) kuyruk = [];
@@ -917,6 +921,7 @@ function finaleVar() {
   if (!confirm(t("finaleVardik") + "?")) return;
   durum.final = Date.now();
   durumYaz();
+  konumDurdur();
   kuyrukEkle("PATCH", takimYolu(), { final: durum.final, guncel: durum.final });
   ekranAc();
   window.scrollTo(0, 0);
@@ -1057,7 +1062,7 @@ document.addEventListener("click", (e) => {
   };
 });
 function markaAlt() {
-  return '<div class="marka-alt"><span>' + esc(t("organizator")) + '</span><span class="rozet-logo"><img src="medya/logo-mini.webp" alt="Invibe Global" width="64" height="60"></span>' +
+  return '<div class="marka-alt">' + (musteri() ? '<span class="rozet-logo musteri-rozet">' + musteriLogo() + "</span>" : "") + "<span>" + esc(t("organizator")) + '</span><span class="rozet-logo"><img src="medya/logo-mini.webp" alt="Invibe Global" width="64" height="60"></span>' +
     '<small class="surum">v ' + UYGULAMA_SURUM + "</small></div>";
 }
 function koleksiyonHTML(acik) {
@@ -1155,7 +1160,17 @@ async function hatiraKarti() {
     kutu(t("toplamSure"), sureYaz(durum.final - durum.baslangic), W / 2 - 330);
     kutu(t("artefaktlar"), alinan + "/" + r.length, W / 2);
     kutu(t("puan"), elmasYaz(toplamPuan()), W / 2 + 330);
-    try { const logo = await resimYukle("medya/logo-kucuk.png"); const lw = 150, lh = logo.height * lw / logo.width; x.drawImage(logo, W / 2 - lw / 2, H - lh - 50, lw, lh); } catch (e) {}
+    const mu = musteri();
+    if (!mu) {
+      try { const logo = await resimYukle("medya/logo-kucuk.png"); const lw = 150, lh = logo.height * lw / logo.width; x.drawImage(logo, W / 2 - lw / 2, H - lh - 50, lw, lh); } catch (e) {}
+    } else {
+      // müşteri logosu + Invibe yan yana, aynı yükseklikte
+      const imler = [];
+      for (const s of [mu.logo, "medya/logo-kucuk.png"]) { try { imler.push(await resimYukle(s)); } catch (e) {} }
+      const lh = 130, ara = 44, gen = imler.map((im) => im.width * lh / im.height);
+      let lx = W / 2 - (gen.reduce((a, b) => a + b, 0) + ara * (imler.length - 1)) / 2;
+      imler.forEach((im, i) => { x.drawImage(im, lx, H - lh - 50, gen[i], lh); lx += gen[i] + ara; });
+    }
     const blob = await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.9));
     const ad = "1001-" + t("takim").toLowerCase() + "-" + durum.takim + ".jpg";
     const dosya = new File([blob], ad, { type: "image/jpeg" });
@@ -1261,11 +1276,19 @@ function tik() {
 }
 
 // ---------- Konum paylaşımı ----------
-let konumIzleId = null, sonGonderim = 0, sonGonderilen = null;
+let konumIzleId = null, sonGonderim = 0, sonGonderilen = null, sunucuFinal = false;
+const KONUM_AZAMI = 6 * 3600 * 1000; // başlangıçtan en çok 6 saat sonra konum izlemesi kendiliğinden durur
+// Oyun bittiyse (bu telefonda, sunucuda — ör. yedek lider telefonu bitirdiyse — ya da süre aşıldıysa) konum izlenmez
+function konumBitti() { return !!(durum.final || sunucuFinal || (durum.baslangic && Date.now() - durum.baslangic > KONUM_AZAMI)); }
+function konumDurdur() {
+  if (konumIzleId !== null && navigator.geolocation) navigator.geolocation.clearWatch(konumIzleId);
+  konumIzleId = null;
+}
 function konumBaslat() {
   // herkes hedefe uzaklığı görür; konumu sunucuya yalnızca lider gönderir
-  if (durum.konumPaylas === false || !navigator.geolocation || konumIzleId !== null || !durum.baslangic || durum.final) return;
+  if (durum.konumPaylas === false || !navigator.geolocation || konumIzleId !== null || !durum.baslangic || konumBitti()) return;
   konumIzleId = navigator.geolocation.watchPosition((p) => {
+    if (konumBitti()) { konumDurdur(); return; }
     const simdi = Date.now();
     sonKonum = { lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6), acc: Math.round(p.coords.accuracy), ts: simdi };
     const uzak = sonGonderilen ? mesafe(sonGonderilen, sonKonum) : Infinity;
@@ -1377,6 +1400,8 @@ async function yokla() {
     const [k, yn] = await Promise.all([DB.get("takimlar/" + n), DB.get("yonetim/" + n)]);
     if (durum.takim !== n || !lider()) return;
     const ot = (k && k.oturum) || null, dz = k && k.duzeltme;
+    // bu oturum sunucuda bitmişse (başka lider telefonu bitirdi) bu telefon konum göndermeyi hemen bırakır
+    if (k && k.final && ot && ot === durum.oturum) { sunucuFinal = true; konumDurdur(); }
     if (dz && dz > (durum.duzeltme || 0) && kuyruk.length === 0 && !isleniyor) { await sunucudanAl(n, k); return; }
     if (ot === null && durum.sunucuda && kuyruk.length === 0 && !isleniyor) {
       alert(t("sifirlandi"));

@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zzk";
+const UYGULAMA_SURUM = "24.12zzl";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -260,6 +260,10 @@ function bonusEtiket(bid, v) { const o = bonusOge(bid, v); return TL(bonusKaynak
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
+// İsteğe bağlı müşteri logosu: data.json → etkinlik.musteri = {"ad": "Şirket", "logo": "medya/musteri/logo.webp"}.
+// Tanımlı değilse (varsayılan) hiçbir yerde görünmez. Görünür: kapak, bitiş ekranı, paylaşım görseli, final ekranı, rapor.
+function musteri() { const m = ((VERI || {}).etkinlik || {}).musteri; return m && typeof m.logo === "string" && m.logo ? m : null; }
+function musteriLogo(sinif) { const m = musteri(); return m ? '<img src="' + esc(m.logo) + '" alt="' + esc(m.ad || "") + '" class="' + esc(sinif || "musteri-logo") + '">' : ""; }
 const $ = (id) => document.getElementById(id);
 
 // ---------- Veri ----------

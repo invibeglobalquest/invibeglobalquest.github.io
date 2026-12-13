@@ -63,7 +63,7 @@ function fotolar(n) {
 }
 
 function ustBilgi(ts) {
-  return '<header class="r-ust"><img src="medya/logo-kucuk.png" alt="Invibe Global" width="64" height="60">' +
+  return '<header class="r-ust">' + musteriLogo() + '<img src="medya/logo-kucuk.png" alt="Invibe Global" width="64" height="60">' +
     "<div><b>" + esc(TL(VERI.etkinlik.ad)) + "</b><small>" + esc([tarih(ts), DIL === "tr" ? "İstanbul · Sultanahmet" : "Стамбул · Султанахмет"].filter(Boolean).join(" · ")) + "</small></div></header>";
 }
 function altBilgi() {

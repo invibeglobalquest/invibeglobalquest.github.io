@@ -256,6 +256,8 @@ function hazir() {
   const q = new URLSearchParams(location.search).get("dil");
   dilDegistir(q === "tr" || q === "ru" ? q : "ru");
   metinler();
+  // isteğe bağlı müşteri logosu (data.json → etkinlik.musteri), Invibe logosunun önünde
+  document.querySelectorAll(".kapi-logo, .e-logo").forEach((e) => e.insertAdjacentHTML("beforebegin", musteriLogo("musteri-logo")));
   if (await yoneticiOturumu()) { hazir(); return; }
   $("pinForm").classList.remove("gizli");
   $("pinGir").focus();
