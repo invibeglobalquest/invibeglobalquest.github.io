@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zzl";
+const UYGULAMA_SURUM = "24.12zzm";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -116,6 +116,7 @@ const METIN = {
     kurallarKopyala: "Скопировать правила", kurallarGoster: "Правила базы данных (Firebase)", kurallarNot: "Firebase → Realtime Database → Rules: вставьте весь текст вместо старого и нажмите Publish. Версия 11.12: участники команды могут добавлять фото котов.", girisHata: "Не удалось войти. Проверьте интернет.",
     ekBaslat: "Начать показ", ekTamEkran: "Полный экран", ekFinalVideo: "Финальное видео", ekSiralama: "Таблица команд", ekFotolar: "Фото квеста", ekFotoYok: "Ждём первые фото…",
     ekOlaylar: "Последние события", ekArtefakt: "{n} получила артефакт", ekFinal: "{n} вернулась в цистерну!", ekBasladi: "с начала квеста",
+    refLink: "Наши игры и отзывы",
     vgLink: "Вход для видеографа", vgBaslik: "Видеограф", vgKod: "Код видеографа", vgKodHata: "Неверный код.",
     vgPinAcik: "Только для видеографа. Введите свой код — панель покажет, где сейчас каждая команда и на каком она задании.",
     vgNot: "Панель только показывает, где каждая команда и что она делает, — ничего не меняет. «Маршрут» откроет путь пешком до точки.",
@@ -223,6 +224,7 @@ const METIN = {
     kurallarKopyala: "Kuralları kopyala", kurallarGoster: "Veritabanı kuralları (Firebase)", kurallarNot: "Firebase → Realtime Database → Rules: metnin tamamını eskisinin yerine yapıştırıp Publish'e basın. 11 Aralık sürümü: takım oyuncuları kedi fotoğrafı ekleyebilir.", girisHata: "Giriş yapılamadı. İnterneti kontrol edin.",
     ekBaslat: "Gösterimi başlat", ekTamEkran: "Tam ekran", ekFinalVideo: "Final videosu", ekSiralama: "Takım sıralaması", ekFotolar: "Quest fotoğrafları", ekFotoYok: "İlk fotoğraflar bekleniyor…",
     ekOlaylar: "Son olaylar", ekArtefakt: "{n} artefakt kazandı", ekFinal: "{n} sarnıca döndü!", ekBasladi: "başlangıçtan beri",
+    refLink: "Referans oyunlar",
     vgLink: "Videograf girişi", vgBaslik: "Videograf", vgKod: "Videograf kodu", vgKodHata: "Kod yanlış.",
     vgPinAcik: "Yalnız videograf için. Kodunuzu girin: panel her takımın şu an nerede ve hangi görevde olduğunu gösterir.",
     vgNot: "Panel yalnız gösterir: her takım nerede ve ne yapıyor. Hiçbir şeyi değiştirmez. «Yol tarifi» noktaya yürüyüş yolunu açar.",
