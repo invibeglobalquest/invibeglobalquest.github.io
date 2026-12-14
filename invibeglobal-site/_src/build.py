@@ -34,6 +34,7 @@ sys.dont_write_bytecode = True  # do not leave a __pycache__ folder in the proje
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import mdlite  # noqa: E402
+import turkeymap  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument('cmd', nargs='?', default='build', choices=['build', 'new'])
@@ -60,6 +61,7 @@ S = json.loads(rd('strings.json'))
 META, UI = S['meta'], S['ui']
 STR = {'en': S['en'], 'ru': S['ru']}
 warnings, problems = [], []
+GEN_KEYS = set()   # translation keys used by generated fragments (the map), for the unused-key check
 
 # ------------------------------------------------------------------ new post scaffold
 if args.cmd == 'new':
@@ -431,7 +433,7 @@ def build_home(lang, posts):
     teaser = ''
     if len(own) >= TEASER:
         cards = ''.join(card(p, pg['path']) for p in own[:TEASER])
-        teaser = ('<section class="white blogsec" id="blog"><div class="wrap"><div class="bs-head"><div><div class="eyebrow">%s</div><h2>%s</h2></div>'
+        teaser = ('<section class="light blogsec" id="blog"><div class="wrap"><div class="bs-head"><div><div class="eyebrow">%s</div><h2>%s</h2></div>'
                   '<a class="btn line-d" href="%s"><span>%s</span><i aria-hidden="true">→</i></a></div><div class="pgrid">%s</div></div></section>') % (
             ui(lang, 'blog'), ui(lang, 'home_t'), rel(pg['path'], blog_path(lang)), ui(lang, 'all'), cards)
     ld = {'@context': 'https://schema.org', '@type': ['Organization', 'ProfessionalService'], '@id': SITE + '#org', 'name': 'InvibeGlobal',
@@ -441,8 +443,10 @@ def build_home(lang, posts):
                       'addressLocality': 'Ataşehir', 'addressRegion': 'İstanbul', 'addressCountry': 'TR'},
           'areaServed': 'TR', 'knowsLanguage': ['tr', 'en', 'ru'],
           'sameAs': ['https://www.instagram.com/invibeglobal/', 'https://www.linkedin.com/in/invibeglobal-ig-3662312b0/', 'https://t.me/invibeglobalistanbul']}
+    frag = turkeymap.render()
+    GEN_KEYS.update(re.findall(r'data-k="(\w+)"', frag))
     pg['reps'] = {'{{TITLE}}': esc(meta['title']), '{{DESC}}': esc(meta['desc']), '{{LDJSON}}': jdump(ld), '{{BLOGSEC}}': teaser,
-                  '{{OGIMG}}': SITE + 'img/og.jpg'}
+                  '{{MAP}}': translate(frag, lang), '{{OGIMG}}': SITE + 'img/og.jpg'}
     write(out_file(pg['path']), finish(rd('template.html'), pg))
 
 
@@ -710,7 +714,7 @@ def main():
     build_redirects(posts)
     # strings sanity
     used = set(re.findall(r'data-k="(\w+)"', rd('template.html') + ''.join(PARTIALS.values()))) | \
-        {'p_' + k for k in re.findall(r'data-kp="(\w+)"', rd('template.html'))} | set(re.findall(r'data-kal="(\w+)"', rd('template.html')))
+        {'p_' + k for k in re.findall(r'data-kp="(\w+)"', rd('template.html'))} | set(re.findall(r'data-kal="(\w+)"', rd('template.html'))) | GEN_KEYS
     for l in ('en', 'ru'):
         unused = sorted(set(STR[l]) - used)
         if unused:

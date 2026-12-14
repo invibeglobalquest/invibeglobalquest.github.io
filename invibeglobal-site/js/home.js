@@ -14,6 +14,12 @@ if(hasIO&&!reduce){
   $$('[data-n]').forEach(el=>{el.textContent='0';co.observe(el)});
 }
 
+/* ---------- decorative loops (map routes, orbit diagram) run only while they are on screen ---------- */
+if(hasIO&&!reduce){
+  const lo=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('live',x.isIntersecting)),{rootMargin:'120px 0px'});
+  $$('.map,.orb').forEach(el=>lo.observe(el));
+}
+
 /* ---------- contact form ---------- */
 const f=$('#f'),toast=$('#toast');let tt;
 const val=id=>($('#'+id).value||'').trim();

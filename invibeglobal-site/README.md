@@ -21,6 +21,7 @@ seçilen dil hatırlanır (`localStorage`, anahtar `ig_lang`).
 - `_src/blog/index.html`, `_src/blog/post.html` – blog liste ve yazı şablonları · `_src/partials/` – menü, mobil menü, alt bilgi (her sayfada ortak)
 - `_src/css/` (`site.css` her sayfada, `blog.css` blog sayfalarında) · `_src/js/` (`site.js`, `home.js`, `blog.js`)
 - `_src/build.py`, `_src/mdlite.py` – derleyici ve Markdown dönüştürücü (yalnızca Python 3, ek paket yok)
+- `_src/turkeymap.py`, `_src/map/turkey.json` – ana sayfadaki noktalı Türkiye haritasını üreten kod ve ülke sınırı verisi (derleme sırasında SVG olur)
 - `img/` – fotoğraflar · `logos/` – logo ve referans logoları · `fonts/` – yazı tipleri (siteye gömülü)
 - `robots.txt`, `404.html` – arama motoru ve hata sayfası (elle yazılı)
 
@@ -112,7 +113,21 @@ Başka işler:
 - **İletişim bilgileri:** telefon, e-posta, adres ve sosyal bağlantılar `_src/template.html` ve `_src/partials/footer.html` içinde,
   JSON-LD olarak da `_src/build.py` içinde geçer. Birini değiştirirken hepsini birlikte güncelleyin.
 - **Alan adı:** canonical, `hreflang`, `og:url`, RSS ve JSON-LD adresleri `_src/build.py` içindeki `SITE` değerinden gelir.
-- **Bölüm adresleri:** `#services`, `#about`, `#quest`, `#references`, `#contact` (tüm dillerde aynıdır). Blog özeti (`#blog`) ana sayfada yalnızca en az 3 yazısı olan dilde görünür.
+- **Bölüm adresleri:** `#services`, `#about`, `#turkiye`, `#quest`, `#references`, `#process`, `#contact` (tüm dillerde aynıdır). Blog özeti (`#blog`) ana sayfada yalnızca en az 3 yazısı olan dilde görünür.
+
+## Ana sayfadaki özel bölümler
+Üç bölüm ana sayfaya "etkileşimli" bir görünüm katar. Hepsi dış kütüphanesiz, saf HTML/CSS ile çalışır; hareketler yalnızca bölüm ekrandayken
+oynar ve işletim sisteminde "hareketi azalt" açıksa (veya JavaScript kapalıysa) durağan görünür.
+
+- **Türkiye haritası (`#turkiye`)**: noktalardan oluşan harita derleme sırasında `_src/turkeymap.py` ile üretilir. Şehir eklemek/taşımak için dosyanın
+  başındaki `CITIES` listesine bakın: `(çeviri anahtarı, Türkçe ad, boylam, enlem, etiket yönü, tür)`. Etiket yönü `u` (üst), `r` (sağ), `l` (sol), `b` (alt), `br` (sağ alt);
+  tür `hq` (merkez ofis, altın rengi) veya `you` ("Sizin şehriniz" noktası) olabilir. Şehir adının çevirisi `_src/strings.json` içinde olmalıdır (ana sayfadaki
+  `c1`…`c6` anahtarları gibi). Merkezden diğer noktalara rota çizgileri kendiliğinden çizilir. Ülke sınırı Natural Earth (1:110m, kamu malı,
+  naturalearthdata.com) verisinden alınmıştır. Metinler: `mp0`, `mp_t`, `mp_p`, `mp_hq`, `mp_you`, `mp_cap` anahtarları.
+- **Yaklaşım diyagramı (`#about`)**: ortada logo, çevresinde altı alan (mekân, konaklama, ulaşım, güvenlik, prodüksiyon, saha yönetimi) dönen halkalarla.
+  Alan adları `or1`…`or6` anahtarlarıdır (`_src/template.html` içinde `class="orbn"` listesi). Alan sayısını değiştirmek için ışın çizgileri (`.orb-sp`) ve
+  yüzde konumları da güncellenmelidir; 6 alanda kalmak en kolayıdır.
+- **Süreç (`#process`)**: "Nasıl çalışıyoruz" beş adım (`s1t/s1` … `s5t/s5`). Adım eklenirse `.proc` içindeki `repeat(5, …)` sayısını CSS'te güncelleyin.
 
 ## Yayına alma
 1. `_src/` hariç klasörün tüm içeriğini statik barındırmaya (GitHub Pages, Netlify, Cloudflare Pages vb.) kök dizin olarak yükleyin.
