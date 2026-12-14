@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InvibeGlobal | Türkiye'de Etkinlik Organizasyonu</title>
+<meta name="description" content="İstanbul merkezli kurumsal etkinlikler, özel etkinlikler, video prodüksiyon ve VIP transfer hizmetleri.">
+<style>
+:root{--bg:#0b0b0f;--bg2:#13131a;--fg:#f4f1ea;--mut:#a09d97;--acc:#d4a24c;--acc2:#7c5cff;--line:#26262f;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{position:fixed;inset:0 0 auto 0;z-index:10;backdrop-filter:blur(14px);background:rgba(11,11,15,.7);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:800;letter-spacing:.2em;font-size:15px}.logo b{color:var(--acc)}
+nav{display:flex;gap:28px;font-size:14px;color:var(--mut)}nav a:hover{color:var(--fg)}
+.btn{display:inline-block;padding:12px 24px;border-radius:99px;background:var(--acc);color:#111;font-weight:600;font-size:14px;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(212,162,76,.35)}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--fg)}
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:68px;background:radial-gradient(60% 50% at 80% 20%,rgba(124,92,255,.25),transparent),radial-gradient(50% 50% at 10% 90%,rgba(212,162,76,.18),transparent)}
+.hero .wrap{width:100%}
+.eyebrow{color:var(--acc);font-size:12px;letter-spacing:.25em;text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(42px,8vw,96px);line-height:1.02;letter-spacing:-.03em;font-weight:800}
+h1 span{background:linear-gradient(90deg,var(--acc),#f2d596);-webkit-background-clip:text;color:transparent}
+.hero p{max-width:560px;color:var(--mut);font-size:19px;margin:26px 0 36px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:70px}
+.stat{border-top:1px solid var(--line);padding-top:16px}.stat b{font-size:34px;display:block}.stat span{color:var(--mut);font-size:13px}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;background:var(--bg2)}
+.marq div{display:flex;gap:48px;white-space:nowrap;animation:m 28s linear infinite;color:var(--mut);letter-spacing:.2em;font-size:13px}
+@keyframes m{to{transform:translateX(-50%)}}
+section{padding:110px 0}
+h2{font-size:clamp(30px,4.5vw,54px);letter-spacing:-.02em;line-height:1.1;margin-bottom:18px}
+.lead{color:var(--mut);max-width:620px;font-size:18px}
+.grid{display:grid;gap:20px;margin-top:50px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:.25s}
+.card:hover{border-color:var(--acc);transform:translateY(-4px)}
+.card .n{color:var(--acc);font-size:13px;letter-spacing:.2em}
+.card h3{margin:12px 0 10px;font-size:21px}.card p{color:var(--mut);font-size:15px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tags i{font-style:normal;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 12px;color:var(--mut)}
+.ph{aspect-ratio:4/3;border-radius:var(--r);background:linear-gradient(135deg,#1c1830,#2a1f10);display:grid;place-items:center;color:var(--mut);font-size:12px;letter-spacing:.2em;border:1px dashed var(--line)}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}.alt .card{background:var(--bg)}
+.steps{counter-reset:s}.steps .card::before{counter-increment:s;content:"0" counter(s);color:var(--acc);font-size:42px;font-weight:800;display:block}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.contact dl dt{color:var(--acc);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-top:22px}
+.contact dl dd{font-size:18px}
+form{display:grid;gap:14px}
+input,textarea,select{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--fg);font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+footer{border-top:1px solid var(--line);padding:50px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+@media(max-width:860px){nav{display:none}.g3,.g2,.g4,.contact{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+.rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="#" class="logo">INVIBE<b>GLOBAL</b></a>
+  <nav><a href="#hizmetler">Hizmetler</a><a href="#hakkimizda">Hakkımızda</a><a href="#surec">Süreç</a><a href="#blog">Blog</a><a href="#iletisim">İletişim</a></nav>
+  <a href="#iletisim" class="btn">Brief Gönder</a>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div class="eyebrow">İstanbul · Moskova · Dubai · Ankara</div>
+  <h1>Türkiye'de <span>etkinlik</span><br>organizasyonu.</h1>
+  <p>İstanbul merkezli kurumsal etkinlikler, özel etkinlikler ve video prodüksiyon konusunda deneyimli profesyonellerden oluşan yaratıcı bir ekibiz.</p>
+  <div class="cta"><a href="#hizmetler" class="btn">Hizmetleri keşfet</a><a href="#iletisim" class="btn ghost">Projenizi konuşalım</a></div>
+  <div class="stats">
+    <div class="stat"><b data-n="4">0</b><span>yıllık tecrübe</span></div>
+    <div class="stat"><b data-n="100">0</b><span>+ etkinlik</span></div>
+    <div class="stat"><b data-n="98">0</b><span>% müşteri memnuniyeti</span></div>
+    <div class="stat"><b data-n="4">0</b><span>ülkede hizmet</span></div>
+  </div>
+</div></div>
+
+<div class="marq"><div><span>KURUMSAL</span><span>GALA</span><span>FESTİVAL</span><span>KONFERANS</span><span>VİDEO</span><span>VIP TRANSFER</span><span>SERGİ</span><span>KONSER</span><span>KURUMSAL</span><span>GALA</span><span>FESTİVAL</span><span>KONFERANS</span><span>VİDEO</span><span>VIP TRANSFER</span><span>SERGİ</span><span>KONSER</span></div></div>
+
+<section id="hakkimizda"><div class="wrap">
+  <div class="eyebrow">Neden Biz</div>
+  <h2>Bir etkinliği bitiririz,<br>ama hissini bitirmeyiz.</h2>
+  <p class="lead">Gizliliğe saygı duyar, teslim tarihlerine riayet eder ve sonuçtan her zaman emin oluruz. Mimar, prodüksiyon uzmanı ve organizatör tek bir masada buluşur.</p>
+  <div class="grid g3">
+    <div class="card rv"><div class="n">01</div><h3>Türkiye ve BAE Uzmanları</h3><p>Türkiye ve BAE'deki medya prodüksiyon süreçlerini biliyor, güvenilir yerel ortaklarla çalışıyoruz. Düzinelerce organizatörle uğraşmanıza gerek yok.</p></div>
+    <div class="card rv"><div class="n">02</div><h3>Çok Dilli İletişim</h3><p>Çalıştığımız ülkenin dilini, Rusçayı ve İngilizceyi konuşuyoruz. İletişim zincirinde zorluk yaşanmaz.</p></div>
+    <div class="card rv"><div class="n">03</div><h3>Anahtar Teslim Tam Döngü</h3><p>Senaryo yazımından sahne inşasına, online yayına kadar yaratıcı, teknik ve lojistik her şeyi yapan tam kadrolu bir ekibiz.</p></div>
+  </div>
+</div></section>
+
+<section id="hizmetler" class="alt"><div class="wrap">
+  <div class="eyebrow">Hizmetler</div>
+  <h2>Hizmetlerimiz</h2>
+  <p class="lead">Bir sonraki etkinliğinizde ihtiyacınız olan her şey. Hepsini aynı dille konuşuruz.</p>
+  <div class="grid g2">
+    <div class="card rv"><div class="ph">GÖRSEL</div><h3>Video Prodüksiyon</h3><p>Karakter ve mekan bulma, senaryo, çekim, montaj ve grafik dahil tam döngü video prodüksiyon.</p><div class="tags"><i>Prodüksiyon</i><i>Çekim</i><i>Montaj</i></div></div>
+    <div class="card rv"><div class="ph">GÖRSEL</div><h3>Kurumsal Etkinlikler</h3><p>Kurumsal geziler, gala geceleri, konferanslar, sergiler ve daha fazlası.</p><div class="tags"><i>Kurumsal</i><i>Gala</i><i>Konferans</i></div></div>
+    <div class="card rv"><div class="ph">GÖRSEL</div><h3>Özel Etkinlikler</h3><p>Doğum günü, evlilik teklifi, bekarlığa veda partisi. Özel etkinliğinizi unutulmaz kılıyoruz.</p><div class="tags"><i>Özel</i><i>Kutlama</i><i>Deneyim</i></div></div>
+    <div class="card rv"><div class="ph">GÖRSEL</div><h3>VIP Transfer ve Kişisel Güvenlik</h3><p>Sizin ve misafirleriniz için üst düzey konfor ve güvenlik: şoförlü araçlar, yatlar, helikopter ve uçak.</p><div class="tags"><i>VIP</i><i>Güvenlik</i><i>Lojistik</i></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">Kurumsal Formatlar</div>
+  <h2>Markanız için çalışan<br>bir iş izlenimi.</h2>
+  <div class="grid g3">
+    <div class="card rv"><h3>Kurumsal Geziler</h3><p>Lojistik, konaklama, transfer, protokol ve eğlence organizasyonu.</p></div>
+    <div class="card rv"><h3>İş Yemekleri ve Partiler</h3><p>VIP misafirlerle özel akşam yemeklerinden büyük gala gecelerine.</p></div>
+    <div class="card rv"><h3>Tören ve Ödül Geceleri</h3><p>Çevrimiçi ya da yüz yüze, senaryodan yayına her şey.</p></div>
+    <div class="card rv"><h3>Konferans ve Seminerler</h3><p>Teknik ekipman, platform, konuşmacı, moderasyon ve online bağlantı.</p></div>
+    <div class="card rv"><h3>Sergi ve Festivaller</h3><p>Stand tasarımından animasyona ve katılımcı kaydına kadar.</p></div>
+    <div class="card rv"><h3>Atölye ve Eğitimler</h3><p>Etkileşim, katılım, sonuç. Kusursuz teknik uygulama.</p></div>
+  </div>
+</div></section>
+
+<section id="surec" class="alt"><div class="wrap">
+  <div class="eyebrow">Süreç</div>
+  <h2>Fikirden sahneye üç perde.</h2>
+  <div class="grid g3 steps">
+    <div class="card rv"><h3>Brief ve Kapsam</h3><p>Hedefleri, içeriği ve ihtiyaçları belirliyoruz. Mekan seçiminden lojistik ve bütçeye tüm detayları üstleniyoruz.</p></div>
+    <div class="card rv"><h3>Kreatif ve Planlama</h3><p>Konsept, senaryo, tasarım ve ekip planı hazırlanır, onayınıza sunulur.</p></div>
+    <div class="card rv"><h3>Uygulama ve Tamamlama</h3><p>Sahada her şeyi yönetir, sonrasında raporlarız. Siz güvenin, biz gerçekleştirelim.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">Invibe Secure</div>
+  <h2>Etkinlik güvenliği.</h2>
+  <p class="lead">Huzur, başarılı bir etkinliğin anahtarıdır. Stresiz organizasyon, tavizsiz güvenlik.</p>
+  <div class="grid g4">
+    <div class="card rv"><h3>Lisanslı güvenlik</h3></div><div class="card rv"><h3>Nöbetçi kurtarıcılar</h3></div>
+    <div class="card rv"><h3>Sahada tıbbi destek</h3></div><div class="card rv"><h3>Tahliye planı ve acil durum protokolleri</h3></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="eyebrow">Ortaklar</div>
+  <h2>Güçlü iş ortakları.</h2>
+  <div class="grid g2">
+    <div class="card rv"><h3>M&amp;Y Danışmanlık</h3><p>InvibeGlobal, Orta Asya ve Rusya'da geniş danışmanlık hizmetleri sunan M&amp;Y Danışmanlık'ın iştirakidir.</p></div>
+    <div class="card rv"><h3>Blackpeacegrup</h3><p>Konser güvenliği, yakın koruma, VIP transfer ve kişisel danışmanlık sunan bağlı şirketimiz.</p></div>
+  </div>
+</div></section>
+
+<section id="blog"><div class="wrap">
+  <div class="eyebrow">Blog</div>
+  <h2>Son haberler</h2>
+  <div class="grid g3">
+    <a class="card rv" href="#"><div class="n">2026-09-17</div><h3>Event and MICE Services in Turkey</h3><p>Turkey is a leading destination for corporate events and MICE programs. Istanbul offers world-class venues…</p></a>
+    <a class="card rv" href="#"><div class="n">2026-07-20</div><h3>İstanbul'da Kurumsal Etkinlikte Sürdürülebilirlik</h3><p>Sıfır atık, kağıtsız operasyonlar ve yeşil lojistik uygulamaları.</p></a>
+    <a class="card rv" href="#"><div class="n">2026-07-20</div><h3>Luxury Lifestyle ve Boğaz Turu Deneyimi</h3><p>Özel yat kiralama ve VIP etkinlik deneyimleri.</p></a>
+  </div>
+</div></section>
+
+<section id="iletisim" class="alt"><div class="wrap contact">
+  <div>
+    <div class="eyebrow">İletişim</div>
+    <h2>Bize bir fikir verin, size bir anı verelim.</h2>
+    <p class="lead">Brief, taslak veya sadece bir his. 24 saat içinde döneceğiz.</p>
+    <dl>
+      <dt>Stüdyo</dt><dd>Rasimpaşa Mah. Halitağa Cad. Uzunal İş Hanı, Kadıköy / İstanbul</dd>
+      <dt>Telefon</dt><dd><a href="tel:+905330189770">+90 533 018 97 70</a></dd>
+      <dt>E-posta</dt><dd><a href="mailto:i@invibeglobal.ru">i@invibeglobal.ru</a></dd>
+      <dt>Sosyal</dt><dd><a href="https://www.instagram.com/invibeglobal/">Instagram</a> · <a href="https://www.linkedin.com/in/invibeglobal-ig-3662312b0/">LinkedIn</a></dd>
+    </dl>
+  </div>
+  <!-- Form: mailto ile çalışır. İleride Formspree vb. bir servise bağlanabilir. -->
+  <form action="mailto:i@invibeglobal.ru" method="post" enctype="text/plain">
+    <input name="Ad" placeholder="Adınız" required>
+    <input name="E-posta" type="email" placeholder="E-posta" required>
+    <select name="Konu"><option>Kurumsal Etkinlik</option><option>Özel Etkinlik</option><option>Video Prodüksiyon</option><option>VIP Transfer</option></select>
+    <textarea name="Mesaj" rows="5" placeholder="Projenizi kısaca anlatın"></textarea>
+    <button class="btn" type="submit">Brief Gönder</button>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><div class="logo">INVIBE<b>GLOBAL</b></div><p style="margin-top:8px">İstanbul merkezli etkinlik organizasyonu.</p></div>
+  <div>© 2026 Invibe Global. Tüm hakları saklıdır.</div>
+</div></footer>
+
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-n]').forEach(el=>{const t=+el.dataset.n;let c=0;const s=Math.max(1,t/40);const i=setInterval(()=>{c=Math.min(t,c+s);el.textContent=Math.round(c);if(c>=t)clearInterval(i)},30)});
+</script>
+</body>
+</html>
