@@ -34,8 +34,9 @@ a{color:inherit;text-decoration:none}
 .glass:hover{background:rgba(255,255,255,.35)}
 /* hero */
 .hero{position:relative;height:100vh;min-height:620px;background:#000;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
-.hero video{position:absolute;left:0;top:0;width:100%;height:76%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 20%,transparent 50%,#000 78%)}
+.hero{background:#000 url(img/hero.jpg) center/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.35) 40%,rgba(0,0,0,.78))}
+.hero .mark{position:absolute;z-index:1;left:50%;top:42%;transform:translate(-50%,-50%);width:min(34vw,340px);filter:drop-shadow(0 20px 60px rgba(228,108,245,.45))}
 .hero .wrap{position:relative;z-index:2;padding-bottom:56px;width:100%}
 .hero h1{font-weight:300;font-size:clamp(26px,3.4vw,48px);line-height:1.12;letter-spacing:-.02em;max-width:760px}
 .hero h1 em{font-style:normal;color:var(--pink)}
@@ -48,8 +49,7 @@ h2{font-weight:300;font-size:clamp(28px,4vw,52px);letter-spacing:-.025em;line-he
 h2 em{font-style:normal;color:var(--pink2)}.dark h2 em{color:var(--pink)}
 .lead{color:var(--mut);font-size:18px;max-width:640px;margin-top:16px}.dark .lead{color:#a6a4ab}
 .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--pink2);margin-bottom:16px;font-weight:600}.dark .eyebrow{color:var(--pink)}
-.stats{display:flex;justify-content:center;gap:clamp(24px,7vw,110px);flex-wrap:wrap;padding:36px 0;font-size:clamp(15px,1.8vw,24px);letter-spacing:.04em;text-transform:uppercase;font-weight:300}
-.stats span:nth-child(2){color:#7c5cff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:30px 0 10px;text-align:center}.stats b{display:block;font-weight:300;font-size:clamp(40px,6vw,84px);line-height:1;letter-spacing:-.03em;font-style:normal}.stats b i{font-style:normal}.stats b u{text-decoration:none;color:var(--pink2)}.stats span{display:block;margin-top:10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
 .statement{text-align:center;max-width:760px;margin:0 auto 54px;font-size:clamp(22px,2.6vw,34px);font-weight:300;color:var(--pink2);line-height:1.3}
 .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .ph{position:relative;overflow:hidden;border-radius:var(--r);background:linear-gradient(145deg,#e9e6ee,#efe4f2);display:grid;place-items:center;color:#a49fae;font-size:11px;letter-spacing:.22em}
@@ -118,11 +118,12 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--pink);border-col
 footer{background:#000;color:#8d8b92;padding:36px 0;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
 footer img{height:34px;vertical-align:middle;margin-right:10px}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:50px}.tc{border-radius:var(--r);overflow:hidden;background:var(--paper)}.tc .ph{border-radius:0;aspect-ratio:4/5;font-size:54px;letter-spacing:.05em;font-weight:300;color:var(--pink2);background:linear-gradient(145deg,#ece6f3,#f4e3f7)}.tc .b{padding:20px 22px 26px}.tc h3{font-weight:500;font-size:20px}.tc p{color:var(--pink2);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
 .gr{margin-top:56px}.gr h3{font-weight:500;font-size:16px;margin-bottom:16px;color:var(--mut)}.grt{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.grt img{flex:0 0 190px;width:190px;height:142px;object-fit:cover;border-radius:14px;scroll-snap-align:start}
 .gal{columns:4;column-gap:16px;margin-top:50px}.gal img{width:100%;display:block;border-radius:18px;margin-bottom:16px;break-inside:avoid;background:#e9e6ee}
 .rv{opacity:0;transform:translateY(26px);transition:.8s}.rv.in{opacity:1;transform:none}
-@media(max-width:900px){.gal{columns:2}.links{display:none}.photos,.cards,.steps{grid-template-columns:1fr 1fr}.ap,.qbox,.contact{grid-template-columns:1fr}.ap div:nth-child(even){padding-left:0;border-left:0}.ap div::before{left:0!important}.row{grid-template-columns:1fr;gap:6px}form{grid-template-columns:1fr}.nr .lang{display:none}section{padding:80px 0}}
-@media(max-width:560px){.gal{columns:1}.photos,.cards,.steps{grid-template-columns:1fr}.photos .ph:nth-child(even){margin-top:0}.brand span{display:none}}
+@media(max-width:900px){.team{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr);gap:34px 10px}.gal{columns:2}.links{display:none}.photos,.cards,.steps{grid-template-columns:1fr 1fr}.ap,.qbox,.contact{grid-template-columns:1fr}.ap div:nth-child(even){padding-left:0;border-left:0}.ap div::before{left:0!important}.row{grid-template-columns:1fr;gap:6px}form{grid-template-columns:1fr}.nr .lang{display:none}section{padding:80px 0}}
+@media(max-width:560px){.team{grid-template-columns:1fr}.gal{columns:1}.photos,.cards,.steps{grid-template-columns:1fr}.photos .ph:nth-child(even){margin-top:0}.brand span{display:none}}
 </style>
 </head>
 <body>
@@ -137,7 +138,7 @@ footer img{height:34px;vertical-align:middle;margin-right:10px}
 </nav>
 
 <header class="hero">
-  <video id="vid" autoplay muted playsinline preload="auto" poster="media/poster.jpg"><source src="media/intro.mp4" type="video/mp4"></video>
+  <img class="mark" src="logos/globe.png" alt="InvibeGlobal">
   <div class="wrap">
     <h1><span data-k="h1">Türkiye'nin her şehrinde, dünya standartlarında organizasyon.</span></h1>
     <p data-k="h2">Lansman, kongre ve kurumsal programlar. Tek ekip, tek muhatap.</p>
@@ -147,7 +148,12 @@ footer img{height:34px;vertical-align:middle;margin-right:10px}
 
 <main>
 <section class="white" style="padding-bottom:70px"><div class="wrap">
-  <div class="stats rv"><span data-k="st1">4+ yıl tecrübe</span><span data-k="st2">4 lokasyon</span><span>TR · EN · RU</span></div>
+  <div class="stats rv">
+    <div><b><i data-n="500">0</i><u>+</u></b><span data-k="sa1">Katılımcı</span></div>
+    <div><b><i data-n="98">0</i><u>%</u></b><span data-k="sa2">Müşteri memnuniyeti</span></div>
+    <div><b><i data-n="4">0</i><u>+</u></b><span data-k="sa3">Yıllık tecrübe</span></div>
+    <div><b><i data-n="4">0</i><u>+</u></b><span data-k="sa4">Ülkede hizmet</span></div>
+  </div>
   <p class="statement rv" data-k="stm">Fikirden sahneye, tek ekiple. Her ölçekte, her şehirde.</p>
   <div class="photos">
     <div class="ph rv" data-img="foto-1">GÖRSEL</div><div class="ph rv" data-img="foto-2">GÖRSEL</div><div class="ph rv" data-img="foto-3">GÖRSEL</div>
@@ -219,6 +225,13 @@ footer img{height:34px;vertical-align:middle;margin-right:10px}
   <div class="win rv"><div class="bar"><i></i><i></i><i></i><u class="mono">questinvibe.com</u></div><div class="ph" data-img="quest">GÖRSEL</div></div>
 </div></section>
 
+<section id="ekip" class="white"><div class="wrap">
+  <div class="eyebrow" data-k="tm0">Ekibimiz</div>
+  <h2 data-k="tm_t">Etkinliğin arkasındaki ekip.</h2>
+  <p class="lead" data-k="tm_p">Mimar, prodüksiyon uzmanı ve organizatör tek bir masada buluşur.</p>
+  <div class="team" id="team"></div>
+</div></section>
+
 <section id="referans" class="light"><div class="wrap">
   <div class="eyebrow" data-k="rf0">Referanslar</div>
   <h2 data-k="rf_t">Bize güvenen markalar.</h2>
@@ -269,7 +282,7 @@ footer img{height:34px;vertical-align:middle;margin-right:10px}
 </div></footer>
 
 <script>
-const EN={gr_t:"Samples from group programs",gl0:"Projects",gl_t:"Moments from our events.",gl_p:"From programs we delivered in different cities of Turkey.",n1:"Services",n2:"Approach",n3:"Invibe Quest",n4:"References",n5:"Contact",cta:"Get in touch",
+const EN={sa1:"Participants",sa2:"Client satisfaction",sa3:"Years of experience",sa4:"Countries served",tm0:"Our team",tm_t:"The team behind every event.",tm_p:"An architect, a production specialist and an organizer around one table.",gr_t:"Samples from group programs",gl0:"Projects",gl_t:"Moments from our events.",gl_p:"From programs we delivered in different cities of Turkey.",n1:"Services",n2:"Approach",n3:"Invibe Quest",n4:"References",n5:"Contact",cta:"Get in touch",
 h1:"World-class events in every city of Turkey.",h2:"Launches, congresses and corporate programs. One team, one point of contact.",hb1:"Our services",hb2:"Invibe Quest",
 st1:"4+ years of experience",st2:"4 locations",stm:"From idea to stage with one team. At any scale, in any city.",
 ap0:"Our approach",ap_t:"One request, full-scope delivery.",ap_p:"Whatever the client needs, we take every action required: venue, hotels, transfers, security, production and on-site management.",
@@ -281,7 +294,7 @@ rf0:"References",rf_t:"Brands that trust us.",rf_p:"+ confidential private event
 s1t:"Brief",s1:"Tell us what you need. We reply within 24 hours.",s2t:"Proposal and program",s2:"We prepare a clear proposal covering city, venue, program and budget.",s3t:"Delivery",s3:"We run the whole team on site and report afterwards.",
 ct_t:"Tell us about your project.",i2:"Studio",i3:"Phone / WhatsApp / Telegram",l1:"Full name",l2:"Company",l3:"Phone / Telegram",l4:"Request type",l5:"Duration",l6:"City",l7:"Number of guests",l8:"Date (approx.)",l9:"Your request",m4:"Send",ft:"All rights reserved.",
 o1:"Launch",o2:"Congress / Conference",o3:"Corporate program",o4:"City quest (Invibe Quest)",o5:"VIP transfer / Security",o6:"Video production",o7:"Other",o8:"Not decided yet",o9:"1 day",o10:"3 days",o11:"4 days",o12:"1 week",o13:"Custom"};
-const RU={gr_t:"Примеры групповых программ",gl0:"Проекты",gl_t:"Кадры с наших мероприятий.",gl_p:"Из программ, которые мы провели в разных городах Турции.",n1:"Услуги",n2:"Подход",n3:"Invibe Quest",n4:"Референсы",n5:"Контакты",cta:"Связаться",
+const RU={sa1:"Участников",sa2:"Удовлетворённость клиентов",sa3:"Лет опыта",sa4:"Стран обслуживания",tm0:"Наша команда",tm_t:"Команда, которая стоит за каждым мероприятием.",tm_p:"Архитектор, специалист по продакшну и организатор за одним столом.",gr_t:"Примеры групповых программ",gl0:"Проекты",gl_t:"Кадры с наших мероприятий.",gl_p:"Из программ, которые мы провели в разных городах Турции.",n1:"Услуги",n2:"Подход",n3:"Invibe Quest",n4:"Референсы",n5:"Контакты",cta:"Связаться",
 h1:"Мероприятия мирового уровня в любом городе Турции.",h2:"Запуски, конгрессы и корпоративные программы. Одна команда, один контакт.",hb1:"Наши услуги",hb2:"Invibe Quest",
 st1:"4+ года опыта",st2:"4 локации",stm:"От идеи до сцены одной командой. Любого масштаба, в любом городе.",
 ap0:"Наш подход",ap_t:"Один запрос — полный цикл.",ap_p:"Какой бы ни была задача, мы берём на себя всё необходимое: площадка, проживание, трансфер, охрана, продакшн и управление на месте.",
@@ -305,7 +318,6 @@ function fill(el,base,done){const ex=['jpg','jpeg','png','webp'];let i=0;const i
  im.onload=()=>{el.appendChild(im);done&&done()};im.onerror=()=>{if(++i<ex.length)im.src=base+'.'+ex[i]};im.src=base+'.'+ex[0]}
 document.querySelectorAll('[data-img]').forEach(el=>fill(el,'img/'+el.dataset.img,()=>{el.childNodes[0].nodeType===3&&(el.childNodes[0].textContent='')}));
 document.querySelectorAll('[data-logo]').forEach(el=>fill(el,'logos/'+el.dataset.logo,()=>{const n=el.querySelector('.nm');n&&(n.style.display='none')}));
-const v=document.getElementById('vid');v.addEventListener('ended',()=>{v.pause()});v.play&&v.play().catch(()=>{});
 /* form */
 function msg(){const o=x=>x.options[x.selectedIndex].text;
  return `InvibeGlobal\n${fn.value} · ${fc.value}\n${fp.value} ${fe.value}\n${o(ft)} | ${o(fk)}\n${fcity.value} | ${fg.value} | ${fd.value}\n${fm.value}`}
@@ -315,6 +327,17 @@ const tg=()=>'https://t.me/+905330189770?text='+encodeURIComponent(msg());
 const ok=()=>f.reportValidity();
 swa.onclick=()=>{ok()&&open(wa(),'_blank')};stg.onclick=()=>{ok()&&open(tg(),'_blank')};sml.onclick=()=>{ok()&&(location.href=mailto())};
 sall.onclick=()=>{if(!ok())return;open(wa(),'_blank');const a=document.createElement('a');a.href=mailto();a.click()};
+/* ekip listesi: yeni kişi eklemek için bu diziye satır ekleyin; fotoğraf img/ekip-<foto>.jpg */
+const TEAM=[{name:'Okay Yıldız',role:'founder',foto:'okay'}];
+const ROLE={tr:{founder:'Kurucu'},en:{founder:'Founder'},ru:{founder:'Основатель'}};
+const tm=document.getElementById('team');
+TEAM.forEach(p=>{const d=document.createElement('div');d.className='tc rv';const ini=p.name.split(' ').map(x=>x[0]).join('');
+ d.innerHTML=`<div class="ph" data-img="ekip-${p.foto}">${ini}</div><div class="b"><h3>${p.name}</h3><p data-role="${p.role}"></p></div>`;tm.appendChild(d);fill(d.querySelector('.ph'),'img/ekip-'+p.foto,()=>{const ph=d.querySelector('.ph');ph.childNodes[0].nodeType===3&&(ph.childNodes[0].textContent='')})});
+function setRoles(l){document.querySelectorAll('[data-role]').forEach(e=>e.textContent=ROLE[l][e.dataset.role])}
+setRoles(document.documentElement.lang);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setRoles(b.dataset.l)));
+const co=new IntersectionObserver(e=>e.forEach(x=>{if(!x.isIntersecting)return;co.unobserve(x.target);const t=+x.target.dataset.n;let c=0;const st=Math.max(1,t/50);const iv=setInterval(()=>{c=Math.min(t,c+st);x.target.textContent=Math.round(c);if(c>=t)clearInterval(iv)},28)}),{threshold:.4});
+document.querySelectorAll('[data-n]').forEach(el=>co.observe(el));
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
