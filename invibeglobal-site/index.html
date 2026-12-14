@@ -8,7 +8,7 @@
 <meta name="description" content="Türkiye'nin her şehrinde lansman, kongre ve kurumsal programlar. Tek ekip, tek muhatap. InvibeGlobal, Istanbul.">
 <link rel="icon" href="logos/globe.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0a0a0d;--paper:#f4f3f1;--pink:#e46cf5;--pink2:#b83ad1;--mut:#6d6b72;--line:#e2e0dc;--r:22px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -125,6 +125,70 @@ footer img{height:34px;vertical-align:middle;margin-right:10px}
 .rv{opacity:0;transform:translateY(26px);transition:.8s}.rv.in{opacity:1;transform:none}
 @media(max-width:900px){.team{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr);gap:34px 10px}.gal{columns:2}.links{display:none}.photos,.cards,.steps{grid-template-columns:1fr 1fr}.ap,.qbox,.contact{grid-template-columns:1fr}.ap div:nth-child(even){padding-left:0;border-left:0}.ap div::before{left:0!important}.row{grid-template-columns:1fr;gap:6px}form{grid-template-columns:1fr}.nr .lang{display:none}section{padding:80px 0}}
 @media(max-width:560px){.team{grid-template-columns:1fr}.gal{columns:1}.photos,.cards,.steps{grid-template-columns:1fr}.photos .ph:nth-child(even){margin-top:0}.brand span{display:none}}
+
+/* ===== premium MICE redesign ===== */
+:root{--r:6px;--gold:#c9a96e;--serif:"Fraunces",Georgia,serif}
+body{background:#fff;letter-spacing:-.003em}
+.nav{top:14px;left:50%;right:auto;transform:translateX(-50%);width:min(1180px,calc(100% - 28px));height:58px;background:rgba(12,12,16,.55);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.12);box-shadow:none;color:#fff}
+.nav .links a{color:rgba(255,255,255,.78)}.nav .links a:hover{color:#fff}
+.nav .lang button{color:rgba(255,255,255,.6)}.nav .lang button.on{background:#fff;color:#111}
+.nav .pill{background:#fff;color:#111}.nav .pill i{background:#111;color:#fff}.nav .pill:hover{background:var(--pink)}
+.brand b{color:var(--pink)}
+h1,h2{font-family:var(--serif);font-weight:300;letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.4vw,60px);line-height:1.08}
+h2 em,h1 em{font-style:italic;font-weight:300}
+.eyebrow{display:flex;align-items:center;gap:14px;letter-spacing:.24em;font-size:11px;color:#8a8790}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+.dark .eyebrow{color:#a6a4ab}
+.hero{height:100svh;min-height:680px}
+.hero::after{background:linear-gradient(180deg,rgba(6,6,10,.55) 0,rgba(6,6,10,.25) 35%,rgba(6,6,10,.88) 100%),radial-gradient(70% 60% at 0 100%,rgba(6,6,10,.7),transparent)}
+.hero .wrap{padding-bottom:150px}
+.hero .tag{display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.85);margin-bottom:28px}
+.hero .tag i{width:34px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(40px,6.4vw,100px);line-height:1;letter-spacing:-.03em;max-width:1000px;font-weight:300}
+.hero h1 em{color:#fff;opacity:.92}
+.hero p{font-size:clamp(16px,1.3vw,19px);max-width:520px;opacity:.78;margin:28px 0 36px}
+.glass{border-radius:99px;border:1px solid rgba(255,255,255,.35);background:transparent;padding:15px 30px;letter-spacing:.01em}
+.glass:hover{background:rgba(255,255,255,.14)}
+.glass.solid{background:#fff;color:#111;border-color:#fff}.glass.solid:hover{background:var(--pink);border-color:var(--pink)}
+.hbar{position:absolute;z-index:2;left:0;right:0;bottom:0;border-top:1px solid rgba(255,255,255,.18);padding:22px 0;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.hbar .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:0;position:static}
+.hbar .mono{letter-spacing:.08em;text-transform:none;opacity:.7}
+section{padding:130px 0}
+.band{padding:70px 0;background:#0a0a0d}
+.band .stats{padding:0;gap:0}
+.band .stats>div{padding:10px 24px;border-left:1px solid #26262f}.band .stats>div:first-child{border-left:0}
+.band .stats b{font-family:var(--serif);font-weight:300;font-size:clamp(46px,6vw,88px);color:#fff}
+.band .stats b u{color:var(--gold)}
+.band .stats span{color:#8a8790;letter-spacing:.22em;font-size:11px}
+.statement{font-family:var(--serif);font-weight:300;font-style:italic;color:var(--ink);max-width:880px;font-size:clamp(26px,3.2vw,46px);line-height:1.2}
+.photos{gap:14px}.photos .ph{aspect-ratio:3/4}
+.light{background:#f6f4f0}
+.dark.tex{background:radial-gradient(60% 50% at 85% 0,rgba(201,169,110,.10),transparent),radial-gradient(40% 40% at 0 100%,rgba(228,108,245,.08),transparent),#0a0a0d}
+.ap h3{font-family:var(--serif);font-weight:300}
+.ap div::before{background:var(--gold)}
+.cards{gap:30px 24px}
+.card{background:transparent;border-radius:0;overflow:visible}
+.card:hover{transform:none;box-shadow:none}
+.card .ph{aspect-ratio:4/3;border-radius:var(--r);transition:.5s}
+.card .ph img{transition:transform 1s}.card:hover .ph img{transform:scale(1.05)}
+.card .b{padding:22px 0 0;border-top:0}
+.card .n{color:var(--gold)}
+.card h3{font-family:var(--serif);font-weight:400;font-size:25px}
+.rows .row b{color:var(--gold);font-family:var(--serif);font-weight:300}
+.row h3{font-family:var(--serif);font-weight:400;font-size:24px}
+.quest{background:radial-gradient(70% 90% at 90% 50%,rgba(184,58,209,.38),transparent),linear-gradient(135deg,#120b1d,#08080b)}
+.win{border-radius:10px}
+.btn2,.pill{border-radius:99px}
+.rf{border-radius:var(--r);border:1px solid var(--line)}
+.step{border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.step h3{font-family:var(--serif);font-weight:400;font-size:26px}
+.step span{color:var(--gold)}
+input,textarea,select{border-radius:8px}
+footer{padding:56px 0}
+.gal img,.grt img{border-radius:var(--r)}
+@media(max-width:560px){.hbar{display:none}.hero .wrap{padding-bottom:70px}}
+@media(max-width:900px){.nav{height:54px}.hero .wrap{padding-bottom:120px}.band .stats>div{border-left:0;padding:18px 10px}.hbar span:nth-child(n+4){display:none}section{padding:90px 0}}
 </style>
 </head>
 <body>
@@ -140,20 +204,25 @@ footer img{height:34px;vertical-align:middle;margin-right:10px}
 
 <header class="hero">
   <div class="wrap">
-    <h1><span data-k="h1">Türkiye'nin her şehrinde, dünya standartlarında organizasyon.</span></h1>
+    <div class="tag"><i></i><span data-k="he">MICE · Toplantı, Teşvik, Kongre, Etkinlik</span></div>
+    <h1 data-k="h1">Türkiye'nin her şehrinde, <em>dünya standartlarında</em> organizasyon.</h1>
     <p data-k="h2">Lansman, kongre ve kurumsal programlar. Tek ekip, tek muhatap.</p>
-    <div class="btns"><a class="glass" href="#hizmetler" data-k="hb1">Hizmetlerimiz</a><a class="glass" href="#quest" data-k="hb2">Invibe Quest</a></div>
+    <div class="btns"><a class="glass solid" href="#iletisim" data-k="cta">İletişime geç</a><a class="glass" href="#hizmetler" data-k="hb1">Hizmetlerimiz</a></div>
   </div>
+  <div class="hbar"><div class="wrap"><span>İstanbul</span><span>Ankara</span><span>Antalya</span><span>Kapadokya</span><span>Bodrum</span><span>İzmir</span><span class="mono">41.0082° N · 28.9784° E</span></div></div>
 </header>
 
 <main>
-<section class="white" style="padding-bottom:70px"><div class="wrap">
+<section class="dark band"><div class="wrap">
   <div class="stats rv">
     <div><b><i data-n="500">0</i><u>+</u></b><span data-k="sa1">Katılımcı</span></div>
     <div><b><i data-n="98">0</i><u>%</u></b><span data-k="sa2">Müşteri memnuniyeti</span></div>
     <div><b><i data-n="4">0</i><u>+</u></b><span data-k="sa3">Yıllık tecrübe</span></div>
     <div><b><i data-n="4">0</i><u>+</u></b><span data-k="sa4">Ülkede hizmet</span></div>
   </div>
+</div></section>
+
+<section class="white" style="padding-bottom:90px"><div class="wrap">
   <p class="statement rv" data-k="stm">Fikirden sahneye, tek ekiple. Her ölçekte, her şehirde.</p>
   <div class="photos">
     <div class="ph rv" data-img="foto-1">GÖRSEL</div><div class="ph rv" data-img="foto-2">GÖRSEL</div><div class="ph rv" data-img="foto-3">GÖRSEL</div>
@@ -276,8 +345,8 @@ footer img{height:34px;vertical-align:middle;margin-right:10px}
 </div></footer>
 
 <script>
-const EN={sa1:"Participants",sa2:"Client satisfaction",sa3:"Years of experience",sa4:"Countries served",tm0:"Our team",tm_t:"The team behind every event.",tm_p:"An architect, a production specialist and an organizer around one table.",gr_t:"Samples from group programs",gl0:"Projects",gl_t:"Moments from our events.",gl_p:"From programs we delivered in different cities of Turkey.",n1:"Services",n2:"Approach",n3:"Invibe Quest",n4:"References",n5:"Contact",cta:"Get in touch",
-h1:"World-class events in every city of Turkey.",h2:"Launches, congresses and corporate programs. One team, one point of contact.",hb1:"Our services",hb2:"Invibe Quest",
+const EN={he:"MICE · Meetings, Incentives, Conferences, Events",sa1:"Participants",sa2:"Client satisfaction",sa3:"Years of experience",sa4:"Countries served",tm0:"Our team",tm_t:"The team behind every event.",tm_p:"An architect, a production specialist and an organizer around one table.",gr_t:"Samples from group programs",gl0:"Projects",gl_t:"Moments from our events.",gl_p:"From programs we delivered in different cities of Turkey.",n1:"Services",n2:"Approach",n3:"Invibe Quest",n4:"References",n5:"Contact",cta:"Get in touch",
+h1:"World-class events in <em>every city</em> of Turkey.",h2:"Launches, congresses and corporate programs. One team, one point of contact.",hb1:"Our services",hb2:"Invibe Quest",
 st1:"4+ years of experience",st2:"4 locations",stm:"From idea to stage with one team. At any scale, in any city.",
 ap0:"Our approach",ap_t:"One request, full-scope delivery.",ap_p:"Whatever the client needs, we take every action required: venue, hotels, logistics, security, production and on-site management.",
 ap1t:"One point of contact",ap1:"We manage every supplier. You talk to a single team.",ap2t:"In any city in Turkey",ap2:"From Istanbul to Antalya, Cappadocia to Bodrum. We work everywhere with trusted local partners.",ap3t:"International standards",ap3:"We follow the proposal, approval, reporting and timing discipline global brands expect. Our team works in Turkish, English and Russian.",ap4t:"Confidentiality",ap4:"NDA and full discretion on private events. A client's name is shared only with their approval.",
@@ -288,8 +357,8 @@ rf0:"References",rf_t:"Brands that trust us.",rf_p:"+ confidential private event
 s1t:"Brief",s1:"Tell us what you need. We reply within 24 hours.",s2t:"Proposal and program",s2:"We prepare a clear proposal covering city, venue, program and budget.",s3t:"Delivery",s3:"We run the whole team on site and report afterwards.",
 ct_t:"Tell us about your project.",i2:"Studio",i3:"Phone / WhatsApp / Telegram",l1:"Full name",l2:"Company",l3:"Phone / Telegram",l4:"Request type",l5:"Duration",l6:"City",l7:"Number of guests",l8:"Date (approx.)",l9:"Your request",m4:"Send",ft:"All rights reserved.",
 o1:"Launch",o2:"Congress / Conference",o3:"Corporate program",o4:"City quest (Invibe Quest)",o5:"Culture / City experience",o6:"Video production",o7:"Other",o8:"Not decided yet",o9:"1 day",o10:"3 days",o11:"4 days",o12:"1 week",o13:"Custom"};
-const RU={sa1:"Участников",sa2:"Удовлетворённость клиентов",sa3:"Лет опыта",sa4:"Стран обслуживания",tm0:"Наша команда",tm_t:"Команда, которая стоит за каждым мероприятием.",tm_p:"Архитектор, специалист по продакшну и организатор за одним столом.",gr_t:"Примеры групповых программ",gl0:"Проекты",gl_t:"Кадры с наших мероприятий.",gl_p:"Из программ, которые мы провели в разных городах Турции.",n1:"Услуги",n2:"Подход",n3:"Invibe Quest",n4:"Референсы",n5:"Контакты",cta:"Связаться",
-h1:"Мероприятия мирового уровня в любом городе Турции.",h2:"Запуски, конгрессы и корпоративные программы. Одна команда, один контакт.",hb1:"Наши услуги",hb2:"Invibe Quest",
+const RU={he:"MICE · Встречи, инсентив, конференции, события",sa1:"Участников",sa2:"Удовлетворённость клиентов",sa3:"Лет опыта",sa4:"Стран обслуживания",tm0:"Наша команда",tm_t:"Команда, которая стоит за каждым мероприятием.",tm_p:"Архитектор, специалист по продакшну и организатор за одним столом.",gr_t:"Примеры групповых программ",gl0:"Проекты",gl_t:"Кадры с наших мероприятий.",gl_p:"Из программ, которые мы провели в разных городах Турции.",n1:"Услуги",n2:"Подход",n3:"Invibe Quest",n4:"Референсы",n5:"Контакты",cta:"Связаться",
+h1:"Мероприятия <em>мирового уровня</em> в любом городе Турции.",h2:"Запуски, конгрессы и корпоративные программы. Одна команда, один контакт.",hb1:"Наши услуги",hb2:"Invibe Quest",
 st1:"4+ года опыта",st2:"4 локации",stm:"От идеи до сцены одной командой. Любого масштаба, в любом городе.",
 ap0:"Наш подход",ap_t:"Один запрос — полный цикл.",ap_p:"Какой бы ни была задача, мы берём на себя всё необходимое: площадка, проживание, логистика, охрана, продакшн и управление на месте.",
 ap1t:"Один контакт",ap1:"Мы управляем всеми подрядчиками. Вы общаетесь с одной командой.",ap2t:"В любом городе Турции",ap2:"От Стамбула до Анталии, от Каппадокии до Бодрума. Работаем везде с надёжными местными партнёрами.",ap3t:"Международные стандарты",ap3:"Соблюдаем дисциплину предложений, согласований, отчётности и сроков, которую ждут глобальные бренды. Команда работает на турецком, английском и русском.",ap4t:"Конфиденциальность",ap4:"NDA и полная конфиденциальность на закрытых мероприятиях. Имя клиента раскрывается только с его согласия.",
