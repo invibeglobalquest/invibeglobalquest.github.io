@@ -22,6 +22,7 @@ seçilen dil hatırlanır (`localStorage`, anahtar `ig_lang`).
 - `_src/css/` (`site.css` her sayfada, `blog.css` blog sayfalarında) · `_src/js/` (`site.js`, `home.js`, `blog.js`)
 - `_src/build.py`, `_src/mdlite.py` – derleyici ve Markdown dönüştürücü (yalnızca Python 3, ek paket yok)
 - `_src/turkeymap.py`, `_src/map/turkey.json` – ana sayfadaki noktalı Türkiye haritasını üreten kod ve ülke sınırı verisi (derleme sırasında SVG olur)
+- `_src/faq.py` – ana sayfadaki "Sık sorulan sorular" (Türkçe soru/cevaplar burada; İngilizce ve Rusçası `_src/strings.json` içinde)
 - `img/` – fotoğraflar · `logos/` – logo ve referans logoları · `fonts/` – yazı tipleri (siteye gömülü)
 - `robots.txt`, `404.html` – arama motoru ve hata sayfası (elle yazılı)
 
@@ -113,10 +114,10 @@ Başka işler:
 - **İletişim bilgileri:** telefon, e-posta, adres ve sosyal bağlantılar `_src/template.html` ve `_src/partials/footer.html` içinde,
   JSON-LD olarak da `_src/build.py` içinde geçer. Birini değiştirirken hepsini birlikte güncelleyin.
 - **Alan adı:** canonical, `hreflang`, `og:url`, RSS ve JSON-LD adresleri `_src/build.py` içindeki `SITE` değerinden gelir.
-- **Bölüm adresleri:** `#services`, `#about`, `#turkiye`, `#quest`, `#references`, `#process`, `#contact` (tüm dillerde aynıdır). Blog özeti (`#blog`) ana sayfada yalnızca en az 3 yazısı olan dilde görünür.
+- **Bölüm adresleri:** `#numbers`, `#services`, `#about`, `#turkiye`, `#quest`, `#references`, `#process`, `#faq`, `#contact` (tüm dillerde aynıdır). Blog özeti (`#blog`) ana sayfada yalnızca en az 3 yazısı olan dilde görünür.
 
 ## Ana sayfadaki özel bölümler
-Üç bölüm ana sayfaya "etkileşimli" bir görünüm katar. Hepsi dış kütüphanesiz, saf HTML/CSS ile çalışır; hareketler yalnızca bölüm ekrandayken
+Aşağıdaki bölümler ana sayfaya "etkileşimli" bir görünüm katar. Hepsi dış kütüphanesiz, saf HTML/CSS ile çalışır; hareketler yalnızca bölüm ekrandayken
 oynar ve işletim sisteminde "hareketi azalt" açıksa (veya JavaScript kapalıysa) durağan görünür.
 
 - **Türkiye haritası (`#turkiye`)**: noktalardan oluşan harita derleme sırasında `_src/turkeymap.py` ile üretilir. Şehir eklemek/taşımak için dosyanın
@@ -128,6 +129,16 @@ oynar ve işletim sisteminde "hareketi azalt" açıksa (veya JavaScript kapalıy
   Alan adları `or1`…`or6` anahtarlarıdır (`_src/template.html` içinde `class="orbn"` listesi). Alan sayısını değiştirmek için ışın çizgileri (`.orb-sp`) ve
   yüzde konumları da güncellenmelidir; 6 alanda kalmak en kolayıdır.
 - **Süreç (`#process`)**: "Nasıl çalışıyoruz" beş adım (`s1t/s1` … `s5t/s5`). Adım eklenirse `.proc` içindeki `repeat(5, …)` sayısını CSS'te güncelleyin.
+- **Rakamlar (`#numbers`)**: beş kartlı "bento" düzeni. Sayılar `_src/template.html` içindeki `data-n="500"` gibi değerlerdir (ekrana gelince 0'dan o sayıya sayar);
+  yanındaki metin `sa1`…`sa4` anahtarlarıdır. 98% halkası `.rg .g1` çizgisinin `stroke-dasharray` değeriyle (`98 100`) çizilir; oran değişirse onu da güncelleyin.
+  "24 saat" kartı (`bn_pre`, `bn_h`, `bn_l`) sitenin diğer yerlerindeki "24 saat içinde dönüş" sözüyle aynıdır; bu söz geçerli değilse hepsini birlikte değiştirin
+  (`s1`, `fq5a`, `fq_p`, `cta_p` ve bu kart). Büyük kartın üstündeki dört küçük yuvarlak fotoğraf `img/av-1.jpg`…`av-4.jpg` dosyalarıdır (grup fotoğraflarından kırpılmış, 112×112).
+  Fare ve dokunmatik ped kullananlarda kartların üzerinde imleci izleyen hafif bir ışık vardır.
+- **Sık sorulan sorular (`#faq`)**: dokuz soru, tarayıcının kendi `<details>` açılır-kapanır öğesiyle (JavaScript gerekmez, klavye ve ekran okuyucu uyumlu).
+  Türkçe metin `_src/faq.py` içindeki `FAQ` listesindedir; her satır `(anahtar, soru, cevap)`. İngilizce ve Rusçası `_src/strings.json` içinde `fq1q`/`fq1a`, `fq2q`/`fq2a` … biçiminde.
+  Soru eklerken üç yere de aynı anahtarla yazın; derleme eksik çeviriyi hata olarak bildirir. Aynı metinlerden Google için `FAQPage` yapılandırılmış verisi (JSON-LD)
+  otomatik üretilir, böylece görünen metinle uyuşmazlık olmaz. Cevaplarda düz metin kullanın (`<`, `&` karakterleri ve bağlantı olmasın).
+- **Alt bilgideki dev yazı**: `invibe.global` yazısı süs amaçlıdır (ekran okuyuculardan gizlenir); `_src/partials/footer.html` içindeki `.fmark` bölümüdür.
 
 ## Yayına alma
 1. `_src/` hariç klasörün tüm içeriğini statik barındırmaya (GitHub Pages, Netlify, Cloudflare Pages vb.) kök dizin olarak yükleyin.

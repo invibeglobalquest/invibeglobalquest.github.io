@@ -33,6 +33,7 @@ from email.utils import format_datetime
 sys.dont_write_bytecode = True  # do not leave a __pycache__ folder in the project
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import faq  # noqa: E402
 import mdlite  # noqa: E402
 import turkeymap  # noqa: E402
 
@@ -61,7 +62,7 @@ S = json.loads(rd('strings.json'))
 META, UI = S['meta'], S['ui']
 STR = {'en': S['en'], 'ru': S['ru']}
 warnings, problems = [], []
-GEN_KEYS = set()   # translation keys used by generated fragments (the map), for the unused-key check
+GEN_KEYS = set()   # translation keys used by generated fragments (the map, the FAQ), for the unused-key check
 
 # ------------------------------------------------------------------ new post scaffold
 if args.cmd == 'new':
@@ -433,20 +434,25 @@ def build_home(lang, posts):
     teaser = ''
     if len(own) >= TEASER:
         cards = ''.join(card(p, pg['path']) for p in own[:TEASER])
-        teaser = ('<section class="light blogsec" id="blog"><div class="wrap"><div class="bs-head"><div><div class="eyebrow">%s</div><h2>%s</h2></div>'
+        teaser = ('<section class="white blogsec" id="blog"><div class="wrap"><div class="bs-head"><div><div class="eyebrow">%s</div><h2>%s</h2></div>'
                   '<a class="btn line-d" href="%s"><span>%s</span><i aria-hidden="true">→</i></a></div><div class="pgrid">%s</div></div></section>') % (
             ui(lang, 'blog'), ui(lang, 'home_t'), rel(pg['path'], blog_path(lang)), ui(lang, 'all'), cards)
-    ld = {'@context': 'https://schema.org', '@type': ['Organization', 'ProfessionalService'], '@id': SITE + '#org', 'name': 'InvibeGlobal',
-          'alternateName': 'Invibe Global', 'url': url(pg['path']), 'logo': SITE + 'logos/icon-192.png', 'image': SITE + 'img/og.jpg',
-          'description': meta['ld'], 'inLanguage': lang, 'email': 'i@invibeglobal.ru', 'telephone': '+905330189770',
-          'address': {'@type': 'PostalAddress', 'streetAddress': 'Küçükbakkalköy Mah. Kayışdağı Cad. Allianz Plaza No: 1/108',
-                      'addressLocality': 'Ataşehir', 'addressRegion': 'İstanbul', 'addressCountry': 'TR'},
-          'areaServed': 'TR', 'knowsLanguage': ['tr', 'en', 'ru'],
-          'sameAs': ['https://www.instagram.com/invibeglobal/', 'https://www.linkedin.com/in/invibeglobal-ig-3662312b0/', 'https://t.me/invibeglobalistanbul']}
+    org = {'@type': ['Organization', 'ProfessionalService'], '@id': SITE + '#org', 'name': 'InvibeGlobal',
+           'alternateName': 'Invibe Global', 'url': url(pg['path']), 'logo': SITE + 'logos/icon-192.png', 'image': SITE + 'img/og.jpg',
+           'description': meta['ld'], 'inLanguage': lang, 'email': 'i@invibeglobal.ru', 'telephone': '+905330189770',
+           'address': {'@type': 'PostalAddress', 'streetAddress': 'Küçükbakkalköy Mah. Kayışdağı Cad. Allianz Plaza No: 1/108',
+                       'addressLocality': 'Ataşehir', 'addressRegion': 'İstanbul', 'addressCountry': 'TR'},
+           'areaServed': 'TR', 'knowsLanguage': ['tr', 'en', 'ru'],
+           'sameAs': ['https://www.instagram.com/invibeglobal/', 'https://www.linkedin.com/in/invibeglobal-ig-3662312b0/', 'https://t.me/invibeglobalistanbul']}
+    faq_ld = {'@type': 'FAQPage', '@id': url(pg['path']) + '#faq', 'url': url(pg['path']) + '#faq', 'inLanguage': lang,
+              'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq.pairs(lang, STR)]}
+    ld = {'@context': 'https://schema.org', '@graph': [org, faq_ld]}
     frag = turkeymap.render()
     GEN_KEYS.update(re.findall(r'data-k="(\w+)"', frag))
+    fq_frag = faq.render()
+    GEN_KEYS.update(re.findall(r'data-k="(\w+)"', fq_frag))
     pg['reps'] = {'{{TITLE}}': esc(meta['title']), '{{DESC}}': esc(meta['desc']), '{{LDJSON}}': jdump(ld), '{{BLOGSEC}}': teaser,
-                  '{{MAP}}': translate(frag, lang), '{{OGIMG}}': SITE + 'img/og.jpg'}
+                  '{{MAP}}': translate(frag, lang), '{{FAQ}}': translate(fq_frag, lang), '{{OGIMG}}': SITE + 'img/og.jpg'}
     write(out_file(pg['path']), finish(rd('template.html'), pg))
 
 
