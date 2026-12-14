@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.invibeglobal.com/</loc>
+    <lastmod>2026-09-17</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/"/>
@@ -11,6 +12,7 @@
   </url>
   <url>
     <loc>https://www.invibeglobal.com/en/</loc>
+    <lastmod>2026-09-17</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/"/>
@@ -20,11 +22,150 @@
   </url>
   <url>
     <loc>https://www.invibeglobal.com/ru/</loc>
+    <lastmod>2026-09-17</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/blog/</loc>
+    <lastmod>2026-07-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/blog/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/en/blog/</loc>
+    <lastmod>2026-09-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/blog/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/en/blog/event-and-mice-services-in-turkey/</loc>
+    <lastmod>2026-09-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/blog/istanbul-da-kurumsal-etkinlik-planlamanin-puf-noktalari/</loc>
+    <lastmod>2026-07-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/blog/istanbul-da-uluslararasi-kongre-ve-zirve-yonetimi/</loc>
+    <lastmod>2026-07-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/blog/invibe-global-vizyonuyla-istanbul-da-luks-etkinlik-ve-vip-agirlama-yonetimi/</loc>
+    <lastmod>2026-07-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/blog/istanbul-da-uluslararasi-is-dunyasi-ve-kurumsal-etkinlik-yonetimi/</loc>
+    <lastmod>2026-07-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/blog/istanbul-da-kurumsal-etkinliklerde-yeni-trend-hibrit-cozumler-ve-luks-agirlama/</loc>
+    <lastmod>2026-07-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/blog/istanbul-da-uluslararasi-markalar-icin-b2b-ag-kurma-ve-vip-zirve-yonetimi/</loc>
+    <lastmod>2026-07-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/blog/istanbul-un-prestijli-zirvelerinde-sponsorluk-ve-marka-entegrasyonu-yonetimi/</loc>
+    <lastmod>2026-07-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/blog/istanbul-da-kurumsal-etkinliklerde-gastronomi-ve-gurme-konseptler/</loc>
+    <lastmod>2026-07-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/blog/istanbul-da-kurumsal-etkinliklerde-medya-ve-pr-yonetimi/</loc>
+    <lastmod>2026-07-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/blog/istanbul-da-kurumsal-etkinliklerde-lojistik-ve-filo-yonetimi/</loc>
+    <lastmod>2026-07-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/blog/istanbul-da-kurumsal-etkinlik-planlamasinda-surdurulebilirlik-stratejileri/</loc>
+    <lastmod>2026-07-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/blog/istanbul-da-luxury-lifestyle-ve-bogaz-turu-deneyimi/</loc>
+    <lastmod>2026-07-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/blog/kapalicarsi-ve-misir-carsisi-nda-alisveris-ve-tarih-kulturu/</loc>
+    <lastmod>2026-07-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/blog/corporate-events-turkey/</loc>
+    <lastmod>2026-07-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/blog/event-organization-istanbul/</loc>
+    <lastmod>2026-07-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/blog/historical-peninsula/</loc>
+    <lastmod>2026-07-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/blog/snowqueen-istanbul/</loc>
+    <lastmod>2026-07-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/blog/karakoy-corn-seller/</loc>
+    <lastmod>2026-07-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/blog/karakoy-3-days/</loc>
+    <lastmod>2026-07-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

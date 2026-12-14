@@ -1,52 +1,128 @@
 # InvibeGlobal web sitesi
 
-Statik site (HTML + CSS + JS). Sunucu veya veritabanı gerekmez. Üç dil, üç ayrı sayfa:
+Statik site (HTML + CSS + JS). Sunucu veya veritabanı gerekmez. Üç dil, ana sayfa ve blog:
 
-| Dil | Adres | Dosya |
-|---|---|---|
-| Türkçe | `/` | `index.html` |
-| English | `/en/` | `en/index.html` |
-| Русский | `/ru/` | `ru/index.html` |
+| | Türkçe | English | Русский |
+|---|---|---|---|
+| Ana sayfa | `/` | `/en/` | `/ru/` |
+| Blog | `/blog/` | `/en/blog/` | `/ru/blog/` |
+| Yazı | `/blog/<yazı-adresi>/` | `/en/blog/<slug>/` | `/ru/blog/<slug>/` |
+| RSS | `/blog/feed.xml` | `/en/blog/feed.xml` | (Rusça yazı eklenince oluşur) |
 
-Her sayfa kendi adresinde, kendi başlığı/açıklaması ve `hreflang` etiketleriyle yayınlanır; arama motorları üç dili de ayrı ayrı görür.
-Üst menüde TR · EN · RU bağlantıları telefonda da her zaman görünür. Ziyaretçi dil değiştirirken okuduğu bölümde kalır.
-Tarayıcı dili sayfa dilinden farklıysa küçük bir "Bu site … dilinde de mevcut" şeridi çıkar; seçilen dil hatırlanır
-(`localStorage`, anahtar `ig_lang`) ve ana sayfa (`/`) o ziyaretçiyi doğrudan seçtiği dile yönlendirir.
+Her sayfa kendi adresinde, kendi başlığı/açıklaması ve `hreflang` etiketleriyle yayınlanır. Üst menüde TR · EN · RU bağlantıları
+telefonda da her zaman görünür. Tarayıcı dili sayfa dilinden farklıysa küçük bir "Bu site … dilinde de mevcut" şeridi çıkar;
+seçilen dil hatırlanır (`localStorage`, anahtar `ig_lang`).
 
 ## Klasörler
-- `index.html`, `en/index.html`, `ru/index.html` – **otomatik üretilir, elle düzenlemeyin** (bir sonraki derlemede ezilir)
-- `_src/template.html` – sayfa şablonu; Türkçe metinler burada doğrudan yazılıdır
-- `_src/strings.json` – İngilizce (`en`) ve Rusça (`ru`) metinler, görsel açıklamaları (`alt`), başlık/açıklama (`meta`), bildirimler
-- `_src/build.py` – üç sayfayı ve `sitemap.xml` dosyasını üretir (yalnızca Python 3, ek paket yok)
-- `_src/fonts.css` – gömülü yazı tipi tanımları
+- `index.html`, `en/`, `ru/`, `blog/`, `tr/`, `css/`, `js/`, `sitemap.xml`, `_redirects` – **otomatik üretilir, elle düzenlemeyin** (bir sonraki derlemede ezilir)
+- `_src/posts/` – **blog yazıları** (Markdown, her yazı bir dosya: `adres.tr.md`, `adres.en.md`, `adres.ru.md`)
+- `_src/template.html` – ana sayfa şablonu; Türkçe metinler burada doğrudan yazılıdır
+- `_src/strings.json` – İngilizce (`en`) ve Rusça (`ru`) ana sayfa metinleri, görsel açıklamaları (`alt`), başlık/açıklama (`meta`), bildirimler ve blog arayüz metinleri (`ui`)
+- `_src/blog/index.html`, `_src/blog/post.html` – blog liste ve yazı şablonları · `_src/partials/` – menü, mobil menü, alt bilgi (her sayfada ortak)
+- `_src/css/` (`site.css` her sayfada, `blog.css` blog sayfalarında) · `_src/js/` (`site.js`, `home.js`, `blog.js`)
+- `_src/build.py`, `_src/mdlite.py` – derleyici ve Markdown dönüştürücü (yalnızca Python 3, ek paket yok)
 - `img/` – fotoğraflar · `logos/` – logo ve referans logoları · `fonts/` – yazı tipleri (siteye gömülü)
-- `robots.txt`, `sitemap.xml`, `404.html` – arama motoru ve hata sayfası
+- `robots.txt`, `404.html` – arama motoru ve hata sayfası (elle yazılı)
 
-## Nasıl güncellenir
+## Haftalık blog yazısı (SEO) – 5 adım
+1. **Dosyayı oluşturun:** klasörün içinden `python3 _src/build.py new "Yazı başlığı"`
+   (Türkçe için `_src/posts/yazi-basligi.tr.md` açılır; İngilizce/Rusça için `--lang en` / `--lang ru` ekleyin).
+2. **Yazın:** dosyayı açın. Üstteki `---` arası yazının bilgileri, altı metindir (aşağıdaki tablolara bakın).
+3. **Kapak fotoğrafı:** fotoğrafı `img/` içine koyun (yaklaşık 1600 px genişlik yeterli), `cover:` satırında adını verin ve `cover_alt:` ile ne gösterdiğini yazın.
+4. **Derleyin:** `python3 _src/build.py`. Derleme "SEO notları" verir (başlık çok uzun, açıklama kısa/uzun, 250 kelimeden az, ara başlık yok, görsel açıklaması yok). Uyarıları giderin.
+5. **Önizleyin ve yayınlayın:** `python3 -m http.server 8000` ile `http://localhost:8000/blog/` adresine bakın; sonra siteyi yayına alın (aşağıda "Yayına alma").
+   İlk haftalarda yeni yazının adresini Google Search Console'da "URL denetimi → dizine eklenmesini iste" ile bildirmek indekslenmeyi hızlandırır.
+
+### Yazının bilgileri (front matter)
+| Alan | Anlamı |
+|---|---|
+| `title` | Yazı başlığı (sayfadaki H1). Ana anahtar kelimeyi başa yakın yazın. |
+| `seo_title` | İsteğe bağlı, Google sonuçlarında görünen kısa başlık (en çok ~60 karakter). Başlık uzunsa kullanın. |
+| `date` | Yayın tarihi, `YYYY-MM-DD`. **Gelecek bir tarih verirseniz yazı o güne kadar yayınlanmaz** (bkz. zamanlama). |
+| `updated` | İsteğe bağlı, yazıyı güncellediğiniz tarih. Google'a "güncel" sinyali verir. |
+| `description` | 120–160 karakter. Arama sonucunda başlığın altında görünür; anahtar kelimeyi ve okuyucuya faydayı yazın. |
+| `category` | Tek kategori (örn. Planlama, Kongre ve Zirve, İstanbul Rehberi). Kartlarda görünür. |
+| `tags` | `[kurumsal etkinlik, İstanbul]` biçiminde anahtar kelimeler (arama motoruna `keywords` olarak gider). |
+| `cover`, `cover_alt` | Kapak fotoğrafı (`img/…`) ve açıklaması. İsteğe bağlı `cover_pos: 50% 30%` ile kırpma odağı. |
+| `author` | Yazar adı (varsayılan InvibeGlobal). |
+| `slug` | İsteğe bağlı; yoksa dosya adı adres olur. **Yayından sonra adresi değiştirmeyin.** |
+| `key` | Aynı yazının başka dildeki karşılığıyla **aynı** `key`. Böylece dil menüsü ve `hreflang` onları eşler. |
+| `order` | Aynı gün yayınlanan yazılarda sıra (küçük olan önce). Varsayılan 99. |
+| `aliases` | `[eski-adres]`: yazının eski adresini yeni adrese 301 ile yönlendirir. Adres değiştirirseniz mutlaka ekleyin. |
+| `draft` | `draft: true` yazıyı geçici olarak gizler. |
+
+### Metin biçimi
+- `## Başlık` ara başlık (H2), `### Alt başlık` (H3). Sayfanın H1'i otomatiktir. 3 veya daha fazla H2 varsa "İçindekiler" otomatik çıkar.
+- `**kalın**`, `*italik*`, `- madde`, `1. sıralı madde`, `> alıntı`, `---` ayırıcı, `[bağlantı](https://…)`.
+- Görsel: `![görsel açıklaması](img/foto.jpg "isteğe bağlı altyazı")`
+- Tablo: `| A | B |` satırları ve `|---|---|` ayırıcı satırı.
+- **Yazılar arası bağlantı:** `[ilgili yazımız](post:baska-yazinin-adresi)` (aynı dilde). Adres yanlışsa derleme hata verir.
+- **Ana sayfaya bağlantı:** `[bize yazın](site:#contact)`; ayrıca `site:home`, `site:blog`.
+- Yazının sonuna bir teklif çağrısı bandı otomatik eklenir; ayrıca yazıyı paylaşma çubuğu, önceki/sonraki yazı ve ilgili yazılar da otomatiktir.
+
+### SEO kontrol listesi (her yazıda)
+- [ ] Tek bir ana anahtar kelime seçin (örn. "kurumsal etkinlik organizasyonu İstanbul") ve başlıkta, açıklamada, ilk paragrafta ve bir ara başlıkta geçirin.
+- [ ] 600+ kelime; her ara başlık okuyucunun bir sorusunu yanıtlasın. İlk 2–3 cümlede asıl cevabı verin.
+- [ ] `description` 120–160 karakter; `seo_title` en çok ~60 karakter.
+- [ ] En az 2 yazı içi bağlantı (`post:`) ve 1 çağrı bağlantısı (`site:#contact`).
+- [ ] Kapak ve görsellerde anlamlı `cover_alt` / görsel açıklaması.
+- [ ] Gerçek fotoğraf kullanın; yazıyı LinkedIn, Telegram ve Instagram'da paylaşın.
+- [ ] Aynı konuyu başka dilde de yazıyorsanız iki dosyada aynı `key` olsun (hreflang eşleşir).
+
+### Yazı fikirleri (haftada bir; ilk 3 ay için)
+| Fikir | Hedef arama (örnek) |
+|---|---|
+| İstanbul'da kongre salonu seçerken 10 soru | istanbul kongre organizasyonu |
+| Ürün lansmanı planlama takvimi (12 haftalık plan) | lansman etkinliği organizasyonu |
+| Şirket içi toplantı ve ödül gecesi için mekân önerileri | istanbul gala yemeği mekanları |
+| Yurt dışından gelen heyetler için VIP karşılama kontrol listesi | vip karşılama istanbul |
+| Kapadokya, Antalya ve İstanbul: ödül gezisi (incentive) karşılaştırması | incentive gezisi türkiye |
+| Team building fikirleri: İstanbul'da 8 şehir oyunu ve atölye | istanbul team building |
+| Boğaz'da kurumsal tekne etkinliği: bütçe ve ruhsat rehberi | boğaz tekne organizasyonu |
+| Etkinlik bütçesi nasıl hazırlanır? Kalem kalem şablon | etkinlik bütçesi |
+| Sema ve geleneksel gösterilerle kurumsal akşam yemeği | sema gösterisi kurumsal etkinlik |
+| Hibrit ve canlı yayınlı etkinlikte teknik kurulum | hibrit etkinlik organizasyonu |
+| MICE nedir? Türkiye'de MICE turizmi için başlangıç rehberi | MICE nedir / MICE Türkiye |
+| Etkinlik sonrası raporlama: hangi metrikler ölçülür? | etkinlik raporlama |
+| İngilizce ve Rusça: "Corporate events in Istanbul" / «Корпоративные мероприятия в Стамбуле» | corporate events istanbul |
+
+(Hedef aramaları yayınlamadan önce Google'da bir kez aratıp rakip sayfalara bakmanız, başlığı netleştirmenize yardımcı olur.)
+
+### Zamanlama ve çok dillilik
+- **Zamanlama:** site statik olduğu için zamanlama derleme anında çalışır. Yazıya gelecek bir `date` verirseniz, o tarihten **sonra yeniden derleyip yüklediğinizde** yayınlanır.
+  Otomatik olsun isterseniz her gün derlemeyi çalıştıran bir GitHub Actions görevi eklenebilir.
+- **Taslak:** `draft: true` olan veya tarihi gelmemiş yazıları görmek için `python3 _src/build.py --drafts` (yalnızca kendi bilgisayarınızda önizleme için).
+- **Çeviri:** `python3 _src/build.py new "Title" --lang en` ile İngilizce dosya açın, Türkçe yazıyla **aynı `key`** değerini yazın.
+  Hiç yazısı olmayan bir dilin blog sayfası, diğer dillerdeki yazıları listeler ve arama motorlarına `noindex` olarak bildirilir; ilk yazı eklendiğinde otomatik normale döner.
+
+## Ana sayfa ve diğer güncellemeler
 1. **Metin:** Türkçe metni `_src/template.html` içinde bulun. Her çevrilebilir öğede `data-k="anahtar"` vardır; aynı anahtarın
    İngilizcesi ve Rusçası `_src/strings.json` içinde `en` ve `ru` altındadır. Üç dili birlikte güncelleyin.
-2. **Derleme:** klasörün içinden `python3 _src/build.py` çalıştırın. Eksik çeviri, artakalan etiket veya kullanılmayan anahtar
-   varsa uyarı verir ve hata koduyla çıkar.
+2. **Derleme:** klasörün içinden `python3 _src/build.py`. Eksik çeviri, artakalan etiket veya kullanılmayan anahtar
+   varsa uyarı verir ve hata koduyla çıkar. `--explicit` bağlantıları `…/index.html` yapar (klasör adreslerini açamayan önizleme ortamları için).
 3. **Önizleme:** `python3 -m http.server 8000` ile açıp `http://localhost:8000/` adresine bakın.
-   (Klasör adreslerini çözemeyen bir önizleme ortamı için `python3 _src/build.py --explicit` bağlantıları `…/index.html` yapar.)
 
 Başka işler:
-- **Fotoğraf:** `img/` içindeki dosyanın üzerine aynı adla yazın (`hero.jpg`, `hizmet-1.jpg` … `hizmet-6.jpg`,
-  `gal-1.jpg` … `gal-10.jpg`, `foto-1.jpg` … `foto-6.jpg`, `grup-1.jpg` … `grup-7.jpg`, `quest.jpg`).
-  Paylaşım görseli: `img/og.jpg` (1200×630). Yüklemeden önce ~1600 px genişliğe küçültmeniz yeterlidir.
+- **Fotoğraf:** `img/` içindeki dosyanın üzerine aynı adla yazın (`hero-sema.jpg` ana sayfa üst görseli, `hero-b/c/d.jpg` kolajdaki diğer üçü,
+  `hizmet-1.jpg` … `hizmet-6.jpg`, `gal-1.jpg` … `gal-10.jpg`, `foto-1.jpg` … `foto-6.jpg`, `grup-1.jpg` … `grup-7.jpg`, `quest.jpg`).
+  Paylaşım görseli: `img/og.jpg` (1200×630). Fotoğraflar ana sayfada "çıkartma" (beyaz kenarlı, hafif eğik, şeritli) biçiminde görünür;
+  biçimin tanımı `_src/css/site.css` içindeki "sticker system" bölümündedir.
   Not: `hizmet-3.jpg` (tekne) yapay üretim görünümünde; gerçek bir fotoğrafla değiştirilmesi önerilir.
 - **Referans logoları:** `logos/kuchenland.png`, `giper.png`, `michelin.png` (kare, 300×300).
-- **İletişim bilgileri:** telefon, e-posta, adres ve sosyal bağlantılar `_src/template.html` içinde (iletişim bölümü, menü, alt bilgi),
+- **İletişim bilgileri:** telefon, e-posta, adres ve sosyal bağlantılar `_src/template.html` ve `_src/partials/footer.html` içinde,
   JSON-LD olarak da `_src/build.py` içinde geçer. Birini değiştirirken hepsini birlikte güncelleyin.
-- **Alan adı:** canonical, `hreflang`, `og:url` ve JSON-LD adresleri `_src/build.py` içindeki `SITE` değerinden gelir.
-- **Bölüm adresleri:** `#services`, `#about`, `#quest`, `#references`, `#contact` (tüm dillerde aynıdır; dil değişince aynı bölümde kalmayı sağlar).
+- **Alan adı:** canonical, `hreflang`, `og:url`, RSS ve JSON-LD adresleri `_src/build.py` içindeki `SITE` değerinden gelir.
+- **Bölüm adresleri:** `#services`, `#about`, `#quest`, `#references`, `#contact` (tüm dillerde aynıdır). Blog özeti (`#blog`) ana sayfada yalnızca en az 3 yazısı olan dilde görünür.
 
 ## Yayına alma
 1. `_src/` hariç klasörün tüm içeriğini statik barındırmaya (GitHub Pages, Netlify, Cloudflare Pages vb.) kök dizin olarak yükleyin.
    (`_src/` yüklenirse de zararı yoktur; siteyi etkilemez.)
 2. Alan adı (DNS) yönlendirmesini, site sahibi tüm erişimi devrettikten sonra yapın.
-3. Canlıya alınca `https://www.invibeglobal.com/`, `/en/` ve `/ru/` adreslerinin açıldığını, `sitemap.xml` ve `robots.txt` dosyalarının
-   köke geldiğini kontrol edin; sitemap'i Google Search Console'a gönderin.
+3. **Eski site adreslerinin yönlendirilmesi:** eski sitedeki `/tr/blog/...`, `/tr/services/...` gibi adresler yeni karşılıklarına 301 ile yönlendirilmelidir.
+   - Netlify veya Cloudflare Pages kullanılırsa `_redirects` dosyası bunu kendiliğinden yapar.
+   - GitHub Pages `_redirects` dosyasını okumaz; bu yüzden `tr/…` klasöründe aynı işi gören küçük yönlendirme sayfaları da üretilir (anlık yönlendirme + canonical).
+4. Canlıya alınca `https://www.invibeglobal.com/`, `/en/`, `/ru/` ve `/blog/` adreslerinin açıldığını, `sitemap.xml` ile `robots.txt` dosyalarının
+   köke geldiğini kontrol edin; sitemap'i Google Search Console'a gönderin (Bing Webmaster Tools'a da gönderilebilir).
 
 ## Form
 Formda sunucu yoktur: gönderilen bilgi kişinin kendi WhatsApp, Telegram veya e-posta uygulaması üzerinden iletilir

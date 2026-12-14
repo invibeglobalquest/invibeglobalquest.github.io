@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<meta name="robots" content="{{ROBOTS}}">
+<meta name="author" content="{{AUTHOR}}">
+<meta name="theme-color" content="#0a0a0d">
+{{ALTERNATES}}
+<meta property="og:type" content="{{OGTYPE}}">
+<meta property="og:site_name" content="InvibeGlobal">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:url" content="{{URL}}">
+{{OGLOCALE}}
+<meta property="og:image" content="{{OGIMG}}">
+<meta property="og:image:width" content="{{COVERW}}">
+<meta property="og:image:height" content="{{COVERH}}">
+{{ARTMETA}}
+<meta name="twitter:card" content="summary_large_image">
+{{HEADCOMMON}}
+<script type="application/ld+json">
+{{LDJSON}}
+</script>
+</head>
+<body class="blogpage">
+<a class="skip" href="#main" data-k="skip">İçeriğe geç</a>
+
+{{>nav}}
+{{>menu}}
+<main id="main">
+<article class="post">
+  <header class="phero dark tex"><div class="wrap">
+    {{CRUMBS}}
+    <p class="pc-m">{{CATEGORY}}{{DATE}}<span>{{READ}}</span></p>
+    <h1>{{H1}}</h1>
+    <p class="lead">{{LEAD}}</p>
+    <p class="byline"><span>{{BYLINE}} <b>{{AUTHOR}}</b></span>{{UPDATED}}</p>
+  </div></header>
+  <div class="wrap pcover"><figure class="stk tape">{{COVER}}</figure></div>
+  <div class="wrap art{{ARTCLS}}">
+    <div class="toc-col">{{TOC}}</div>
+    <div class="prose-col">
+      <div class="prose">
+{{BODY}}
+      </div>
+      {{SHARE}}
+      {{BACK}}
+    </div>
+  </div>
+  <div class="wrap">{{PAGER}}</div>
+</article>
+{{RELATED}}
+{{CTA}}
+</main>
+
+{{>footer}}
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+{{SCRIPTS}}
+</body>
+</html>

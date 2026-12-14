@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<meta name="robots" content="{{ROBOTS}}">
+<meta name="theme-color" content="#0a0a0d">
+{{ALTERNATES}}
+<meta property="og:type" content="{{OGTYPE}}">
+<meta property="og:site_name" content="InvibeGlobal">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:url" content="{{URL}}">
+{{OGLOCALE}}
+<meta property="og:image" content="{{OGIMG}}">
+<meta name="twitter:card" content="summary_large_image">
+{{HEADCOMMON}}
+<script type="application/ld+json">
+{{LDJSON}}
+</script>
+</head>
+<body class="blogpage">
+<a class="skip" href="#main" data-k="skip">İçeriğe geç</a>
+
+{{>nav}}
+{{>menu}}
+<header class="bhero dark tex"><div class="wrap">
+  <div class="bdeco" aria-hidden="true">
+    <figure class="stk s-arch tape bd-a"><img src="img/hero-sema.jpg" alt="" width="640" height="853" decoding="async"></figure>
+    <figure class="stk s-circ bd-c"><img src="img/hero-c.jpg" alt="" width="440" height="440" decoding="async"></figure>
+    <i class="spark" style="--s:30px;right:3%;top:8%"></i><i class="spark" style="--s:18px;--c:var(--pink);left:14%;top:36%;animation-delay:-1.4s"></i>
+  </div>
+  {{CRUMBS}}
+  <div class="eyebrow">{{EYEBROW}}</div>
+  <h1>{{H1}}</h1>
+  <p class="lead">{{LEAD}}</p>
+  {{RSS}}
+</div></header>
+
+<main id="main">
+<section class="light bsec"><div class="wrap">
+  {{ALLH}}
+  {{FEATURED}}
+  {{GRID}}
+  {{PAGER}}
+  {{OTHER}}
+</div></section>
+{{CTA}}
+</main>
+
+{{>footer}}
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+{{SCRIPTS}}
+</body>
+</html>
