@@ -67,7 +67,12 @@ h2{font-size:clamp(28px,4.2vw,50px);letter-spacing:-.02em;line-height:1.12;margi
 .qf{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 28px}.qf span{border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:6px 14px;font-size:13px}
 /* ref */
 .refs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
-.refs div{aspect-ratio:3/1.2;border:1px dashed var(--line);border-radius:14px;display:grid;place-items:center;color:var(--mut);font-size:12px;letter-spacing:.2em}
+.refs a,.refs div{aspect-ratio:3/1.2;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;color:var(--fg);font-size:20px;font-weight:700;letter-spacing:.04em;background:var(--bg2);transition:.25s;text-align:center;padding:10px}
+.refs a:hover{border-color:var(--acc)}
+.refs small{display:block;color:var(--mut);font-size:11px;font-weight:500;letter-spacing:.12em;margin-top:2px}
+.refs .pv{border-style:dashed;color:var(--mut);font-size:15px;font-weight:500}
+.refnote{color:var(--mut);font-size:14px;margin-top:22px;max-width:760px}
+.tg{background:#2aabee}
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:50px}
 dl dt{color:var(--acc);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-top:22px}
 dl dd{font-size:18px}
@@ -87,7 +92,7 @@ label{font-size:12px;color:var(--mut);display:block;margin-bottom:4px}
 input,textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:15px}
 input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);border-color:transparent}
 .send{display:flex;gap:10px;flex-wrap:wrap}
-.send .btn{flex:1;text-align:center}
+.send .btn{flex:1;text-align:center;min-width:110px}#sall{flex-basis:100%}
 .wa{background:#25d366}
 @media(max-width:900px){nav{display:none}.g3,.g2,.contact,.quest .box{grid-template-columns:1fr}.refs{grid-template-columns:repeat(2,1fr)}form{grid-template-columns:1fr}.hide-m{display:none}}
 .rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.in{opacity:1;transform:none}
@@ -172,7 +177,13 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);border-colo
 <section><div class="wrap">
   <div class="eyebrow" data-k="f0">Referanslar</div>
   <h2 data-k="f1">Birlikte çalıştığımız markalar.</h2>
-  <div class="refs"><div>LOGO</div><div>LOGO</div><div>LOGO</div><div>LOGO</div></div>
+  <div class="refs">
+    <a href="https://www.kuchenland.ru/" target="_blank" rel="noopener">Kuchenland<small>kuchenland.ru</small></a>
+    <div>Giper Team</div>
+    <div>Michelin Team</div>
+    <div class="pv" data-k="f3">+ gizli özel etkinlikler</div>
+  </div>
+  <p class="refnote" data-k="f2">Çalıştığımız birçok marka ve şirketle gizlilik anlaşmaları (NDA) nedeniyle adlarını paylaşamıyoruz. Bunlar özel (private) etkinliklerdir. Referans detayları için talep üzerine görüşebiliriz.</p>
 </div></section>
 
 <section class="alt"><div class="wrap">
@@ -199,6 +210,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);border-colo
       <dt data-k="i2">Stüdyo</dt><dd>Rasimpaşa Mah. Halitağa Cad. Uzunal İş Hanı, Kadıköy / İstanbul</dd>
       <dt data-k="i3">Telefon / WhatsApp</dt><dd><a href="tel:+905330189770">+90 533 018 97 70</a></dd>
       <dt>E-mail</dt><dd><a href="mailto:i@invibeglobal.ru">i@invibeglobal.ru</a></dd>
+      <dt>Telegram</dt><dd><a href="https://t.me/+905330189770">+90 533 018 97 70</a></dd>
       <dt>Social</dt><dd><a href="https://www.instagram.com/invibeglobal/">Instagram</a> · <a href="https://www.linkedin.com/in/invibeglobal-ig-3662312b0/">LinkedIn</a></dd>
     </dl>
   </div>
@@ -230,7 +242,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);border-colo
     <div><label data-k="l7">Katılımcı sayısı</label><input id="fg" type="number" min="1"></div>
     <div class="full"><label data-k="l8">Tarih (yaklaşık)</label><input id="fd"></div>
     <div class="full"><label data-k="l9">Talebiniz</label><textarea id="fm" rows="4"></textarea></div>
-    <div class="full send"><button type="button" class="btn wa" id="swa">WhatsApp</button><button type="button" class="btn" id="sml" data-k="m3">E-posta ile gönder</button></div>
+    <div class="full send"><button type="button" class="btn" id="sall" data-k="m4">Tüm kanallara gönder</button><button type="button" class="btn wa" id="swa">WhatsApp</button><button type="button" class="btn tg" id="stg">Telegram</button><button type="button" class="btn ghost" id="sml" data-k="m3">E-posta</button></div>
   </form>
 </div></div>
 
@@ -251,7 +263,7 @@ q0:"Дочерний бренд",q1:"Городской квест, в кото�
 f0:"Референсы",f1:"Бренды, с которыми мы работаем.",g0:"Процесс",g1:"От заявки до площадки — три шага.",g2t:"Заявка",g2:"Заполните форму или напишите нам. Ответим в течение 24 часов.",g3t:"Предложение и программа",g3:"Подготовим чёткое предложение: город, площадка, программа и бюджет.",g4t:"Реализация",g4:"Управляем командой на месте и готовим итоговый отчёт.",
 z1:"Давайте обсудим ваш проект.",z2:"Кратко напишите, что планируете. Достаточно города, даты и числа участников — остальное уточним вместе.",
 i1:"Свяжитесь с нами",i2:"Студия",i3:"Телефон / WhatsApp",i4:"Наши компании",i5:"Консалтинг в Центральной Азии и России.",i6:"Охрана концертов, личная охрана, VIP-трансфер.",i7:"Городские квесты и командные игры.",ft:"Все права защищены.",
-m1:"Оставить заявку",m2:"Достаточно краткой информации. Ответим в течение 24 часов.",l1:"Имя и фамилия",l2:"Компания",l3:"Телефон / Telegram",l4:"Тип запроса",l5:"Пакет",l6:"Город",l7:"Число участников",l8:"Дата (примерно)",l9:"Ваш запрос",m3:"Отправить по e-mail",
+m1:"Оставить заявку",m2:"Достаточно краткой информации. Ответим в течение 24 часов.",l1:"Имя и фамилия",l2:"Компания",l3:"Телефон / Telegram",l4:"Тип запроса",l5:"Пакет",l6:"Город",l7:"Число участников",l8:"Дата (примерно)",l9:"Ваш запрос",m3:"E-mail",m4:"Отправить по всем каналам",f2:"Мы не можем называть многие бренды и компании, с которыми работаем, из-за соглашений о конфиденциальности (NDA). Это закрытые (private) мероприятия. Подробности о референсах — по запросу.",f3:"+ закрытые private-мероприятия",
 o1:"Запуск",o2:"Конгресс / конференция",o3:"Корпоративный пакет",o4:"Городской квест (Invibe Quest)",o5:"VIP-трансфер / охрана",o6:"Видеопродакшн",o7:"Другое",o8:"Пока не решил(а)",o9:"3 дня",o10:"4 дня",o11:"1 неделя",o12:"Индивидуальная программа"};
 const EN={n1:"Why us",n2:"Services",n3:"Packages",n4:"Invibe Quest",n5:"Contact",req:"Send request",req2:"Request this package",
 h1:"In any city of Turkey,",h2:"any event with one team.",h3:"Launches, congresses and large corporate package events. We know how the Russian market works and partner with Russian event brands. Tell us what you need, we handle the rest.",h4:"Discover Invibe Quest",
@@ -269,7 +281,7 @@ q0:"Sister brand",q1:"A city quest played on phones. Teams explore the city thro
 f0:"References",f1:"Brands we work with.",g0:"Process",g1:"From request to stage in three steps.",g2t:"Request",g2:"Fill in the form or write to us. We reply within 24 hours.",g3t:"Proposal & program",g3:"We prepare a clear proposal with city, venue, program and budget.",g4t:"Delivery",g4:"We run the whole team on site and report afterwards.",
 z1:"Let's talk about your project.",z2:"Tell us briefly what you plan. City, date and number of guests is enough, we will shape the rest together.",
 i1:"Get in touch",i2:"Studio",i3:"Phone / WhatsApp",i4:"Our companies",i5:"Consulting in Central Asia and Russia.",i6:"Concert security, close protection, VIP transfer.",i7:"City quests and team games.",ft:"All rights reserved.",
-m1:"Send request",m2:"A short note is enough. We reply within 24 hours.",l1:"Full name",l2:"Company",l3:"Phone / Telegram",l4:"Request type",l5:"Package",l6:"City",l7:"Number of guests",l8:"Date (approx.)",l9:"Your request",m3:"Send by e-mail",
+m1:"Send request",m2:"A short note is enough. We reply within 24 hours.",l1:"Full name",l2:"Company",l3:"Phone / Telegram",l4:"Request type",l5:"Package",l6:"City",l7:"Number of guests",l8:"Date (approx.)",l9:"Your request",m3:"E-mail",m4:"Send via all channels",f2:"We cannot name many of the brands and companies we work with because of confidentiality agreements (NDA). These are private events. Reference details are available on request.",f3:"+ confidential private events",
 o1:"Launch",o2:"Congress / Conference",o3:"Corporate package event",o4:"City quest (Invibe Quest)",o5:"VIP transfer / Security",o6:"Video production",o7:"Other",o8:"Not decided yet",o9:"3 days",o10:"4 days",o11:"1 week",o12:"Custom program"};
 const TR={};document.querySelectorAll('[data-k]').forEach(e=>{TR[e.dataset.k]??=e.innerHTML});
 const D={tr:TR,ru:RU,en:EN};
@@ -284,8 +296,13 @@ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{if(b.dataset.
 cl.onclick=()=>ov.classList.remove('open');ov.onclick=e=>{if(e.target===ov)ov.classList.remove('open')};
 function msg(){const t=(id)=>document.getElementById(id);const o=x=>x.options[x.selectedIndex].text;
  return `InvibeGlobal talep / заявка\n${fn.value} · ${fc.value}\n${fp.value} ${fe.value}\n${o(ft)} | ${o(fk)}\n${fcity.value} | ${fg.value} | ${fd.value}\n${fm.value}`}
-swa.onclick=()=>{if(!f.reportValidity())return;open('https://wa.me/905330189770?text='+encodeURIComponent(msg()),'_blank')};
-sml.onclick=()=>{if(!f.reportValidity())return;location.href='mailto:i@invibeglobal.ru?subject='+encodeURIComponent('Talep / Заявка: '+fn.value)+'&body='+encodeURIComponent(msg())};
+swa.onclick=()=>{if(!f.reportValidity())return;open(wa(),'_blank')};
+const mailto=()=>'mailto:i@invibeglobal.ru?subject='+encodeURIComponent('Talep / Заявка: '+fn.value)+'&body='+encodeURIComponent(msg());
+const wa=()=>'https://wa.me/905330189770?text='+encodeURIComponent(msg());
+const tg=()=>'https://t.me/+905330189770?text='+encodeURIComponent(msg());
+sml.onclick=()=>{if(!f.reportValidity())return;location.href=mailto()};
+stg.onclick=()=>{if(!f.reportValidity())return;open(tg(),'_blank')};
+sall.onclick=()=>{if(!f.reportValidity())return;open(wa(),'_blank');const a=document.createElement('a');a.href=mailto();a.click()};
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
