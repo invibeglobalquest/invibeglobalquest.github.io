@@ -149,10 +149,12 @@ Eski sitenin `/tr/services/...` adresleri `_redirects` ve `tr/` klasöründeki y
 3. **Önizleme:** `python3 -m http.server 8000` ile açıp `http://localhost:8000/` adresine bakın.
 
 Başka işler:
-- **Fotoğraf:** `img/` içindeki dosyanın üzerine aynı adla yazın (`hero-sema.jpg` ana sayfa üst görseli, `hero-b/c/d.jpg` kolajdaki diğer üçü,
+- **Fotoğraf:** `img/` içindeki dosyanın üzerine aynı adla yazın (`hero-sema.jpg` ana sayfanın üstündeki tek fotoğraf: dikey 3:4, 640×853 px veya daha büyük; `hero-bg.jpg` onun arkasındaki bulanık fon,
+  `hero-c.jpg` blog sayfasının başlığındaki küçük süs fotoğrafı,
   `hizmet-1.jpg` … `hizmet-6.jpg`, `gal-1.jpg` … `gal-10.jpg`, `foto-1.jpg` … `foto-6.jpg`, `grup-1.jpg` … `grup-7.jpg`, `quest.jpg`).
-  Paylaşım görseli: `img/og.jpg` (1200×630). Fotoğraflar ana sayfada "çıkartma" (beyaz kenarlı, hafif eğik, şeritli) biçiminde görünür;
-  biçimin tanımı `_src/css/site.css` içindeki "sticker system" bölümündedir.
+  Paylaşım görseli: `img/og.jpg` (1200×630). Ana sayfanın üst fotoğrafı kemer biçiminde, ince altın çizgi çerçeveli ve çıkartmasız durur
+  (`_src/css/site.css` içindeki "hero photo" bölümü; altındaki yazı `hl1` anahtarıdır). Sayfanın diğer bölümlerindeki fotoğraflar "çıkartma"
+  (beyaz kenarlı, hafif eğik, şeritli) biçimindedir; biçimin tanımı aynı dosyada "sticker system" bölümündedir.
   Not: `hizmet-3.jpg` (tekne) yapay üretim görünümünde; gerçek bir fotoğrafla değiştirilmesi önerilir.
 - **Referans logoları:** `logos/kuchenland.png`, `giper.png`, `michelin.png` (kare, 300×300).
 - **İletişim bilgileri:** telefon, e-posta, adres ve sosyal bağlantılar `_src/template.html` ve `_src/partials/footer.html` içinde,
