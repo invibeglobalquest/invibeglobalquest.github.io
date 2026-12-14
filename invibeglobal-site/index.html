@@ -71,6 +71,7 @@ h2{font-size:clamp(28px,4.2vw,50px);letter-spacing:-.02em;line-height:1.12;margi
 .refs a:hover{border-color:var(--acc)}
 .refs small{display:block;color:var(--mut);font-size:11px;font-weight:500;letter-spacing:.12em;margin-top:2px}
 .refs .pv{border-style:dashed;color:var(--mut);font-size:15px;font-weight:500}
+.refs img{max-width:78%;max-height:70%;object-fit:contain}
 .refnote{color:var(--mut);font-size:14px;margin-top:22px;max-width:760px}
 .tg{background:#2aabee}
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:50px}
@@ -178,9 +179,9 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);border-colo
   <div class="eyebrow" data-k="f0">Referanslar</div>
   <h2 data-k="f1">Birlikte çalıştığımız markalar.</h2>
   <div class="refs">
-    <a href="https://www.kuchenland.ru/" target="_blank" rel="noopener">Kuchenland<small>kuchenland.ru</small></a>
-    <div>Giper Team</div>
-    <div>Michelin Team</div>
+    <a href="https://www.kuchenland.ru/" target="_blank" rel="noopener" data-logo="kuchenland"><span class="nm">Kuchenland<small>kuchenland.ru</small></span></a>
+    <div data-logo="giper"><span class="nm">Giper Team</span></div>
+    <div data-logo="michelin"><span class="nm">Michelin Team</span></div>
     <div class="pv" data-k="f3">+ gizli özel etkinlikler</div>
   </div>
   <p class="refnote" data-k="f2">Çalıştığımız birçok marka ve şirketle gizlilik anlaşmaları (NDA) nedeniyle adlarını paylaşamıyoruz. Bunlar özel (private) etkinliklerdir. Referans detayları için talep üzerine görüşebiliriz.</p>
@@ -303,6 +304,8 @@ const tg=()=>'https://t.me/+905330189770?text='+encodeURIComponent(msg());
 sml.onclick=()=>{if(!f.reportValidity())return;location.href=mailto()};
 stg.onclick=()=>{if(!f.reportValidity())return;open(tg(),'_blank')};
 sall.onclick=()=>{if(!f.reportValidity())return;open(wa(),'_blank');const a=document.createElement('a');a.href=mailto();a.click()};
+document.querySelectorAll('[data-logo]').forEach(el=>{const n=el.dataset.logo,ex=['svg','png','webp','jpg'];let i=0;const im=new Image();im.alt=el.textContent.trim();
+ im.onload=()=>{el.querySelector('.nm').style.display='none';el.appendChild(im)};im.onerror=()=>{if(++i<ex.length)im.src='logos/'+n+'.'+ex[i]};im.src='logos/'+n+'.'+ex[0]});
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
