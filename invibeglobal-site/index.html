@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-root>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,11 +8,18 @@
 <meta name="claude:search" content="Corporate MICE website for an Istanbul event company: cinematic photo hero, glass navigation, stats band, editorial service cards, photo gallery, corporate event formats, the Invibe Quest brand row, brand references and a multi-channel contact form. Turkish, English and Russian. Serif display type, near-black and warm white with gold and magenta accents.">
 <meta name="theme-color" content="#0a0a0d">
 <link rel="canonical" href="https://www.invibeglobal.com/">
+<link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/">
+<link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/">
+<link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/">
+<link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="InvibeGlobal">
 <meta property="og:title" content="InvibeGlobal | Kurumsal Etkinlik, Kongre ve Lansman Organizasyonu">
-<meta property="og:description" content="Türkiye'nin her şehrinde lansman, kongre ve kurumsal etkinlik organizasyonu. Tek ekip, tek muhatap.">
+<meta property="og:description" content="Türkiye'nin her şehrinde lansman, kongre, toplantı ve kurumsal etkinlik organizasyonu. Tek ekip, tek muhatap. InvibeGlobal, İstanbul.">
 <meta property="og:url" content="https://www.invibeglobal.com/">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:image" content="https://www.invibeglobal.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -63,8 +70,8 @@ address{font-style:normal}
 .links a:hover,.links a.active{color:#fff}.links a:hover::after,.links a.active::after{transform:scaleX(1)}
 .nr{display:flex;align-items:center;gap:10px}
 .lang{display:flex;gap:2px}
-.lang button{border:0;background:none;padding:7px 9px;border-radius:99px;cursor:pointer;color:rgba(255,255,255,.62);font:600 12px var(--sans);letter-spacing:.04em;transition:.2s}
-.lang button:hover{color:#fff}.lang button.on{background:#fff;color:#111}
+.lang a{display:block;padding:8px 10px;border-radius:99px;color:rgba(255,255,255,.66);font:600 12px/1 var(--sans);letter-spacing:.04em;transition:.2s}
+.lang a:hover{color:#fff}.lang a.on{background:#fff;color:#111}
 .burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:none;cursor:pointer;position:relative}
 .burger span{position:absolute;left:13px;right:13px;height:1.5px;background:#fff;transition:transform .3s,top .3s}
 .burger span:first-child{top:18px}.burger span:last-child{top:25px}
@@ -88,8 +95,6 @@ address{font-style:normal}
 .menu li a{display:flex;align-items:baseline;gap:18px;padding:14px 0;border-bottom:1px solid var(--line-d);font:300 clamp(32px,9vw,46px)/1.1 var(--serif);letter-spacing:-.02em}
 .menu li a small{font:500 12px var(--mono);color:var(--gold)}
 .menu .mf{padding-top:30px;display:grid;gap:18px}
-.menu .mf .lang button{border:1px solid #33333d;color:#cfcdd4;padding:9px 16px}.menu .mf .lang button.on{background:#fff;color:#111}
-.menu .mf .lang{gap:8px}
 .menu .mf a.c{font-size:18px;color:#d9d7de}
 
 /* ---------- hero ---------- */
@@ -127,7 +132,7 @@ h2{font-size:clamp(34px,4.6vw,64px);line-height:1.06}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
 .stats>div{padding:8px 16px;border-left:1px solid var(--line-d)}.stats>div:first-child{border-left:0}
 .stats b{display:block;font:300 clamp(46px,6vw,92px)/1 var(--serif);letter-spacing:-.03em;color:#fff}
-.stats b i{font-style:normal}.stats b u{text-decoration:none;color:var(--gold)}
+.stats b u{text-decoration:none;color:var(--gold)}
 .stats span{display:block;margin-top:14px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut-d)}
 
 /* statement + photos */
@@ -242,6 +247,14 @@ footer{background:#000;color:#9a98a1;font-size:15px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:90;transform:translate(-50%,20px);width:max-content;max-width:calc(100% - 32px);text-align:center;background:#fff;color:#111;padding:14px 24px;border-radius:99px;font-size:14.5px;font-weight:500;box-shadow:0 16px 50px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.35s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* language suggestion */
+.langbar{position:fixed;z-index:50;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,24px);opacity:0;width:max-content;max-width:calc(100% - 28px);display:flex;align-items:center;gap:14px;padding:9px 9px 9px 22px;background:#fff;color:#111;border-radius:99px;box-shadow:0 18px 60px rgba(0,0,0,.38);font-size:14.5px;transition:opacity .45s,transform .45s}
+.langbar.show{opacity:1;transform:translate(-50%,0)}
+.langbar a{flex:none;background:#111;color:#fff;border-radius:99px;padding:10px 20px;font-weight:600;white-space:nowrap;transition:background .2s}
+.langbar a:hover{background:var(--pink2)}
+.langbar button{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:#f0eee9;cursor:pointer;font-size:21px;line-height:1;color:#333}
+@media(max-width:560px){.langbar{width:calc(100% - 28px);border-radius:22px;gap:10px;padding-left:18px}.langbar span{flex:1;line-height:1.35}}
+
 /* reveal */
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
 .js .rv.in{opacity:1;transform:none}
@@ -253,11 +266,12 @@ footer{background:#000;color:#9a98a1;font-size:15px}
  .fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}
 }
 @media(max-width:900px){
- .links,.nr .lang{display:none}
+ .links{display:none}
  .burger{display:block}
  .qbox,.contact{grid-template-columns:1fr}
  .steps{grid-template-columns:1fr}
 }
+@media(max-width:640px){.nr .btn{display:none}}
 @media(max-width:700px){
  .nav{height:56px;padding-left:16px}
  .brand span{display:none}
@@ -287,18 +301,18 @@ footer{background:#000;color:#9a98a1;font-size:15px}
 }
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":["Organization","ProfessionalService"],"name":"InvibeGlobal","alternateName":"Invibe Global","url":"https://www.invibeglobal.com/","logo":"https://www.invibeglobal.com/logos/icon-192.png","image":"https://www.invibeglobal.com/img/og.jpg","description":"Corporate event, congress and launch organization in every city of Turkey.","email":"i@invibeglobal.ru","telephone":"+905330189770","address":{"@type":"PostalAddress","streetAddress":"Küçükbakkalköy Mah. Kayışdağı Cad. Allianz Plaza No: 1/108","addressLocality":"Ataşehir","addressRegion":"İstanbul","addressCountry":"TR"},"areaServed":"TR","knowsLanguage":["tr","en","ru"],"sameAs":["https://www.instagram.com/invibeglobal/","https://www.linkedin.com/in/invibeglobal-ig-3662312b0/","https://t.me/invibeglobalistanbul"]}
+{"@context":"https://schema.org","@type":["Organization","ProfessionalService"],"name":"InvibeGlobal","alternateName":"Invibe Global","url":"https://www.invibeglobal.com/","logo":"https://www.invibeglobal.com/logos/icon-192.png","image":"https://www.invibeglobal.com/img/og.jpg","description":"Türkiye'nin her şehrinde kurumsal etkinlik, kongre ve lansman organizasyonu.","inLanguage":"tr","email":"i@invibeglobal.ru","telephone":"+905330189770","address":{"@type":"PostalAddress","streetAddress":"Küçükbakkalköy Mah. Kayışdağı Cad. Allianz Plaza No: 1/108","addressLocality":"Ataşehir","addressRegion":"İstanbul","addressCountry":"TR"},"areaServed":"TR","knowsLanguage":["tr","en","ru"],"sameAs":["https://www.instagram.com/invibeglobal/","https://www.linkedin.com/in/invibeglobal-ig-3662312b0/","https://t.me/invibeglobalistanbul"]}
 </script>
 </head>
 <body>
-<a class="skip" href="#main" data-k="skip">İçeriğe geç</a>
+<a class="skip" href="#main">İçeriğe geç</a>
 
 <nav class="nav" id="nav" aria-label="InvibeGlobal">
   <a href="#top" class="brand" aria-label="invibe.global"><img src="logos/globe-sm.png" width="41" height="30" alt=""><span class="mono">invibe<b>.</b>global</span></a>
-  <div class="links"><a href="#hizmetler" data-k="n1">Hizmetler</a><a href="#yaklasim" data-k="n2">Yaklaşım</a><a href="#quest" data-k="n3">Invibe Quest</a><a href="#referans" data-k="n4">Referanslar</a><a href="#iletisim" data-k="n5">İletişim</a></div>
+  <div class="links"><a href="#services">Hizmetler</a><a href="#about">Yaklaşım</a><a href="#quest">Invibe Quest</a><a href="#references">Referanslar</a><a href="#contact">İletişim</a></div>
   <div class="nr">
-    <div class="lang" role="group" aria-label="Language"><button type="button" data-l="tr" lang="tr" aria-label="TR · Türkçe">TR</button><button type="button" data-l="en" lang="en" aria-label="EN · English">EN</button><button type="button" data-l="ru" lang="ru" aria-label="RU · Русский">RU</button></div>
-    <a href="#iletisim" class="btn solid sm"><span data-k="cta">İletişime geç</span><i aria-hidden="true">→</i></a>
+    <div class="lang" role="group" aria-label="Dil"><a href="./" data-l="tr" hreflang="tr" lang="tr" aria-label="TR · Türkçe" class="on" aria-current="true">TR</a><a href="en/" data-l="en" hreflang="en" lang="en" aria-label="EN · English">EN</a><a href="ru/" data-l="ru" hreflang="ru" lang="ru" aria-label="RU · Русский">RU</a></div>
+    <a href="#contact" class="btn solid sm"><span>İletişime geç</span><i aria-hidden="true">→</i></a>
     <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menü"><span></span><span></span></button>
   </div>
 </nav>
@@ -306,14 +320,13 @@ footer{background:#000;color:#9a98a1;font-size:15px}
 <div class="menu" id="menu" aria-hidden="true">
   <div class="wrap">
     <ul>
-      <li><a href="#hizmetler"><small>01</small><span data-k="n1">Hizmetler</span></a></li>
-      <li><a href="#yaklasim"><small>02</small><span data-k="n2">Yaklaşım</span></a></li>
-      <li><a href="#quest"><small>03</small><span data-k="n3">Invibe Quest</span></a></li>
-      <li><a href="#referans"><small>04</small><span data-k="n4">Referanslar</span></a></li>
-      <li><a href="#iletisim"><small>05</small><span data-k="n5">İletişim</span></a></li>
+      <li><a href="#services"><small>01</small><span>Hizmetler</span></a></li>
+      <li><a href="#about"><small>02</small><span>Yaklaşım</span></a></li>
+      <li><a href="#quest"><small>03</small><span>Invibe Quest</span></a></li>
+      <li><a href="#references"><small>04</small><span>Referanslar</span></a></li>
+      <li><a href="#contact"><small>05</small><span>İletişim</span></a></li>
     </ul>
     <div class="mf">
-      <div class="lang" role="group" aria-label="Language"><button type="button" data-l="tr" lang="tr" aria-label="TR · Türkçe">TR</button><button type="button" data-l="en" lang="en" aria-label="EN · English">EN</button><button type="button" data-l="ru" lang="ru" aria-label="RU · Русский">RU</button></div>
       <a class="c" href="tel:+905330189770">+90 533 018 97 70</a>
       <a class="c" href="mailto:i@invibeglobal.ru">i@invibeglobal.ru</a>
     </div>
@@ -323,169 +336,169 @@ footer{background:#000;color:#9a98a1;font-size:15px}
 <header class="hero" id="top">
   <img class="bg" src="img/hero.jpg" width="1920" height="1280" alt="" fetchpriority="high" decoding="async">
   <div class="main"><div class="wrap">
-    <div class="tag"><i></i><span data-k="he">MICE · Toplantı, Teşvik, Kongre, Etkinlik</span></div>
-    <h1 data-k="h1">Türkiye'nin her şehrinde, <em>dünya standartlarında</em> organizasyon.</h1>
-    <p data-k="h2">Lansman, kongre ve kurumsal programlar. Tek ekip, tek muhatap.</p>
-    <div class="btns"><a class="btn solid" href="#iletisim"><span data-k="cta">İletişime geç</span><i aria-hidden="true">→</i></a><a class="btn line" href="#hizmetler" data-k="hb1">Hizmetlerimiz</a></div>
+    <div class="tag"><i></i><span>MICE · Toplantı, Teşvik, Kongre, Etkinlik</span></div>
+    <h1>Türkiye'nin her şehrinde, <em>dünya standartlarında</em> organizasyon.</h1>
+    <p>Lansman, kongre ve kurumsal programlar. Tek ekip, tek muhatap.</p>
+    <div class="btns"><a class="btn solid" href="#contact"><span>İletişime geç</span><i aria-hidden="true">→</i></a><a class="btn line" href="#services">Hizmetlerimiz</a></div>
   </div></div>
-  <div class="hbar"><div class="wrap"><span data-k="c1">İstanbul</span><span data-k="c2">Ankara</span><span data-k="c3">Antalya</span><span data-k="c4">Kapadokya</span><span data-k="c5">Bodrum</span><span data-k="c6">İzmir</span><span class="mono">41.0082° N · 28.9784° E</span></div></div>
+  <div class="hbar"><div class="wrap"><span>İstanbul</span><span>Ankara</span><span>Antalya</span><span>Kapadokya</span><span>Bodrum</span><span>İzmir</span><span class="mono">41.0082° N · 28.9784° E</span></div></div>
 </header>
 
 <main id="main">
 <section class="dark band" aria-label="InvibeGlobal"><div class="wrap">
   <div class="stats rv">
-    <div><b><i data-n="500">500</i><u>+</u></b><span data-k="sa1">Katılımcı</span></div>
-    <div><b><i data-n="98">98</i><u>%</u></b><span data-k="sa2">Müşteri memnuniyeti</span></div>
-    <div><b><i data-n="4">4</i><u>+</u></b><span data-k="sa3">Yıllık tecrübe</span></div>
-    <div><b><i data-n="4">4</i><u>+</u></b><span data-k="sa4">Ülkede hizmet</span></div>
+    <div><b><i data-n="500" style="font-style:normal">500</i><u>+</u></b><span>Katılımcı</span></div>
+    <div><b><i data-n="98" style="font-style:normal">98</i><u>%</u></b><span>Müşteri memnuniyeti</span></div>
+    <div><b><i data-n="4" style="font-style:normal">4</i><u>+</u></b><span>Yıllık tecrübe</span></div>
+    <div><b><i data-n="4" style="font-style:normal">4</i><u>+</u></b><span>Ülkede hizmet</span></div>
   </div>
 </div></section>
 
 <section class="white" style="padding-bottom:clamp(70px,8vw,110px)"><div class="wrap">
-  <p class="statement rv" data-k="stm">Fikirden sahneye, tek ekiple. Her ölçekte, her şehirde.</p>
+  <p class="statement rv">Fikirden sahneye, tek ekiple. Her ölçekte, her şehirde.</p>
   <div class="photos">
-    <figure class="ph rv"><img src="img/foto-1.jpg" width="1500" height="999" loading="lazy" decoding="async" data-a="p1" alt="Deri atölyesinde el işçiliği"></figure>
-    <figure class="ph rv"><img src="img/foto-2.jpg" width="1500" height="999" loading="lazy" decoding="async" data-a="p2" alt="Sahnede canlı müzik performansı"></figure>
-    <figure class="ph rv"><img src="img/foto-3.jpg" width="1000" height="1500" loading="lazy" decoding="async" data-a="p3" alt="Gala gecesinde sahne efekti"></figure>
-    <figure class="ph rv"><img src="img/foto-4.jpg" width="1500" height="999" loading="lazy" decoding="async" data-a="p4" alt="Bahçede özel etkinlik dekoru"></figure>
-    <figure class="ph rv"><img src="img/foto-5.jpg" width="1500" height="1000" loading="lazy" decoding="async" data-a="p5" alt="Atölye masasında katılımcılar"></figure>
-    <figure class="ph rv"><img src="img/foto-6.jpg" width="1500" height="999" loading="lazy" decoding="async" data-a="p6" alt="Dans pisti ve ışık şovu"></figure>
+    <figure class="ph rv"><img src="img/foto-1.jpg" width="1500" height="999" loading="lazy" decoding="async" alt="Deri atölyesinde el işçiliği"></figure>
+    <figure class="ph rv"><img src="img/foto-2.jpg" width="1500" height="999" loading="lazy" decoding="async" alt="Sahnede canlı müzik performansı"></figure>
+    <figure class="ph rv"><img src="img/foto-3.jpg" width="1000" height="1500" loading="lazy" decoding="async" alt="Gala gecesinde sahne efekti"></figure>
+    <figure class="ph rv"><img src="img/foto-4.jpg" width="1500" height="999" loading="lazy" decoding="async" alt="Bahçede özel etkinlik dekoru"></figure>
+    <figure class="ph rv"><img src="img/foto-5.jpg" width="1500" height="1000" loading="lazy" decoding="async" alt="Atölye masasında katılımcılar"></figure>
+    <figure class="ph rv"><img src="img/foto-6.jpg" width="1500" height="999" loading="lazy" decoding="async" alt="Dans pisti ve ışık şovu"></figure>
   </div>
 </div></section>
 
-<section id="yaklasim" class="dark tex"><div class="wrap">
-  <div class="eyebrow" data-k="ap0">Yaklaşımımız</div>
-  <h2 data-k="ap_t">Her talebe tam kapsamlı çözüm.</h2>
-  <p class="lead" data-k="ap_p">Müşterinin ihtiyacı ne olursa olsun gerekli her aksiyonu alırız: mekan, konaklama, ulaşım, güvenlik, prodüksiyon ve sahada yönetim.</p>
+<section id="about" class="dark tex"><div class="wrap">
+  <div class="eyebrow">Yaklaşımımız</div>
+  <h2>Her talebe tam kapsamlı çözüm.</h2>
+  <p class="lead">Müşterinin ihtiyacı ne olursa olsun gerekli her aksiyonu alırız: mekan, konaklama, ulaşım, güvenlik, prodüksiyon ve sahada yönetim.</p>
   <div class="ap">
-    <div class="rv"><h3 data-k="ap1t">Tek muhatap</h3><p data-k="ap1">Tüm tedarikçileri biz yönetiriz. Siz yalnızca bir ekiple konuşursunuz.</p></div>
-    <div class="rv"><h3 data-k="ap2t">Türkiye'nin her şehrinde</h3><p data-k="ap2">İstanbul'dan Antalya'ya, Kapadokya'dan Bodrum'a. Yerel ortaklarımızla her noktada çalışırız.</p></div>
-    <div class="rv"><h3 data-k="ap3t">Uluslararası standartlar</h3><p data-k="ap3">Global markaların beklediği teklif, onay, raporlama ve zaman disiplinini uygularız. Ekibimiz Türkçe, İngilizce ve Rusça çalışır.</p></div>
-    <div class="rv"><h3 data-k="ap4t">Gizlilik</h3><p data-k="ap4">Özel etkinliklerde NDA ve tam gizlilik. Markanızın adı ancak sizin onayınızla paylaşılır.</p></div>
+    <div class="rv"><h3>Tek muhatap</h3><p>Tüm tedarikçileri biz yönetiriz. Siz yalnızca bir ekiple konuşursunuz.</p></div>
+    <div class="rv"><h3>Türkiye'nin her şehrinde</h3><p>İstanbul'dan Antalya'ya, Kapadokya'dan Bodrum'a. Yerel ortaklarımızla her noktada çalışırız.</p></div>
+    <div class="rv"><h3>Uluslararası standartlar</h3><p>Global markaların beklediği teklif, onay, raporlama ve zaman disiplinini uygularız. Ekibimiz Türkçe, İngilizce ve Rusça çalışır.</p></div>
+    <div class="rv"><h3>Gizlilik</h3><p>Özel etkinliklerde NDA ve tam gizlilik. Markanızın adı ancak sizin onayınızla paylaşılır.</p></div>
   </div>
 </div></section>
 
-<section id="hizmetler" class="light"><div class="wrap">
-  <div class="eyebrow" data-k="sv0">Hizmetler</div>
-  <h2 data-k="sv_t">Hizmetlerimiz</h2>
-  <p class="lead" data-k="sv_p">Bir sonraki etkinliğinizde ihtiyacınız olan her şey, tek çatı altında.</p>
-  <div class="cards" role="region" data-kal="sv_t" aria-label="Hizmetlerimiz">
-    <article class="card rv"><figure class="ph"><img src="img/hizmet-1.jpg" width="1400" height="932" loading="lazy" decoding="async" data-a="s1" alt="Lansman etkinliğinde sahne ve seyirciler"></figure><div class="b"><div class="n mono">01</div><h3 data-k="v1t">Lansman etkinlikleri</h3><p data-k="v1">Ürün ve marka lansmanları: sahne, ses-ışık, basın, konuk ağırlama ve canlı yayın.</p></div></article>
-    <article class="card rv"><figure class="ph"><img src="img/hizmet-2.jpg" width="1400" height="933" loading="lazy" decoding="async" data-a="s2" alt="Kongre salonu"></figure><div class="b"><div class="n mono">02</div><h3 data-k="v2t">Kongre ve konferanslar</h3><p data-k="v2">Delege kaydı, salon ve teknik kurulum, tercüme, konuşmacı ve moderasyon yönetimi.</p></div></article>
-    <article class="card rv"><figure class="ph"><img src="img/hizmet-3.jpg" width="1400" height="934" loading="lazy" decoding="async" data-a="s3" alt="Teknede kurumsal etkinlik"></figure><div class="b"><div class="n mono">03</div><h3 data-k="v3t">Kurumsal programlar</h3><p data-k="v3">Bayi toplantıları, ödül gezileri ve gala geceleri. Uçuştan konaklamaya tek program.</p></div></article>
-    <article class="card rv"><figure class="ph"><img src="img/hizmet-4.jpg" width="1280" height="853" loading="lazy" decoding="async" data-a="s4" alt="Yerebatan Sarnıcı'nda sema gösterisi"></figure><div class="b"><div class="n mono">04</div><h3 data-k="v4t">Kültür ve şehir deneyimleri</h3><p data-k="v4">Tarihi mekanlarda özel gösteriler, sema ve şehir turları. Konuklarınıza unutulmaz bir İstanbul.</p></div></article>
-    <article class="card rv"><figure class="ph"><img src="img/hizmet-5.jpg" width="1400" height="932" loading="lazy" decoding="async" data-a="s5" alt="Sahnede canlı grup ve LED ekran"></figure><div class="b"><div class="n mono">05</div><h3 data-k="v5t">Video prodüksiyon</h3><p data-k="v5">Senaryo, çekim, montaj ve grafik. Etkinlik filmi ve after-movie.</p></div></article>
-    <article class="card rv"><figure class="ph"><img src="img/hizmet-6.jpg" width="1400" height="932" loading="lazy" decoding="async" data-a="s6" alt="Şık bahçe dekoru ve aydınlatma"></figure><div class="b"><div class="n mono">06</div><h3 data-k="v6t">Özel etkinlikler</h3><p data-k="v6">Kutlamalar, ekip buluşmaları ve özel davetler. Her biri kişiye özel kurgulanır.</p></div></article>
+<section id="services" class="light"><div class="wrap">
+  <div class="eyebrow">Hizmetler</div>
+  <h2>Hizmetlerimiz</h2>
+  <p class="lead">Bir sonraki etkinliğinizde ihtiyacınız olan her şey, tek çatı altında.</p>
+  <div class="cards" role="region" aria-label="Hizmetlerimiz">
+    <article class="card rv"><figure class="ph"><img src="img/hizmet-1.jpg" width="1400" height="932" loading="lazy" decoding="async" alt="Lansman etkinliğinde sahne ve seyirciler"></figure><div class="b"><div class="n mono">01</div><h3>Lansman etkinlikleri</h3><p>Ürün ve marka lansmanları: sahne, ses-ışık, basın, konuk ağırlama ve canlı yayın.</p></div></article>
+    <article class="card rv"><figure class="ph"><img src="img/hizmet-2.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="Kongre salonu"></figure><div class="b"><div class="n mono">02</div><h3>Kongre ve konferanslar</h3><p>Delege kaydı, salon ve teknik kurulum, tercüme, konuşmacı ve moderasyon yönetimi.</p></div></article>
+    <article class="card rv"><figure class="ph"><img src="img/hizmet-3.jpg" width="1400" height="934" loading="lazy" decoding="async" alt="Teknede kurumsal etkinlik"></figure><div class="b"><div class="n mono">03</div><h3>Kurumsal programlar</h3><p>Bayi toplantıları, ödül gezileri ve gala geceleri. Uçuştan konaklamaya tek program.</p></div></article>
+    <article class="card rv"><figure class="ph"><img src="img/hizmet-4.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Yerebatan Sarnıcı'nda sema gösterisi"></figure><div class="b"><div class="n mono">04</div><h3>Kültür ve şehir deneyimleri</h3><p>Tarihi mekanlarda özel gösteriler, sema ve şehir turları. Konuklarınıza unutulmaz bir İstanbul.</p></div></article>
+    <article class="card rv"><figure class="ph"><img src="img/hizmet-5.jpg" width="1400" height="932" loading="lazy" decoding="async" alt="Sahnede canlı grup ve LED ekran"></figure><div class="b"><div class="n mono">05</div><h3>Video prodüksiyon</h3><p>Senaryo, çekim, montaj ve grafik. Etkinlik filmi ve after-movie.</p></div></article>
+    <article class="card rv"><figure class="ph"><img src="img/hizmet-6.jpg" width="1400" height="932" loading="lazy" decoding="async" alt="Şık bahçe dekoru ve aydınlatma"></figure><div class="b"><div class="n mono">06</div><h3>Özel etkinlikler</h3><p>Kutlamalar, ekip buluşmaları ve özel davetler. Her biri kişiye özel kurgulanır.</p></div></article>
   </div>
 </div></section>
 
-<section class="white" id="galeri"><div class="wrap">
-  <div class="eyebrow" data-k="gl0">Projelerden</div>
-  <h2 data-k="gl_t">Anlardan kareler.</h2>
-  <p class="lead" data-k="gl_p">Türkiye'nin farklı şehirlerinde gerçekleştirdiğimiz programlardan.</p>
+<section class="white" id="gallery"><div class="wrap">
+  <div class="eyebrow">Projelerden</div>
+  <h2>Anlardan kareler.</h2>
+  <p class="lead">Türkiye'nin farklı şehirlerinde gerçekleştirdiğimiz programlardan.</p>
   <div class="gal">
-    <figure class="rv"><img src="img/gal-2.jpg" width="1100" height="733" loading="lazy" decoding="async" data-a="g2" alt="Kongre salonunda konuşmacı ve katılımcılar"></figure>
-    <figure class="rv"><img src="img/gal-6.jpg" width="1100" height="733" loading="lazy" decoding="async" data-a="g6" alt="Çam ağaçları arasında akşam etkinliği"></figure>
-    <figure class="rv"><img src="img/gal-1.jpg" width="1100" height="733" loading="lazy" decoding="async" data-a="g1" alt="Teknede deniz programı"></figure>
-    <figure class="rv"><img src="img/gal-7.jpg" width="1100" height="733" loading="lazy" decoding="async" data-a="g7" alt="Şehir turunda bir grup"></figure>
-    <figure class="rv"><img src="img/gal-4.jpg" width="1100" height="733" loading="lazy" decoding="async" data-a="g4" alt="Kahve atölyesi"></figure>
-    <figure class="rv"><img src="img/gal-3.jpg" width="1100" height="733" loading="lazy" decoding="async" data-a="g3" alt="Deri atölyesi"></figure>
-    <figure class="rv"><img src="img/gal-8.jpg" width="1100" height="733" loading="lazy" decoding="async" data-a="g8" alt="Çikolata atölyesinde katılımcılar"></figure>
-    <figure class="rv"><img src="img/gal-10.jpg" width="1280" height="853" loading="lazy" decoding="async" data-a="g10" alt="Yerebatan Sarnıcı'nda sema"></figure>
-    <figure class="rv"><img src="img/gal-5.jpg" width="1100" height="733" loading="lazy" decoding="async" data-a="g5" alt="El yapımı çikolata atölyesi"></figure>
-    <figure class="rv"><img src="img/gal-9.jpg" width="1280" height="853" loading="lazy" decoding="async" data-a="g9" alt="Yerebatan Sarnıcı'nda gösteri izleyen konuklar"></figure>
+    <figure class="rv"><img src="img/gal-2.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Kongre salonunda konuşmacı ve katılımcılar"></figure>
+    <figure class="rv"><img src="img/gal-6.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Çam ağaçları arasında akşam etkinliği"></figure>
+    <figure class="rv"><img src="img/gal-1.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Teknede deniz programı"></figure>
+    <figure class="rv"><img src="img/gal-7.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Şehir turunda bir grup"></figure>
+    <figure class="rv"><img src="img/gal-4.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Kahve atölyesi"></figure>
+    <figure class="rv"><img src="img/gal-3.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Deri atölyesi"></figure>
+    <figure class="rv"><img src="img/gal-8.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Çikolata atölyesinde katılımcılar"></figure>
+    <figure class="rv"><img src="img/gal-10.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Yerebatan Sarnıcı'nda sema"></figure>
+    <figure class="rv"><img src="img/gal-5.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="El yapımı çikolata atölyesi"></figure>
+    <figure class="rv"><img src="img/gal-9.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Yerebatan Sarnıcı'nda gösteri izleyen konuklar"></figure>
   </div>
-  <div class="gr rv"><h3 data-k="gr_t">Grup programlarından örnekler</h3>
-    <div class="grt" role="region" aria-label="Grup programlarından örnekler" data-kal="gr_t">
-      <figure><img src="img/grup-1.jpg" width="520" height="390" loading="lazy" decoding="async" data-a="gr" data-i="1" alt="Grup programı 1"></figure>
-      <figure><img src="img/grup-2.jpg" width="520" height="390" loading="lazy" decoding="async" data-a="gr" data-i="2" alt="Grup programı 2"></figure>
-      <figure><img src="img/grup-3.jpg" width="520" height="390" loading="lazy" decoding="async" data-a="gr" data-i="3" alt="Grup programı 3"></figure>
-      <figure><img src="img/grup-4.jpg" width="520" height="390" loading="lazy" decoding="async" data-a="gr" data-i="4" alt="Grup programı 4"></figure>
-      <figure><img src="img/grup-5.jpg" width="520" height="390" loading="lazy" decoding="async" data-a="gr" data-i="5" alt="Grup programı 5"></figure>
-      <figure><img src="img/grup-6.jpg" width="520" height="390" loading="lazy" decoding="async" data-a="gr" data-i="6" alt="Grup programı 6"></figure>
-      <figure><img src="img/grup-7.jpg" width="520" height="390" loading="lazy" decoding="async" data-a="gr" data-i="7" alt="Grup programı 7"></figure>
+  <div class="gr rv"><h3>Grup programlarından örnekler</h3>
+    <div class="grt" role="region" aria-label="Grup programlarından örnekler">
+      <figure><img src="img/grup-1.jpg" width="520" height="390" loading="lazy" decoding="async" alt="Grup programı 1"></figure>
+      <figure><img src="img/grup-2.jpg" width="520" height="390" loading="lazy" decoding="async" alt="Grup programı 2"></figure>
+      <figure><img src="img/grup-3.jpg" width="520" height="390" loading="lazy" decoding="async" alt="Grup programı 3"></figure>
+      <figure><img src="img/grup-4.jpg" width="520" height="390" loading="lazy" decoding="async" alt="Grup programı 4"></figure>
+      <figure><img src="img/grup-5.jpg" width="520" height="390" loading="lazy" decoding="async" alt="Grup programı 5"></figure>
+      <figure><img src="img/grup-6.jpg" width="520" height="390" loading="lazy" decoding="async" alt="Grup programı 6"></figure>
+      <figure><img src="img/grup-7.jpg" width="520" height="390" loading="lazy" decoding="async" alt="Grup programı 7"></figure>
     </div>
   </div>
 </div></section>
 
 <section class="dark"><div class="wrap">
-  <div class="eyebrow" data-k="fm0">Kurumsal etkinlikler</div>
-  <h2 data-k="fm_t">Şirketinizin her buluşması için.</h2>
-  <p class="lead" data-k="fm_p">Süre ve kapsamı birlikte belirler, bir günlük toplantıdan bir haftalık programa kadar kurgularız.</p>
+  <div class="eyebrow">Kurumsal etkinlikler</div>
+  <h2>Şirketinizin her buluşması için.</h2>
+  <p class="lead">Süre ve kapsamı birlikte belirler, bir günlük toplantıdan bir haftalık programa kadar kurgularız.</p>
   <div class="rows">
-    <div class="row rv"><b>01</b><h3 data-k="f1t">Team building</h3><p data-k="f1">Ekibi birleştiren oyunlar, atölyeler ve açık hava programları. Invibe Quest ile şehir oyunu da eklenebilir.</p></div>
-    <div class="row rv"><b>02</b><h3 data-k="f2t">Toplantı ve yönetim buluşmaları</h3><p data-k="f2">Yönetim kurulu, bayi ve yıllık değerlendirme toplantıları. Salon, teknik kurulum ve konaklama dahil.</p></div>
-    <div class="row rv"><b>03</b><h3 data-k="f3t">Eğitim ve workshop</h3><p data-k="f3">Kurumsal eğitimler, atölye çalışmaları ve uzman konuşmacılı oturumlar.</p></div>
-    <div class="row rv"><b>04</b><h3 data-k="f4t">Ödül ve gala geceleri</h3><p data-k="f4">Ödül törenleri, canlı müzik ve sahne programlı gala yemekleri.</p></div>
-    <div class="row rv"><b>05</b><h3 data-k="f5t">Incentive ve ödül gezileri</h3><p data-k="f5">Çok günlük, çok şehirli geziler. Konaklama ve özel deneyimler tek programda.</p></div>
-    <div class="row rv"><b>06</b><h3 data-k="f6t">Kutlama ve yıl sonu etkinlikleri</h3><p data-k="f6">Şirket yıldönümü, yılbaşı ve sezon açılışı kutlamaları.</p></div>
+    <div class="row rv"><b>01</b><h3>Team building</h3><p>Ekibi birleştiren oyunlar, atölyeler ve açık hava programları. Invibe Quest ile şehir oyunu da eklenebilir.</p></div>
+    <div class="row rv"><b>02</b><h3>Toplantı ve yönetim buluşmaları</h3><p>Yönetim kurulu, bayi ve yıllık değerlendirme toplantıları. Salon, teknik kurulum ve konaklama dahil.</p></div>
+    <div class="row rv"><b>03</b><h3>Eğitim ve workshop</h3><p>Kurumsal eğitimler, atölye çalışmaları ve uzman konuşmacılı oturumlar.</p></div>
+    <div class="row rv"><b>04</b><h3>Ödül ve gala geceleri</h3><p>Ödül törenleri, canlı müzik ve sahne programlı gala yemekleri.</p></div>
+    <div class="row rv"><b>05</b><h3>Incentive ve ödül gezileri</h3><p>Çok günlük, çok şehirli geziler. Konaklama ve özel deneyimler tek programda.</p></div>
+    <div class="row rv"><b>06</b><h3>Kutlama ve yıl sonu etkinlikleri</h3><p>Şirket yıldönümü, yılbaşı ve sezon açılışı kutlamaları.</p></div>
   </div>
 </div></section>
 
 <section id="quest" class="quest"><div class="wrap qbox">
   <div class="rv">
-    <div class="eyebrow" data-k="q0">Invibe Global markası</div>
+    <div class="eyebrow">Invibe Global markası</div>
     <h2>Invibe <em>Quest</em></h2>
-    <p class="lead" data-k="q1">Invibe Quest, Invibe Global'in kendi şehir quest markasıdır. Takımlar hikâye, harita ve görevlerle şehri telefonla keşfeder, organizatör paneli puanı canlı gösterir. İstanbul Sultanahmet'te bir kurumsal grup için 10 takım ve 10 istasyonla uyguladığımız oyun, her şehre uyarlanabilir.</p>
-    <div class="chips"><span data-k="q2">10 takım · 10 istasyon</span><span data-k="q3">Canlı puan paneli</span><span data-k="q4">Her şehre uyarlanır</span></div>
-    <div class="qb"><a class="btn solid" href="https://questinvibe.com" target="_blank" rel="noopener"><span data-k="qb">Invibe Quest sitesine git</span><i aria-hidden="true">↗</i></a><a class="btn line" href="https://invibeglobalquest.github.io/" target="_blank" rel="noopener" data-k="qb2">Örnek oyunu gör</a></div>
+    <p class="lead">Invibe Quest, Invibe Global'in kendi şehir quest markasıdır. Takımlar hikâye, harita ve görevlerle şehri telefonla keşfeder, organizatör paneli puanı canlı gösterir. İstanbul Sultanahmet'te bir kurumsal grup için 10 takım ve 10 istasyonla uyguladığımız oyun, her şehre uyarlanabilir.</p>
+    <div class="chips"><span>10 takım · 10 istasyon</span><span>Canlı puan paneli</span><span>Her şehre uyarlanır</span></div>
+    <div class="qb"><a class="btn solid" href="https://questinvibe.com" target="_blank" rel="noopener"><span>Invibe Quest sitesine git</span><i aria-hidden="true">↗</i></a><a class="btn line" href="https://invibeglobalquest.github.io/" target="_blank" rel="noopener">Örnek oyunu gör</a></div>
   </div>
-  <div class="win rv"><div class="bar"><i></i><i></i><i></i><u class="mono">questinvibe.com</u></div><img src="img/quest.jpg" width="1600" height="1000" loading="lazy" decoding="async" data-a="q" alt="Invibe Quest oyunundan kareler"></div>
+  <div class="win rv"><div class="bar"><i></i><i></i><i></i><u class="mono">questinvibe.com</u></div><img src="img/quest.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="Invibe Quest oyunundan kareler"></div>
 </div></section>
 
-<section id="referans" class="light"><div class="wrap">
-  <div class="eyebrow" data-k="rf0">Referanslar</div>
-  <h2 data-k="rf_t">Bize güvenen markalar.</h2>
+<section id="references" class="light"><div class="wrap">
+  <div class="eyebrow">Referanslar</div>
+  <h2>Bize güvenen markalar.</h2>
   <div class="refs">
     <figure class="rf"><img src="logos/kuchenland.png" width="300" height="300" loading="lazy" decoding="async" alt="Kuchenland"></figure>
     <figure class="rf"><img src="logos/giper.png" width="300" height="300" loading="lazy" decoding="async" alt="Giper Team"></figure>
     <figure class="rf"><img src="logos/michelin.png" width="300" height="300" loading="lazy" decoding="async" alt="Michelin Team"></figure>
-    <div class="rf pv" data-k="rf_p">+ gizli özel etkinlikler</div>
+    <div class="rf pv">+ gizli özel etkinlikler</div>
   </div>
-  <p class="note" data-k="rf_n">Çalıştığımız birçok marka ve şirketle gizlilik anlaşmaları (NDA) nedeniyle adlarını paylaşamıyoruz. Bunlar özel (private) etkinliklerdir. Referans detayları talep üzerine paylaşılır.</p>
+  <p class="note">Çalıştığımız birçok marka ve şirketle gizlilik anlaşmaları (NDA) nedeniyle adlarını paylaşamıyoruz. Bunlar özel (private) etkinliklerdir. Referans detayları talep üzerine paylaşılır.</p>
   <div class="steps">
-    <div class="step rv"><span class="mono">01</span><h3 data-k="s1t">Brief</h3><p data-k="s1">İhtiyacınızı anlatın. 24 saat içinde dönüş yaparız.</p></div>
-    <div class="step rv"><span class="mono">02</span><h3 data-k="s2t">Teklif ve program</h3><p data-k="s2">Şehir, mekan, program ve bütçeyi içeren net bir teklif hazırlarız.</p></div>
-    <div class="step rv"><span class="mono">03</span><h3 data-k="s3t">Uygulama</h3><p data-k="s3">Sahada tüm ekibi yönetir, sonunda raporlarız.</p></div>
+    <div class="step rv"><span class="mono">01</span><h3>Brief</h3><p>İhtiyacınızı anlatın. 24 saat içinde dönüş yaparız.</p></div>
+    <div class="step rv"><span class="mono">02</span><h3>Teklif ve program</h3><p>Şehir, mekan, program ve bütçeyi içeren net bir teklif hazırlarız.</p></div>
+    <div class="step rv"><span class="mono">03</span><h3>Uygulama</h3><p>Sahada tüm ekibi yönetir, sonunda raporlarız.</p></div>
   </div>
 </div></section>
 
-<section id="iletisim" class="dark tex"><div class="wrap contact">
+<section id="contact" class="dark tex"><div class="wrap contact">
   <div class="rv">
-    <div class="eyebrow" data-k="n5">İletişim</div>
-    <h2 data-k="ct_t">Projenizi anlatın.</h2>
+    <div class="eyebrow">İletişim</div>
+    <h2>Projenizi anlatın.</h2>
     <dl>
-      <dt data-k="i2">Ofis</dt><dd><address>Küçükbakkalköy Mah. Kayışdağı Cad.<br>Allianz Plaza No: 1/108<br>Ataşehir / İstanbul</address><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Allianz%20Plaza%20Ata%C5%9Fehir%20%C4%B0stanbul" target="_blank" rel="noopener"><span data-k="ft_map">Haritada aç</span> ↗</a></dd>
-      <dt data-k="i3">Telefon / WhatsApp / Telegram</dt><dd><a href="tel:+905330189770">+90 533 018 97 70</a></dd>
-      <dt data-k="em">E-posta</dt><dd><a href="mailto:i@invibeglobal.ru">i@invibeglobal.ru</a></dd>
+      <dt>Ofis</dt><dd><address>Küçükbakkalköy Mah. Kayışdağı Cad.<br>Allianz Plaza No: 1/108<br><span>Ataşehir / İstanbul</span></address><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Allianz%20Plaza%20Ata%C5%9Fehir%20%C4%B0stanbul" target="_blank" rel="noopener"><span>Haritada aç</span> ↗</a></dd>
+      <dt>Telefon / WhatsApp / Telegram</dt><dd><a href="tel:+905330189770">+90 533 018 97 70</a></dd>
+      <dt>E-posta</dt><dd><a href="mailto:i@invibeglobal.ru">i@invibeglobal.ru</a></dd>
     </dl>
   </div>
   <form id="f" class="rv" autocomplete="on">
-    <div><label for="fn" data-k="l1">Ad Soyad</label><input id="fn" name="name" autocomplete="name" required></div>
-    <div><label for="fc" data-k="l2">Şirket</label><input id="fc" name="company" autocomplete="organization"></div>
-    <div><label for="fp" data-k="l3">Telefon / Telegram</label><input id="fp" name="phone" autocomplete="tel" inputmode="tel" required></div>
-    <div><label for="fe" data-k="em">E-posta</label><input id="fe" name="email" type="email" autocomplete="email" inputmode="email"></div>
-    <div><label for="ft" data-k="l4">Talep türü</label><select id="ft" name="type"><option data-k="o1">Lansman</option><option data-k="o2">Kongre / Konferans</option><option data-k="o3">Kurumsal program</option><option data-k="o4">Şehir quest'i (Invibe Quest)</option><option data-k="o5">Kültür / Şehir deneyimi</option><option data-k="o6">Video prodüksiyon</option><option data-k="o7">Diğer</option></select></div>
-    <div><label for="fk" data-k="l5">Süre</label><select id="fk" name="duration"><option data-k="o8">Henüz karar vermedim</option><option data-k="o9">1 gün</option><option data-k="o10">3 gün</option><option data-k="o11">4 gün</option><option data-k="o12">1 hafta</option><option data-k="o13">Özel</option></select></div>
-    <div><label for="fcity" data-k="l6">Şehir</label><input id="fcity" name="city" data-kp="city" placeholder="İstanbul, Antalya…"></div>
-    <div><label for="fg" data-k="l7">Katılımcı sayısı</label><input id="fg" name="guests" type="number" min="1" inputmode="numeric"></div>
-    <div class="full"><label for="fd" data-k="l8">Tarih (yaklaşık)</label><input id="fd" name="date" data-kp="date" placeholder="Örn. Mayıs 2027"></div>
-    <div class="full"><label for="fm" data-k="l9">Talebiniz</label><textarea id="fm" name="message" rows="4" data-kp="msg" placeholder="Etkinliğin türü, hedefiniz ve beklentileriniz…"></textarea></div>
-    <div class="full send"><button type="submit" class="btn solid pink" id="sall"><span data-k="m4">Gönder</span><i aria-hidden="true">→</i></button>
-      <div class="or"><span data-k="m5">Veya tek bir kanaldan iletin:</span><button type="button" class="btn ghost" id="swa">WhatsApp</button><button type="button" class="btn ghost" id="stg">Telegram</button><button type="button" class="btn ghost" id="sml">E-mail</button></div></div>
-    <p class="full priv" data-k="m_priv">Bilgileriniz yalnızca talebinizi yanıtlamak için kullanılır.</p>
+    <div><label for="fn">Ad Soyad</label><input id="fn" name="name" autocomplete="name" required></div>
+    <div><label for="fc">Şirket</label><input id="fc" name="company" autocomplete="organization"></div>
+    <div><label for="fp">Telefon / Telegram</label><input id="fp" name="phone" autocomplete="tel" inputmode="tel" required></div>
+    <div><label for="fe">E-posta</label><input id="fe" name="email" type="email" autocomplete="email" inputmode="email"></div>
+    <div><label for="ft">Talep türü</label><select id="ft" name="type"><option>Lansman</option><option>Kongre / Konferans</option><option>Kurumsal program</option><option>Şehir quest'i (Invibe Quest)</option><option>Kültür / Şehir deneyimi</option><option>Video prodüksiyon</option><option>Diğer</option></select></div>
+    <div><label for="fk">Süre</label><select id="fk" name="duration"><option>Henüz karar vermedim</option><option>1 gün</option><option>3 gün</option><option>4 gün</option><option>1 hafta</option><option>Özel</option></select></div>
+    <div><label for="fcity">Şehir</label><input id="fcity" name="city" placeholder="İstanbul, Antalya…"></div>
+    <div><label for="fg">Katılımcı sayısı</label><input id="fg" name="guests" type="number" min="1" inputmode="numeric"></div>
+    <div class="full"><label for="fd">Tarih (yaklaşık)</label><input id="fd" name="date" placeholder="Örn. Mayıs 2027"></div>
+    <div class="full"><label for="fm">Talebiniz</label><textarea id="fm" name="message" rows="4" placeholder="Etkinliğin türü, hedefiniz ve beklentileriniz…"></textarea></div>
+    <div class="full send"><button type="submit" class="btn solid pink" id="sall"><span>Gönder</span><i aria-hidden="true">→</i></button>
+      <div class="or"><span>Veya tek bir kanaldan iletin:</span><button type="button" class="btn ghost" id="swa">WhatsApp</button><button type="button" class="btn ghost" id="stg">Telegram</button><button type="button" class="btn ghost" id="sml">E-mail</button></div></div>
+    <p class="full priv">Bilgileriniz yalnızca talebinizi yanıtlamak için kullanılır.</p>
   </form>
 </div></section>
 </main>
 
 <footer>
   <div class="wrap fgrid">
-    <div><a href="#top" class="brand" aria-label="invibe.global"><img src="logos/globe-sm.png" width="41" height="30" alt=""><span class="mono">invibe<b>.</b>global</span></a><p data-k="ft_d">Türkiye'nin her şehrinde lansman, kongre ve kurumsal etkinlik organizasyonu.</p></div>
-    <div><p class="fh" data-k="ft_n">Sayfalar</p><a href="#hizmetler" data-k="n1">Hizmetler</a><a href="#yaklasim" data-k="n2">Yaklaşım</a><a href="#quest" data-k="n3">Invibe Quest</a><a href="#referans" data-k="n4">Referanslar</a></div>
-    <div><p class="fh" data-k="n5">İletişim</p><a href="tel:+905330189770">+90 533 018 97 70</a><a href="mailto:i@invibeglobal.ru">i@invibeglobal.ru</a><address>Küçükbakkalköy Mah. Kayışdağı Cad.<br>Allianz Plaza No: 1/108<br>Ataşehir / İstanbul</address></div>
+    <div><a href="#top" class="brand" aria-label="invibe.global"><img src="logos/globe-sm.png" width="41" height="30" alt=""><span class="mono">invibe<b>.</b>global</span></a><p>Türkiye'nin her şehrinde lansman, kongre ve kurumsal etkinlik organizasyonu.</p></div>
+    <div><p class="fh">Sayfalar</p><a href="#services">Hizmetler</a><a href="#about">Yaklaşım</a><a href="#quest">Invibe Quest</a><a href="#references">Referanslar</a></div>
+    <div><p class="fh">İletişim</p><a href="tel:+905330189770">+90 533 018 97 70</a><a href="mailto:i@invibeglobal.ru">i@invibeglobal.ru</a><address>Küçükbakkalköy Mah. Kayışdağı Cad.<br>Allianz Plaza No: 1/108<br><span>Ataşehir / İstanbul</span></address></div>
   </div>
   <div class="fbot"><div class="wrap">
-    <div>© 2026 Invibe Global. <span data-k="ft">Tüm hakları saklıdır.</span></div>
+    <div>© 2026 Invibe Global. <span>Tüm hakları saklıdır.</span></div>
     <div class="soc"><a href="https://wa.me/905330189770" target="_blank" rel="noopener">WhatsApp</a><a href="https://t.me/invibeglobalistanbul" target="_blank" rel="noopener">Telegram</a><a href="https://www.instagram.com/invibeglobal/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/invibeglobal-ig-3662312b0/" target="_blank" rel="noopener">LinkedIn</a></div>
   </div></div>
 </footer>
@@ -495,48 +508,38 @@ footer{background:#000;color:#9a98a1;font-size:15px}
 (()=>{
 'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
-const EN={"he":"MICE · Meetings, Incentives, Conferences, Events","sa1":"Participants","sa2":"Client satisfaction","sa3":"Years of experience","sa4":"Countries served","gr_t":"Samples from group programs","gl0":"Projects","gl_t":"Moments from our events.","gl_p":"From programs we delivered in different cities of Turkey.","n1":"Services","n2":"Approach","n3":"Invibe Quest","n4":"References","n5":"Contact","cta":"Get in touch","h1":"World-class events in <em>every city</em> of Turkey.","h2":"Launches, congresses and corporate programs. One team, one point of contact.","hb1":"Our services","stm":"From idea to stage with one team. At any scale, in any city.","ap0":"Our approach","ap_t":"One request, full-scope delivery.","ap_p":"Whatever the client needs, we take every action required: venue, hotels, logistics, security, production and on-site management.","ap1t":"One point of contact","ap1":"We manage every supplier. You talk to a single team.","ap2t":"In any city in Turkey","ap2":"From Istanbul to Antalya, Cappadocia to Bodrum. We work everywhere with trusted local partners.","ap3t":"International standards","ap3":"We follow the proposal, approval, reporting and timing discipline global brands expect. Our team works in Turkish, English and Russian.","ap4t":"Confidentiality","ap4":"NDA and full discretion on private events. A client's name is shared only with their approval.","sv0":"Services","sv_t":"Our services","sv_p":"Everything you need for your next event, under one roof.","v1t":"Launch events","v1":"Product and brand launches: stage, sound and light, press, guest hosting and live stream.","v2t":"Congresses & conferences","v2":"Delegate registration, halls and technical setup, interpretation, speakers and moderation.","v3t":"Corporate programs","v3":"Dealer meetings, incentive trips and gala nights. From flights to hotels in one program.","v4t":"Culture & city experiences","v4":"Special shows in historic venues, whirling dervish performances and city tours. An unforgettable Istanbul for your guests.","v5t":"Video production","v5":"Script, shooting, editing and graphics. Event film and after-movie.","v6t":"Private events","v6":"Celebrations, team gatherings and private invitations, each designed individually.","fm0":"Corporate events","fm_t":"For every gathering of your company.","fm_p":"We define duration and scope together, from a one-day meeting to a week-long program.","f1t":"Team building","f1":"Games, workshops and outdoor programs that bring teams together. A city game with Invibe Quest can be added.","f2t":"Meetings and leadership gatherings","f2":"Board, dealer and annual review meetings. Venue, technical setup and accommodation included.","f3t":"Training and workshops","f3":"Corporate training, hands-on workshops and sessions with expert speakers.","f4t":"Awards and gala nights","f4":"Award ceremonies and gala dinners with live music and stage program.","f5t":"Incentive and reward trips","f5":"Multi-day, multi-city trips. Hotels and special experiences in one program.","f6t":"Celebrations and year-end events","f6":"Company anniversaries, New Year and season-opening celebrations.","q0":"An Invibe Global brand","q1":"Invibe Quest is Invibe Global's own city-quest brand. Teams explore the city on their phones through a story, map and tasks while the organizer panel shows live scores. We ran it in Istanbul's Sultanahmet for a corporate group with 10 teams and 10 stations, and it adapts to any city.","q2":"10 teams · 10 stations","q3":"Live score panel","q4":"Adapts to any city","qb":"Go to the Invibe Quest site","qb2":"See a sample game","rf0":"References","rf_t":"Brands that trust us.","rf_p":"+ confidential private events","rf_n":"We cannot name many of the brands and companies we work with because of confidentiality agreements (NDA). These are private events. Reference details are shared on request.","s1t":"Brief","s1":"Tell us what you need. We reply within 24 hours.","s2t":"Proposal and program","s2":"We prepare a clear proposal covering city, venue, program and budget.","s3t":"Delivery","s3":"We run the whole team on site and report afterwards.","ct_t":"Tell us about your project.","i2":"Office","i3":"Phone / WhatsApp / Telegram","l1":"Full name","l2":"Company","l3":"Phone / Telegram","l4":"Request type","l5":"Duration","l6":"City","l7":"Number of guests","l8":"Date (approx.)","l9":"Your request","m4":"Send","ft":"All rights reserved.","o1":"Launch","o2":"Congress / Conference","o3":"Corporate program","o4":"City quest (Invibe Quest)","o5":"Culture / City experience","o6":"Video production","o7":"Other","o8":"Not decided yet","o9":"1 day","o10":"3 days","o11":"4 days","o12":"1 week","o13":"Custom","skip":"Skip to content","c1":"Istanbul","c2":"Ankara","c3":"Antalya","c4":"Cappadocia","c5":"Bodrum","c6":"Izmir","em":"E-mail","ft_d":"Launches, congresses and corporate events in every city of Turkey.","ft_n":"Pages","ft_map":"Open in Maps","m5":"Or send through a single channel:","m_priv":"Your details are used only to respond to your request.","p_city":"Istanbul, Antalya…","p_date":"e.g. May 2027","p_msg":"Type of event, your goals and expectations…"};
-const RU={"he":"MICE · Встречи, инсентив, конференции, события","sa1":"Участников","sa2":"Удовлетворённость клиентов","sa3":"Лет опыта","sa4":"Стран обслуживания","gr_t":"Примеры групповых программ","gl0":"Проекты","gl_t":"Кадры с наших мероприятий.","gl_p":"Из программ, которые мы провели в разных городах Турции.","n1":"Услуги","n2":"Подход","n3":"Invibe Quest","n4":"Референсы","n5":"Контакты","cta":"Связаться","h1":"Мероприятия <em>мирового уровня</em> в любом городе Турции.","h2":"Запуски, конгрессы и корпоративные программы. Одна команда, один контакт.","hb1":"Наши услуги","stm":"От идеи до сцены одной командой. Любого масштаба, в любом городе.","ap0":"Наш подход","ap_t":"Один запрос — полный цикл.","ap_p":"Какой бы ни была задача, мы берём на себя всё необходимое: площадка, проживание, логистика, охрана, продакшн и управление на месте.","ap1t":"Один контакт","ap1":"Мы управляем всеми подрядчиками. Вы общаетесь с одной командой.","ap2t":"В любом городе Турции","ap2":"От Стамбула до Анталии, от Каппадокии до Бодрума. Работаем везде с надёжными местными партнёрами.","ap3t":"Международные стандарты","ap3":"Соблюдаем дисциплину предложений, согласований, отчётности и сроков, которую ждут глобальные бренды. Команда работает на турецком, английском и русском.","ap4t":"Конфиденциальность","ap4":"NDA и полная конфиденциальность на закрытых мероприятиях. Имя клиента раскрывается только с его согласия.","sv0":"Услуги","sv_t":"Наши услуги","sv_p":"Всё, что нужно для вашего следующего мероприятия, в одном месте.","v1t":"Запуски","v1":"Запуски продуктов и брендов: сцена, звук и свет, пресса, приём гостей и трансляция.","v2t":"Конгрессы и конференции","v2":"Регистрация делегатов, залы и техника, перевод, спикеры и модерация.","v3t":"Корпоративные программы","v3":"Дилерские встречи, поощрительные поездки и гала-вечера. От перелёта до проживания в одной программе.","v4t":"Культура и городские впечатления","v4":"Показы в исторических местах, сема и городские маршруты. Незабываемый Стамбул для ваших гостей.","v5t":"Видеопродакшн","v5":"Сценарий, съёмка, монтаж и графика. Фильм о мероприятии и after-movie.","v6t":"Частные мероприятия","v6":"Праздники, командные встречи и частные приглашения, каждое продумывается индивидуально.","fm0":"Корпоративные мероприятия","fm_t":"Для любой встречи вашей компании.","fm_p":"Срок и масштаб определяем вместе: от однодневной встречи до недельной программы.","f1t":"Тимбилдинг","f1":"Игры, мастер-классы и программы на открытом воздухе, которые объединяют команду. Можно добавить городской квест Invibe Quest.","f2t":"Совещания и встречи руководства","f2":"Советы директоров, дилерские и годовые встречи. Площадка, техника и проживание включены.","f3t":"Обучение и воркшопы","f3":"Корпоративные тренинги, практические мастер-классы и сессии с экспертами.","f4t":"Награждения и гала-вечера","f4":"Церемонии награждения и гала-ужины с живой музыкой и сценической программой.","f5t":"Поощрительные поездки","f5":"Многодневные поездки по нескольким городам. Проживание и особые впечатления в одной программе.","f6t":"Праздники и корпоративы","f6":"Юбилеи компании, Новый год и открытие сезона.","q0":"Бренд Invibe Global","q1":"Invibe Quest — собственный бренд городских квестов Invibe Global. Команды исследуют город с телефона по истории, карте и заданиям, а панель организатора показывает баллы в реальном времени. Мы провели игру в стамбульском Султанахмете для корпоративной группы: 10 команд и 10 станций. Квест адаптируется под любой город.","q2":"10 команд · 10 станций","q3":"Live-панель баллов","q4":"Адаптируется под любой город","qb":"Перейти на сайт Invibe Quest","qb2":"Посмотреть пример игры","rf0":"Референсы","rf_t":"Бренды, которые нам доверяют.","rf_p":"+ закрытые private-мероприятия","rf_n":"Мы не можем называть многие бренды и компании, с которыми работаем, из-за соглашений о конфиденциальности (NDA). Это закрытые (private) мероприятия. Подробности о референсах — по запросу.","s1t":"Бриф","s1":"Расскажите о задаче. Ответим в течение 24 часов.","s2t":"Предложение и программа","s2":"Готовим чёткое предложение: город, площадка, программа и бюджет.","s3t":"Реализация","s3":"Управляем командой на месте и готовим итоговый отчёт.","ct_t":"Расскажите о вашем проекте.","i2":"Офис","i3":"Телефон / WhatsApp / Telegram","l1":"Имя и фамилия","l2":"Компания","l3":"Телефон / Telegram","l4":"Тип запроса","l5":"Срок","l6":"Город","l7":"Число участников","l8":"Дата (примерно)","l9":"Ваш запрос","m4":"Отправить","ft":"Все права защищены.","o1":"Запуск","o2":"Конгресс / конференция","o3":"Корпоративная программа","o4":"Городской квест (Invibe Quest)","o5":"Культура / городской опыт","o6":"Видеопродакшн","o7":"Другое","o8":"Пока не решил(а)","o9":"1 день","o10":"3 дня","o11":"4 дня","o12":"1 неделя","o13":"Индивидуально","skip":"К содержимому","c1":"Стамбул","c2":"Анкара","c3":"Анталья","c4":"Каппадокия","c5":"Бодрум","c6":"Измир","em":"E-mail","ft_d":"Запуски, конгрессы и корпоративные мероприятия в любом городе Турции.","ft_n":"Разделы","ft_map":"Открыть на карте","m5":"Или отправьте через один канал:","m_priv":"Ваши данные используются только для ответа на ваш запрос.","p_city":"Стамбул, Анталья…","p_date":"напр., май 2027","p_msg":"Тип мероприятия, цели и ожидания…"};
-const TXT={"tr":{"title":"InvibeGlobal | Kurumsal Etkinlik, Kongre ve Lansman Organizasyonu","desc":"Türkiye'nin her şehrinde lansman, kongre, toplantı ve kurumsal etkinlik organizasyonu. Tek ekip, tek muhatap. InvibeGlobal, İstanbul.","menu":"Menü","close":"Kapat","t_wa":"WhatsApp açılıyor…","t_tg":"Mesajınız kopyalandı. Telegram sohbetine yapıştırmanız yeterli.","t_tg0":"Telegram açılıyor. Mesajınızı sohbete yazabilirsiniz.","t_ml":"E-posta uygulamanız açılıyor…","t_all":"WhatsApp ve e-posta açılıyor…"},"en":{"title":"InvibeGlobal | Corporate Events, Congresses and Launches in Turkey","desc":"Launches, congresses, meetings and corporate events in every city of Turkey. One team, one point of contact. InvibeGlobal, Istanbul.","menu":"Menu","close":"Close","t_wa":"Opening WhatsApp…","t_tg":"Message copied. Just paste it into the Telegram chat.","t_tg0":"Opening Telegram. You can type your message in the chat.","t_ml":"Opening your e-mail app…","t_all":"Opening WhatsApp and e-mail…"},"ru":{"title":"InvibeGlobal | Корпоративные мероприятия, конгрессы и запуски в Турции","desc":"Запуски, конгрессы, встречи и корпоративные мероприятия в любом городе Турции. Одна команда — один контакт. InvibeGlobal, Стамбул.","menu":"Меню","close":"Закрыть","t_wa":"Открываем WhatsApp…","t_tg":"Сообщение скопировано. Просто вставьте его в чат Telegram.","t_tg0":"Открываем Telegram. Напишите сообщение в чате.","t_ml":"Открываем почтовое приложение…","t_all":"Открываем WhatsApp и почту…"}};
-const ALT={"p1":{"tr":"Deri atölyesinde el işçiliği","en":"Hands crafting leather in a workshop","ru":"Работа с кожей на мастер-классе"},"p2":{"tr":"Sahnede canlı müzik performansı","en":"Live music performance on stage","ru":"Живое выступление на сцене"},"p3":{"tr":"Gala gecesinde sahne efekti","en":"Stage effect at a gala night","ru":"Сценический эффект на гала-вечере"},"p4":{"tr":"Bahçede özel etkinlik dekoru","en":"Decor for a private garden event","ru":"Декор частного мероприятия в саду"},"p5":{"tr":"Atölye masasında katılımcılar","en":"Participants around a workshop table","ru":"Участники за столом мастер-класса"},"p6":{"tr":"Dans pisti ve ışık şovu","en":"Dance floor with a light show","ru":"Танцпол и световое шоу"},"s1":{"tr":"Lansman etkinliğinde sahne ve seyirciler","en":"Stage and audience at a launch event","ru":"Сцена и зрители на презентации"},"s2":{"tr":"Kongre salonu","en":"Congress hall","ru":"Конгресс-зал"},"s3":{"tr":"Teknede kurumsal etkinlik","en":"Corporate event on a yacht","ru":"Корпоративное мероприятие на яхте"},"s4":{"tr":"Yerebatan Sarnıcı'nda sema gösterisi","en":"Whirling dervish performance in the Basilica Cistern","ru":"Выступление дервишей в Цистерне Базилика"},"s5":{"tr":"Sahnede canlı grup ve LED ekran","en":"Live band in front of an LED screen","ru":"Живая группа на фоне светодиодного экрана"},"s6":{"tr":"Şık bahçe dekoru ve aydınlatma","en":"Elegant garden decor and lighting","ru":"Элегантный декор и освещение в саду"},"g1":{"tr":"Teknede deniz programı","en":"Sea program on a boat","ru":"Морская программа на яхте"},"g2":{"tr":"Kongre salonunda konuşmacı ve katılımcılar","en":"Speaker and delegates in a conference hall","ru":"Спикер и участники в конференц-зале"},"g3":{"tr":"Deri atölyesi","en":"Leather workshop","ru":"Мастер-класс по работе с кожей"},"g4":{"tr":"Kahve atölyesi","en":"Coffee workshop","ru":"Кофейный мастер-класс"},"g5":{"tr":"El yapımı çikolata atölyesi","en":"Handmade chocolate workshop","ru":"Мастер-класс по шоколаду ручной работы"},"g6":{"tr":"Çam ağaçları arasında akşam etkinliği","en":"Evening event among pine trees","ru":"Вечернее мероприятие среди сосен"},"g7":{"tr":"Şehir turunda bir grup","en":"A group on a city tour","ru":"Группа на городской экскурсии"},"g8":{"tr":"Çikolata atölyesinde katılımcılar","en":"Participants at a chocolate workshop","ru":"Участники шоколадного мастер-класса"},"g9":{"tr":"Yerebatan Sarnıcı'nda gösteri izleyen konuklar","en":"Guests watching a performance in the Basilica Cistern","ru":"Гости на выступлении в Цистерне Базилика"},"g10":{"tr":"Yerebatan Sarnıcı'nda sema","en":"Whirling dervish in the Basilica Cistern","ru":"Танец дервиша в Цистерне Базилика"},"gr":{"tr":"Grup programı","en":"Group program","ru":"Групповая программа"},"q":{"tr":"Invibe Quest oyunundan kareler","en":"Scenes from an Invibe Quest game","ru":"Кадры из игры Invibe Quest"}};
-const TR={};
-$$('[data-k]').forEach(e=>{if(!(e.dataset.k in TR))TR[e.dataset.k]=e.innerHTML});
-$$('[data-kp]').forEach(e=>{TR['p_'+e.dataset.kp]=e.getAttribute('placeholder')});
-const D={tr:TR,en:EN,ru:RU};
-let cur='tr';
+const L=document.documentElement.lang;
+const TXT={"menu":"Menü","close":"Kapat","t_wa":"WhatsApp açılıyor…","t_tg":"Mesajınız kopyalandı. Telegram sohbetine yapıştırmanız yeterli.","t_tg0":"Telegram açılıyor. Mesajınızı sohbete yazabilirsiniz.","t_ml":"E-posta uygulamanız açılıyor…","t_all":"WhatsApp ve e-posta açılıyor…"};
+const BANNER={"tr":{"msg":"Bu site Türkçe olarak da mevcut.","go":"Türkçe","close":"Kapat"},"en":{"msg":"This site is also available in English.","go":"English","close":"Close"},"ru":{"msg":"Этот сайт доступен и на русском языке.","go":"Русский","close":"Закрыть"}};
+const PAGES={"tr":"./","en":"en/","ru":"ru/"};
+const getPref=()=>{try{return localStorage.getItem('ig_lang')}catch(e){return null}};
+const setPref=v=>{try{localStorage.setItem('ig_lang',v)}catch(e){}};
 
-/* ---------- language ---------- */
-function setLang(l){
-  if(!D[l])l='en';cur=l;const d=D[l];
-  document.documentElement.lang=l;
-  $$('[data-k]').forEach(e=>{const v=d[e.dataset.k];if(v!=null)e.innerHTML=v});
-  $$('[data-kp]').forEach(e=>{const v=d['p_'+e.dataset.kp];if(v!=null)e.placeholder=v});
-  $$('[data-a]').forEach(e=>{const a=ALT[e.dataset.a];if(a)e.alt=(a[l]||a.en)+(e.dataset.i?' '+e.dataset.i:'')});
-  $$('[data-kal]').forEach(e=>e.setAttribute('aria-label',d[e.dataset.kal]||''));
-  document.title=TXT[l].title;
-  const md=$('meta[name=description]');if(md)md.content=TXT[l].desc;
-  $$('[data-l]').forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  const bg=$('#burger');if(bg)bg.setAttribute('aria-label',TXT[l][bg.getAttribute('aria-expanded')==='true'?'close':'menu']);
+/* a visitor who chose another language earlier is forwarded from the Turkish entry page */
+if(document.documentElement.hasAttribute('data-root')){
+  const p=getPref();
+  if(p&&p!==L&&PAGES[p]){location.replace(PAGES[p]+location.hash);return}
 }
-$$('[data-l]').forEach(b=>b.addEventListener('click',()=>{setLang(b.dataset.l);try{localStorage.setItem('lang',b.dataset.l)}catch(e){}}));
-function pickLang(){
-  const q=new URLSearchParams(location.search).get('lang');if(q&&D[q])return q;
-  try{const s=localStorage.getItem('lang');if(s&&D[s])return s}catch(e){}
-  for(const x of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'])){const c=String(x).slice(0,2).toLowerCase();if(D[c])return c}
-  return 'en';
+/* arriving with a #section (e.g. from the other language page): jump straight there instead of a long smooth scroll from the top */
+if(location.hash.length>1){
+  let t=null;try{t=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){}
+  if(t){const h=document.documentElement;h.style.scrollBehavior='auto';t.scrollIntoView();setTimeout(()=>{h.style.scrollBehavior=''},80)}
 }
-setLang(pickLang());
 
 /* ---------- navigation ---------- */
 const nav=$('#nav'),burger=$('#burger'),menu=$('#menu');
-const onScroll=()=>{nav.classList.toggle('solid',scrollY>30);if(scrollY<innerHeight*.45)$$('.links a.active').forEach(x=>x.classList.remove('active'))};
+let curSec='';
+const onScroll=()=>{
+  nav.classList.toggle('solid',scrollY>30);
+  if(scrollY<innerHeight*.45){curSec='';$$('.links a.active').forEach(x=>x.classList.remove('active'))}
+};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 function toggleMenu(open){
   open=open===undefined?!menu.classList.contains('open'):open;
   menu.classList.toggle('open',open);nav.classList.toggle('menu-open',open);
   document.body.classList.toggle('lock',open);
   burger.setAttribute('aria-expanded',open);menu.setAttribute('aria-hidden',!open);
-  burger.setAttribute('aria-label',TXT[cur][open?'close':'menu']);
+  burger.setAttribute('aria-label',TXT[open?'close':'menu']);
 }
 burger.addEventListener('click',()=>toggleMenu());
 $$('a',menu).forEach(a=>a.addEventListener('click',()=>toggleMenu(false)));
@@ -544,10 +547,17 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('ope
 const scrollers=$$('.cards,.grt');const fixScr=()=>scrollers.forEach(s=>{s.tabIndex=s.scrollWidth>s.clientWidth+2?0:-1});addEventListener('resize',fixScr);fixScr();
 matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)toggleMenu(false)});
 
+/* language links: remember the choice and stay on the section being read */
+$$('.lang a').forEach(a=>a.addEventListener('click',e=>{
+  if(a.dataset.l===L){e.preventDefault();return}
+  setPref(a.dataset.l);
+  if(curSec)a.href=a.getAttribute('href').split('#')[0]+'#'+curSec;
+}));
+
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,hasIO='IntersectionObserver' in window;
 if(hasIO){
   const links=new Map($$('.links a[href^="#"]').map(a=>[a.getAttribute('href').slice(1),a]));
-  const so=new IntersectionObserver(es=>es.forEach(e=>{const a=links.get(e.target.id);if(a&&e.isIntersecting){links.forEach(x=>x.classList.remove('active'));a.classList.add('active')}}),{rootMargin:'-45% 0px -50% 0px'});
+  const so=new IntersectionObserver(es=>es.forEach(e=>{const a=links.get(e.target.id);if(a&&e.isIntersecting){links.forEach(x=>x.classList.remove('active'));a.classList.add('active');curSec=e.target.id}}),{rootMargin:'-45% 0px -50% 0px'});
   links.forEach((a,id)=>{const s=document.getElementById(id);if(s)so.observe(s)});
 }
 
@@ -571,7 +581,7 @@ const f=$('#f'),toast=$('#toast');let tt;
 const val=id=>($('#'+id).value||'').trim();
 const opt=id=>{const s=$('#'+id);return s.options[s.selectedIndex].text};
 const msg=()=>['InvibeGlobal',[val('fn'),val('fc')].filter(Boolean).join(' · '),[val('fp'),val('fe')].filter(Boolean).join(' · '),opt('ft')+' | '+opt('fk'),[val('fcity'),val('fg'),val('fd')].filter(Boolean).join(' | '),val('fm')].filter(Boolean).join('\n');
-function say(k){toast.textContent=TXT[cur][k];toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),4500)}
+function say(k){toast.textContent=TXT[k];toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),4500)}
 async function copy(t){
   try{await navigator.clipboard.writeText(t);return true}catch(e){
     const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(ta);ta.select();
@@ -587,6 +597,22 @@ const act={
 };
 f.addEventListener('submit',e=>{e.preventDefault();act.all()});
 [['swa','wa'],['stg','tg'],['sml','ml']].forEach(([id,k])=>$('#'+id).addEventListener('click',()=>{if(f.reportValidity())act[k]()}));
+
+/* ---------- language suggestion (browser language differs from the page, no choice made yet) ---------- */
+(()=>{
+  if(getPref())return;
+  try{if(sessionStorage.getItem('ig_bn'))return}catch(e){}
+  const want=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>BANNER[x]);
+  if(!want||want===L)return;
+  const b=BANNER[want],bar=document.createElement('div');
+  bar.className='langbar';bar.setAttribute('role','region');bar.setAttribute('aria-label',b.msg);bar.lang=want;
+  const t=document.createElement('span');t.textContent=b.msg;
+  const go=document.createElement('a');go.href=PAGES[want]+location.hash;go.lang=want;go.hreflang=want;go.textContent=b.go;go.addEventListener('click',()=>setPref(want));
+  const x=document.createElement('button');x.type='button';x.setAttribute('aria-label',b.close);x.textContent='×';
+  x.addEventListener('click',()=>{bar.classList.remove('show');try{sessionStorage.setItem('ig_bn','1')}catch(e){}setTimeout(()=>bar.remove(),500)});
+  bar.append(t,go,x);document.body.appendChild(bar);
+  setTimeout(()=>bar.classList.add('show'),1500);
+})();
 })();
 </script>
 </body>
