@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<meta name="robots" content="{{ROBOTS}}">
+<meta name="theme-color" content="#0a0a0d">
+{{ALTERNATES}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="InvibeGlobal">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:url" content="{{URL}}">
+{{OGLOCALE}}
+<meta property="og:image" content="{{OGIMG}}">
+<meta property="og:image:width" content="{{COVERW}}">
+<meta property="og:image:height" content="{{COVERH}}">
+<meta name="twitter:card" content="summary_large_image">
+{{HEADCOMMON}}
+<script type="application/ld+json">
+{{LDJSON}}
+</script>
+</head>
+<body class="blogpage svcpage">
+<a class="skip" href="#main" data-k="skip">İçeriğe geç</a>
+
+{{>nav}}
+{{>menu}}
+<main id="main">
+<header class="phero dark tex"><div class="wrap">
+  {{CRUMBS}}
+  <div class="eyebrow">{{EYEBROW}}</div>
+  <h1>{{H1}}</h1>
+  <p class="lead">{{LEAD}}</p>
+</div></header>
+<div class="wrap pcover"><figure class="stk tape">{{COVER}}</figure></div>
+
+<section class="white svs"><div class="wrap">
+  <div class="svs-head"><h2>{{SCOPEH}}</h2><p>{{INTRO}}</p></div>
+  <ol class="scope">{{SCOPE}}</ol>
+</div></section>
+
+<section class="dark tex svt"><div class="wrap svt-g">
+  <div><h2>{{TIPSH}}</h2><ol class="tips">{{TIPS}}</ol></div>
+  <div class="tph">{{PAIR}}</div>
+</div></section>
+
+<section class="light svf"><div class="wrap faq">
+  <div class="faq-h"><div class="eyebrow">{{FAQEYE}}</div><h2>{{FAQH}}</h2></div>
+  <div class="faql rv">{{FAQ}}</div>
+</div></section>
+{{RELATED}}
+{{OTHERS}}
+{{CTA}}
+</main>
+
+{{>footer}}
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+{{SCRIPTS}}
+</body>
+</html>

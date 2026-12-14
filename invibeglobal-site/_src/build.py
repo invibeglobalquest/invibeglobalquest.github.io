@@ -9,13 +9,17 @@
 
 What it builds
   /, /en/, /ru/                      home pages (template.html + strings.json)
+  /hizmetler/, /en/services/, /ru/services/
+                                     service overview pages, and one page per service below them (6 services x 3 languages,
+                                     texts in _src/services/, layout in _src/services/service.html)
   /blog/, /en/blog/, /ru/blog/       blog index pages (paginated) and  /<lang>/blog/<slug>/  article pages
   blog/feed.xml (and en/ru)          RSS feeds
   sitemap.xml, _redirects, tr/...    sitemap with hreflang, redirect rules and stubs for the old site's URLs
   css/*.css, js/*.js                 copied from _src/css and _src/js
 
-Content lives in _src/posts/<slug>.<lang>.md (Markdown with a small front matter). Everything under blog/, en/, ru/, tr/,
-css/ and js/ in the output folder is generated: do not edit it by hand.
+Content lives in _src/posts/<slug>.<lang>.md (Markdown with a small front matter) and, for the service pages, in
+_src/services/{tr,en,ru}.py. Everything under hizmetler/, blog/, en/, ru/, tr/, css/ and js/ in the output folder is
+generated: do not edit it by hand.
 """
 import argparse
 import datetime
@@ -35,6 +39,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import faq  # noqa: E402
 import mdlite  # noqa: E402
+import services  # noqa: E402
 import turkeymap  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -91,6 +96,15 @@ def blog_path(lang, page=1):
 
 def post_path(p):
     return blog_path(p['lang']) + p['slug'] + '/'
+
+
+def hub_path(lang):
+    """overview of all services: /hizmetler/, /en/services/, /ru/services/"""
+    return '/hizmetler/' if lang == 'tr' else '/%s/services/' % lang
+
+
+def service_path(lang, key):
+    return hub_path(lang) + services.META[key]['slugs'][lang] + '/'
 
 
 def url(path):
@@ -285,6 +299,30 @@ FILEVER = {}
 written = []
 
 
+def home_cards():
+    """{lang: {service key: (name, short description)}} read from the home page cards (Turkish: template.html, others: strings.json)"""
+    tpl = rd('template.html')
+    out = {l: {} for l in LANGS}
+    for key in services.ORDER:
+        c = services.META[key]['card']
+        nm = re.search(r'data-k="%st"[^>]*>(.*?)</' % c, tpl, re.S)
+        tx = re.search(r'data-k="%s"[^>]*>(.*?)</' % c, tpl, re.S)
+        if not (nm and tx):
+            problems.append('home card %s (service %s) not found in template.html' % (c, key))
+            continue
+        out['tr'][key] = (htmllib.unescape(nm.group(1)).strip(), htmllib.unescape(tx.group(1)).strip())
+        for lang in ('en', 'ru'):
+            out[lang][key] = (htmllib.unescape(STR[lang][c + 't']), htmllib.unescape(STR[lang][c]))
+    return out
+
+
+SVC = home_cards()
+
+
+def svc_name(lang, key):
+    return SVC[lang][key][0]
+
+
 def langlinks(lang, links):
     g = '<div class="lang" role="group" aria-label="%s">' % esc(META[lang]['label'])
     for l in LANGS:
@@ -356,8 +394,11 @@ def finish(text, pg):
         '{{LANG}}': lang, '{{SITE}}': SITE, '{{HOME}}': home_prefix, '{{BLOG}}': rel(p, blog_path(lang)), '{{BLOGCUR}}': blog_cur,
         '{{NAVCLS}}': '' if pg['kind'] == 'home' else ' solid keep', '{{HEADCOMMON}}': head_common(pg), '{{SCRIPTS}}': scripts(pg),
         '{{LANGLINKS}}': langlinks(lang, {l: rel(p, pg['links'][l]) for l in LANGS}), '{{ALTERNATES}}': alt, '{{OGLOCALE}}': og,
-        '{{URL}}': url(p),
+        '{{URL}}': url(p), '{{SVCHUB}}': rel(p, hub_path(lang)),
+        '{{SVCLINKS}}': ''.join('<a href="%s">%s</a>' % (rel(p, service_path(lang, k)), esc(svc_name(lang, k))) for k in services.ORDER),
     }
+    for i, k in enumerate(services.ORDER, 1):   # {{SV1}}..{{SV6}}: links of the home page service cards
+        reps['{{SV%d}}' % i] = rel(p, service_path(lang, k))
     for k, v in pg.get('reps', {}).items():
         reps[k] = v
     for k, v in reps.items():
@@ -612,6 +653,114 @@ def requote(s):
     return quote(s, safe='')
 
 
+# ------------------------------------------------------------------ service pages
+def pic(src, alt_key, lang, eager=False):
+    """<img> of a site photo with its real size and the alt text of the page language (strings.json "alt")"""
+    w, h = img_size(src) or (1400, 933)
+    return '<img src="%s" width="%d" height="%d" alt="%s"%s decoding="async">' % (
+        src, w, h, esc(S['alt'][alt_key][lang]), ' fetchpriority="high"' if eager else ' loading="lazy"')
+
+
+def qlink(h):
+    """the first "Invibe Quest" in already escaped text becomes a link to the Quest site"""
+    return h.replace('Invibe Quest', '<a class="ext" href="https://questinvibe.com" target="_blank" rel="noopener">Invibe Quest</a>', 1)
+
+
+def org_node():
+    return {'@type': 'Organization', '@id': SITE + '#org', 'name': 'InvibeGlobal', 'url': SITE,
+            'logo': {'@type': 'ImageObject', 'url': SITE + 'logos/icon-192.png'}}
+
+
+def svc_card(lang, key, from_path):
+    """card of the overview page (same markup as an article card)"""
+    cover, alt = services.META[key]['cover']
+    href = rel(from_path, service_path(lang, key))
+    return ('<article class="pc rv"><a class="pc-img stk" href="%s" tabindex="-1" aria-hidden="true">%s</a><div class="pc-b">'
+            '<p class="pc-m"><span class="pc-cat">%02d</span></p><h3 class="pc-t"><a href="%s">%s</a></h3><p class="pc-x">%s</p>'
+            '<a class="pc-go" href="%s"><span>%s</span><i aria-hidden="true">→</i></a></div></article>') % (
+        href, pic(cover, alt, lang), services.ORDER.index(key) + 1, href, esc(svc_name(lang, key)), esc(SVC[lang][key][1]), href, ui(lang, 'sv_go'))
+
+
+def build_hub(lang):
+    """/hizmetler/, /en/services/, /ru/services/: overview of the six services (uses the blog index template)"""
+    path = hub_path(lang)
+    pg = dict(kind='hub', lang=lang, path=path, links={l: hub_path(l) for l in LANGS}, hreflang={l: hub_path(l) for l in LANGS})
+    crumbs = [(ui(lang, 'home'), home_path(lang)), (ui(lang, 'sv_crumb'), None)]
+    title, desc = ui(lang, 'sv_hub_t') + ' | InvibeGlobal', ui(lang, 'sv_hub_d')
+    if len(title) > (70 if lang == 'ru' else 62):
+        warnings.append('%s: <title> is %d characters' % (path, len(title)))
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'CollectionPage', '@id': url(path) + '#page', 'name': ui(lang, 'sv_hub_h1'), 'url': url(path), 'description': desc, 'inLanguage': lang,
+         'about': {'@id': SITE + '#org'},
+         'mainEntity': {'@type': 'ItemList', 'itemListElement': [
+             {'@type': 'ListItem', 'position': i, 'name': svc_name(lang, k), 'url': url(service_path(lang, k))} for i, k in enumerate(services.ORDER, 1)]}},
+        org_node(), breadcrumb_ld(lang, crumbs, path)]}
+    pg['reps'] = {
+        '{{TITLE}}': esc(title), '{{DESC}}': esc(desc), '{{LDJSON}}': jdump(ld), '{{ROBOTS}}': 'index, follow, max-image-preview:large',
+        '{{OGIMG}}': SITE + 'img/og.jpg', '{{OGTYPE}}': 'website', '{{ARTMETA}}': '',
+        '{{H1}}': esc(ui(lang, 'sv_hub_h1')), '{{LEAD}}': esc(ui(lang, 'sv_hub_lead')), '{{EYEBROW}}': ui(lang, 'sv_crumb'),
+        '{{CRUMBS}}': crumbs_html(lang, crumbs, path), '{{ALLH}}': '<h2 class="vh">%s</h2>' % ui(lang, 'sv_crumb'), '{{FEATURED}}': '',
+        '{{GRID}}': '<div class="pgrid">%s</div>' % ''.join(svc_card(lang, k, path) for k in services.ORDER),
+        '{{PAGER}}': '', '{{OTHER}}': '', '{{CTA}}': cta_block(lang, path), '{{RSS}}': '',
+    }
+    write(out_file(path), finish(rd('blog', 'index.html'), pg))
+
+
+def build_service(lang, key, posts):
+    m, t = services.META[key], services.TEXT[lang][key]
+    path = service_path(lang, key)
+    n = services.ORDER.index(key) + 1
+    name = svc_name(lang, key)
+    pg = dict(kind='service', lang=lang, path=path, links={l: service_path(l, key) for l in LANGS}, hreflang={l: service_path(l, key) for l in LANGS})
+    crumbs = [(ui(lang, 'home'), home_path(lang)), (ui(lang, 'sv_crumb'), hub_path(lang)), (name, None)]
+    title = t['seo'] + ' | InvibeGlobal'
+    if len(title) > (70 if lang == 'ru' else 62):
+        warnings.append('%s: <title> is %d characters (search results show about 60)' % (path, len(title)))
+    if not 70 <= len(t['desc']) <= 175:
+        warnings.append('%s: description is %d characters (aim for 120-160)' % (path, len(t['desc'])))
+    cover, cover_alt = m['cover']
+    w, h = img_size(cover) or (1400, 933)
+    for src, _alt in [m['cover']] + m['pair']:
+        if not os.path.exists(os.path.join(OUT, src)):
+            problems.append('%s: image not found: %s' % (path, src))
+    scope = ''.join('<li class="rv"><span class="sn" aria-hidden="true">%02d</span><h3>%s</h3><p>%s</p></li>' % (
+        i, qlink(esc(a)), esc(b) if 'Invibe Quest' in a else qlink(esc(b))) for i, (a, b) in enumerate(t['scope'], 1))
+    tips = ''.join('<li class="rv"><span class="tn" aria-hidden="true">%02d</span><h3>%s</h3><p>%s</p></li>' % (i, esc(a), esc(b))
+                   for i, (a, b) in enumerate(t['tips'], 1))
+    faq_html = ''.join('<details class="fq" name="faq"%s><summary><span>%s</span></summary><div class="fa"><p>%s</p></div></details>' % (
+        ' open' if i == 0 else '', esc(q), qlink(esc(a))) for i, (q, a) in enumerate(t['faq']))
+    pair = ''.join('<figure class="stk %s">%s</figure>' % (c, pic(src, ak, lang)) for (src, ak), c in zip(m['pair'], ('a', 'b')))
+    own = [q for q in posts if q['lang'] == lang]
+    rel_posts = [q for s in m['posts'] for q in own if q['slug'] == s]
+    bg = iter(['white', 'light'])
+    related = ''
+    if len(rel_posts) >= 2:
+        related = '<section class="%s relsec"><div class="wrap"><h2>%s</h2><div class="pgrid">%s</div></div></section>' % (
+            next(bg), ui(lang, 'sv_rel'), ''.join(card(q, path) for q in rel_posts[:3]))
+    others = '<section class="%s osec"><div class="wrap"><h2>%s</h2><ul class="oth">%s</ul></div></section>' % (
+        next(bg), ui(lang, 'sv_more'), ''.join(
+            '<li class="rv"><a class="oc" href="%s"><span class="oc-n mono" aria-hidden="true">%02d</span><span class="oc-t">%s</span><i aria-hidden="true">→</i></a></li>' % (
+                rel(path, service_path(lang, k)), i, esc(svc_name(lang, k))) for i, k in enumerate(services.ORDER, 1) if k != key))
+    country = {'tr': 'Türkiye', 'en': 'Turkey', 'ru': 'Турция'}[lang]
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Service', '@id': url(path) + '#service', 'name': t['h1'], 'serviceType': name, 'description': t['desc'], 'url': url(path),
+         'inLanguage': lang, 'image': SITE + cover, 'areaServed': {'@type': 'Country', 'name': country}, 'provider': {'@id': SITE + '#org'},
+         'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': ui(lang, 'sv_scope'), 'itemListElement': [
+             {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': a, 'description': b}} for a, b in t['scope']]}},
+        {'@type': 'FAQPage', '@id': url(path) + '#faq', 'url': url(path), 'inLanguage': lang,
+         'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in t['faq']]},
+        org_node(), breadcrumb_ld(lang, crumbs, path)]}
+    pg['reps'] = {
+        '{{TITLE}}': esc(title), '{{DESC}}': esc(t['desc']), '{{LDJSON}}': jdump(ld), '{{ROBOTS}}': 'index, follow, max-image-preview:large',
+        '{{OGIMG}}': SITE + cover, '{{COVERW}}': str(w), '{{COVERH}}': str(h), '{{CRUMBS}}': crumbs_html(lang, crumbs, path),
+        '{{EYEBROW}}': '%s %02d' % (ui(lang, 'svc'), n), '{{H1}}': esc(t['h1']), '{{LEAD}}': esc(t['lead']), '{{COVER}}': pic(cover, cover_alt, lang, eager=True),
+        '{{SCOPEH}}': ui(lang, 'sv_scope'), '{{INTRO}}': esc(t['intro']), '{{SCOPE}}': scope, '{{TIPSH}}': ui(lang, 'sv_tips'), '{{TIPS}}': tips,
+        '{{PAIR}}': pair, '{{FAQEYE}}': esc(name), '{{FAQH}}': ui(lang, 'sv_faq'), '{{FAQ}}': faq_html, '{{RELATED}}': related, '{{OTHERS}}': others,
+        '{{CTA}}': cta_block(lang, path),
+    }
+    write(out_file(path), finish(rd('services', 'service.html'), pg))
+
+
 # ------------------------------------------------------------------ feeds, sitemap, redirects
 def build_feed(lang, posts):
     own = [p for p in posts if p['lang'] == lang]
@@ -648,6 +797,13 @@ def build_sitemap(posts):
     homes = {l: home_path(l) for l in LANGS}
     for l in LANGS:
         entry(homes[l], homes, '1.0' if l == 'tr' else '0.9', 'monthly', latest.isoformat() if latest else None)
+    hubs = {l: hub_path(l) for l in LANGS}
+    for l in LANGS:
+        entry(hubs[l], hubs, '0.8', 'monthly')
+    for k in services.ORDER:
+        alts = {l: service_path(l, k) for l in LANGS}
+        for l in LANGS:
+            entry(alts[l], alts, '0.8', 'monthly')
     idx = {l: blog_path(l) for l in LANGS if any(p['lang'] == l for p in posts)}
     for l, pth in idx.items():
         entry(pth, idx, '0.8', 'weekly', max(p['date'] for p in posts if p['lang'] == l).isoformat())
@@ -657,9 +813,10 @@ def build_sitemap(posts):
     write(os.path.join(OUT, 'sitemap.xml'), '\n'.join(sm) + '\n')
 
 
-OLD_PAGES = {'tr/about': '/#about', 'tr/gallery': '/#gallery', 'tr/contact': '/#contact', 'tr/services': '/#services',
-             'tr/services/corporate-events': '/#services', 'tr/services/exclusive-events': '/#services', 'tr/services/transfer': '/#services',
-             'tr/services/video-production': '/#services', 'tr/russian': '/ru/', 'tr/privacy': '/', 'tr/terms': '/'}
+OLD_PAGES = {'tr/about': '/#about', 'tr/gallery': '/#gallery', 'tr/contact': '/#contact', 'tr/services': hub_path('tr'),
+             'tr/services/corporate-events': service_path('tr', 'corporate'), 'tr/services/exclusive-events': service_path('tr', 'private'),
+             'tr/services/transfer': hub_path('tr'), 'tr/services/video-production': service_path('tr', 'video'),
+             'tr/russian': '/ru/', 'tr/privacy': '/', 'tr/terms': '/'}
 
 
 def build_redirects(posts):
@@ -705,13 +862,17 @@ def build_redirects(posts):
 
 # ------------------------------------------------------------------ main
 def main():
-    for d in ('blog', 'en', 'ru', 'tr'):
+    for d in ('blog', 'en', 'ru', 'tr', 'hizmetler'):
         shutil.rmtree(os.path.join(OUT, d), ignore_errors=True)
     FILEVER.update(prepare_assets())
     posts = load_posts()
     print('%d posts: %s' % (len(posts), ', '.join('%s %d' % (l, sum(1 for p in posts if p['lang'] == l)) for l in LANGS)))
+    problems.extend(services.check())
     for l in LANGS:
         build_home(l, posts)
+        build_hub(l)
+        for k in services.ORDER:
+            build_service(l, k, posts)
         build_blog_index(l, posts)
         build_feed(l, posts)
     for p in posts:

@@ -31,6 +31,195 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.invibeglobal.com/hizmetler/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/hizmetler/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/services/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/en/services/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/hizmetler/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/services/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/ru/services/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/hizmetler/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/services/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/hizmetler/lansman-etkinlikleri/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/hizmetler/lansman-etkinlikleri/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/services/launch-events/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/services/zapusk-produktov/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/services/launch-events/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/en/services/launch-events/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/hizmetler/lansman-etkinlikleri/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/services/launch-events/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/services/zapusk-produktov/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/services/launch-events/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/ru/services/zapusk-produktov/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/hizmetler/lansman-etkinlikleri/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/services/launch-events/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/services/zapusk-produktov/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/services/launch-events/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/hizmetler/kongre-ve-konferans/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/hizmetler/kongre-ve-konferans/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/services/congress-conference/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/services/kongressy-i-konferentsii/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/services/congress-conference/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/en/services/congress-conference/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/hizmetler/kongre-ve-konferans/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/services/congress-conference/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/services/kongressy-i-konferentsii/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/services/congress-conference/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/ru/services/kongressy-i-konferentsii/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/hizmetler/kongre-ve-konferans/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/services/congress-conference/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/services/kongressy-i-konferentsii/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/services/congress-conference/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/hizmetler/kurumsal-programlar/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/hizmetler/kurumsal-programlar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/services/corporate-programs/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/services/korporativnye-programmy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/services/corporate-programs/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/en/services/corporate-programs/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/hizmetler/kurumsal-programlar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/services/corporate-programs/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/services/korporativnye-programmy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/services/corporate-programs/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/ru/services/korporativnye-programmy/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/hizmetler/kurumsal-programlar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/services/corporate-programs/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/services/korporativnye-programmy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/services/corporate-programs/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/hizmetler/kultur-ve-sehir-deneyimleri/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/hizmetler/kultur-ve-sehir-deneyimleri/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/services/culture-city-experiences/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/services/kultura-i-gorod/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/services/culture-city-experiences/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/en/services/culture-city-experiences/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/hizmetler/kultur-ve-sehir-deneyimleri/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/services/culture-city-experiences/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/services/kultura-i-gorod/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/services/culture-city-experiences/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/ru/services/kultura-i-gorod/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/hizmetler/kultur-ve-sehir-deneyimleri/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/services/culture-city-experiences/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/services/kultura-i-gorod/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/services/culture-city-experiences/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/hizmetler/video-produksiyon/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/hizmetler/video-produksiyon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/services/video-production/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/services/videoprodakshn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/services/video-production/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/en/services/video-production/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/hizmetler/video-produksiyon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/services/video-production/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/services/videoprodakshn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/services/video-production/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/ru/services/videoprodakshn/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/hizmetler/video-produksiyon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/services/video-production/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/services/videoprodakshn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/services/video-production/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/hizmetler/ozel-etkinlikler/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/hizmetler/ozel-etkinlikler/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/services/private-events/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/services/chastnye-meropriyatiya/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/services/private-events/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/en/services/private-events/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/hizmetler/ozel-etkinlikler/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/services/private-events/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/services/chastnye-meropriyatiya/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/services/private-events/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/ru/services/chastnye-meropriyatiya/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/hizmetler/ozel-etkinlikler/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/services/private-events/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/services/chastnye-meropriyatiya/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/services/private-events/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.invibeglobal.com/blog/</loc>
     <lastmod>2026-07-20</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/blog/"/>

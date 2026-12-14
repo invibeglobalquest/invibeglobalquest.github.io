@@ -595,7 +595,19 @@
     "Kasım",
     "Aralık"
    ],
-   "datefmt": "{d} {m} {y}"
+   "datefmt": "{d} {m} {y}",
+   "svc": "Hizmet",
+   "sv_crumb": "Hizmetler",
+   "sv_scope": "Neleri üstleniyoruz",
+   "sv_tips": "Planlarken dikkat edilecekler",
+   "sv_faq": "Sık sorulan sorular",
+   "sv_more": "Diğer hizmetlerimiz",
+   "sv_rel": "Konuyla ilgili yazılar",
+   "sv_go": "Ayrıntılar",
+   "sv_hub_t": "Kurumsal Etkinlik Hizmetleri: Lansman, Kongre",
+   "sv_hub_d": "Lansman, kongre, kurumsal program, kültür ve şehir deneyimi, video prodüksiyon ve özel etkinlik hizmetleri. Türkiye'nin her şehrinde tek ekip, tek muhatap.",
+   "sv_hub_h1": "Kurumsal etkinlik hizmetlerimiz",
+   "sv_hub_lead": "Lansmandan kongreye, kurumsal programdan video prodüksiyona: Türkiye'nin her şehrinde, tek ekiple ve tek muhatapla."
   },
   "en": {
    "blog": "Blog",
@@ -644,7 +656,19 @@
     "November",
     "December"
    ],
-   "datefmt": "{m} {d}, {y}"
+   "datefmt": "{m} {d}, {y}",
+   "svc": "Service",
+   "sv_crumb": "Services",
+   "sv_scope": "What we take care of",
+   "sv_tips": "What to keep in mind when planning",
+   "sv_faq": "Frequently asked questions",
+   "sv_more": "Our other services",
+   "sv_rel": "Related articles",
+   "sv_go": "Details",
+   "sv_hub_t": "Corporate Event Services: Launches, Congresses",
+   "sv_hub_d": "Launches, congresses, corporate programs, cultural experiences, video production and private events in every city of Turkey. One team, one point of contact.",
+   "sv_hub_h1": "Our corporate event services",
+   "sv_hub_lead": "From launches to congresses, corporate programs to video production: in every city of Turkey, with one team and one point of contact."
   },
   "ru": {
    "blog": "Блог",
@@ -693,7 +717,19 @@
     "ноября",
     "декабря"
    ],
-   "datefmt": "{d} {m} {y}"
+   "datefmt": "{d} {m} {y}",
+   "svc": "Услуга",
+   "sv_crumb": "Услуги",
+   "sv_scope": "Что мы берём на себя",
+   "sv_tips": "На что обратить внимание при планировании",
+   "sv_faq": "Частые вопросы",
+   "sv_more": "Другие наши услуги",
+   "sv_rel": "Статьи по теме",
+   "sv_go": "Подробнее",
+   "sv_hub_t": "Услуги: запуски, конгрессы, корпоративные мероприятия",
+   "sv_hub_d": "Запуски, конгрессы, корпоративные программы, культурные впечатления, видеопродакшн и частные мероприятия в любом городе Турции. Одна команда — один контакт.",
+   "sv_hub_h1": "Наши услуги по организации мероприятий",
+   "sv_hub_lead": "От запусков до конгрессов, от корпоративных программ до видеопродакшна: в любом городе Турции, одной командой и с одним контактом."
   }
  }
 }

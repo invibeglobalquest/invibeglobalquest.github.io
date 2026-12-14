@@ -5,6 +5,8 @@ Statik site (HTML + CSS + JS). Sunucu veya veritabanı gerekmez. Üç dil, ana s
 | | Türkçe | English | Русский |
 |---|---|---|---|
 | Ana sayfa | `/` | `/en/` | `/ru/` |
+| Hizmetler (özet sayfa) | `/hizmetler/` | `/en/services/` | `/ru/services/` |
+| Hizmet sayfası | `/hizmetler/<hizmet-adresi>/` | `/en/services/<slug>/` | `/ru/services/<slug>/` |
 | Blog | `/blog/` | `/en/blog/` | `/ru/blog/` |
 | Yazı | `/blog/<yazı-adresi>/` | `/en/blog/<slug>/` | `/ru/blog/<slug>/` |
 | RSS | `/blog/feed.xml` | `/en/blog/feed.xml` | (Rusça yazı eklenince oluşur) |
@@ -14,7 +16,8 @@ telefonda da her zaman görünür. Tarayıcı dili sayfa dilinden farklıysa kü
 seçilen dil hatırlanır (`localStorage`, anahtar `ig_lang`).
 
 ## Klasörler
-- `index.html`, `en/`, `ru/`, `blog/`, `tr/`, `css/`, `js/`, `sitemap.xml`, `_redirects` – **otomatik üretilir, elle düzenlemeyin** (bir sonraki derlemede ezilir)
+- `index.html`, `en/`, `ru/`, `hizmetler/`, `blog/`, `tr/`, `css/`, `js/`, `sitemap.xml`, `_redirects` – **otomatik üretilir, elle düzenlemeyin** (bir sonraki derlemede ezilir)
+- `_src/services/` – **hizmet sayfaları**: metinler `tr.py`, `en.py`, `ru.py` içinde; sayfa şablonu `service.html`; sıra, fotoğraflar ve sayfa adresleri `__init__.py` içinde (aşağıda "Hizmet sayfaları")
 - `_src/posts/` – **blog yazıları** (Markdown, her yazı bir dosya: `adres.tr.md`, `adres.en.md`, `adres.ru.md`)
 - `_src/template.html` – ana sayfa şablonu; Türkçe metinler burada doğrudan yazılıdır
 - `_src/strings.json` – İngilizce (`en`) ve Rusça (`ru`) ana sayfa metinleri, görsel açıklamaları (`alt`), başlık/açıklama (`meta`), bildirimler ve blog arayüz metinleri (`ui`)
@@ -96,6 +99,47 @@ seçilen dil hatırlanır (`localStorage`, anahtar `ig_lang`).
 - **Taslak:** `draft: true` olan veya tarihi gelmemiş yazıları görmek için `python3 _src/build.py --drafts` (yalnızca kendi bilgisayarınızda önizleme için).
 - **Çeviri:** `python3 _src/build.py new "Title" --lang en` ile İngilizce dosya açın, Türkçe yazıyla **aynı `key`** değerini yazın.
   Hiç yazısı olmayan bir dilin blog sayfası, diğer dillerdeki yazıları listeler ve arama motorlarına `noindex` olarak bildirilir; ilk yazı eklendiğinde otomatik normale döner.
+
+## Hizmet sayfaları (SEO)
+Ana sayfadaki altı hizmet kartının her biri, kendi adresinde, kendi başlığı, açıklaması ve metniyle bir sayfaya açılır; üç dilde toplam 18 sayfa + 3 özet sayfa.
+Amaç, "lansman etkinliği organizasyonu", "kongre organizasyonu İstanbul" gibi aramalarda ilgili hizmetin kendi sayfasıyla çıkabilmektir.
+
+| Hizmet | Türkçe adres | İngilizce adres | Rusça adres |
+|---|---|---|---|
+| Lansman etkinlikleri | `/hizmetler/lansman-etkinlikleri/` | `/en/services/launch-events/` | `/ru/services/zapusk-produktov/` |
+| Kongre ve konferans | `/hizmetler/kongre-ve-konferans/` | `/en/services/congress-conference/` | `/ru/services/kongressy-i-konferentsii/` |
+| Kurumsal programlar | `/hizmetler/kurumsal-programlar/` | `/en/services/corporate-programs/` | `/ru/services/korporativnye-programmy/` |
+| Kültür ve şehir deneyimleri | `/hizmetler/kultur-ve-sehir-deneyimleri/` | `/en/services/culture-city-experiences/` | `/ru/services/kultura-i-gorod/` |
+| Video prodüksiyon | `/hizmetler/video-produksiyon/` | `/en/services/video-production/` | `/ru/services/videoprodakshn/` |
+| Özel etkinlikler | `/hizmetler/ozel-etkinlikler/` | `/en/services/private-events/` | `/ru/services/chastnye-meropriyatiya/` |
+
+Her hizmet sayfasının akışı: üst başlık (H1 + kısa giriş) → kapak fotoğrafı → "Neleri üstleniyoruz" (6 madde) → planlama ipuçları (4 madde, iki küçük fotoğrafla)
+→ sık sorulan 3 soru → (varsa) ilgili blog yazıları → "Diğer hizmetlerimiz" → ortak teklif formu. Sayfa içindeki "Invibe Quest" ifadesi `questinvibe.com` adresine bağlanır.
+Arama motorları için her sayfada `Service`, `FAQPage` ve `BreadcrumbList` yapılandırılmış verisi (JSON-LD) ve üç dil için `hreflang` bulunur; sayfalar `sitemap.xml` içindedir.
+Soru-cevap metni görünen metinle aynı kaynaktan üretilir, yani Google'a bildirilen metin ile sayfadakinin uyuşmaması mümkün değildir.
+
+**Metni değiştirmek:** `_src/services/tr.py` (Türkçe), `en.py`, `ru.py`. Her hizmet bir sözlüktür:
+`h1` (sayfa başlığı), `seo` (Google'da görünen başlık; sonuna ` | InvibeGlobal` otomatik eklenir ve toplam 62 karakteri, Rusçada 70'i aşmamalıdır; yani `seo` yaklaşık 47, Rusçada 55 karakter), `desc` (açıklama, 70–175 karakter),
+`lead` (başlık altındaki giriş), `intro` (kapağın altındaki paragraf), `scope` (6 × `(başlık, metin)`), `tips` (4 × `(başlık, metin)`), `faq` (3 × `(soru, cevap)`).
+Maddelerin sayısı sabittir; eksik alan, yanlış sayı ya da `<` `>` karakteri varsa derleme hata verir. Metinler düz metindir (HTML yazmayın).
+Başlık veya açıklama sınırı aşılırsa derleme "uyarı" verir. Üç dili birlikte güncelleyin.
+
+**Ad ve kısa açıklama:** hizmetin adı ve kart açıklaması (ana sayfa kartları, alt bilgideki "Hizmetler" sütunu, özet sayfa, "Diğer hizmetlerimiz")
+ana sayfadaki kartlardan okunur: `v1t` … `v6t` (ad) ve `v1` … `v6` (açıklama), `_src/template.html` ve `_src/strings.json` içinde. Tek yerden düzenlenir.
+
+**Fotoğraf, sıra, adres, ilgili yazılar:** `_src/services/__init__.py` içindeki `META`:
+- `cover` – kapak fotoğrafı `('img/dosya.jpg', 'alt-anahtarı')`; `pair` – ipuçlarının yanındaki iki küçük fotoğraf. Yeni fotoğraf için dosyayı `img/` içine koyun,
+  `_src/strings.json` içinde `alt` altına üç dilde açıklamasını ekleyin ve burada adını yazın. (Hizmet başlıkları için fotoğraf yükleyince burayı değiştirmeniz yeter.)
+- `slugs` – sayfa adresinin son bölümü (dil başına). **Yayından sonra değiştirmeyin**; değiştirirseniz eski adresi 301 ile yeni adrese yönlendirin.
+- `posts` – hizmete uyan blog yazılarının adresleri; o dilde en az 2 yazı varsa "İlgili yazılar" bölümü görünür (şimdilik yalnızca Türkçede).
+- `ORDER` – hizmetlerin sırası. Hizmet eklemek için ana sayfaya kart (`v7t`/`v7`, kartın bağlantısı `{{SV7}}`), `META` kaydı ve üç dilde metin gerekir; alt bilgi ve özet sayfalar kendiliğinden uyum sağlar
+  (ana sayfadaki kart ızgarası 3 × 2 düzeninde olduğu için 6 hizmette kalmak en kolayıdır).
+
+**Arayüz metinleri** (başlıklar, "Neleri üstleniyoruz", "Diğer hizmetlerimiz", özet sayfa başlığı vb.): `_src/strings.json` içinde `ui` altında `svc`, `sv_*` anahtarları.
+
+**Bağlantılar:** ana sayfadaki altı kartın tamamı (fotoğraf, başlık ve ok) ilgili hizmet sayfasına bağlanır; alt bilgide "Hizmetler" sütunu özet sayfayı ve altı sayfayı listeler.
+Menüdeki "Hizmetler" bağlantısı hâlâ ana sayfadaki `#services` bölümüne gider (bölüm adresleri değişmedi).
+Eski sitenin `/tr/services/...` adresleri `_redirects` ve `tr/` klasöründeki yönlendirme sayfalarıyla karşılığı olan hizmet sayfasına (veya özet sayfaya) yönlenir.
 
 ## Ana sayfa ve diğer güncellemeler
 1. **Metin:** Türkçe metni `_src/template.html` içinde bulun. Her çevrilebilir öğede `data-k="anahtar"` vardır; aynı anahtarın
