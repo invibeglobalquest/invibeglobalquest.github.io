@@ -453,7 +453,8 @@ function gorevListesi(n) {
 // görev fotoğrafı (ör. eski fotoğraf, Gülhane farkları); dokununca büyür
 // Artefaktın fotoğrafı (elsiz, şeffaf zemin): data.json → istasyonlar.<id>.artefakt_gorsel; elmas: etkinlik.elmas_gorsel
 function artResim(src, alt, sinif) {
-  return src ? '<img class="' + sinif + '" data-art src="' + esc(src) + '" alt="' + esc(alt || "") + '" loading="lazy" decoding="async">' : "";
+  // .bin: şifreli görsel; gizem.js anahtarla çözüp src'ye koyar
+  return src ? '<img class="' + sinif + '" data-art ' + (/\.bin$/.test(src) ? 'data-gz-src="' : 'src="') + esc(src) + '" alt="' + esc(alt || "") + '" decoding="async">' : "";
 }
 function elmasResim(sinif) { return artResim((VERI.etkinlik || {}).elmas_gorsel, "", sinif || "elmas-mini"); }
 // görsel inmezse (çevrimdışı, eksik dosya) kırık resim yerine hiçbir şey görünmesin

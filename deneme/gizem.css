@@ -210,3 +210,10 @@ body.gz-kilit { overflow: hidden; }
 .kilit-sayfa .dil { top: 14px; right: 0; }
 .kilit-sayfa .dil-btn { color: var(--yazi); border-color: var(--cizgi); }
 .kilit-sayfa .dil-btn.secili { color: var(--koyu); border-color: var(--altin); }
+
+/* mektuptaki görsel: dokununca büyür */
+.gz-gorsel { display: block; width: calc(100% + 16px); margin: 6px -8px 16px; padding: 0; border: 0; background: none; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+.gz-gorsel img { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 12px rgba(40, 24, 10, .38)); transform: rotate(-1.2deg); }
+.gz-teslim { margin-top: 14px; }
+/* yatay delil görselleri: kutlamada daha geniş alan */
+.kut-gorsel { width: min(320px, 84vw); height: 230px; }

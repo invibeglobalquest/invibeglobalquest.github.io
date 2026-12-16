@@ -6,7 +6,7 @@
 // ---------- Kayıt (durum.gz; bu telefonda saklanır) ----------
 function gzKayit() {
   const g = durum.gz || (durum.gz = {});
-  for (const k of ["cevap", "ipucu", "ac", "atla", "mesaj", "deneme"]) g[k] = g[k] || {};
+  for (const k of ["cevap", "ipucu", "ac", "atla", "mesaj", "deneme", "teslim"]) g[k] = g[k] || {};
   return g;
 }
 const gzDil = () => (DIL === "tr" ? "tr" : "ru");
@@ -43,6 +43,7 @@ function gzMektupHTML(m, sinif) {
   return '<article class="mektup-kart gz-mektup gz-' + esc(m.kimden || "yazar") + (sinif ? " " + sinif : "") + '">' +
     (m.baslik ? '<p class="mk-ust">' + esc(TL(m.baslik)) + "</p>" : "") +
     (ses ? '<audio class="gz-ses" controls preload="metadata" ' + gzKaynak(ses) + "></audio>" : "") +
+    (m.gorsel ? '<button type="button" class="gz-gorsel" data-gz-buyut="' + esc(TL(m.baslik) || "") + '"><img ' + gzKaynak(gzYol(m.gorsel)) + ' alt=""></button>' : "") +
     p.map((x, i) => "<p" + (i === 0 && /[,…]$/.test(x) ? ' class="mk-hitap"' : /^[A-Z0-9 ·—.\-]+$/.test(x) && x.length > 6 ? ' class="gz-kod"' : "") + ">" + esc(x) + "</p>").join("") +
     (m.imza ? '<p class="mk-imza">' + esc(TL(m.imza)) + "</p>" : "") + "</article>";
 }
@@ -52,9 +53,9 @@ function gzMedyaBagla() {
   document.querySelectorAll("[data-gz-src]").forEach((el) => {
     const yol = el.getAttribute("data-gz-src");
     el.removeAttribute("data-gz-src");
-    kilitMedya(yol, el.tagName === "VIDEO" ? "video/mp4" : "audio/mpeg")
+    kilitMedya(yol, el.tagName === "VIDEO" ? "video/mp4" : el.tagName === "IMG" ? "image/webp" : "audio/mpeg")
       .then((u) => { el.src = u; })
-      .catch(() => { (el.closest(".gz-video") || el).remove(); });
+      .catch(() => { (el.closest(".gz-video") || el.closest(".gz-gorsel") || el).remove(); });
   });
 }
 new MutationObserver(() => { if (document.querySelector("[data-gz-src]")) gzMedyaBagla(); }).observe(document.documentElement, { childList: true, subtree: true });
@@ -140,6 +141,7 @@ function gzEsyaGorunur(id, n, e) {
 }
 function gzHazir(id) {
   const n = VERI.istasyonlar[id];
+  if (n.teslim && !gzKayit().teslim[id]) return false;
   if (n.cevap && !gzCevapVar(id)) return false;
   return (n.esyalar || []).every((e) => gzEsyaDurum(id, e));
 }
@@ -269,6 +271,10 @@ function gzAktifKart(id, i, r) {
   if (n.sifre) h += gzSifreHTML(n.sifre);
   if (n.gorsel) h += gorselHTML(n);
   h += gzGorevHTML(n);
+  if (n.teslim && !g.teslim[id]) {
+    h += '<button type="button" class="btn ana gz-teslim" data-gz-teslim="' + esc(id) + '">' + etiketli("tamam", TL(n.teslim)) + "</button>";
+    return h + gzMesajLinkleri(id) + gzHikayeHTML(n) + "</div>";
+  }
   if (n.cevap) h += gzCevapHTML(id, n);
   h += gzCekimHTML(id, n);
   if (gzHazir(id)) h += '<button type="button" class="btn yesil" id="gzTamamBtn">' + etiketli("tamam", t("gzTamamla")) + "</button>";
@@ -397,10 +403,19 @@ document.addEventListener("submit", (e) => {
   }
 });
 document.addEventListener("click", (e) => {
-  const b = e.target.closest && e.target.closest("[data-gz-ipucu], [data-gz-atla], [data-gz-mesaj]");
+  const b = e.target.closest && e.target.closest("[data-gz-ipucu], [data-gz-atla], [data-gz-mesaj], [data-gz-teslim], [data-gz-buyut]");
   if (!b) return;
   const g = gzKayit();
-  if (b.dataset.gzIpucu) {
+  if (b.dataset.gzTeslim) {
+    const id = b.dataset.gzTeslim;
+    if (g.teslim[id]) return;
+    g.teslim[id] = Date.now();
+    durumYaz();
+    gzMesajAl(gzMesajTetik(id, "teslim"), () => gzIlerle(id));
+  } else if (b.hasAttribute("data-gz-buyut")) {
+    const img = b.querySelector("img");
+    if (img && img.src) fotoGoster(img.src, b.getAttribute("data-gz-buyut"), true);
+  } else if (b.dataset.gzIpucu) {
     const id = b.dataset.gzIpucu, l = (VERI.istasyonlar[id] || {}).ipuclari || [];
     g.ipucu[id] = Math.min((g.ipucu[id] || 0) + 1, l.length);
     durumYaz();
