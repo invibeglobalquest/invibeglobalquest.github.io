@@ -157,6 +157,7 @@ Kapalı sayfada «Yönetici paneli»nin üstündeki 🔒 **Deneme / Тест** b
 - İçerik `deneme/veri.json`'da **şifreli**: AES-256-GCM; anahtar giriş kodundan PBKDF2-SHA256 (310.000 tur) ile türetilir. Kod depoda, README'de ve commit'lerde **yoktur** (organizatörde).
 - Açmanın iki yolu: kilit ekranına kodu yazmak ya da `https://invibeglobalquest.github.io/deneme/#k=KOD` bağlantısı (QR'a da konabilir). Bağlantıdaki kod adres çubuğundan hemen silinir; telefonda kodun kendisi değil, ondan türetilen anahtar saklanır, sonraki açılışlarda kod sorulmaz.
 - Final ekranı: `deneme/ekran.html` (aynı kod; boşluk/dokunuş başlatır, F tam ekran, L dil, R baştan).
+- Ses ve video dosyaları da şifreli: `deneme/medya/m/*.bin` (AES-256-GCM, aynı anahtar; ilk 12 bayt IV). Tarayıcı anahtarla çözüp çalar; dosya doğrudan indirilse çalınmaz. Henüz eklenmemiş medya dosyası (404) oyunu bozmaz: ses yoksa yalnız metin, video yoksa mektup gösterilir. Şimdilik ilk mesajın sesi (TR/RU) var.
 - Tek oyuncu, süresiz; ilerleme ve fotoğraflar yalnız o telefonda kalır (sunucuya bir şey yazılmaz).
 - `deneme/` bir **üretim çıktısıdır**: dosyaları elle düzenlemeyin (içerik şifreli olduğu için `veri.json` elle değiştirilemez). Kaynak ve şifreleyen betik depoda değil; değişiklik geliştiriciden istenir. Kod aynı kaldıkça içerik güncellense de telefonlardaki anahtar geçerli kalır.
 - `deneme/`nin kendi service worker'ı (`gz-` önbellekleri) vardır; ana sitenin service worker'ı yalnız kendi `kv-` önbelleklerini siler, birbirlerine dokunmazlar.
