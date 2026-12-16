@@ -42,10 +42,22 @@ function gzMektupHTML(m, sinif) {
   const p = m[gzDil()] || m.tr || [], ses = gzYol(m.ses);
   return '<article class="mektup-kart gz-mektup gz-' + esc(m.kimden || "yazar") + (sinif ? " " + sinif : "") + '">' +
     (m.baslik ? '<p class="mk-ust">' + esc(TL(m.baslik)) + "</p>" : "") +
-    (ses ? '<audio class="gz-ses" controls preload="metadata" src="' + esc(ses) + '"></audio>' : "") +
+    (ses ? '<audio class="gz-ses" controls preload="metadata" ' + gzKaynak(ses) + "></audio>" : "") +
     p.map((x, i) => "<p" + (i === 0 && /[,…]$/.test(x) ? ' class="mk-hitap"' : /^[A-Z0-9 ·—.\-]+$/.test(x) && x.length > 6 ? ' class="gz-kod"' : "") + ">" + esc(x) + "</p>").join("") +
     (m.imza ? '<p class="mk-imza">' + esc(TL(m.imza)) + "</p>" : "") + "</article>";
 }
+// şifreli medya (.bin): adres data-gz-src'de durur; sayfaya eklenince bu cihazdaki anahtarla çözülüp oynatıcıya verilir
+function gzKaynak(yol) { return (/\.bin$/.test(yol) ? 'data-gz-src="' : 'src="') + esc(yol) + '"'; }
+function gzMedyaBagla() {
+  document.querySelectorAll("[data-gz-src]").forEach((el) => {
+    const yol = el.getAttribute("data-gz-src");
+    el.removeAttribute("data-gz-src");
+    kilitMedya(yol, el.tagName === "VIDEO" ? "video/mp4" : "audio/mpeg")
+      .then((u) => { el.src = u; })
+      .catch(() => { (el.closest(".gz-video") || el).remove(); });
+  });
+}
+new MutationObserver(() => { if (document.querySelector("[data-gz-src]")) gzMedyaBagla(); }).observe(document.documentElement, { childList: true, subtree: true });
 // ses ya da video dosyası henüz yoksa (kayıtlar sonra eklenecek) oynatıcı hiç görünmesin
 document.addEventListener("error", (e) => {
   const x = e.target;
@@ -202,7 +214,7 @@ function gzHazirCiz() {
   const s = $("hazir"), gm = VERI.giris || {};
   let h = gzHeroHTML();
   const vid = gzYol(gm.video);
-  if (vid) h += '<figure class="gz-video"><video controls playsinline preload="metadata" src="' + esc(vid) + '"></video><figcaption>' + esc(t("gzVideo")) + "</figcaption></figure>";
+  if (vid) h += '<figure class="gz-video"><video controls playsinline preload="metadata" ' + gzKaynak(vid) + "></video><figcaption>" + esc(t("gzVideo")) + "</figcaption></figure>";
   if (gm.mesaj) h += gzMektupHTML(gm.mesaj, "gz-ilk");
   h += '<p class="not ikonlu">' + ikon("kalkan") + "<span>" + esc(t("gzNot")) + "</span></p>";
   h += '<button type="button" class="btn ana" id="baslaBtn">' + etiketli("baslat", t("basla")) + "</button>" + markaAlt();

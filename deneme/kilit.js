@@ -48,3 +48,22 @@ async function kilitAc(zarf, kod) {
   }
   return null;
 }
+// şifreli medya (.bin = 12 bayt iv + AES-GCM, aynı anahtar): bu cihazdaki anahtarla çözülür, blob adresi döner
+const KILIT_MEDYA = {};
+function kilitMedya(yol, tip) {
+  if (!/\.bin$/.test(yol)) return Promise.resolve(yol);
+  if (!KILIT_MEDYA[yol]) {
+    KILIT_MEDYA[yol] = (async () => {
+      const a = kilitSakli();
+      if (!a || !kilitDestek()) throw new Error("anahtar yok");
+      const r = await fetch(yol);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const b = new Uint8Array(await r.arrayBuffer());
+      const k = await crypto.subtle.importKey("raw", a, "AES-GCM", false, ["decrypt"]);
+      const d = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12) }, k, b.slice(12));
+      return URL.createObjectURL(new Blob([d], { type: tip || "application/octet-stream" }));
+    })();
+    KILIT_MEDYA[yol].catch(() => {});
+  }
+  return KILIT_MEDYA[yol];
+}

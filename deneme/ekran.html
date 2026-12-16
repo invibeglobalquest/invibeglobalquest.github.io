@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#000000">
 <title>Ekran</title>
 <link rel="icon" type="image/png" href="medya/favicon.png">
-<link rel="stylesheet" href="vendor/fonts/fonts.css?v=gz-1">
+<link rel="stylesheet" href="vendor/fonts/fonts.css?v=gz-2">
 <style>
   /* Final ekranı: odadaki TV / dizüstü bilgisayar. Organizatör başlatır (boşluk ya da dokunuş). */
   :root { --altin: #c49d5c; --krem: #f2eadc; --bordo: #7d1d2a; --serif: "Cormorant Garamond", Georgia, serif; --mono: "IBM Plex Mono", Menlo, Consolas, monospace; }
@@ -103,7 +103,7 @@
 <div class="durum" id="durum"></div>
 
 <form id="kilitS" class="kilit" hidden autocomplete="off"><p>KOD</p><input id="kilitGir" autocapitalize="characters" spellcheck="false" maxlength="24"><p class="kh" id="kilitHata"></p></form>
-<script src="kilit.js?v=gz-1"></script>
+<script src="kilit.js?v=gz-2"></script>
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
@@ -122,12 +122,13 @@ function videoDene() {
   $("videoYaz").textContent = "VIDEO …";
   const v = $("video"), adres = videoAdres();
   if (!adres) { videoVar = false; $("videoYaz").textContent = "LETTER"; return; }
-  v.src = adres;
   const bitti = (ok) => { if (videoVar !== null) return; videoVar = ok; $("videoYaz").textContent = ok ? "VIDEO ✓" : "VIDEO ✗ → LETTER"; };
   v.onloadedmetadata = () => bitti(true);
   v.onerror = () => bitti(false);
-  setTimeout(() => bitti(v.readyState > 0), 4000);
-  v.load();
+  // şifreli video (.bin) önce indirilip çözülür; büyük dosyada biraz sürer
+  const sifreli = /\.bin$/.test(adres);
+  setTimeout(() => bitti(v.readyState > 0), sifreli ? 90000 : 4000);
+  kilitMedya(adres, "video/mp4").then((u) => { v.src = u; v.load(); }).catch(() => bitti(false));
 }
 function dilYaz() { $("dilYaz").textContent = DIL.toUpperCase(); document.documentElement.lang = DIL; }
 
