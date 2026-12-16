@@ -170,7 +170,8 @@ function kapaliCiz() {
     (siteSurumu() ? "" : '<a class="btn ana" href="referanslar/?dil=' + DIL + '">' + ikon("yildiz") + " " + esc(t("refLink")) + "</a>") +
     '<p class="kapali-yaz">' + esc(t("kapaliYaz")) + "</p>" +
     '<a class="btn ikincil" href="' + ILETISIM_TELEGRAM + '" target="_blank" rel="noopener">' + esc(t("kapaliTelegram")) + "</a></div>";
-  if (!siteSurumu()) h += '<p class="alt-link"><a href="yonetici.html">' + ikon("kilit") + " " + esc(t("yoneticiLink")) + "</a></p>";
+  if (!siteSurumu()) h += '<p class="alt-link"><a href="deneme/">' + ikon("kilit") + " " + esc(t("denemeLink")) + "</a></p>" +
+    '<p class="alt-link"><a href="yonetici.html">' + ikon("kilit") + " " + esc(t("yoneticiLink")) + "</a></p>";
   h += markaAlt();
   s.innerHTML = h;
   dilDugmeleri($("dilKutu"), kapaliCiz);

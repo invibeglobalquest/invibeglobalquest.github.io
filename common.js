@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "24.12zzo";
+const UYGULAMA_SURUM = "24.12zzp";
 
 let VERI = null;
 let DIL = ilkDil();
@@ -22,7 +22,7 @@ function dilDegistir(d) {
 const METIN = {
   ru: {
     takimSec: "Выберите свою команду", takim: "Команда", ilkNokta: "Старт: {x}",
-    yoneticiLink: "Панель организатора", rota: "Ваш маршрут", baslangicN: "Старт", finalN: "Финал",
+    denemeLink: "Тест", yoneticiLink: "Панель организатора", rota: "Ваш маршрут", baslangicN: "Старт", finalN: "Финал",
     kurallar: "На каждую точку — {d} минут: дорога и задание вместе. Таймер стартует, когда вы завершаете предыдущую точку. На точке лидер нажимает «Мы на точке», а после задания фотографирует команду с наградой.",
     takimAdi: "Название команды (необязательно)", konumPaylas: "Показывать организатору, где мы (GPS)",
     basla: "Начать квест", degistir: "Сменить команду",
@@ -139,7 +139,7 @@ const METIN = {
   },
   tr: {
     takimSec: "Takımınızı seçin", takim: "Takım", ilkNokta: "İlk nokta: {x}",
-    yoneticiLink: "Yönetici paneli", rota: "Rotanız", baslangicN: "Başlangıç", finalN: "Final",
+    denemeLink: "Deneme", yoneticiLink: "Yönetici paneli", rota: "Rotanız", baslangicN: "Başlangıç", finalN: "Final",
     kurallar: "Her nokta için {d} dakika: yol ve görev birlikte. Sayaç önceki noktayı bitirdiğiniz an başlar. Noktaya varınca lider «Noktaya vardık» düğmesine basar; görev bitince ödülle takım fotoğrafı çekilir.",
     takimAdi: "Takım adı (isteğe bağlı)", konumPaylas: "Yöneticiye konumumuzu göster (GPS)",
     basla: "Questi başlat", degistir: "Takımı değiştir",

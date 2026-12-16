@@ -1,17 +1,17 @@
 // Çevrimdışı destek: önce ağ (her zaman güncel), ağ yavaş/yoksa önbellek.
 // Firebase ve diğer sitelere giden isteklere dokunmaz.
-const SURUM = "kv-94";
+const SURUM = "kv-95";
 const KABUK = [
-  "./", "index.html", "style.css?v=24.12zzo", "ikonlar.js?v=24.12zzo", "common.js?v=24.12zzo", "app.js?v=24.12zzo", "data.json", "manifest.webmanifest",
+  "./", "index.html", "style.css?v=24.12zzp", "ikonlar.js?v=24.12zzp", "common.js?v=24.12zzp", "app.js?v=24.12zzp", "data.json", "manifest.webmanifest",
   "medya/logo-kucuk.png", "medya/logo-mini.webp", "medya/favicon.png",
-  "medya/artefakt/para.webp", "medya/artefakt/inci.webp", "medya/artefakt/kupe.webp", "medya/artefakt/kolye.webp", "medya/artefakt/elmas.webp", "vendor/fonts/fonts.css?v=24.12zzo",
+  "medya/artefakt/para.webp", "medya/artefakt/inci.webp", "medya/artefakt/kupe.webp", "medya/artefakt/kolye.webp", "medya/artefakt/elmas.webp", "vendor/fonts/fonts.css?v=24.12zzp",
   "vendor/fonts/cormorant-garamond-cyrillic-600-normal.woff2",  "vendor/fonts/cormorant-garamond-cyrillic-700-normal.woff2",  "vendor/fonts/cormorant-garamond-latin-600-normal.woff2",  "vendor/fonts/cormorant-garamond-latin-700-normal.woff2",  "vendor/fonts/cormorant-garamond-latin-ext-600-normal.woff2",  "vendor/fonts/cormorant-garamond-latin-ext-700-normal.woff2",  "vendor/fonts/nunito-cyrillic-400-normal.woff2",  "vendor/fonts/nunito-cyrillic-600-normal.woff2",  "vendor/fonts/nunito-cyrillic-700-normal.woff2",  "vendor/fonts/nunito-cyrillic-800-normal.woff2",  "vendor/fonts/nunito-latin-400-normal.woff2",  "vendor/fonts/nunito-latin-600-normal.woff2",  "vendor/fonts/nunito-latin-700-normal.woff2",  "vendor/fonts/nunito-latin-800-normal.woff2",  "vendor/fonts/nunito-latin-ext-400-normal.woff2",  "vendor/fonts/nunito-latin-ext-600-normal.woff2",  "vendor/fonts/nunito-latin-ext-700-normal.woff2",  "vendor/fonts/nunito-latin-ext-800-normal.woff2",
 ];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(SURUM).then((c) => c.addAll(KABUK)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== SURUM).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("kv-") && k !== SURUM).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
