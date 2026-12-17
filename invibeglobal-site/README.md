@@ -156,7 +156,7 @@ Başka işler:
   Paylaşım görseli: `img/og.jpg` (1200×630). Üst bölümün biçimi `_src/css/site.css` içindeki "hero" bölümündedir; sağ alttaki yazı `hl1` anahtarıdır. Sayfanın diğer bölümlerindeki fotoğraflar "çıkartma"
   (beyaz kenarlı, hafif eğik, şeritli) biçimindedir; biçimin tanımı aynı dosyada "sticker system" bölümündedir.
   Not: `hizmet-3.jpg` (tekne) yapay üretim görünümünde; gerçek bir fotoğrafla değiştirilmesi önerilir.
-- **Referans logoları:** `logos/kuchenland.png`, `giper.png`, `michelin.png` (kare, 300×300).
+- **Referans logoları:** `logos/kuchenland.png`, `giper.png`, `michelin.png`, `b2all.png`, `eventum-premo.png` (kare, 300×300).
 - **İletişim bilgileri:** telefon, e-posta, adres ve sosyal bağlantılar `_src/template.html` ve `_src/partials/footer.html` içinde,
   JSON-LD olarak da `_src/build.py` içinde geçer. Birini değiştirirken hepsini birlikte güncelleyin.
 - **Alan adı:** canonical, `hreflang`, `og:url`, RSS ve JSON-LD adresleri `_src/build.py` içindeki `SITE` değerinden gelir.
