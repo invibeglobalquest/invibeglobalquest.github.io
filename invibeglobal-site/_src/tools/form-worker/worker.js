@@ -1,6 +1,5 @@
 // InvibeGlobal contact form -> e-mail (Cloudflare Worker, Email Routing "send_email" binding).
-// Binding name: SEND_EMAIL (destination address: i@invibeglobal.ru, must be verified in Email Routing).
-import { EmailMessage } from "cloudflare:email";
+// Binding: "Email Service", variable name SEND_EMAIL. Mail goes to i@invibeglobal.ru.
 
 const TO = "i@invibeglobal.ru";
 const FROM = "forms@invibeglobal.com"; // any address on a domain that has Email Routing enabled
@@ -16,13 +15,6 @@ const cors = (origin) => ({
 
 const clean = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").trim().slice(0, n);
 const oneLine = (v, n) => clean(v, n).replace(/[\r\n]+/g, " ");
-const b64 = (s) => {
-  const bytes = new TextEncoder().encode(s);
-  let bin = "";
-  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return btoa(bin);
-};
-const wrap = (s) => s.replace(/(.{76})/g, "$1\r\n");
 
 export default {
   async fetch(request, env) {
@@ -47,8 +39,7 @@ export default {
     const name = oneLine(d.name, 120), phone = oneLine(d.phone, 80);
     if (!name || !phone) return new Response('{"ok":false}', { status: 400, headers });
     const email = oneLine(d.email, 160);
-    const emailOk = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email);
-
+    
     const lines = [
       "InvibeGlobal web sitesi - yeni talep",
       "",
@@ -66,26 +57,11 @@ export default {
       "",
       "Talep:",
       clean(d.message, 4000),
-    ].join("\r\n");
+    ].join("\n");
 
     const subject = "InvibeGlobal talep: " + name;
-    const id = crypto.randomUUID() + "@invibeglobal.com";
-    const raw = [
-      "From: InvibeGlobal Web <" + FROM + ">",
-      "To: " + TO,
-      emailOk ? "Reply-To: " + email : null,
-      "Subject: =?UTF-8?B?" + b64(subject) + "?=",
-      "Message-ID: <" + id + ">",
-      "Date: " + new Date().toUTCString(),
-      "MIME-Version: 1.0",
-      "Content-Type: text/plain; charset=UTF-8",
-      "Content-Transfer-Encoding: base64",
-      "",
-      wrap(b64(lines)),
-    ].filter((x) => x !== null).join("\r\n");
-
     try {
-      await env.SEND_EMAIL.send(new EmailMessage(FROM, TO, raw));
+      await env.SEND_EMAIL.send({ from: FROM, to: TO, subject, text: lines });
     } catch (e) {
       return new Response('{"ok":false}', { status: 502, headers });
     }
