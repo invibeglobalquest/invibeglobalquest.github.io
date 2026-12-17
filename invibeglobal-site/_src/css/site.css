@@ -85,6 +85,7 @@ address{font-style:normal}
 .tape.tr::before{left:auto;right:-26px;top:2px;translate:0 0;rotate:38deg}
 
 /* ---------- hero ---------- */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .hero{position:relative;isolation:isolate;min-height:max(700px,100svh);display:flex;flex-direction:column;color:#fff;background:#0a0a0d;overflow:hidden}
 .hbg{position:absolute;inset:0;z-index:-3;display:block;overflow:hidden;background:#0a0a0d}
 .hbg img{width:100%;height:100%;object-fit:cover;object-position:55% 50%;transform-origin:68% 40%;animation:hzoom 34s ease-in-out infinite alternate}

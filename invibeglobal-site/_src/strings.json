@@ -509,7 +509,10 @@
    "t_tg": "Mesajınız kopyalandı. Telegram sohbetine yapıştırmanız yeterli.",
    "t_tg0": "Telegram açılıyor. Mesajınızı sohbete yazabilirsiniz.",
    "t_ml": "E-posta uygulamanız açılıyor…",
-   "t_all": "WhatsApp ve e-posta açılıyor…"
+   "t_all": "WhatsApp ve e-posta açılıyor…",
+   "t_sent": "Talebiniz iletildi. En kısa sürede size dönüş yapacağız.",
+   "t_fail": "Gönderilemedi. Lütfen WhatsApp veya Telegram düğmesini kullanın.",
+   "t_busy": "Gönderiliyor…"
   },
   "en": {
    "menu": "Menu",
@@ -518,7 +521,10 @@
    "t_tg": "Message copied. Just paste it into the Telegram chat.",
    "t_tg0": "Opening Telegram. You can type your message in the chat.",
    "t_ml": "Opening your e-mail app…",
-   "t_all": "Opening WhatsApp and e-mail…"
+   "t_all": "Opening WhatsApp and e-mail…",
+   "t_sent": "Your request has been sent. We will get back to you shortly.",
+   "t_fail": "Could not send. Please use the WhatsApp or Telegram button.",
+   "t_busy": "Sending…"
   },
   "ru": {
    "menu": "Меню",
@@ -527,7 +533,10 @@
    "t_tg": "Сообщение скопировано. Просто вставьте его в чат Telegram.",
    "t_tg0": "Открываем Telegram. Напишите сообщение в чате.",
    "t_ml": "Открываем почтовое приложение…",
-   "t_all": "Открываем WhatsApp и почту…"
+   "t_all": "Открываем WhatsApp и почту…",
+   "t_sent": "Заявка отправлена. Мы скоро свяжемся с вами.",
+   "t_fail": "Не удалось отправить. Воспользуйтесь кнопкой WhatsApp или Telegram.",
+   "t_busy": "Отправляем…"
   }
  },
  "banner": {

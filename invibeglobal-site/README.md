@@ -188,6 +188,13 @@ oynar ve işletim sisteminde "hareketi azalt" açıksa (veya JavaScript kapalıy
 - **Yazı tipleri**: başlıklar Fraunces, metin Manrope, üst yazılar/menü/etiketler Tenor Sans (`fonts/`, kendi sunucumuzda). Bölüm adları: menü ve bölüm etiketi "Çözümler / Farkımız" (EN: Solutions / Why us, RU: Решения / Почему мы); `n1`, `n2`, `sv0`, `ap0` anahtarları.
 - **Alt bilgideki dev yazı**: `INVIBEGLOBAL` yazısı süs amaçlıdır (ekran okuyuculardan gizlenir); `_src/partials/footer.html` içindeki `.fmark` bölümüdür.
 
+## İletişim formu: doğrudan e-posta (Cloudflare Worker)
+Form varsayılan olarak WhatsApp/e-posta uygulamasını açar. "Gönder" düğmesinin maili doğrudan `i@invibeglobal.ru` adresine yollaması için:
+1. Cloudflare → **Workers & Pages → Create → Hello World** ile `invibeglobal-form` adlı bir Worker oluşturun, **Edit code** ile `_src/tools/form-worker/worker.js` içeriğini yapıştırıp **Deploy** edin.
+2. Worker → **Settings → Bindings → Add → Email** ile ad: `SEND_EMAIL`, hedef adres: `i@invibeglobal.ru` (Email Routing'de doğrulanmış olmalı) seçin.
+3. Worker'ın adresini (`https://invibeglobal-form.<hesap>.workers.dev`) `_src/form_api.txt` dosyasına yazıp siteyi yeniden derleyin. Dosya boşsa eski davranış sürer.
+Worker yalnızca `www.invibeglobal.com` ve `invibeglobal.com` kaynaklarından gelen istekleri kabul eder; gizli alan (honeypot) ve boyut sınırı vardır. Gönderim başarısız olursa form içeriği silinmez ve ziyaretçiye WhatsApp/Telegram düğmesi önerilir.
+
 ## Yayına alma
 1. **Yükleme paketi (zip) – Cloudflare Pages / Netlify için:** klasörün içinden
    `python3 _src/build.py package --zip /bir/klasor/InvibeGlobal_site.zip` komutunu çalıştırın (zip'i depo klasörünün dışına yazın, depoya eklenmesin).

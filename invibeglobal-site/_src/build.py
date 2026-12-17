@@ -484,7 +484,7 @@ def finish(text, pg):
         '{{LANG}}': lang, '{{SITE}}': SITE, '{{HOME}}': home_prefix, '{{BLOG}}': rel(p, blog_path(lang)), '{{BLOGCUR}}': blog_cur,
         '{{NAVCLS}}': '' if pg['kind'] == 'home' else ' solid keep', '{{HEADCOMMON}}': head_common(pg), '{{SCRIPTS}}': scripts(pg),
         '{{LANGLINKS}}': langlinks(lang, {l: rel(p, pg['links'][l]) for l in LANGS}), '{{ALTERNATES}}': alt, '{{OGLOCALE}}': og,
-        '{{URL}}': url(p), '{{SVCHUB}}': rel(p, hub_path(lang)),
+        '{{FORMAPI}}': rd('form_api.txt').strip(), '{{URL}}': url(p), '{{SVCHUB}}': rel(p, hub_path(lang)),
         '{{SVCLINKS}}': ''.join('<a href="%s">%s</a>' % (rel(p, service_path(lang, k)), esc(svc_name(lang, k))) for k in services.ORDER),
     }
     for i, k in enumerate(services.ORDER, 1):   # {{SV1}}..{{SV6}}: links of the home page service cards

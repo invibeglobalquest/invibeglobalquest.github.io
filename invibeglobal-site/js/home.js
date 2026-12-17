@@ -44,6 +44,18 @@ const act={
   ml(){location.href=mailUrl();say('t_ml')},
   all(){window.open(waUrl(),'_blank','noopener');setTimeout(()=>{location.href=mailUrl()},400);say('t_all')}
 };
-f.addEventListener('submit',e=>{e.preventDefault();act.all()});
+const api=f.dataset.api||'';
+async function send(){
+  const b=$('#sall');b.disabled=true;say('t_busy');
+  const lang=document.documentElement.lang||'tr';
+  const body={name:val('fn'),company:val('fc'),phone:val('fp'),email:val('fe'),type:opt('ft'),duration:opt('fk'),city:val('fcity'),guests:val('fg'),date:val('fd'),message:val('fm'),website:val('fh'),lang,page:location.href};
+  try{
+    const r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!r.ok)throw new Error(r.status);
+    f.reset();say('t_sent');
+  }catch(e){say('t_fail')}
+  b.disabled=false;
+}
+f.addEventListener('submit',e=>{e.preventDefault();if(api)send();else act.all()});
 [['swa','wa'],['stg','tg'],['sml','ml']].forEach(([id,k])=>$('#'+id).addEventListener('click',()=>{if(f.reportValidity())act[k]()}));
 })();
