@@ -150,11 +150,10 @@ Eski sitenin `/tr/services/...` adresleri `_redirects` ve `tr/` klasöründeki y
 3. **Önizleme:** `python3 -m http.server 8000` ile açıp `http://localhost:8000/` adresine bakın.
 
 Başka işler:
-- **Fotoğraf:** `img/` içindeki dosyanın üzerine aynı adla yazın (`hero-sema.jpg` ana sayfanın üstündeki tek fotoğraf: dikey 3:4, 640×853 px veya daha büyük; `hero-bg.jpg` onun arkasındaki bulanık fon,
+- **Fotoğraf:** `img/` içindeki dosyanın üzerine aynı adla yazın. Ana sayfanın üstü **tam ekran fotoğraftır, yazı onun üzerindedir**: `hero-d.jpg` (bilgisayar, 2400×1200) ve `hero-m.jpg` (telefon/dikey ekran, 1000×1800) iki ayrı hazırlanmış görseldir. Yeni fotoğraftan ikisini birden üretmek için: `python3 _src/tools/make_hero.py FOTO.jpg` (Pillow + numpy gerekir; fotoğraf ne kadar büyükse o kadar net olur, 2400 px ve üstü önerilir; semazen sağda kalmıyorsa `--subject-x 0.5` gibi ayarlayın). `hero-sema.jpg` artık yalnızca blog sayfasında kullanılır;
   `hero-c.jpg` blog sayfasının başlığındaki küçük süs fotoğrafı,
   `hizmet-1.jpg` … `hizmet-6.jpg`, `gal-1.jpg` … `gal-10.jpg`, `foto-1.jpg` … `foto-6.jpg`, `grup-1.jpg` … `grup-7.jpg`, `quest.jpg`).
-  Paylaşım görseli: `img/og.jpg` (1200×630). Ana sayfanın üst fotoğrafı kemer biçiminde, ince altın çizgi çerçeveli ve çıkartmasız durur
-  (`_src/css/site.css` içindeki "hero photo" bölümü; altındaki yazı `hl1` anahtarıdır). Sayfanın diğer bölümlerindeki fotoğraflar "çıkartma"
+  Paylaşım görseli: `img/og.jpg` (1200×630). Üst bölümün biçimi `_src/css/site.css` içindeki "hero" bölümündedir; sağ alttaki yazı `hl1` anahtarıdır. Sayfanın diğer bölümlerindeki fotoğraflar "çıkartma"
   (beyaz kenarlı, hafif eğik, şeritli) biçimindedir; biçimin tanımı aynı dosyada "sticker system" bölümündedir.
   Not: `hizmet-3.jpg` (tekne) yapay üretim görünümünde; gerçek bir fotoğrafla değiştirilmesi önerilir.
 - **Referans logoları:** `logos/kuchenland.png`, `giper.png`, `michelin.png` (kare, 300×300).
@@ -185,7 +184,9 @@ oynar ve işletim sisteminde "hareketi azalt" açıksa (veya JavaScript kapalıy
   Türkçe metin `_src/faq.py` içindeki `FAQ` listesindedir; her satır `(anahtar, soru, cevap)`. İngilizce ve Rusçası `_src/strings.json` içinde `fq1q`/`fq1a`, `fq2q`/`fq2a` … biçiminde.
   Soru eklerken üç yere de aynı anahtarla yazın; derleme eksik çeviriyi hata olarak bildirir. Aynı metinlerden Google için `FAQPage` yapılandırılmış verisi (JSON-LD)
   otomatik üretilir, böylece görünen metinle uyuşmazlık olmaz. Cevaplarda düz metin kullanın (`<`, `&` karakterleri ve bağlantı olmasın).
-- **Alt bilgideki dev yazı**: `invibe.global` yazısı süs amaçlıdır (ekran okuyuculardan gizlenir); `_src/partials/footer.html` içindeki `.fmark` bölümüdür.
+- **Marka yazımı**: her yerde bitişik `InvibeGlobal` (logo yanında büyük harfle `INVIBEGLOBAL`); nokta ve boşluk kullanmayın.
+- **Yazı tipleri**: başlıklar Fraunces, metin Manrope, üst yazılar/menü/etiketler Tenor Sans (`fonts/`, kendi sunucumuzda). Bölüm adları: menü ve bölüm etiketi "Çözümler / Farkımız" (EN: Solutions / Why us, RU: Решения / Почему мы); `n1`, `n2`, `sv0`, `ap0` anahtarları.
+- **Alt bilgideki dev yazı**: `INVIBEGLOBAL` yazısı süs amaçlıdır (ekran okuyuculardan gizlenir); `_src/partials/footer.html` içindeki `.fmark` bölümüdür.
 
 ## Yayına alma
 1. **Yükleme paketi (zip) – Cloudflare Pages / Netlify için:** klasörün içinden

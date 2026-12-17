@@ -9,7 +9,7 @@ cover_alt: Kahve atölyesinde demleme hazırlığı
 author: InvibeGlobal
 order: 19
 ---
-İstanbul'un kalbinde, tarihi doku ile modern sanatın kesişim noktasında unutulmaz bir deneyim için Karaköy, her köşesinde farklı bir hikaye barındırır. İşte Invibe Global konseptine uygun, 3 günlük Karaköy odaklı seyahat ve keşif rehberi:
+İstanbul'un kalbinde, tarihi doku ile modern sanatın kesişim noktasında unutulmaz bir deneyim için Karaköy, her köşesinde farklı bir hikaye barındırır. İşte InvibeGlobal konseptine uygun, 3 günlük Karaköy odaklı seyahat ve keşif rehberi:
 
 ## 1. Gün: Tarihin İzinde Sokak Keşfi ve Modern Sanat
 

@@ -32,7 +32,7 @@ burger.addEventListener('click',()=>toggleMenu());
 $$('a',menu).forEach(a=>a.addEventListener('click',()=>toggleMenu(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){toggleMenu(false);burger.focus()}});
 const scrollers=$$('.cards,.grt');const fixScr=()=>scrollers.forEach(s=>{s.tabIndex=s.scrollWidth>s.clientWidth+2?0:-1});addEventListener('resize',fixScr);fixScr();
-matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)toggleMenu(false)});
+matchMedia('(min-width:1021px)').addEventListener('change',e=>{if(e.matches)toggleMenu(false)});
 
 /* language links: remember the choice and stay on the section being read */
 $$('.lang a').forEach(a=>a.addEventListener('click',e=>{

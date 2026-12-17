@@ -10,7 +10,7 @@ cover_alt: Etkinlik atölyesinde hazırlanan çikolatalı kurabiyeler
 author: InvibeGlobal
 order: 8
 ---
-Kusursuz planlanan bir kurumsal etkinliğin en büyüleyici tamamlayıcısı, doğru kurgulanmış sahne sanatları ve eğlence konseptleridir. Asya ve Avrupa'nın kültürel mozaiklerini üzerinde taşıyan İstanbul, yerel geleneksel sanatları dünya standartlarındaki modern performanslarla buluşturmak için eşsiz bir sahnedir. Invibe Global vizyonuyla ele alınan etkinliklerde; gala gecelerinden özel kutlamalara kadar her an, katılımcılara estetik ve kültürel bir ziyafet sunacak şekilde tasarlanır.
+Kusursuz planlanan bir kurumsal etkinliğin en büyüleyici tamamlayıcısı, doğru kurgulanmış sahne sanatları ve eğlence konseptleridir. Asya ve Avrupa'nın kültürel mozaiklerini üzerinde taşıyan İstanbul, yerel geleneksel sanatları dünya standartlarındaki modern performanslarla buluşturmak için eşsiz bir sahnedir. InvibeGlobal vizyonuyla ele alınan etkinliklerde; gala gecelerinden özel kutlamalara kadar her an, katılımcılara estetik ve kültürel bir ziyafet sunacak şekilde tasarlanır.
 
 ## 1. Geleneksel Türk Sanatlarının Modern Yorumları
 

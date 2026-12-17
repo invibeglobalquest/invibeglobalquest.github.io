@@ -19,7 +19,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 {{HEADCOMMON}}
-<link rel="preload" as="image" href="img/hero-sema.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-d.jpg" fetchpriority="high" media="(min-width:761px) and (min-aspect-ratio:101/100)">
+<link rel="preload" as="image" href="img/hero-m.jpg" fetchpriority="high" media="(max-width:760px),(max-aspect-ratio:1/1)">
 <script type="application/ld+json">
 {{LDJSON}}
 </script>
@@ -30,56 +31,56 @@
 {{>nav}}
 {{>menu}}
 <header class="hero" id="top">
-  <img class="bg" src="img/hero-bg.jpg" width="960" height="640" alt="" decoding="async">
-  <div class="main"><div class="wrap hgrid">
+  <picture class="hbg">
+    <source media="(max-width:760px),(max-aspect-ratio:1/1)" srcset="img/hero-m.jpg" width="1000" height="1800">
+    <img src="img/hero-d.jpg" width="2400" height="1200" fetchpriority="high" decoding="async" data-a="hs1">
+  </picture>
+  <div class="main"><div class="wrap">
     <div class="htxt">
       <div class="tag"><i></i><span data-k="he">MICE · Toplantı, Teşvik, Kongre, Etkinlik</span></div>
       <h1 data-k="h1">Türkiye'nin her şehrinde, <em>dünya standartlarında</em> organizasyon.</h1>
       <p data-k="h2">Lansman, kongre ve kurumsal programlar. Tek ekip, tek muhatap.</p>
-      <div class="btns"><a class="btn solid" href="#contact"><span data-k="cta">İletişime geç</span><i aria-hidden="true">→</i></a><a class="btn line" href="#services" data-k="hb1">Hizmetlerimiz</a></div>
+      <div class="btns"><a class="btn solid" href="#contact"><span data-k="cta">İletişime geç</span><i aria-hidden="true">→</i></a><a class="btn line" href="#services" data-k="hb1">Çözümlerimiz</a></div>
     </div>
-    <figure class="hphoto">
-      <div class="hp-win"><div class="hp-arch"><img src="img/hero-sema.jpg" width="640" height="853" fetchpriority="high" decoding="async" data-a="hs1"></div></div>
-      <figcaption class="hp-cap" data-k="hl1">Yerebatan Sarnıcı</figcaption>
-    </figure>
+    <div class="hcap" data-k="hl1">Yerebatan Sarnıcı</div>
   </div></div>
-  <div class="hbar"><div class="wrap"><span data-k="c1">İstanbul</span><span data-k="c2">Ankara</span><span data-k="c3">Antalya</span><span data-k="c4">Kapadokya</span><span data-k="c5">Bodrum</span><span data-k="c6">İzmir</span><span class="mono">41.0082° N · 28.9784° E</span></div></div>
+  <div class="hbar"><div class="wrap"><span data-k="c1">İstanbul</span><span data-k="c2">Ankara</span><span data-k="c3">Antalya</span><span data-k="c4">Kapadokya</span><span data-k="c5">Bodrum</span><span data-k="c6">İzmir</span><span class="lb">41.0082° N · 28.9784° E</span></div></div>
 </header>
 
 <main id="main">
 <section class="dark tex band" id="numbers" aria-labelledby="bn-t"><div class="wrap">
   <div class="bhead">
     <div class="eyebrow" data-k="bn0">Bir bakışta</div>
-    <h2 id="bn-t" data-k="bn_t">Rakamlarla InvibeGlobal.</h2>
+    <h2 id="bn-t" data-k="bn_t">Rakamlarla <em>InvibeGlobal</em>.</h2>
   </div>
   <ul class="bento" role="list">
     <li class="bt bt-main rv">
-      <span class="bt-i mono" aria-hidden="true">01</span>
+      <span class="bt-i lb" aria-hidden="true">01</span>
       <span class="bt-av" aria-hidden="true"><img src="img/av-1.jpg" width="112" height="112" alt="" loading="lazy" decoding="async"><img src="img/av-2.jpg" width="112" height="112" alt="" loading="lazy" decoding="async"><img src="img/av-3.jpg" width="112" height="112" alt="" loading="lazy" decoding="async"><img src="img/av-4.jpg" width="112" height="112" alt="" loading="lazy" decoding="async"></span>
       <b class="bt-n"><i data-n="500">500</i><u>+</u></b>
       <span class="bt-l" data-k="sa1">Katılımcı</span>
     </li>
     <li class="bt rv">
-      <span class="bt-i mono" aria-hidden="true">02</span>
+      <span class="bt-i lb" aria-hidden="true">02</span>
       <svg class="bt-g rg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="g0" cx="50" cy="50" r="42"/><circle class="g1" cx="50" cy="50" r="42" pathLength="100"/></svg>
       <b class="bt-n"><i data-n="98">98</i><u>%</u></b>
       <span class="bt-l" data-k="sa2">Müşteri memnuniyeti</span>
     </li>
     <li class="bt rv">
-      <span class="bt-i mono" aria-hidden="true">03</span>
+      <span class="bt-i lb" aria-hidden="true">03</span>
       <svg class="bt-g yr" viewBox="0 0 120 40" aria-hidden="true" focusable="false"><path d="M8 20H112"/><circle style="--k:0" cx="8" cy="20" r="4"/><circle style="--k:1" cx="43" cy="20" r="4"/><circle style="--k:2" cx="78" cy="20" r="4"/><circle class="on" style="--k:3" cx="112" cy="20" r="5.5"/></svg>
       <b class="bt-n"><i data-n="4">4</i><u>+</u></b>
       <span class="bt-l" data-k="sa3">Yıllık tecrübe</span>
     </li>
     <li class="bt rv">
-      <span class="bt-i mono" aria-hidden="true">04</span>
+      <span class="bt-i lb" aria-hidden="true">04</span>
       <svg class="bt-g clk" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="f" cx="50" cy="50" r="42"/><path class="tk" d="M50 14v7M86 50h-7M50 86v-7M14 50h7"/><path class="hh" d="M50 50V31"/><path class="mh" d="M50 50V20"/><circle class="c" cx="50" cy="50" r="3.2"/></svg>
-      <small class="bt-p mono" data-k="bn_pre">en geç</small>
+      <small class="bt-p lb" data-k="bn_pre">en geç</small>
       <b class="bt-n"><i data-n="24">24</i><em data-k="bn_h">saat</em></b>
       <span class="bt-l" data-k="bn_l">İlk dönüş</span>
     </li>
     <li class="bt rv">
-      <span class="bt-i mono" aria-hidden="true">05</span>
+      <span class="bt-i lb" aria-hidden="true">05</span>
       <svg class="bt-g net" viewBox="0 0 120 80" aria-hidden="true" focusable="false"><path d="M60 44L16 18"/><path d="M60 44L104 20"/><path d="M60 44L98 66"/><path d="M60 44L22 64"/><path class="fl" pathLength="100" style="--i:0" d="M60 44L16 18"/><path class="fl" pathLength="100" style="--i:1" d="M60 44L104 20"/><path class="fl" pathLength="100" style="--i:2" d="M60 44L98 66"/><path class="fl" pathLength="100" style="--i:3" d="M60 44L22 64"/><circle class="s" cx="16" cy="18" r="3.4"/><circle class="s" cx="104" cy="20" r="3.4"/><circle class="s" cx="98" cy="66" r="3.4"/><circle class="s" cx="22" cy="64" r="3.4"/><circle class="h" cx="60" cy="44" r="6"/></svg>
       <b class="bt-n"><i data-n="4">4</i><u>+</u></b>
       <span class="bt-l" data-k="sa4">Ülkede hizmet</span>
@@ -102,8 +103,8 @@
 <section id="about" class="dark tex"><div class="wrap">
   <div class="abt">
     <div class="abt-t">
-      <div class="eyebrow" data-k="ap0">Yaklaşımımız</div>
-      <h2 data-k="ap_t">Her talebe tam kapsamlı çözüm.</h2>
+      <div class="eyebrow" data-k="ap0">Farkımız</div>
+      <h2 data-k="ap_t">Her talebe tam kapsamlı <em>çözüm</em>.</h2>
       <p class="lead" data-k="ap_p">Müşterinin ihtiyacı ne olursa olsun gerekli her aksiyonu alırız: mekan, konaklama, ulaşım, güvenlik, prodüksiyon ve sahada yönetim.</p>
     </div>
     <div class="orb rv">
@@ -134,22 +135,22 @@
 </div></section>
 
 <section id="services" class="light"><div class="wrap">
-  <div class="eyebrow" data-k="sv0">Hizmetler</div>
-  <h2 data-k="sv_t">Hizmetlerimiz</h2>
+  <div class="eyebrow" data-k="sv0">Çözümler</div>
+  <h2 data-k="sv_t">Uzmanlık <em>alanlarımız</em>.</h2>
   <p class="lead" data-k="sv_p">Bir sonraki etkinliğinizde ihtiyacınız olan her şey, tek çatı altında.</p>
-  <div class="cards" role="region" data-kal="sv_t" aria-label="Hizmetlerimiz">
-    <article class="card rv"><figure class="ph"><img src="img/hizmet-1.jpg" width="1400" height="932" loading="lazy" decoding="async" data-a="s1"></figure><div class="b"><div class="n mono"><span>01</span><i aria-hidden="true">→</i></div><h3><a href="{{SV1}}" data-k="v1t">Lansman etkinlikleri</a></h3><p data-k="v1">Ürün ve marka lansmanları: sahne, ses-ışık, basın, konuk ağırlama ve canlı yayın.</p></div></article>
-    <article class="card rv"><figure class="ph"><img src="img/hizmet-2.jpg" width="1400" height="933" loading="lazy" decoding="async" data-a="s2"></figure><div class="b"><div class="n mono"><span>02</span><i aria-hidden="true">→</i></div><h3><a href="{{SV2}}" data-k="v2t">Kongre ve konferanslar</a></h3><p data-k="v2">Delege kaydı, salon ve teknik kurulum, tercüme, konuşmacı ve moderasyon yönetimi.</p></div></article>
-    <article class="card rv"><figure class="ph"><img src="img/hizmet-3.jpg" width="1400" height="934" loading="lazy" decoding="async" data-a="s3"></figure><div class="b"><div class="n mono"><span>03</span><i aria-hidden="true">→</i></div><h3><a href="{{SV3}}" data-k="v3t">Kurumsal programlar</a></h3><p data-k="v3">Bayi toplantıları, ödül gezileri ve gala geceleri. Uçuştan konaklamaya tek program.</p></div></article>
-    <article class="card rv"><figure class="ph tape tl"><img src="img/hizmet-4.jpg" width="1280" height="853" loading="lazy" decoding="async" data-a="s4"></figure><div class="b"><div class="n mono"><span>04</span><i aria-hidden="true">→</i></div><h3><a href="{{SV4}}" data-k="v4t">Kültür ve şehir deneyimleri</a></h3><p data-k="v4">Tarihi mekanlarda özel gösteriler, sema ve şehir turları. Konuklarınıza unutulmaz bir İstanbul.</p></div></article>
-    <article class="card rv"><figure class="ph"><img src="img/hizmet-5.jpg" width="1400" height="932" loading="lazy" decoding="async" data-a="s5"></figure><div class="b"><div class="n mono"><span>05</span><i aria-hidden="true">→</i></div><h3><a href="{{SV5}}" data-k="v5t">Video prodüksiyon</a></h3><p data-k="v5">Senaryo, çekim, montaj ve grafik. Etkinlik filmi ve after-movie.</p></div></article>
-    <article class="card rv"><figure class="ph"><img src="img/hizmet-6.jpg" width="1400" height="932" loading="lazy" decoding="async" data-a="s6"></figure><div class="b"><div class="n mono"><span>06</span><i aria-hidden="true">→</i></div><h3><a href="{{SV6}}" data-k="v6t">Özel etkinlikler</a></h3><p data-k="v6">Kutlamalar, ekip buluşmaları ve özel davetler. Her biri kişiye özel kurgulanır.</p></div></article>
+  <div class="cards" role="region" data-kal="sv_al" aria-label="Uzmanlık alanlarımız">
+    <article class="card rv"><figure class="ph"><img src="img/hizmet-1.jpg" width="1400" height="932" loading="lazy" decoding="async" data-a="s1"></figure><div class="b"><div class="n lb"><span>01</span><i aria-hidden="true">→</i></div><h3><a href="{{SV1}}" data-k="v1t">Lansman etkinlikleri</a></h3><p data-k="v1">Ürün ve marka lansmanları: sahne, ses-ışık, basın, konuk ağırlama ve canlı yayın.</p></div></article>
+    <article class="card rv"><figure class="ph"><img src="img/hizmet-2.jpg" width="1400" height="933" loading="lazy" decoding="async" data-a="s2"></figure><div class="b"><div class="n lb"><span>02</span><i aria-hidden="true">→</i></div><h3><a href="{{SV2}}" data-k="v2t">Kongre ve konferanslar</a></h3><p data-k="v2">Delege kaydı, salon ve teknik kurulum, tercüme, konuşmacı ve moderasyon yönetimi.</p></div></article>
+    <article class="card rv"><figure class="ph"><img src="img/hizmet-3.jpg" width="1400" height="934" loading="lazy" decoding="async" data-a="s3"></figure><div class="b"><div class="n lb"><span>03</span><i aria-hidden="true">→</i></div><h3><a href="{{SV3}}" data-k="v3t">Kurumsal programlar</a></h3><p data-k="v3">Bayi toplantıları, ödül gezileri ve gala geceleri. Uçuştan konaklamaya tek program.</p></div></article>
+    <article class="card rv"><figure class="ph tape tl"><img src="img/hizmet-4.jpg" width="1280" height="853" loading="lazy" decoding="async" data-a="s4"></figure><div class="b"><div class="n lb"><span>04</span><i aria-hidden="true">→</i></div><h3><a href="{{SV4}}" data-k="v4t">Kültür ve şehir deneyimleri</a></h3><p data-k="v4">Tarihi mekanlarda özel gösteriler, sema ve şehir turları. Konuklarınıza unutulmaz bir İstanbul.</p></div></article>
+    <article class="card rv"><figure class="ph"><img src="img/hizmet-5.jpg" width="1400" height="932" loading="lazy" decoding="async" data-a="s5"></figure><div class="b"><div class="n lb"><span>05</span><i aria-hidden="true">→</i></div><h3><a href="{{SV5}}" data-k="v5t">Video prodüksiyon</a></h3><p data-k="v5">Senaryo, çekim, montaj ve grafik. Etkinlik filmi ve after-movie.</p></div></article>
+    <article class="card rv"><figure class="ph"><img src="img/hizmet-6.jpg" width="1400" height="932" loading="lazy" decoding="async" data-a="s6"></figure><div class="b"><div class="n lb"><span>06</span><i aria-hidden="true">→</i></div><h3><a href="{{SV6}}" data-k="v6t">Özel etkinlikler</a></h3><p data-k="v6">Kutlamalar, ekip buluşmaları ve özel davetler. Her biri kişiye özel kurgulanır.</p></div></article>
   </div>
 </div></section>
 
 <section id="turkiye" class="dark msec"><div class="wrap">
   <div class="mhead">
-    <div><div class="eyebrow" data-k="mp0">Türkiye'de</div><h2 data-k="mp_t">Tek ekip, Türkiye'nin her noktasında.</h2></div>
+    <div><div class="eyebrow" data-k="mp0">Türkiye'de</div><h2 data-k="mp_t">Tek ekip, Türkiye'nin <em>her noktasında</em>.</h2></div>
     <p class="lead" data-k="mp_p">Merkez ofisimiz İstanbul'da. Yerel ortaklarımızla Ankara'dan Antalya'ya, Kapadokya'dan Bodrum'a her şehirde aynı standartla çalışırız.</p>
   </div>
   {{MAP}}
@@ -157,7 +158,7 @@
 
 <section class="board" id="gallery"><div class="wrap">
   <div class="eyebrow" data-k="gl0">Projelerden</div>
-  <h2 data-k="gl_t">Anlardan kareler.</h2>
+  <h2 data-k="gl_t">Anlardan <em>kareler</em>.</h2>
   <p class="lead" data-k="gl_p">Türkiye'nin farklı şehirlerinde gerçekleştirdiğimiz programlardan.</p>
   <div class="gal">
     <figure class="tape tr rv"><img src="img/gal-2.jpg" width="1100" height="733" loading="lazy" decoding="async" data-a="g2"></figure>
@@ -184,7 +185,7 @@
 
 <section class="dark"><div class="wrap">
   <div class="eyebrow" data-k="fm0">Kurumsal etkinlikler</div>
-  <h2 data-k="fm_t">Şirketinizin her buluşması için.</h2>
+  <h2 data-k="fm_t">Şirketinizin <em>her buluşması</em> için.</h2>
   <p class="lead" data-k="fm_p">Süre ve kapsamı birlikte belirler, bir günlük toplantıdan bir haftalık programa kadar kurgularız.</p>
   <div class="rows">
     <div class="row rv"><b>01</b><h3 data-k="f1t">Team building</h3><p data-k="f1">Ekibi birleştiren oyunlar, atölyeler ve açık hava programları. Invibe Quest ile şehir oyunu da eklenebilir.</p></div>
@@ -198,18 +199,18 @@
 
 <section id="quest" class="quest"><div class="wrap qbox">
   <div class="rv">
-    <div class="eyebrow" data-k="q0">Invibe Global markası</div>
+    <div class="eyebrow" data-k="q0"><span lang="en">InvibeGlobal</span> markası</div>
     <h2>Invibe <em>Quest</em></h2>
-    <p class="lead" data-k="q1">Invibe Quest, Invibe Global'in kendi şehir quest markasıdır. Takımlar hikâye, harita ve görevlerle şehri telefonla keşfeder, organizatör paneli puanı canlı gösterir. İstanbul Sultanahmet'te bir kurumsal grup için 10 takım ve 10 istasyonla uyguladığımız oyun, her şehre uyarlanabilir.</p>
+    <p class="lead" data-k="q1">Invibe Quest, InvibeGlobal'in kendi şehir quest markasıdır. Takımlar hikâye, harita ve görevlerle şehri telefonla keşfeder, organizatör paneli puanı canlı gösterir. İstanbul Sultanahmet'te bir kurumsal grup için 10 takım ve 10 istasyonla uyguladığımız oyun, her şehre uyarlanabilir.</p>
     <div class="chips"><span data-k="q2">10 takım · 10 istasyon</span><span data-k="q3">Canlı puan paneli</span><span data-k="q4">Her şehre uyarlanır</span></div>
     <div class="qb"><a class="btn solid" href="https://questinvibe.com" target="_blank" rel="noopener"><span data-k="qb">Invibe Quest sitesine git</span><i aria-hidden="true">↗</i></a><a class="btn line" href="https://invibeglobalquest.github.io/" target="_blank" rel="noopener" data-k="qb2">Örnek oyunu gör</a></div>
   </div>
-  <div class="win rv"><div class="bar"><i></i><i></i><i></i><u class="mono">questinvibe.com</u></div><img src="img/quest.jpg" width="1600" height="1000" loading="lazy" decoding="async" data-a="q"></div>
+  <div class="win rv"><div class="bar"><i></i><i></i><i></i><u class="lb">questinvibe.com</u></div><img src="img/quest.jpg" width="1600" height="1000" loading="lazy" decoding="async" data-a="q"></div>
 </div></section>
 
 <section id="references" class="light"><div class="wrap">
   <div class="eyebrow" data-k="rf0">Referanslar</div>
-  <h2 data-k="rf_t">Bize güvenen markalar.</h2>
+  <h2 data-k="rf_t">Bize güvenen <em>markalar</em>.</h2>
   <div class="refs">
     <figure class="rf"><img src="logos/kuchenland.png" width="300" height="300" loading="lazy" decoding="async" alt="Kuchenland"></figure>
     <figure class="rf"><img src="logos/giper.png" width="300" height="300" loading="lazy" decoding="async" alt="Giper Team"></figure>
@@ -221,7 +222,7 @@
 
 <section id="process" class="white"><div class="wrap">
   <div class="eyebrow" data-k="pr0">Süreç</div>
-  <h2 data-k="pr_t">Nasıl çalışıyoruz.</h2>
+  <h2 data-k="pr_t">Nasıl <em>çalışıyoruz</em>.</h2>
   <p class="lead" data-k="pr_p">Talebinizden raporlamaya kadar beş net adım.</p>
   <ol class="proc">
     <li class="pstep rv"><span class="pnum" aria-hidden="true">01</span><h3 data-k="s1t">Brief</h3><p data-k="s1">İhtiyacınızı anlatın. 24 saat içinde dönüş yaparız.</p></li>
@@ -235,7 +236,7 @@
 <section id="faq" class="light"><div class="wrap faq">
   <div class="faq-h">
     <div class="eyebrow" data-k="fq0">Sık sorulan sorular</div>
-    <h2 data-k="fq_t">Net sorular, net cevaplar.</h2>
+    <h2 data-k="fq_t">Net sorular, <em>net cevaplar</em>.</h2>
     <p class="lead" data-k="fq_p">Etkinlik planlarken en çok sorulanların kısa cevapları. Listede olmayan bir sorunuz varsa yazmanız yeterli; 24 saat içinde dönüş yaparız.</p>
   </div>
   {{FAQ}}
@@ -246,7 +247,7 @@
 <section id="contact" class="dark tex"><div class="wrap contact">
   <div class="rv">
     <div class="eyebrow" data-k="n5">İletişim</div>
-    <h2 data-k="ct_t">Projenizi anlatın.</h2>
+    <h2 data-k="ct_t">Projenizi <em>anlatın</em>.</h2>
     <dl>
       <dt data-k="i2">Ofis</dt><dd><address>Küçükbakkalköy Mah. Kayışdağı Cad.<br>Allianz Plaza No: 1/108<br><span data-k="ad3">Ataşehir / İstanbul</span></address><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Allianz%20Plaza%20Ata%C5%9Fehir%20%C4%B0stanbul" target="_blank" rel="noopener"><span data-k="ft_map">Haritada aç</span> ↗</a></dd>
       <dt data-k="i3">Telefon / WhatsApp / Telegram</dt><dd><a href="tel:+905330189770">+90 533 018 97 70</a></dd>

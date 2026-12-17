@@ -9,7 +9,7 @@ cover_alt: Lansman etkinliğinde sahne ekranı ve izleyiciler
 author: InvibeGlobal
 order: 9
 ---
-Küresel markaların İstanbul'da gerçekleştirdiği büyük ölçekli kurumsal etkinliklerin ve VIP zirvelerin başarısı, doğru kurgulanmış bir medya ve halkla ilişkiler (PR) stratejisiyle doğrudan bağlantılıdır. Asya ve Avrupa'nın kesişim noktasında yer alan bu metropoldeki organizasyonların ulusal ve uluslararası mecralarda yankı uyandırması, markanın küresel prestijini pekiştirir. Invibe Global vizyonuyla ele alınan etkinlik yönetiminde, basın ilişkilerinden dijital medya yansımalarına kadar her aşama profesyonelce planlanır.
+Küresel markaların İstanbul'da gerçekleştirdiği büyük ölçekli kurumsal etkinliklerin ve VIP zirvelerin başarısı, doğru kurgulanmış bir medya ve halkla ilişkiler (PR) stratejisiyle doğrudan bağlantılıdır. Asya ve Avrupa'nın kesişim noktasında yer alan bu metropoldeki organizasyonların ulusal ve uluslararası mecralarda yankı uyandırması, markanın küresel prestijini pekiştirir. InvibeGlobal vizyonuyla ele alınan etkinlik yönetiminde, basın ilişkilerinden dijital medya yansımalarına kadar her aşama profesyonelce planlanır.
 
 ## 1. Etkinlik Öncesi Medya Planlaması ve Basın Bültenleri
 

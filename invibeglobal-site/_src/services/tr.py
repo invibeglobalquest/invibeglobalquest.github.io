@@ -94,7 +94,7 @@ TEXT = {
             ("Incentive gezisi tek bir şehirde mi olmak zorunda?",
              "Hayır. Program tek bir şehirde de, birden fazla şehri kapsayan bir rotada da kurgulanabilir; uçuş, konaklama ve ulaşım tek planda yönetilir."),
             ("Team building programına Invibe Quest ekleyebilir miyiz?",
-             "Evet. Invibe Quest, Invibe Global'in kendi şehir quest markasıdır. Takımlar hikâye ve görevlerle şehri telefonla keşfeder; programı şehre ve grubunuza göre uyarlarız."),
+             "Evet. Invibe Quest, InvibeGlobal'in kendi şehir quest markasıdır. Takımlar hikâye ve görevlerle şehri telefonla keşfeder; programı şehre ve grubunuza göre uyarlarız."),
             ("Yurt dışındaki şirketimiz için Türkiye'de incentive programı hazırlıyor musunuz?",
              "Evet. Yurt dışındaki şirketlerin Türkiye'deki program ve etkinliklerini ulaşım ve konaklamadan mekân ve saha yönetimine kadar tek ekiple yürütürüz. "
              "Yazışma ve teklif Türkçe, İngilizce ya da Rusça olabilir."),

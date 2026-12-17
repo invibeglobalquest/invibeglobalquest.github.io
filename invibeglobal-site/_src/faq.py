@@ -34,7 +34,7 @@ FAQ = [
      'Çalıştığımız birçok markayla gizlilik anlaşmalarımız (NDA) var; bu nedenle özel etkinliklerin adlarını açıkça paylaşamıyoruz. '
      'Markanızın adı yalnızca sizin onayınızla anılır, referans detayları talep üzerine paylaşılır.'),
     ('fq9', 'Invibe Quest nedir, programa eklenebilir mi?',
-     'Invibe Quest, Invibe Global\'in kendi şehir quest markasıdır. Takımlar hikâye, harita ve görevlerle şehri telefonla keşfeder; '
+     'Invibe Quest, InvibeGlobal\'in kendi şehir quest markasıdır. Takımlar hikâye, harita ve görevlerle şehri telefonla keşfeder; '
      'organizatör paneli puanı canlı gösterir. Team building ve incentive programlarına eklenebilir, her şehre uyarlanır.'),
 ]
 

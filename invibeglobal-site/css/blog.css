@@ -50,11 +50,11 @@ body.blogpage{background:#fff}
 .art{display:grid;grid-template-columns:minmax(0,1fr);padding-top:clamp(44px,5.5vw,80px);padding-bottom:clamp(40px,5vw,72px)}
 .prose-col,.toc-col{width:100%;max-width:720px;margin:0 auto}
 .toc{border:1px solid var(--line);border-radius:14px;padding:20px 22px 14px;margin-bottom:36px;background:var(--paper)}
-.toc-t{font:600 11px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.toc-t{font:400 12px/1.5 var(--label);letter-spacing:.26em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
 .toc ol{list-style:none;counter-reset:t}
 .toc li{counter-increment:t}
 .toc a{display:flex;gap:12px;padding:7px 0;font-size:14.5px;line-height:1.4;color:#3b3a42;transition:color .2s}
-.toc a::before{content:counter(t,decimal-leading-zero);flex:none;font:500 11px/1.95 var(--mono);color:var(--gold-d)}
+.toc a::before{content:counter(t,decimal-leading-zero);flex:none;font:400 11.5px/1.9 var(--label);letter-spacing:.08em;color:var(--gold-d)}
 .toc a:hover,.toc a.on{color:var(--ink)}
 .toc a.on{font-weight:600}
 @media(min-width:1100px){
@@ -92,7 +92,7 @@ body.blogpage{background:#fff}
 
 /* share, back link, previous / next */
 .share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:clamp(44px,5vw,68px);padding-top:26px;border-top:1px solid var(--line)}
-.sh-l{font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-right:8px}
+.sh-l{font:400 12px/1 var(--label);letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-right:8px}
 .share a,.sh-copy{border:1px solid #d6d2ca;background:#fff;border-radius:99px;padding:10px 18px;font-size:14px;font-weight:500;cursor:pointer;transition:.2s;font-family:var(--sans)}
 .share a:hover,.sh-copy:hover{border-color:var(--pink2);color:var(--pink2)}
 .back{display:inline-block;margin-top:32px;font-weight:600;font-size:15px}
@@ -100,7 +100,7 @@ body.blogpage{background:#fff}
 .pp{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:clamp(64px,7vw,104px)}
 .pp a{display:block;border:1px solid var(--line);border-radius:16px;padding:22px 26px;transition:border-color .25s,transform .25s}
 .pp a:hover{border-color:var(--ink);transform:translateY(-3px)}
-.pp small{display:block;font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.pp small{display:block;font:400 12px/1 var(--label);letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
 .pp span{font:400 clamp(18px,1.6vw,22px)/1.25 var(--serif)}
 .pp-n{text-align:right}
 
@@ -131,7 +131,7 @@ body.blogpage{background:#fff}
 .scope{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(34px,4vw,56px) clamp(24px,3vw,44px)}
 .scope li{position:relative;padding-top:26px;border-top:1px solid var(--line)}
 .scope li::before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
-.sn,.tn{font:500 12px/1 var(--mono);letter-spacing:.1em}
+.sn,.tn{font:400 12px/1 var(--label);letter-spacing:.1em}
 .sn{display:block;color:var(--gold-d);margin-bottom:16px}
 .scope h3{font:400 clamp(21px,1.9vw,25px)/1.2 var(--serif);letter-spacing:-.012em;margin-bottom:10px;text-wrap:balance}
 .scope p{color:var(--mut);font-size:15.5px;text-wrap:pretty}

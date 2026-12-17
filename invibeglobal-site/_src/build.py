@@ -430,6 +430,7 @@ def head_common(pg):
         h += '<link rel="alternate" type="application/rss+xml" title="InvibeGlobal Blog" href="%s">\n' % rel(p, pg['feed'])
     h += '<link rel="preload" as="font" type="font/woff2" href="fonts/manrope-normal-latin.woff2" crossorigin>\n'
     h += '<link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-normal-latin.woff2" crossorigin>\n'
+    h += '<link rel="preload" as="font" type="font/woff2" href="fonts/tenorsans-normal-latin.woff2" crossorigin>\n'
     h += "<script>document.documentElement.classList.add('js')</script>\n"
     if pg['kind'] == 'home' and lang == 'tr':
         m = {l: rel(p, home_path(l)) for l in LANGS if l != 'tr'}
@@ -495,7 +496,7 @@ def finish(text, pg):
     # root-relative asset paths written in the templates -> relative to this page
     pre = '../' * len([x for x in p.split('/') if x])
     if pre:
-        text = re.sub(r'(src|href)="(img|logos|fonts|css|js)/', r'\1="' + pre + r'\2/', text)
+        text = re.sub(r'(src|href|srcset)="(img|logos|fonts|css|js)/', r'\1="' + pre + r'\2/', text)
     for left in re.findall(r'\{\{[^}]*\}\}|data-k=|data-kp=|data-kal=|data-a="', text):
         problems.append('%s: leftover %s' % (p, left))
     return text
@@ -568,7 +569,7 @@ def build_home(lang, posts):
                   '<a class="btn line-d" href="%s"><span>%s</span><i aria-hidden="true">→</i></a></div><div class="pgrid">%s</div></div></section>') % (
             ui(lang, 'blog'), ui(lang, 'home_t'), rel(pg['path'], blog_path(lang)), ui(lang, 'all'), cards)
     org = {'@type': ['Organization', 'ProfessionalService'], '@id': SITE + '#org', 'name': 'InvibeGlobal',
-           'alternateName': 'Invibe Global', 'url': url(pg['path']), 'logo': SITE + 'logos/icon-192.png', 'image': SITE + 'img/og.jpg',
+           'alternateName': 'invibeglobal', 'url': url(pg['path']), 'logo': SITE + 'logos/icon-192.png', 'image': SITE + 'img/og.jpg',
            'description': meta['ld'], 'inLanguage': lang, 'email': 'i@invibeglobal.ru', 'telephone': '+905330189770',
            'address': {'@type': 'PostalAddress', 'streetAddress': 'Küçükbakkalköy Mah. Kayışdağı Cad. Allianz Plaza No: 1/108',
                        'addressLocality': 'Ataşehir', 'addressRegion': 'İstanbul', 'addressCountry': 'TR'},
@@ -828,7 +829,7 @@ def build_service(lang, key, posts):
             next(bg), ui(lang, 'sv_rel'), ''.join(card(q, path) for q in rel_posts[:3]))
     others = '<section class="%s osec"><div class="wrap"><h2>%s</h2><ul class="oth">%s</ul></div></section>' % (
         next(bg), ui(lang, 'sv_more'), ''.join(
-            '<li class="rv"><a class="oc" href="%s"><span class="oc-n mono" aria-hidden="true">%02d</span><span class="oc-t">%s</span><i aria-hidden="true">→</i></a></li>' % (
+            '<li class="rv"><a class="oc" href="%s"><span class="oc-n lb" aria-hidden="true">%02d</span><span class="oc-t">%s</span><i aria-hidden="true">→</i></a></li>' % (
                 rel(path, service_path(lang, k)), i, esc(svc_name(lang, k))) for i, k in enumerate(services.ORDER, 1) if k != key))
     country = {'tr': 'Türkiye', 'en': 'Turkey', 'ru': 'Турция'}[lang]
     ld = {'@context': 'https://schema.org', '@graph': [

@@ -89,7 +89,7 @@ TEXT = {
             ("Does an incentive trip have to be in one city?",
              "No. The program can be built in a single city or as a route across several; flights, accommodation and transport are managed in one plan."),
             ("Can we add Invibe Quest to a team building program?",
-             "Yes. Invibe Quest is Invibe Global's own city quest brand. Teams explore the city on their phones through a story and tasks, and we adapt the program to the city and your group."),
+             "Yes. Invibe Quest is InvibeGlobal's own city quest brand. Teams explore the city on their phones through a story and tasks, and we adapt the program to the city and your group."),
             ("Do you plan incentive programs in Turkey for companies based abroad?",
              "Yes. We run programs and events in Turkey for companies abroad with one team, from transport and accommodation to venue and on-site management. "
              "Correspondence and proposals can be in Turkish, English or Russian."),
