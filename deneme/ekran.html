@@ -8,9 +8,10 @@
 <meta name="theme-color" content="#000000">
 <title>Ekran</title>
 <link rel="icon" type="image/png" href="medya/favicon.png">
-<link rel="stylesheet" href="vendor/fonts/fonts.css?v=gz-4">
+<link rel="stylesheet" href="vendor/fonts/fonts.css?v=gz-5">
+<link rel="stylesheet" href="gazete.css?v=gz-5">
 <style>
-  /* Final ekranı: odadaki tablet / TV. Dokununca (varsa) soru sorulur; doğru cevapla kayıt (video) açılır, sonra kapanış ekranı. */
+  /* Final ekranı: odadaki tablet / TV. Dokununca (varsa) soru sorulur; doğru cevapla kayıt (video) açılır, ardından gazete sunumu (gazete.js), sonra kapanış ekranı. */
   :root { --altin: #c49d5c; --krem: #f2eadc; --bordo: #7d1d2a; --serif: "Cormorant Garamond", Georgia, serif; --mono: "IBM Plex Mono", Menlo, Consolas, monospace; }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: #000; color: var(--krem); overflow: hidden; cursor: none; }
@@ -141,13 +142,15 @@
 <div class="durum" id="durum"></div>
 
 <form id="kilitS" class="kilit" hidden autocomplete="off"><p>KOD</p><input id="kilitGir" autocapitalize="characters" spellcheck="false" maxlength="24"><p class="kh" id="kilitHata"></p></form>
-<script src="kilit.js?v=gz-4"></script>
+<script src="kilit.js?v=gz-5"></script>
+<script src="gazete.js?v=gz-5"></script>
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
 const q = new URLSearchParams(location.search);
 let DIL = q.get("dil") === "tr" ? "tr" : "ru";
 let VERI = {};
+let gz = null, gzJeton = null;
 let asama = "bekle", videoVar = null, ses = null, yazmaHizli = false, yaziIptal = null, muzikCalindi = false, soruDeneme = 0;
 const L = (o) => (o && (o[DIL] || o.tr)) || "";
 
@@ -313,7 +316,7 @@ function oynat() {
     goster("videoS");
     const v = $("video");
     v.currentTime = 0;
-    v.onended = finalAc;
+    v.onended = gazeteAc;
     v.play().catch(() => { v.controls = true; });
     ortamBaslat();
   } else mektupAc();
@@ -374,10 +377,32 @@ async function mektupAc() {
     yazmaHizli = false;
     await bekle(p.s === "imza" ? 2600 : 1300);
   }
-  if (asama === "mektup") finalAc();
+  if (asama === "mektup") gazeteAc();
+}
+// ---------- kayıttan sonra: gazete sunumu (veri: gazete) ----------
+function gazeteVar() { return !!(window.Gazete && VERI.gazete && (VERI.gazete.sayfalar || []).length); }
+function gazeteGorselleri() {
+  if (!VERI.gazete) return;
+  (VERI.gazete.sayfalar || []).forEach((p) => [p.foto, p.foto2].concat(p.fotolar || []).filter(Boolean).forEach((y) => { kilitMedya(y, "image/webp").catch(() => {}); }));
+}
+function gazeteAc() {
+  if (asama === "gazete" || asama === "final") return;
+  if (!gazeteVar()) { finalAc(); return; }
+  asama = "gazete";
+  projektor(false);
+  try { $("video").pause(); } catch (e) {}
+  const jeton = {};
+  gzJeton = jeton;
+  gz = Gazete.ac({
+    veri: VERI.gazete, dil: DIL,
+    medya: (y) => kilitMedya(y, "image/webp"),
+    ses: () => { sesAc(); return ses; },
+    bitti: () => { if (gzJeton !== jeton) return; gz = null; gzJeton = null; asama = "gazete-bitti"; finalAc(); },
+  });
 }
 function finalAc() {
   if (asama === "final") return;
+  if (gz) { const g = gz; gz = null; gzJeton = null; g.kapat(); }
   asama = "final";
   projektor(false);
   const f = VERI.final_ekran || {};
@@ -392,6 +417,7 @@ function finalAc() {
 }
 function sifirla() {
   asama = "bekle"; yazmaHizli = false; muzikCalindi = false; soruDeneme = 0;
+  if (gz) { const g = gz; gz = null; gzJeton = null; g.kapat(); }
   $("soruGir").value = ""; $("sHata").textContent = ""; $("soruGir").blur();
   dilYaz();
   if (yaziIptal) yaziIptal();
@@ -405,6 +431,7 @@ function ilerle() {
   if (asama === "bekle") baslat();
   else if (asama === "mektup") { yazmaHizli = true; if (yaziIptal) yaziIptal(); }
   else if (asama === "video") { const v = $("video"); if (v.paused) v.play(); }
+  else if (asama === "gazete" && gz) gz.ileri();
 }
 function tamEkran() {
   const d = document.documentElement;
@@ -419,11 +446,12 @@ document.addEventListener("keydown", (e) => {
   else if (k === "f") tamEkran();
   else if (k === "r") sifirla();
   else if (k === "l" && (asama === "bekle" || asama === "soru")) dilDegis(DIL === "ru" ? "tr" : "ru");
-  else if (k === "s" && asama === "video") { $("video").pause(); finalAc(); }
+  else if (k === "s" && asama === "video") { $("video").pause(); gazeteAc(); }
+  else if (k === "s" && asama === "gazete") finalAc();
 });
 document.addEventListener("pointerdown", (e) => {
   uyanik();
-  if (e.target.closest && e.target.closest("#kilitS")) return;
+  if (e.target.closest && (e.target.closest("#kilitS") || e.target.closest(".gzt-kok"))) return;   // sunum kendi dokunuşunu dinler
   if (asama === "soru") return;   // soru ekranında dokunuş yazmak içindir
   if (e.pointerType !== "mouse" || e.button === 0) ilerle();
 });
@@ -469,6 +497,7 @@ function veriKur(d) {
   $("ipucu").hidden = false;
   dilYaz();
   videoDene();
+  gazeteGorselleri();
   uyanik();
 }
 function kilitSor(zarf) {
@@ -501,6 +530,7 @@ async function veriAl() {
 }
 veriAl();
 if (q.get("test") === "final") setTimeout(() => { if (VERI.tesekkur) finalAc(); }, 1500);
+if (q.get("test") === "gazete") setTimeout(() => { if (VERI.tesekkur) { sesAc(); gazeteAc(); } }, 1500);
 </script>
 </body>
 </html>

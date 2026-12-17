@@ -165,6 +165,11 @@ function gzSifreHTML(harfler) {
   return '<details class="gz-sifre"><summary>' + esc(t("gzSifreTablo")) + '</summary><div class="gz-sifre-izgara">' +
     Array.from(harfler).map((h, i) => "<span><b>" + esc(h) + "</b><small>" + (i + 1) + "</small></span>").join("") + "</div></details>";
 }
+// cevap anahtarı: durak id'si ya da «yer:<id>» (gizli yerin bilmecesi; doğru cevap yeri açar)
+function gzCevapNesne(k) {
+  if (String(k).indexOf("yer:") === 0) { const yc = (VERI.istasyonlar[k.slice(4)] || {}).yer_cevap; return yc ? { cevap: yc, ipuclari: yc.ipuclari || [] } : null; }
+  return VERI.istasyonlar[k] || null;
+}
 function gzCevapTamam(n, c) {
   return '<div class="gz-cevap-tamam">' + ikon("tamam") + "<span><small>" + esc(TL(n.cevap.soru)) + "</small><b>" + esc(c.metin) + "</b></span></div>";
 }
@@ -251,8 +256,12 @@ function gzBaslat() {
 // ---------- Oyun ekranı ----------
 function gzAktifKart(id, i, r) {
   const n = VERI.istasyonlar[id], a = (durum.adimlar || {})[id] || {}, g = gzKayit();
-  const gizli = !a.varis && n.bilmece && !g.ac[id];
+  const yc = n.yer_cevap, gizli = !a.varis && (n.bilmece || yc) && !g.ac[id];
   let h = '<div class="kart aktif-kart gz-aktif" id="aktifKart"><div class="kart-ust"><span class="rozet">' + (i + 1) + "/" + r.length + '</span><span class="faz-etiket">' + esc(t("gzVaka") + " " + (VERI.etkinlik.oda || "")) + "</span></div>";
+  if (gizli && yc) {
+    return h + '<h2 class="nokta-baslik"><span class="emoji">❔</span> ' + esc(t("gzGizliYer")) + "</h2>" +
+      (yc.kart ? gzMektupHTML(yc.kart, "gz-bilmece-kart") : "") + gzCevapHTML("yer:" + id, gzCevapNesne("yer:" + id)) + "</div>";
+  }
   if (gizli) {
     return h + '<h2 class="nokta-baslik"><span class="emoji">❔</span> ' + esc(t("gzGizliYer")) + "</h2>" + '<p class="gz-bilmece">' + esc(TL(n.bilmece)) + "</p>" +
       '<button type="button" class="btn ana" id="gzVarisBtn">' + etiketli("bayrak", t("gzBuradayim")) + "</button>" +
@@ -261,7 +270,8 @@ function gzAktifKart(id, i, r) {
   h += '<h2 class="nokta-baslik"><span class="emoji">' + noktaIkon(id) + "</span> " + esc(TL(n.baslik)) + "</h2>" +
     '<p class="yer">' + ikon("konum") + " " + esc(TL(n.yer)) + '<span id="kartMesafe" class="mesafe"></span></p>';
   if (!a.varis) {
-    if (n.bilmece) h += '<p class="gz-bilmece kucuk">' + esc(TL(n.bilmece)) + "</p>";
+    if (yc && g.cevap["yer:" + id]) h += gzCevapTamam(gzCevapNesne("yer:" + id), g.cevap["yer:" + id]);
+    else if (n.bilmece) h += '<p class="gz-bilmece kucuk">' + esc(TL(n.bilmece)) + "</p>";
     h += '<a class="btn harita" target="_blank" rel="noopener" href="' + haritaLink(n.lat, n.lng) + '">' + etiketli("konum", t("konumaGit")) + "</a>" +
       '<button type="button" class="btn ana" id="gzVarisBtn">' + etiketli("bayrak", t("gzBuradayim")) + "</button>" + gzHikayeHTML(n);
     return h + "</div>";
@@ -286,7 +296,7 @@ function gzBittiSatir(id, i, n, a) {
   return '<div class="nokta-satir tamam" data-id="' + esc(id) + '"><button type="button" class="nokta-bas" aria-expanded="false"><span class="no">✓</span><span class="nokta-ikon">' + noktaIkon(id) +
     '</span><span class="nokta-ad">' + esc(TL(n.baslik)) + "<small>" + esc(TL(n.artefakt)) + '</small></span><span class="nokta-sag">' +
     (fot[0] ? '<img class="foto-mini" src="' + kucukler[fot[0]] + '" alt="">' : "") + '<span class="saat-yesil">✓ ' + saat(a.bitis) + "</span></span></button>" +
-    '<div class="nokta-detay" hidden>' + (n.kart ? gzMektupHTML(n.kart) : "") +
+    '<div class="nokta-detay" hidden>' + (g.cevap["yer:" + id] ? gzCevapTamam(gzCevapNesne("yer:" + id), g.cevap["yer:" + id]) : "") + (n.kart ? gzMektupHTML(n.kart) : "") +
     (g.cevap[id] ? gzCevapTamam(n, g.cevap[id]) : "") +
     (fot.length ? '<div class="kolaj">' + fot.map((k) => '<img data-foto="' + esc(k) + '" src="' + kucukler[k] + '" alt="">').join("") + "</div>" : "") +
     gzMesajLinkleri(id) + gzHikayeHTML(n) + "</div></div>";
@@ -411,7 +421,7 @@ document.addEventListener("submit", (e) => {
   const f = e.target.closest && e.target.closest("form[data-cevap]");
   if (!f) return;
   e.preventDefault();
-  const id = f.dataset.cevap, n = VERI.istasyonlar[id], inp = f.querySelector("input"), g = gzKayit();
+  const id = f.dataset.cevap, n = gzCevapNesne(id), inp = f.querySelector("input"), g = gzKayit();
   if (!n || g.cevap[id]) return;
   const metin = inp.value.trim();
   if (!metin) { inp.focus(); return; }
@@ -421,7 +431,13 @@ document.addEventListener("submit", (e) => {
     inp.blur();
     f.classList.add("dogru");
     f.querySelector(".hata").textContent = "";
-    setTimeout(() => gzMesajAl(gzMesajTetik(id, "cevap"), () => gzIlerle(id)), 350);
+    if (id.indexOf("yer:") === 0) {
+      // bilmece çözüldü: sıradaki yerin adı ve haritası açılır
+      const d = id.slice(4);
+      g.ac[d] = g.ac[d] || Date.now();
+      durumYaz();
+      setTimeout(() => { yerindeCiz(); tik(); setTimeout(() => aktifeKaydir(true), 30); }, 350);
+    } else setTimeout(() => gzMesajAl(gzMesajTetik(id, "cevap"), () => gzIlerle(id)), 350);
   } else {
     g.deneme[id] = (g.deneme[id] || 0) + 1;
     durumYaz();
@@ -445,7 +461,7 @@ document.addEventListener("click", (e) => {
     const img = b.querySelector("img");
     if (img && img.src) fotoGoster(img.src, b.getAttribute("data-gz-buyut"), true);
   } else if (b.dataset.gzIpucu) {
-    const id = b.dataset.gzIpucu, l = ((id === "final" ? VERI.final_gorev : VERI.istasyonlar[id]) || {}).ipuclari || [];
+    const id = b.dataset.gzIpucu, l = ((id === "final" ? VERI.final_gorev : gzCevapNesne(id)) || {}).ipuclari || [];
     g.ipucu[id] = Math.min((g.ipucu[id] || 0) + 1, l.length);
     durumYaz();
     yerindeCiz();
@@ -493,6 +509,8 @@ function gzBitisCiz() {
     "<div><small>" + esc(t("artefaktlar")) + "</small><b>" + alinan + "/" + r.length + "</b></div></div></div>";
   const kayit = VERI.final_gorev ? gzYol(fe.video) : "";
   if (kayit) h += '<figure class="gz-video"><video controls playsinline preload="metadata" ' + gzKaynak(kayit) + "></video><figcaption>" + esc(t("gzKayit")) + "</figcaption></figure>";
+  const gzt = VERI.gazete;
+  if (gzt && (gzt.sayfalar || []).length && window.Gazete) h += '<div class="gz-arsiv"><p class="gz-arsiv-ust">📰 ' + esc(TL(gzt.kart_baslik)) + "</p><p>" + esc(TL(gzt.kart_alt)) + '</p><button type="button" class="btn ana" id="gzGazeteBtn">' + esc(TL(gzt.dugme)) + "</button></div>";
   h += tesekkurHTML(durum.takim, durum.ad);
   h += koleksiyonHTML(true);
   const fot = gzTumFotolar();
@@ -508,9 +526,22 @@ function gzBitisCiz() {
   fotoBagla(s);
   $("kartBtn").onclick = hatiraKarti;
   if ($("gzFotoBtn")) $("gzFotoBtn").onclick = gzFotoKaydet;
+  if ($("gzGazeteBtn")) $("gzGazeteBtn").onclick = gzGazeteAc;
   $("degistirBtn").onclick = takimDegistir;
   const g = gzKayit();
   if (!g.ekran) { g.ekran = Date.now(); durumYaz(); if (!VERI.final_gorev) gzEkranaBak(); }
+}
+// gazete sunumu (gazete.js): son gazetede, varsa oyuncunun oyundaki fotoğrafı da çıkar (veri: gazete.foto_kaynak = [durak, eşya])
+function gzGazeteAc() {
+  const g = VERI.gazete;
+  if (!g || !window.Gazete || document.querySelector(".gzt-kok")) return;
+  const [durak, esya] = g.foto_kaynak || [], son = durak ? gzSonFotolar(durak) : {}, k = son[esya] ? "b_" + durak + "_" + son[esya] : "";
+  document.body.classList.add("gz-kilit");
+  Gazete.ac({
+    veri: g, dil: gzDil(), kapatilabilir: true, foto: (k && kucukler[k]) || "",
+    medya: (y) => kilitMedya(y, "image/webp"),
+    bitti: () => document.body.classList.remove("gz-kilit"),
+  });
 }
 function gzEkranaBak() {
   const k = document.createElement("div");

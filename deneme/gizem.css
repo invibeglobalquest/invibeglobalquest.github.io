@@ -220,3 +220,8 @@ body.gz-kilit { overflow: hidden; }
 /* son görev: tabletteki soru */
 .gz-soru span { font-size: 1.12rem; line-height: 1.4; }
 .gz-soru small:last-child { margin-top: 6px; color: var(--altin); }
+.gz-arsiv { margin: 18px 0 8px; padding: 16px 16px 14px; border: 1px solid rgba(196, 157, 92, .45); border-radius: 12px; text-align: center;
+  background: linear-gradient(180deg, rgba(231, 220, 194, .08), rgba(231, 220, 194, .02)), repeating-linear-gradient(0deg, transparent 0 22px, rgba(196, 157, 92, .06) 22px 23px); }
+.gz-arsiv p { margin: 0 0 12px; color: var(--soluk); font-size: .92rem; line-height: 1.4; }
+.gz-arsiv .gz-arsiv-ust { margin-bottom: 6px; color: inherit; font-family: var(--serif); font-size: 1.35rem; font-weight: 700; }
+.gz-arsiv .btn { width: 100%; }
