@@ -6,6 +6,7 @@
     python3 _src/build.py --out DIR           # write somewhere else
     python3 _src/build.py --drafts            # also build posts marked "draft: true" or dated in the future
     python3 _src/build.py new "Post title"    # create a new blog post file (add --lang en|ru for other languages)
+    python3 _src/build.py package --zip FILE  # build the upload package (zip) for Cloudflare Pages / Netlify and check it
 
 What it builds
   /, /en/, /ru/                      home pages (template.html + strings.json)
@@ -15,6 +16,7 @@ What it builds
   /blog/, /en/blog/, /ru/blog/       blog index pages (paginated) and  /<lang>/blog/<slug>/  article pages
   blog/feed.xml (and en/ru)          RSS feeds
   sitemap.xml, _redirects, tr/...    sitemap with hreflang, redirect rules and stubs for the old site's URLs
+                                     (extra old addresses go into _src/redirects.json; the rules are checked, see check_redirects)
   css/*.css, js/*.js                 copied from _src/css and _src/js
 
 Content lives in _src/posts/<slug>.<lang>.md (Markdown with a small front matter) and, for the service pages, in
@@ -43,8 +45,9 @@ import services  # noqa: E402
 import turkeymap  # noqa: E402
 
 ap = argparse.ArgumentParser()
-ap.add_argument('cmd', nargs='?', default='build', choices=['build', 'new'])
+ap.add_argument('cmd', nargs='?', default='build', choices=['build', 'new', 'package'])
 ap.add_argument('title', nargs='?')
+ap.add_argument('--zip', default=None)
 ap.add_argument('--lang', default='tr')
 ap.add_argument('--explicit', action='store_true')
 ap.add_argument('--drafts', action='store_true')
@@ -68,6 +71,92 @@ META, UI = S['meta'], S['ui']
 STR = {'en': S['en'], 'ru': S['ru']}
 warnings, problems = [], []
 GEN_KEYS = set()   # translation keys used by generated fragments (the map, the FAQ), for the unused-key check
+
+# ------------------------------------------------------------------ _redirects rules
+REDIRECT_CODES = ('301', '302', '303', '307', '308')   # no 200 (proxy) and no 4xx: "/old - 410" is not accepted by Cloudflare
+
+
+def check_redirects(text):
+    """problems found in the text of a _redirects file, by the rules of Cloudflare Pages / Workers static assets:
+    every rule is "/old /new 301" (old: a path; new: a path or an http(s) address; status 301/302/303/307/308), at most 2000
+    static and 100 dynamic (with * or :) rules. An invalid line, such as the "/old - 410" lines some SEO checklists suggest,
+    makes the upload fail or silently drops the rule, so the build stops instead of writing such a file."""
+    bad, static, dynamic = [], 0, 0
+    for n, raw in enumerate(text.split('\n'), 1):
+        line = raw.strip()
+        if not line or line.startswith('#'):
+            continue
+        t = line.split()
+        if len(t) not in (2, 3) or (len(t) == 3 and t[2] not in REDIRECT_CODES):
+            bad.append('_redirects line %d must look like "/old /new 301" (status 301, 302, 303, 307 or 308 only): %s' % (n, line[:80]))
+            continue
+        if not t[0].startswith('/') or not (t[1].startswith('/') or re.match(r'https?://[^/\s:]+(/|$)', t[1])):
+            bad.append('_redirects line %d: the old address must start with / and the new one must be a path or an http(s) address: %s' % (n, line[:80]))
+        if len(line) > 1000:
+            bad.append('_redirects line %d is longer than 1000 characters' % n)
+        if re.search(r'[:*]', t[0]):
+            dynamic += 1
+        else:
+            static += 1
+    if static > 2000 or dynamic > 100:
+        bad.append('_redirects has %d static and %d dynamic rules (the limits are 2000 and 100)' % (static, dynamic))
+    return bad
+
+
+# ------------------------------------------------------------------ upload package (zip)
+def package(zip_path):
+    """build the site into a temporary folder and zip exactly what a static host needs, with the files at the top level of the
+    zip (index.html first level, no wrapper folder), then read the zip back and check it. Left out on purpose: _src/, README.md,
+    the tr/ stubs (only for hosts that ignore _redirects, such as GitHub Pages) and hidden files."""
+    import subprocess
+    import tempfile
+    import zipfile
+    root = os.path.dirname(HERE)
+    tmp = tempfile.mkdtemp(prefix='invibeglobal-package-')
+    try:
+        skip = shutil.ignore_patterns('.*', 'Thumbs.db', '__pycache__')
+        for d in ('img', 'logos', 'fonts'):
+            shutil.copytree(os.path.join(root, d), os.path.join(tmp, d), ignore=skip)
+        for f in ('robots.txt', '404.html'):
+            shutil.copy(os.path.join(root, f), os.path.join(tmp, f))
+        if subprocess.run([sys.executable, '-I', '-B', os.path.abspath(__file__), '--out', tmp]).returncode:
+            sys.exit('the build reported problems (see above): no zip written')
+        shutil.rmtree(os.path.join(tmp, 'tr'), ignore_errors=True)
+        names = sorted(os.path.relpath(os.path.join(dp, f), tmp).replace(os.sep, '/') for dp, _, fs in os.walk(tmp) for f in fs)
+        with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
+            for n in names:
+                z.write(os.path.join(tmp, n), n)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    bad = []
+    with zipfile.ZipFile(zip_path) as z:
+        infos = z.infolist()
+        listed = [i.filename for i in infos]
+        if z.testzip():
+            bad.append('the zip is damaged')
+        for need in ('index.html', '_redirects', 'sitemap.xml', 'robots.txt'):
+            if need not in listed:
+                bad.append('%s is not at the top level of the zip' % need)
+        if len(infos) > 20000:
+            bad.append('more than 20000 files (Cloudflare limit)')
+        for i in infos:
+            if i.file_size > 25 * 1024 * 1024:
+                bad.append('%s is larger than 25 MiB (Cloudflare limit)' % i.filename)
+            if not re.fullmatch(r'[A-Za-z0-9._/-]+', i.filename) or i.filename.startswith(('_src/', 'tr/', '.')) or '/.' in i.filename:
+                bad.append('file that should not be uploaded or has a risky name: %s' % i.filename)
+        bad += check_redirects(z.read('_redirects').decode('utf-8'))
+        total = sum(i.file_size for i in infos)
+    if bad:
+        sys.exit('the zip is NOT fine:\n - ' + '\n - '.join(bad))
+    print('zip ok: %s  (%d files, %.1f MB unpacked, %.1f MB zipped); index.html is at the top level' % (
+        zip_path, len(infos), total / 1e6, os.path.getsize(zip_path) / 1e6))
+
+
+if args.cmd == 'package':
+    if not args.zip:
+        sys.exit('usage: build.py package --zip /path/to/invibeglobal-site.zip')
+    package(os.path.abspath(args.zip))
+    sys.exit(0)
 
 # ------------------------------------------------------------------ new post scaffold
 if args.cmd == 'new':
@@ -838,6 +927,9 @@ def build_redirects(posts):
         extra = json.loads(rd('redirects.json'))
     except OSError:
         extra = {}
+    for k in extra:
+        if not k.startswith('/') or k.endswith('/') or re.search(r'\s', k):
+            problems.append('redirects.json: "%s" must start with / and not end with / (the build adds the trailing-slash form itself)' % k)
     red.update(extra)
     for old, new in OLD_PAGES.items():
         red['/' + old] = new
@@ -845,7 +937,9 @@ def build_redirects(posts):
     for old in sorted(red):
         lines.append('%s %s 301' % (old, red[old]))
         lines.append('%s/ %s 301' % (old, red[old]))
-    write(os.path.join(OUT, '_redirects'), '\n'.join(lines) + '\n')
+    text = '\n'.join(lines) + '\n'
+    problems.extend(check_redirects(text))
+    write(os.path.join(OUT, '_redirects'), text)
     # static fallback pages (GitHub Pages and other hosts that cannot redirect): only under /tr/
     for old, new in red.items():
         if not old.startswith('/tr'):

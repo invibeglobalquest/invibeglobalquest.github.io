@@ -24,6 +24,7 @@ seçilen dil hatırlanır (`localStorage`, anahtar `ig_lang`).
 - `_src/blog/index.html`, `_src/blog/post.html` – blog liste ve yazı şablonları · `_src/partials/` – menü, mobil menü, alt bilgi (her sayfada ortak)
 - `_src/css/` (`site.css` her sayfada, `blog.css` blog sayfalarında) · `_src/js/` (`site.js`, `home.js`, `blog.js`)
 - `_src/build.py`, `_src/mdlite.py` – derleyici ve Markdown dönüştürücü (yalnızca Python 3, ek paket yok)
+- `_src/redirects.json` – eski sitenin ek adreslerini (eski WordPress, Rusça adresler vb.) yeni sayfalara 301 ile yönlendiren kurallar: `"/eski-adres": "/yeni-adres/"`; `_redirects` bundan üretilir
 - `_src/turkeymap.py`, `_src/map/turkey.json` – ana sayfadaki noktalı Türkiye haritasını üreten kod ve ülke sınırı verisi (derleme sırasında SVG olur)
 - `_src/faq.py` – ana sayfadaki "Sık sorulan sorular" (Türkçe soru/cevaplar burada; İngilizce ve Rusçası `_src/strings.json` içinde)
 - `img/` – fotoğraflar · `logos/` – logo ve referans logoları · `fonts/` – yazı tipleri (siteye gömülü)
@@ -187,11 +188,21 @@ oynar ve işletim sisteminde "hareketi azalt" açıksa (veya JavaScript kapalıy
 - **Alt bilgideki dev yazı**: `invibe.global` yazısı süs amaçlıdır (ekran okuyuculardan gizlenir); `_src/partials/footer.html` içindeki `.fmark` bölümüdür.
 
 ## Yayına alma
-1. `_src/` hariç klasörün tüm içeriğini statik barındırmaya (GitHub Pages, Netlify, Cloudflare Pages vb.) kök dizin olarak yükleyin.
-   (`_src/` yüklenirse de zararı yoktur; siteyi etkilemez.)
+1. **Yükleme paketi (zip) – Cloudflare Pages / Netlify için:** klasörün içinden
+   `python3 _src/build.py package --zip /bir/klasor/InvibeGlobal_site.zip` komutunu çalıştırın (zip'i depo klasörünün dışına yazın, depoya eklenmesin).
+   Komut siteyi derler, yalnızca gerekenleri zip'e koyar
+   (`_src/`, README ve GitHub Pages'e özgü `tr/` klasörü dışarıda kalır), sonra zip'i geri okuyup kontrol eder: `index.html` zip'in en üst düzeyinde mi,
+   `_redirects` Cloudflare kurallarına uyuyor mu, dosya sayısı ve boyutu sınırın altında mı, riskli dosya adı var mı. Sorun varsa zip yazılmaz.
+   Cloudflare'de projeyi açıp yeni dağıtım oluşturun ve **zip'i açmadan** sürükleyin. Yayından sonra `/event-organization-istanbul/` adresi
+   `/blog/event-organization-istanbul/` sayfasına gidiyorsa yönlendirmeler çalışıyor demektir.
+   **`--explicit` derlemesini (önizleme içindir, bağlantıları `index.html` ile biter) canlıya yüklemeyin;** her bağlantı gereksiz bir yönlendirmeden geçer ve
+   aynı sayfa iki adreste görünür.
 2. Alan adı (DNS) yönlendirmesini, site sahibi tüm erişimi devrettikten sonra yapın.
 3. **Eski site adreslerinin yönlendirilmesi:** eski sitedeki `/tr/blog/...`, `/tr/services/...` gibi adresler yeni karşılıklarına 301 ile yönlendirilmelidir.
-   - Netlify veya Cloudflare Pages kullanılırsa `_redirects` dosyası bunu kendiliğinden yapar.
+   - `_redirects` dosyasını derleyici üretir; elle düzenlemeyin. Ek eski adresler için `_src/redirects.json` dosyasına `"/eski-adres": "/yeni-adres/"`
+     satırı ekleyip yeniden derleyin (eski adres `/` ile başlasın ve `/` ile bitmesin; derleme eğik çizgili hâlini kendisi ekler).
+   - Cloudflare yalnızca yönlendirme kabul eder (301, 302, 303, 307, 308). `/eski-adres - 410` gibi "silindi" satırları yüklemeyi bozar; derleyici bunları hata sayıp durur.
+     Kaldırılmış sayfalar kendiliğinden 404 verir; Google bunları zamanla dizinden çıkarır (410'dan farkı küçüktür).
    - GitHub Pages `_redirects` dosyasını okumaz; bu yüzden `tr/…` klasöründe aynı işi gören küçük yönlendirme sayfaları da üretilir (anlık yönlendirme + canonical).
 4. Canlıya alınca `https://www.invibeglobal.com/`, `/en/`, `/ru/` ve `/blog/` adreslerinin açıldığını, `sitemap.xml` ile `robots.txt` dosyalarının
    köke geldiğini kontrol edin; sitemap'i Google Search Console'a gönderin (Bing Webmaster Tools'a da gönderilebilir).
