@@ -295,6 +295,7 @@ function gzKilitliSatir(no) {
   return '<div class="nokta-satir sirada gz-kilitli"><div class="nokta-bas"><span class="no">' + no + '</span><span class="nokta-ikon">' + ikon("kilit") + '</span><span class="nokta-ad">' + esc(t("gzGizliYer")) + '</span></div><div class="nokta-detay" hidden></div></div>';
 }
 function gzFinalKart() {
+  if (VERI.final_gorev && gzKayit().anahtar) return gzSonGorevKart();
   const b = bitisNokta(), fc = VERI.final_cumle || {};
   return '<div class="kart aktif-kart final-kart gz-final" id="aktifKart"><div class="kart-ust"><span class="rozet">🗝️</span><span class="faz-etiket">' + esc(gzOdaEtiket()) + "</span></div>" +
     '<h2 class="nokta-baslik"><span class="emoji">' + esc(b.emoji || "🗝️") + "</span> " + esc(TL(b.ad)) + "</h2>" +
@@ -305,6 +306,34 @@ function gzFinalKart() {
     (gzDil() === "ru" && fc.ru_anlam ? "<small>" + esc(fc.ru_anlam) + "</small>" : "") + (fc.en ? '<small class="gz-en">EN: ' + esc(fc.en) + "</small>" : "") + "</blockquote>" +
     "<p>" + esc(TL(VERI.final_not)) + "</p>" +
     '<button type="button" class="btn ana" id="finalBtn">' + etiketli("bayrak", t("finaleVardik")) + "</button>" + gzHikayeHTML(b) + "</div>";
+}
+// son görev: adımlar, tabletteki soru ve ipuçları; kayıt bitince dosya kapanır
+function gzSonGorevKart() {
+  const fg = VERI.final_gorev, g = gzKayit(), l = fg.ipuclari || [], acik = Math.min(g.ipucu.final || 0, l.length);
+  let h = '<div class="kart aktif-kart final-kart gz-final gz-son" id="aktifKart"><div class="kart-ust"><span class="rozet">🗝️</span><span class="faz-etiket">' + esc(gzOdaEtiket()) + "</span></div>" +
+    '<h2 class="nokta-baslik"><span class="emoji">' + esc(fg.emoji || "🗝️") + "</span> " + esc(TL(fg.baslik)) + "</h2>" +
+    (fg.giris ? '<p class="gz-sahne">' + esc(TL(fg.giris)) + "</p>" : "") + gzGorevHTML(fg) +
+    '<blockquote class="gz-soyle gz-soru"><small>' + esc(t("gzSoru")) + "</small><span>" + esc(TL(fg.soru)) + "</span><small>" + esc(t("gzTablet")) + "</small></blockquote>";
+  if (l.length) {
+    h += '<div class="gz-ipucu">' + l.slice(0, acik).map((x, i) => "<p><b>" + esc(t("gzIpucu")) + " " + (i + 1) + ":</b> " + esc(TL(x)) + "</p>").join("");
+    if (acik < l.length) h += '<button type="button" class="metin-btn" data-gz-ipucu="final">' + ikon("goz") + " " + esc(t("gzIpucuIste")) + " (" + (acik + 1) + "/" + l.length + ")</button>";
+    h += "</div>";
+  }
+  return h + '<button type="button" class="btn ana" id="finalBtn">' + etiketli("tamam", t("gzKayitBitti")) + "</button></div>";
+}
+function gzFinalDugme() {
+  const g = gzKayit();
+  if (!VERI.final_gorev) { finaleVar(); return; }
+  if (!g.anahtar) {
+    g.anahtar = Date.now();
+    durumYaz();
+    yerindeCiz();
+    tik();
+    setTimeout(() => { const k = $("aktifKart"); if (k) k.scrollIntoView({ behavior: "smooth", block: "start" }); }, 40);
+    return;
+  }
+  if (!confirm(t("gzKayitBitti") + "?")) return;
+  finaleVar(true);
 }
 function gzOyunCiz() {
   const s = $("oyun"), r = rota(), d = durumHesapla(durum, r);
@@ -326,7 +355,7 @@ function gzOyunCiz() {
   if (vb) vb.onclick = () => gzVaris(d.id);
   if (ab) ab.onclick = () => gzHaritaAc(d.id);
   if (tb) tb.onclick = () => gzTamamla(d.id);
-  if (fb) fb.onclick = finaleVar;
+  if (fb) fb.onclick = gzFinalDugme;
   $("degistirBtn").onclick = takimDegistir;
 }
 // aktif kartta sıradaki işe kaydır (cevap kutusu, çekim listesi ya da tamamla düğmesi)
@@ -416,7 +445,7 @@ document.addEventListener("click", (e) => {
     const img = b.querySelector("img");
     if (img && img.src) fotoGoster(img.src, b.getAttribute("data-gz-buyut"), true);
   } else if (b.dataset.gzIpucu) {
-    const id = b.dataset.gzIpucu, l = (VERI.istasyonlar[id] || {}).ipuclari || [];
+    const id = b.dataset.gzIpucu, l = ((id === "final" ? VERI.final_gorev : VERI.istasyonlar[id]) || {}).ipuclari || [];
     g.ipucu[id] = Math.min((g.ipucu[id] || 0) + 1, l.length);
     durumYaz();
     yerindeCiz();
@@ -462,6 +491,8 @@ function gzBitisCiz() {
     '<p class="gz-chapter">' + esc(fe.alt || "") + "</p>" + (fe[gzDil()] || []).map((x) => '<p class="gz-fh-satir">' + esc(x) + "</p>").join("") +
     '<div class="ozet-koyu"><div><small>' + esc(t("toplamSure")) + "</small><b>" + sureYaz(durum.final - durum.baslangic) + "</b></div>" +
     "<div><small>" + esc(t("artefaktlar")) + "</small><b>" + alinan + "/" + r.length + "</b></div></div></div>";
+  const kayit = VERI.final_gorev ? gzYol(fe.video) : "";
+  if (kayit) h += '<figure class="gz-video"><video controls playsinline preload="metadata" ' + gzKaynak(kayit) + "></video><figcaption>" + esc(t("gzKayit")) + "</figcaption></figure>";
   h += tesekkurHTML(durum.takim, durum.ad);
   h += koleksiyonHTML(true);
   const fot = gzTumFotolar();
@@ -479,7 +510,7 @@ function gzBitisCiz() {
   if ($("gzFotoBtn")) $("gzFotoBtn").onclick = gzFotoKaydet;
   $("degistirBtn").onclick = takimDegistir;
   const g = gzKayit();
-  if (!g.ekran) { g.ekran = Date.now(); durumYaz(); gzEkranaBak(); }
+  if (!g.ekran) { g.ekran = Date.now(); durumYaz(); if (!VERI.final_gorev) gzEkranaBak(); }
 }
 function gzEkranaBak() {
   const k = document.createElement("div");

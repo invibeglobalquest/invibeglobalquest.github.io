@@ -956,9 +956,9 @@ function tamamla() {
   kutlamaGoster(id);
 }
 
-function finaleVar() {
+function finaleVar(onayli) {
   if (!lider()) return;
-  if (!confirm(t("finaleVardik") + "?")) return;
+  if (onayli !== true && !confirm(t("finaleVardik") + "?")) return;
   durum.final = Date.now();
   durumYaz();
   konumDurdur();
