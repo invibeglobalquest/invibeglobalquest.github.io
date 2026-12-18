@@ -56,14 +56,21 @@ function kilitMedya(yol, tip) {
     KILIT_MEDYA[yol] = (async () => {
       const a = kilitSakli();
       if (!a || !kilitDestek()) throw new Error("anahtar yok");
-      const r = await fetch(yol);
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      const b = new Uint8Array(await r.arrayBuffer());
+      let b = null, hata = null;
+      for (let n = 0; n < 4 && !b; n++) {   // zayıf bağlantıda ilk istek düşebilir: üç kez daha dene
+        try {
+          const r = await fetch(yol, n ? { cache: "reload" } : undefined);
+          if (r.status === 404) { const e = new Error("HTTP 404"); e.yok = true; throw e; }
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          b = new Uint8Array(await r.arrayBuffer());
+        } catch (e) { hata = e; if (e.yok) break; await new Promise((z) => setTimeout(z, 800 * (n + 1))); }
+      }
+      if (!b) throw hata || new Error("indirilemedi");
       const k = await crypto.subtle.importKey("raw", a, "AES-GCM", false, ["decrypt"]);
       const d = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12) }, k, b.slice(12));
       return URL.createObjectURL(new Blob([d], { type: tip || "application/octet-stream" }));
     })();
-    KILIT_MEDYA[yol].catch(() => {});
+    KILIT_MEDYA[yol].catch(() => { delete KILIT_MEDYA[yol]; });
   }
   return KILIT_MEDYA[yol];
 }

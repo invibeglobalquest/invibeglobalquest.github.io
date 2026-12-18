@@ -55,7 +55,14 @@ function gzMedyaBagla() {
     el.removeAttribute("data-gz-src");
     kilitMedya(yol, el.tagName === "VIDEO" ? "video/mp4" : el.tagName === "IMG" ? "image/webp" : "audio/mpeg")
       .then((u) => { el.src = u; })
-      .catch(() => { (el.closest(".gz-video") || el.closest(".gz-gorsel") || el).remove(); });
+      .catch((hata) => {
+        if (el.tagName === "AUDIO" && el.classList.contains("gz-ses") && !(hata && hata.yok)) {   // ses kaydı sessizce kaybolmasın: tekrar dene düğmesi
+          const d = document.createElement("button"); d.type = "button"; d.className = "btn"; d.textContent = "🔊 Ses yüklenemedi · Tekrar dene";
+          d.onclick = () => { el.setAttribute("data-gz-src", yol); d.remove(); gzMedyaBagla(); };
+          el.after(d); return;
+        }
+        (el.closest(".gz-video") || el.closest(".gz-gorsel") || el).remove();
+      });
   });
 }
 new MutationObserver(() => { if (document.querySelector("[data-gz-src]")) gzMedyaBagla(); }).observe(document.documentElement, { childList: true, subtree: true });
