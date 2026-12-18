@@ -512,6 +512,10 @@ function gzBitisCiz() {
   const gzt = VERI.gazete;
   if (gzt && (gzt.sayfalar || []).length && window.Gazete) h += '<div class="gz-arsiv"><p class="gz-arsiv-ust">📰 ' + esc(TL(gzt.kart_baslik)) + "</p><p>" + esc(TL(gzt.kart_alt)) + '</p><button type="button" class="btn ana" id="gzGazeteBtn">' + esc(TL(gzt.dugme)) + "</button></div>";
   h += tesekkurHTML(durum.takim, durum.ad);
+  const dv = VERI.davet;
+  if (dv) h += '<div class="gz-arsiv gz-davet"><p class="gz-arsiv-ust">🍷 ' + esc(TL(dv.baslik)) + "</p><p><b>" + esc(TL(dv.ad)) + "</b></p>" +
+    TL(dv.metin).map((x) => "<p>" + esc(x) + "</p>").join("") +
+    '<a class="btn harita" target="_blank" rel="noopener" href="' + haritaLink(dv.lat, dv.lng) + '">' + etiketli("konum", t("konumaGit")) + "</a></div>";
   h += koleksiyonHTML(true);
   const fot = gzTumFotolar();
   if (fot.length) {
