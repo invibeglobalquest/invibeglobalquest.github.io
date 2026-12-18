@@ -85,6 +85,7 @@
   }
   function sayfaYap(p, d, ek) {
     if (p.tip === "gazete") return gazeteHTML(p, d, ek);
+    if (p.tip === "kolaj") return { cls: "gzt-kolaj", w: 1400, h: 860, html: '<p class="gzt-etiket">' + esc(Y(p.etiket, d)) + "</p>" + (p.fotolar || []).map((y) => '<div class="gzt-pol"><img alt="" data-gzt-src="' + esc(y) + '"></div>').join("") };
     if (p.tip === "arsiv") return { cls: "gzt-arsiv", w: 1140, h: 820, html: '<p class="gzt-etiket">' + esc(Y(p.etiket, d)) + "</p>" + (p.fotolar || []).map((y) => '<div class="gzt-baski"><img alt="" data-gzt-src="' + esc(y) + '"></div>').join("") };
     if (p.tip === "not") {
       const l = (p.satirlar && (p.satirlar[d] || p.satirlar.tr)) || [];
@@ -207,6 +208,11 @@
         setTimeout(() => ses.gum(1), 1150);
         await bekle(1400);
         ic.animate([{ transform: "scale(1)" }, { transform: "scale(1.045)" }], { duration: 16000, easing: "ease-out", fill: "forwards" });
+      } else if (p.tip === "kolaj" && !az) {
+        el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
+        const b = el.querySelectorAll(".gzt-pol");
+        b.forEach((x, j) => { const r = ((j * 37) % 11) - 5; x.style.transform = "rotate(" + r + "deg)"; x.animate([{ transform: "translateY(-140%) rotate(" + (r * 4) + "deg)", opacity: 0 }, { transform: "rotate(" + r + "deg)", opacity: 1 }], { duration: 700, delay: 250 + j * 420, easing: "cubic-bezier(.3,1.2,.4,1)", fill: "backwards" }); setTimeout(() => ses.gum(0.6), 500 + j * 420); });
+        await bekle(900 + b.length * 420);
       } else if (p.tip === "arsiv" && !az) {
         el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
         const b = el.querySelectorAll(".gzt-baski");
