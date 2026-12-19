@@ -1,6 +1,6 @@
 // Ortak kod: veri, dil, sunucu (Firebase Realtime Database REST), zaman, fotoğraf
 "use strict";
-const UYGULAMA_SURUM = "gz-14";
+const UYGULAMA_SURUM = "gz-15";
 
 let VERI = null;
 let DIL = ilkDil();
