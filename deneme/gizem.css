@@ -230,3 +230,7 @@ body.gz-kilit { overflow: hidden; }
 .gz-ac-satir { list-style: none; display: block; text-align: center; margin: 2px 0 10px; }
 .gz-ac-satir .gz-gorsel { max-width: 280px; margin: 10px auto 4px; }
 .gz-ac-satir .gz-gorsel[hidden] { display: none; }
+
+.gz-eip { margin: 0 0 8px; }
+.gz-eip-metin { margin: 6px 4px 2px; font-size: .92em; line-height: 1.45; color: #d9c38a; font-style: italic; }
+.gz-eip-metin[hidden] { display: none; }

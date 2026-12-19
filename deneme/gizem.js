@@ -209,6 +209,8 @@ function gzCekimHTML(id, n) {
       '<label class="btn ikincil foto-btn kucuk">' + etiketli("foto", t(x ? "kediYeniden" : "fotoEkle")) +
       '<input type="file" accept="image/*" class="foto-input" data-tur="bonus" data-id="' + esc(id) + '" data-alt="' + esc(e.id) + '"></label>' +
       (!x && !atl ? '<button type="button" class="metin-btn gz-atla" data-gz-atla="' + esc(id + ":" + e.id) + '">' + esc(t("gzAtla")) + "</button>" : "") + "</li>";
+    if (e.ipucu && !x && !atl) h += '<li class="gz-ac-satir gz-eip"><button type="button" class="metin-btn" data-gz-eip="' + esc(e.id) + '">' + ikon("goz") + " " + esc(t("gzIpucuIste")) + "</button>" +
+      '<p class="gz-eip-metin" hidden>' + esc(TL(e.ipucu)) + "</p></li>";
     if (e.acilir && !x) h += '<li class="gz-ac-satir"><button type="button" class="metin-btn" data-gz-ac="' + esc(e.id) + '">' + esc(TL(e.acilir.dugme)) + "</button>" +
       '<button type="button" class="gz-gorsel gz-ac-resim" hidden data-gz-buyut="' + esc(TL(e.ad)) + '"><img ' + gzKaynak(gzYol(e.acilir.gorsel)) + ' alt=""></button></li>';
   });
@@ -462,9 +464,14 @@ document.addEventListener("submit", (e) => {
   }
 });
 document.addEventListener("click", (e) => {
-  const b = e.target.closest && e.target.closest("[data-gz-ipucu], [data-gz-atla], [data-gz-mesaj], [data-gz-teslim], [data-gz-buyut], [data-gz-ac]");
+  const b = e.target.closest && e.target.closest("[data-gz-ipucu], [data-gz-atla], [data-gz-mesaj], [data-gz-teslim], [data-gz-buyut], [data-gz-ac], [data-gz-eip]");
   if (!b) return;
   const g = gzKayit();
+  if (b.hasAttribute("data-gz-eip")) {
+    const r = b.parentNode.querySelector(".gz-eip-metin");
+    if (r) { r.hidden = !r.hidden; b.setAttribute("aria-expanded", String(!r.hidden)); }
+    return;
+  }
   if (b.hasAttribute("data-gz-ac")) {
     const r = b.parentNode.querySelector(".gz-ac-resim");
     if (r) { r.hidden = !r.hidden; b.setAttribute("aria-expanded", String(!r.hidden)); }
