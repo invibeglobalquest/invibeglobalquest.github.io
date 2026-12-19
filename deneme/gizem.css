@@ -225,3 +225,5 @@ body.gz-kilit { overflow: hidden; }
 .gz-arsiv p { margin: 0 0 12px; color: var(--soluk); font-size: .92rem; line-height: 1.4; }
 .gz-arsiv .gz-arsiv-ust { margin-bottom: 6px; color: inherit; font-family: var(--serif); font-size: 1.35rem; font-weight: 700; }
 .gz-arsiv .btn { width: 100%; }
+
+.gz-davet-resim { margin: 10px auto 14px; max-width: 360px; } .gz-davet-resim img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 28px rgba(0,0,0,.5); }

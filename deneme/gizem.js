@@ -175,6 +175,7 @@ function gzSifreHTML(harfler) {
 // cevap anahtarı: durak id'si ya da «yer:<id>» (gizli yerin bilmecesi; doğru cevap yeri açar)
 function gzCevapNesne(k) {
   if (String(k).indexOf("yer:") === 0) { const yc = (VERI.istasyonlar[k.slice(4)] || {}).yer_cevap; return yc ? { cevap: yc, ipuclari: yc.ipuclari || [] } : null; }
+  if (k === "final") { const f = VERI.final_gorev; return f ? { cevap: { soru: f.baslik, kabul: f.kabul || [] }, ipuclari: f.ipuclari || [] } : null; }
   return VERI.istasyonlar[k] || null;
 }
 function gzCevapTamam(n, c) {
@@ -330,13 +331,16 @@ function gzSonGorevKart() {
   let h = '<div class="kart aktif-kart final-kart gz-final gz-son" id="aktifKart"><div class="kart-ust"><span class="rozet">🗝️</span><span class="faz-etiket">' + esc(gzOdaEtiket()) + "</span></div>" +
     '<h2 class="nokta-baslik"><span class="emoji">' + esc(fg.emoji || "🗝️") + "</span> " + esc(TL(fg.baslik)) + "</h2>" +
     (fg.giris ? '<p class="gz-sahne">' + esc(TL(fg.giris)) + "</p>" : "") + gzGorevHTML(fg) +
-    '<blockquote class="gz-soyle gz-soru"><small>' + esc(t("gzSoru")) + "</small><span>" + esc(TL(fg.soru)) + "</span><small>" + esc(t("gzTablet")) + "</small></blockquote>";
+    '<blockquote class="gz-soyle gz-soru"><small>' + esc(t("gzSoru")) + "</small><span>" + esc(TL(fg.soru)) + "</span></blockquote>" +
+    '<form class="gz-cevap" data-cevap="final" novalidate><label class="alan">' + esc(gzDil() === "ru" ? "Последний шифр" : "Son şifre") +
+    '<input name="c" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" placeholder="' + esc(t("gzCevapYaz")) + '"></label>' +
+    '<button type="submit" class="btn ana">' + etiketli("tamam", t("gzKayitBitti")) + '</button><p class="hata" role="alert"></p></form>';
   if (l.length) {
     h += '<div class="gz-ipucu">' + l.slice(0, acik).map((x, i) => "<p><b>" + esc(t("gzIpucu")) + " " + (i + 1) + ":</b> " + esc(TL(x)) + "</p>").join("");
     if (acik < l.length) h += '<button type="button" class="metin-btn" data-gz-ipucu="final">' + ikon("goz") + " " + esc(t("gzIpucuIste")) + " (" + (acik + 1) + "/" + l.length + ")</button>";
     h += "</div>";
   }
-  return h + '<button type="button" class="btn ana" id="finalBtn">' + etiketli("tamam", t("gzKayitBitti")) + "</button></div>";
+  return h + "</div>";
 }
 function gzFinalDugme() {
   const g = gzKayit();
@@ -438,6 +442,7 @@ document.addEventListener("submit", (e) => {
     inp.blur();
     f.classList.add("dogru");
     f.querySelector(".hata").textContent = "";
+    if (id === "final") { setTimeout(() => finaleVar(true), 350); return; }
     if (id.indexOf("yer:") === 0) {
       // bilmece çözüldü: sıradaki yerin adı ve haritası açılır
       const d = id.slice(4);
@@ -520,7 +525,8 @@ function gzBitisCiz() {
   if (gzt && (gzt.sayfalar || []).length && window.Gazete) h += '<div class="gz-arsiv"><p class="gz-arsiv-ust">📰 ' + esc(TL(gzt.kart_baslik)) + "</p><p>" + esc(TL(gzt.kart_alt)) + '</p><button type="button" class="btn ana" id="gzGazeteBtn">' + esc(TL(gzt.dugme)) + "</button></div>";
   h += tesekkurHTML(durum.takim, durum.ad);
   const dv = VERI.davet;
-  if (dv) h += '<div class="gz-arsiv gz-davet"><p class="gz-arsiv-ust">🍷 ' + esc(TL(dv.baslik)) + "</p><p><b>" + esc(TL(dv.ad)) + "</b></p>" +
+  if (dv) h += '<div class="gz-arsiv gz-davet"><p class="gz-arsiv-ust">🍷 ' + esc(TL(dv.baslik)) + "</p>" +
+    (dv.gorsel ? '<figure class="gz-davet-resim"><img alt="" ' + gzKaynak(gzYol(dv.gorsel)) + "></figure>" : "") + "<p><b>" + esc(TL(dv.ad)) + "</b></p>" +
     TL(dv.metin).map((x) => "<p>" + esc(x) + "</p>").join("") +
     '<a class="btn harita" target="_blank" rel="noopener" href="' + haritaLink(dv.lat, dv.lng) + '">' + etiketli("konum", t("konumaGit")) + "</a></div>";
   h += koleksiyonHTML(true);
