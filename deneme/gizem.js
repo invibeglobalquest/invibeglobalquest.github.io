@@ -525,25 +525,32 @@ function gzTik(r, d, simdi) {
 }
 
 // ---------- Bitiş ----------
-// günün özeti: rapor biçiminde hatıra sayfası
+// günün özeti: kapanış dosyası (soruşturma tutanağı, fotoğraflar, basın arşivi); yazdırılıp PDF olarak kaydedilebilir
 function gzOzetHTML() {
   const o = VERI.gun_ozeti;
   if (!o) return "";
   const r = rota(), dl = gzDil(), L = (x) => esc((x && x[dl]) || "");
-  const tarih = new Date(durum.baslangic || Date.now()).toLocaleDateString(dl === "ru" ? "ru-RU" : "tr-TR", { day: "numeric", month: "long", year: "numeric" });
-  const alinan = r.filter(artefaktVar).length;
-  let h = '<section class="gz-ozet"><p class="gz-ozet-ust">' + L(o.ust) + "</p><h2>" + L(o.baslik) + '</h2><p class="gz-ozet-tarih">' + esc(tarih) + "</p>" +
-    '<p class="gz-ozet-kim">' + L(o.dedektif) + ": <b>" + esc(durum.ad || "") + "</b></p>" +
+  const tarih = new Date(durum.final || durum.baslangic || Date.now()).toLocaleDateString(dl === "ru" ? "ru-RU" : "tr-TR", { day: "numeric", month: "long", year: "numeric" });
+  const alinan = r.filter(artefaktVar).length, sy = o.sayi[dl];
+  const res = (id, c) => '<img class="' + (c || "") + '" alt="" ' + gzKaynak(gzYol("medya/m/" + id + ".bin")) + ">";
+  let h = '<section class="gz-ozet"><div class="gz-ozet-kapak"><p class="gz-ozet-ust">' + L(o.ust) + "</p><h3>" + L(o.kapak) + "</h3><h2>" + L(o.baslik) + '</h2><div class="gz-damga">' + L(o.damga) + '</div><p class="gz-ozet-alt">' + L(o.alt) + "</p>" +
+    '<p class="gz-ozet-tarih">' + esc(tarih) + '</p><p class="gz-ozet-kim">' + L(o.dedektif) + ": <b>" + esc(durum.ad || "") + "</b></p>" +
     (o.giris[dl] || []).map((x) => "<p>" + esc(x) + "</p>").join("") +
-    '<div class="gz-ozet-sayi"><div><b>' + sureYaz(durum.final - durum.baslangic) + "</b><small>" + L(o.sure) + "</small></div><div><b>" + r.length + "</b><small>" + L(o.durak) + "</small></div><div><b>" + alinan + "</b><small>" + L(o.delil) + "</small></div></div>" +
-    "<h3>" + L(o.yolculuk) + "</h3><ol class=\"gz-ozet-yol\">";
+    '<div class="gz-ozet-sayi"><div><b>' + r.length + "</b><small>" + esc(sy[0]) + "</small></div><div><b>" + alinan + "</b><small>" + esc(sy[1]) + "</small></div><div><b>" + sureYaz(durum.final - durum.baslangic) + "</b><small>" + esc(sy[2]) + "</small></div></div></div>" +
+    "<h3>" + L(o.sorusturma) + "</h3><ol class=\"gz-ozet-yol\">";
   r.forEach((id) => {
-    const a = (durum.adimlar || {})[id] || {}, f = gzDurakFotolari(id);
-    h += "<li><div class=\"gz-ozet-sat\"><b>" + esc(noktaAdi(id)) + "</b><span>" + esc(saat(a.varis)) + (a.bitis ? " → " + esc(saat(a.bitis)) : "") + "</span></div>" +
+    const f = gzDurakFotolari(id), t0 = o.istasyon[id];
+    h += "<li><div class=\"gz-ozet-sat\"><b>" + esc(noktaAdi(id)) + "</b></div>" + (t0 ? "<p>" + L(t0) + "</p>" : "") +
       (f.length ? '<div class="gz-ozet-fot">' + f.map((k) => '<img data-foto="' + esc(k) + '" src="' + kucukler[k] + '" alt="">').join("") + "</div>" : "") + "</li>";
   });
-  h += "</ol><h3>" + L(o.notlar) + "</h3>" + (o.not[dl] || []).map((x) => '<p class="gz-ozet-not">“' + esc(x) + "”</p>").join("") +
-    '<p class="soluk gz-ortala">' + L(o.kapanis) + '</p><p class="gz-ozet-imza">' + L(o.imza) + '</p><button type="button" class="btn ikincil gz-ozet-btn" id="gzOzetBtn">' + L(o.yazdir) + "</button></section>";
+  h += "</ol>";
+  h += '<div class="gz-ozet-sayfa"><h3>' + L(o.delil) + '</h3><div class="gz-ozet-delil">' + r.filter(artefaktVar).map((id) => { const n = VERI.istasyonlar[id]; return "<span>" + (n.artefakt_gorsel ? artResim(n.artefakt_gorsel, "", "") : "") + "<small>" + esc(TL(n.artefakt)) + "</small></span>"; }).join("") + "</div></div>";
+  h += '<div class="gz-ozet-sayfa"><h3>' + L(o.basin) + '</h3><div class="gz-ozet-gaz">' + o.gazete.map((g) => "<figure>" + res(g[0]) + "<figcaption>" + esc(g[1][dl]) + "</figcaption></figure>").join("") + "</div>" +
+    "<h3>" + L(o.dosya_foto) + '</h3><div class="gz-ozet-fot gz-ozet-dfot">' + o.dosya_fotolar.map((id) => res(id)).join("") + "</div></div>";
+  const fot = gzTumFotolar();
+  if (fot.length) h += '<div class="gz-ozet-sayfa"><h3>' + L(o.foto) + '</h3><div class="gz-ozet-fot gz-ozet-dfot">' + fot.map((k) => '<img data-foto="' + esc(k) + '" src="' + kucukler[k] + '" alt="">').join("") + "</div></div>";
+  h += '<div class="gz-ozet-sayfa gz-ozet-son"><h3>' + L(o.karar) + "</h3>" + (o.karar_metin[dl] || []).map((x) => '<p class="gz-ozet-not">“' + esc(x) + "”</p>").join("") +
+    '<p class="soluk gz-ortala">' + L(o.kapanis) + '</p><p class="gz-ozet-imza">' + L(o.imza) + '</p><button type="button" class="btn ikincil gz-ozet-btn" id="gzOzetBtn">' + L(o.yazdir) + "</button></div></section>";
   return h;
 }
 function gzBitisCiz() {
