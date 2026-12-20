@@ -525,6 +525,27 @@ function gzTik(r, d, simdi) {
 }
 
 // ---------- Bitiş ----------
+// günün özeti: rapor biçiminde hatıra sayfası
+function gzOzetHTML() {
+  const o = VERI.gun_ozeti;
+  if (!o) return "";
+  const r = rota(), dl = gzDil(), L = (x) => esc((x && x[dl]) || "");
+  const tarih = new Date(durum.baslangic || Date.now()).toLocaleDateString(dl === "ru" ? "ru-RU" : "tr-TR", { day: "numeric", month: "long", year: "numeric" });
+  const alinan = r.filter(artefaktVar).length;
+  let h = '<section class="gz-ozet"><p class="gz-ozet-ust">' + L(o.ust) + "</p><h2>" + L(o.baslik) + '</h2><p class="gz-ozet-tarih">' + esc(tarih) + "</p>" +
+    '<p class="gz-ozet-kim">' + L(o.dedektif) + ": <b>" + esc(durum.ad || "") + "</b></p>" +
+    (o.giris[dl] || []).map((x) => "<p>" + esc(x) + "</p>").join("") +
+    '<div class="gz-ozet-sayi"><div><b>' + sureYaz(durum.final - durum.baslangic) + "</b><small>" + L(o.sure) + "</small></div><div><b>" + r.length + "</b><small>" + L(o.durak) + "</small></div><div><b>" + alinan + "</b><small>" + L(o.delil) + "</small></div></div>" +
+    "<h3>" + L(o.yolculuk) + "</h3><ol class=\"gz-ozet-yol\">";
+  r.forEach((id) => {
+    const a = (durum.adimlar || {})[id] || {}, f = gzDurakFotolari(id);
+    h += "<li><div class=\"gz-ozet-sat\"><b>" + esc(noktaAdi(id)) + "</b><span>" + esc(saat(a.varis)) + (a.bitis ? " → " + esc(saat(a.bitis)) : "") + "</span></div>" +
+      (f.length ? '<div class="gz-ozet-fot">' + f.map((k) => '<img data-foto="' + esc(k) + '" src="' + kucukler[k] + '" alt="">').join("") + "</div>" : "") + "</li>";
+  });
+  h += "</ol><h3>" + L(o.notlar) + "</h3>" + (o.not[dl] || []).map((x) => '<p class="gz-ozet-not">“' + esc(x) + "”</p>").join("") +
+    '<p class="soluk gz-ortala">' + L(o.kapanis) + '</p><p class="gz-ozet-imza">' + L(o.imza) + '</p><button type="button" class="btn ikincil gz-ozet-btn" id="gzOzetBtn">' + L(o.yazdir) + "</button></section>";
+  return h;
+}
 function gzBitisCiz() {
   const s = $("bitis"), r = rota(), fe = VERI.final_ekran || {};
   const alinan = r.filter(artefaktVar).length;
@@ -543,6 +564,7 @@ function gzBitisCiz() {
     (dv.gorsel ? '<figure class="gz-davet-resim"><img alt="" ' + gzKaynak(gzYol(dv.gorsel)) + "></figure>" : "") + "<p><b>" + esc(TL(dv.ad)) + "</b></p>" +
     TL(dv.metin).map((x) => "<p>" + esc(x) + "</p>").join("") +
     '<a class="btn harita" target="_blank" rel="noopener" href="' + haritaLink(dv.lat, dv.lng) + '">' + etiketli("konum", t("konumaGit")) + "</a></div>";
+  h += gzOzetHTML();
   h += koleksiyonHTML(true);
   const fot = gzTumFotolar();
   if (fot.length) {
@@ -558,6 +580,7 @@ function gzBitisCiz() {
   $("kartBtn").onclick = hatiraKarti;
   if ($("gzFotoBtn")) $("gzFotoBtn").onclick = gzFotoKaydet;
   if ($("gzGazeteBtn")) $("gzGazeteBtn").onclick = gzGazeteAc;
+  if ($("gzOzetBtn")) $("gzOzetBtn").onclick = () => window.print();
   $("degistirBtn").onclick = takimDegistir;
   const g = gzKayit();
   if (!g.ekran) { g.ekran = Date.now(); durumYaz(); if (!VERI.final_gorev) gzEkranaBak(); }
