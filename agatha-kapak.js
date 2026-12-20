@@ -24,7 +24,7 @@ async function agKodDogruMu(kod) {
 function agathaKapak(s, yenidenCiz, eskiIcerik) {
   const L = AG_METIN[DIL] || AG_METIN.tr;
   s.innerHTML = '<div class="ag-sayfa"><div class="dil ag-dil" id="dilKutu"></div>' +
-    '<div class="ag-kamera">' + AG_SIL + '</div><p class="ag-ust">' + L.ust + '</p><h1 class="ag-baslik">' + L.baslik + '</h1><p class="ag-not">' + L.not + "</p>" +
+    '<div class="ag-kamera"><img class="ag-foto" src="medya/agatha.webp" width="480" height="600" alt="Agatha"></div><p class="ag-ust">' + L.ust + '</p><h1 class="ag-baslik">' + L.baslik + '</h1><p class="ag-not">' + L.not + "</p>" +
     '<form class="ag-form" id="agForm" autocomplete="off"><input id="agKod" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + L.ph + '" aria-label="' + L.ph + '">' +
     '<button type="submit" id="agBtn">' + L.btn + '</button><p class="ag-hata" id="agHata" role="alert"></p></form>' +
     '<details class="ag-alt"><summary>' + L.alt + "</summary>" + eskiIcerik + "</details></div>";
