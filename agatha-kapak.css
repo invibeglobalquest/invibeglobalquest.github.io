@@ -1,0 +1,24 @@
+/* Kapak: Agatha'nın sırrı (kapalı modda ana sayfa) */
+.ag-sayfa { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; padding: max(18px, env(safe-area-inset-top)) 22px max(18px, env(safe-area-inset-bottom)); text-align: center;
+  background: radial-gradient(120% 70% at 50% 18%, #2b1d3a 0%, #16121f 62%, #0d0a14 100%); color: #efe3c4; }
+.ag-dil { align-self: flex-end; }
+.ag-kamera { margin: 6px 0 4px; width: min(62vw, 250px); filter: drop-shadow(0 8px 26px rgba(201,163,90,.28)); }
+.ag-kamera svg { width: 100%; height: auto; display: block; }
+.ag-ust { font: 500 12px/1.4 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .28em; color: #c9a35a; text-transform: uppercase; margin: 6px 0 4px; }
+.ag-baslik { font: 600 clamp(32px, 9.5vw, 46px)/1.1 "Cormorant Garamond", Georgia, serif; margin: 0 0 6px; color: #f4e7c6; }
+.ag-not { margin: 0 0 18px; font: 400 17px/1.45 "Cormorant Garamond", Georgia, serif; color: #cdbf9d; font-style: italic; }
+.ag-form { width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 10px; }
+.ag-form input { font: 600 22px/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .12em; text-align: center; padding: 15px 12px; border-radius: 14px;
+  border: 1.5px solid #c9a35a; background: rgba(255,255,255,.06); color: #f4e7c6; outline: none; }
+.ag-form input::placeholder { color: #8d7f62; letter-spacing: .06em; font-size: 16px; }
+.ag-form input:focus { box-shadow: 0 0 0 3px rgba(201,163,90,.3); }
+.ag-form button { font: 700 17px/1 "Nunito", system-ui, sans-serif; padding: 15px; border-radius: 14px; border: 0; background: #c9a35a; color: #1a1305; cursor: pointer; }
+.ag-form button:disabled { opacity: .6; }
+.ag-hata { min-height: 1.3em; margin: 0; color: #f0a9a0; font: 600 14px/1.3 "Nunito", system-ui, sans-serif; }
+.ag-alt { margin-top: auto; padding-top: 28px; width: 100%; max-width: 380px; font-size: 12px; }
+.ag-alt summary { cursor: pointer; list-style: none; color: #7c7088; letter-spacing: .08em; padding: 8px; }
+.ag-alt summary::-webkit-details-marker { display: none; }
+.ag-alt[open] summary { color: #a99cb8; }
+.ag-alt .kapali-kart { text-align: left; font-size: 14px; margin-top: 8px; }
+.ag-alt .alt-link { margin: 8px 0 0; }
+.ag-alt .kapali-kart h2 { color: #3a2f1b; }

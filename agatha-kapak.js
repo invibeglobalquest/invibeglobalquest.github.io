@@ -1,0 +1,44 @@
+// Kapak: kapalı modda ana sayfa «Agatha'nın sırrı» + kod alanı. Doğru kod deneme/ oyununu açar (kod yalnız bu cihazda doğrulanır).
+"use strict";
+const AG_METIN = {
+  tr: { ust: "Dosya 411", baslik: "Agatha'nın Sırrı", not: "Bir mesaj seni bekliyor. Açmak için doğduğun günü yaz.", ph: "gg.aa.yyyy", btn: "Aç", hata: "Olmadı. Doğduğun günü rakamlarla yaz: gg.aa.yyyy", bekle: "Kontrol ediliyor…", alt: "Binbirdirek" },
+  ru: { ust: "Дело 411", baslik: "Тайна Агаты", not: "Тебя ждёт послание. Чтобы открыть его, введи дату своего рождения.", ph: "дд.мм.гггг", btn: "Открыть", hata: "Не получилось. Введи дату рождения цифрами: дд.мм.гггг", bekle: "Проверяю…", alt: "Binbirdirek" },
+};
+const AG_SIL = '<svg viewBox="0 0 200 240" role="img" aria-label="Agatha"><defs><linearGradient id="agG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd48f"/><stop offset="1" stop-color="#8f6f33"/></linearGradient>' +
+  '<radialGradient id="agR" cx="50%" cy="46%" r="55%"><stop offset="0" stop-color="#3a2850"/><stop offset="1" stop-color="#16121f"/></radialGradient><clipPath id="agC"><ellipse cx="100" cy="120" rx="86" ry="110"/></clipPath></defs>' +
+  '<ellipse cx="100" cy="120" rx="92" ry="116" fill="none" stroke="#c9a35a" stroke-width="2.2"/><ellipse cx="100" cy="120" rx="86" ry="110" fill="url(#agR)"/>' +
+  '<g clip-path="url(#agC)"><path fill="url(#agG)" d="M44 240 L50 205 C56 190 66 182 72 170 C74 160 72 152 68 146 C58 136 54 122 56 106 C58 76 80 52 106 52 C130 52 142 70 142 90 L146 95 C147 98 144 100 140 100 C136 101 132 101 130 103 C131 107 135 111 135 113 C135 115 132 116 131 117 C133 121 133 124 131 126 C132 129 131 131 129 132 C130 135 128 140 124 142 C121 145 116 146 110 146 C108 152 110 160 114 168 C122 178 140 184 152 196 L158 240 Z"/>' +
+  '<path d="M58 104 C80 96 112 94 140 98" stroke="#16121f" stroke-width="2.4" fill="none" opacity=".7"/></g>' +
+  '<ellipse cx="100" cy="120" rx="86" ry="110" fill="none" stroke="#c9a35a" stroke-width=".8" opacity=".7"/></svg>';
+function agKod(s) { return String(s || "").replace(/[^0-9A-Za-z]/g, "").toUpperCase(); }
+function agB64(s) { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+// deneme/veri.json şifreli zarfını verilen kodla açmayı dener (doğruysa true)
+async function agKodDogruMu(kod) {
+  if (!(window.crypto && crypto.subtle)) return null;   // güvenli bağlam yok: doğrulanamaz, doğrudan deneme/ karar verir
+  const zarf = await (await fetch("deneme/veri.json", { cache: "no-store" })).json();
+  const ham = await crypto.subtle.importKey("raw", new TextEncoder().encode(agKod(kod)), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: agB64(zarf.s), iterations: zarf.i }, ham, 256);
+  const k = await crypto.subtle.importKey("raw", bits, "AES-GCM", false, ["decrypt"]);
+  try { await crypto.subtle.decrypt({ name: "AES-GCM", iv: agB64(zarf.n) }, k, agB64(zarf.c)); return true; } catch (e) { return false; }
+}
+function agathaKapak(s, yenidenCiz, eskiIcerik) {
+  const L = AG_METIN[DIL] || AG_METIN.tr;
+  s.innerHTML = '<div class="ag-sayfa"><div class="dil ag-dil" id="dilKutu"></div>' +
+    '<div class="ag-kamera">' + AG_SIL + '</div><p class="ag-ust">' + L.ust + '</p><h1 class="ag-baslik">' + L.baslik + '</h1><p class="ag-not">' + L.not + "</p>" +
+    '<form class="ag-form" id="agForm" autocomplete="off"><input id="agKod" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + L.ph + '" aria-label="' + L.ph + '">' +
+    '<button type="submit" id="agBtn">' + L.btn + '</button><p class="ag-hata" id="agHata" role="alert"></p></form>' +
+    '<details class="ag-alt"><summary>' + L.alt + "</summary>" + eskiIcerik + "</details></div>";
+  dilDugmeleri($("dilKutu"), yenidenCiz);
+  $("agForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const kod = agKod($("agKod").value), hata = $("agHata"), btn = $("agBtn");
+    if (kod.length < 6) { hata.textContent = L.hata; return; }
+    btn.disabled = true; hata.textContent = L.bekle;
+    let ok = null;
+    try { ok = await agKodDogruMu(kod); } catch (x) { ok = null; }
+    btn.disabled = false;
+    if (ok === false) { hata.textContent = L.hata; return; }
+    hata.textContent = "";
+    location.href = "deneme/#k=" + encodeURIComponent(kod);
+  });
+}

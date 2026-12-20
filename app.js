@@ -173,6 +173,11 @@ function kapaliCiz() {
   if (!siteSurumu()) h += '<p class="alt-link"><a href="deneme/">' + ikon("kilit") + " " + esc(t("denemeLink")) + "</a></p>" +
     '<p class="alt-link"><a href="yonetici.html">' + ikon("kilit") + " " + esc(t("yoneticiLink")) + "</a></p>";
   h += markaAlt();
+  if (typeof agathaKapak === "function") {   // ana sayfa: Agatha'nın sırrı; eski kapalı kart «Binbirdirek» altında küçük durur
+    agathaKapak(s, kapaliCiz, h.slice(h.indexOf('<div class="kart kapali-kart">')));
+    document.title = (DIL === "ru" ? "Тайна Агаты" : "Agatha'nın Sırrı");
+    return;
+  }
   s.innerHTML = h;
   dilDugmeleri($("dilKutu"), kapaliCiz);
   document.title = TL(VERI.etkinlik.ad) + " · Invibe Global";
