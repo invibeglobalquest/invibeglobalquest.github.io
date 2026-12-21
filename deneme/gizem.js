@@ -525,33 +525,55 @@ function gzTik(r, d, simdi) {
 }
 
 // ---------- Bitiş ----------
-// günün özeti: kapanış dosyası (soruşturma tutanağı, fotoğraflar, basın arşivi); yazdırılıp PDF olarak kaydedilebilir
+// kapanış sunumu: soruşturma dosyası slayt olarak izlenir, PDF olarak kaydedilir
 function gzOzetHTML() {
   const o = VERI.gun_ozeti;
   if (!o) return "";
-  const r = rota(), dl = gzDil(), L = (x) => esc((x && x[dl]) || "");
+  const dl = gzDil(), L = (x) => esc((x && x[dl]) || "");
+  return '<section class="gz-ozet gz-ozet-kart"><p class="gz-ozet-ust">' + L(o.ust) + "</p><h2>" + L(o.baslik) + '</h2><div class="gz-damga">' + L(o.damga) + "</div><p>" + L(o.kart_not) + "</p>" +
+    '<button type="button" class="btn ana" id="gzSunumBtn">▶ ' + L(o.sunum) + '</button><button type="button" class="btn ikincil" id="gzPdfBtn">' + L(o.pdf) + "</button></section>";
+}
+async function gzSunumAc(mod) {
+  const o = VERI.gun_ozeti;
+  if (!o || document.querySelector(".gz-deck")) return;
+  const r = rota(), dl = gzDil(), L = (x) => esc((x && x[dl]) || ""), buyuk = await gzIdbHepsi();
   const tarih = new Date(durum.final || durum.baslangic || Date.now()).toLocaleDateString(dl === "ru" ? "ru-RU" : "tr-TR", { day: "numeric", month: "long", year: "numeric" });
   const alinan = r.filter(artefaktVar).length, sy = o.sayi[dl];
   const res = (id, c) => '<img class="' + (c || "") + '" alt="" ' + gzKaynak(gzYol("medya/m/" + id + ".bin")) + ">";
-  let h = '<section class="gz-ozet"><div class="gz-ozet-kapak"><p class="gz-ozet-ust">' + L(o.ust) + "</p><h3>" + L(o.kapak) + "</h3><h2>" + L(o.baslik) + '</h2><div class="gz-damga">' + L(o.damga) + '</div><p class="gz-ozet-alt">' + L(o.alt) + "</p>" +
-    '<p class="gz-ozet-tarih">' + esc(tarih) + '</p><p class="gz-ozet-kim">' + L(o.dedektif) + ": <b>" + esc(durum.ad || "") + "</b></p>" +
-    (o.giris[dl] || []).map((x) => "<p>" + esc(x) + "</p>").join("") +
-    '<div class="gz-ozet-sayi"><div><b>' + r.length + "</b><small>" + esc(sy[0]) + "</small></div><div><b>" + alinan + "</b><small>" + esc(sy[1]) + "</small></div><div><b>" + sureYaz(durum.final - durum.baslangic) + "</b><small>" + esc(sy[2]) + "</small></div></div></div>" +
-    "<h3>" + L(o.sorusturma) + "</h3><ol class=\"gz-ozet-yol\">";
-  r.forEach((id) => {
-    const f = gzDurakFotolari(id), t0 = o.istasyon[id];
-    h += "<li><div class=\"gz-ozet-sat\"><b>" + esc(noktaAdi(id)) + "</b></div>" + (t0 ? "<p>" + L(t0) + "</p>" : "") +
-      (f.length ? '<div class="gz-ozet-fot">' + f.map((k) => '<img data-foto="' + esc(k) + '" src="' + kucukler[k] + '" alt="">').join("") + "</div>" : "") + "</li>";
+  const S = [];
+  S.push('<div class="gz-sl sl-kapak">' + res("h1", "sl-bg") + '<div class="sl-ic"><p class="sl-ust">' + L(o.ust) + "</p><h3>" + L(o.kapak) + "</h3><h2>" + L(o.baslik) + '</h2><div class="gz-damga">' + L(o.damga) + "</div><p class=\"sl-alt\">" + L(o.alt) + "</p><p class=\"sl-kim\">" + L(o.dedektif) + ": <b>" + esc(durum.ad || "") + "</b> · " + esc(tarih) + "</p></div></div>");
+  S.push('<div class="gz-sl sl-ozet">' + res("h8", "sl-bg") + '<div class="sl-ic"><h3>' + L(o.ozet_baslik) + "</h3>" + (o.giris[dl] || []).map((x) => "<p>" + esc(x) + "</p>").join("") +
+    '<div class="sl-sayi"><div><b>' + r.length + "</b><small>" + esc(sy[0]) + "</small></div><div><b>" + alinan + "</b><small>" + esc(sy[1]) + "</small></div><div><b>" + sureYaz(durum.final - durum.baslangic) + "</b><small>" + esc(sy[2]) + "</small></div></div></div></div>");
+  r.forEach((id, i) => {
+    const f = gzDurakFotolari(id).slice(0, 3), t0 = o.istasyon[id];
+    const pol = f.length ? f.map((k, n) => '<figure class="sl-pol p' + n + '"><img alt="" src="' + (buyuk[k] || kucukler[k]) + '"></figure>').join("") :
+      '<figure class="sl-pol p0 arsiv">' + res(o.yedek[id] || "h3") + "</figure>";
+    S.push('<div class="gz-sl sl-bolum"><div class="sl-fotolar n' + Math.max(1, f.length) + '">' + pol + '</div><div class="sl-metin"><p class="sl-no">' + L(o.bolum) + " " + (i + 1) + " / " + r.length + "</p><h3>" + esc(noktaAdi(id)) + "</h3>" + (t0 ? "<p>" + L(t0) + "</p>" : "") + "</div></div>");
   });
-  h += "</ol>";
-  h += '<div class="gz-ozet-sayfa"><h3>' + L(o.delil) + '</h3><div class="gz-ozet-delil">' + r.filter(artefaktVar).map((id) => { const n = VERI.istasyonlar[id]; return "<span>" + (n.artefakt_gorsel ? artResim(n.artefakt_gorsel, "", "") : "") + "<small>" + esc(TL(n.artefakt)) + "</small></span>"; }).join("") + "</div></div>";
-  h += '<div class="gz-ozet-sayfa"><h3>' + L(o.basin) + '</h3><div class="gz-ozet-gaz">' + o.gazete.map((g) => "<figure>" + res(g[0]) + "<figcaption>" + esc(g[1][dl]) + "</figcaption></figure>").join("") + "</div>" +
-    "<h3>" + L(o.dosya_foto) + '</h3><div class="gz-ozet-fot gz-ozet-dfot">' + o.dosya_fotolar.map((id) => res(id)).join("") + "</div></div>";
-  const fot = gzTumFotolar();
-  if (fot.length) h += '<div class="gz-ozet-sayfa"><h3>' + L(o.foto) + '</h3><div class="gz-ozet-fot gz-ozet-dfot">' + fot.map((k) => '<img data-foto="' + esc(k) + '" src="' + kucukler[k] + '" alt="">').join("") + "</div></div>";
-  h += '<div class="gz-ozet-sayfa gz-ozet-son"><h3>' + L(o.karar) + "</h3>" + (o.karar_metin[dl] || []).map((x) => '<p class="gz-ozet-not">“' + esc(x) + "”</p>").join("") +
-    '<p class="soluk gz-ortala">' + L(o.kapanis) + '</p><p class="gz-ozet-imza">' + L(o.imza) + '</p><button type="button" class="btn ikincil gz-ozet-btn" id="gzOzetBtn">' + L(o.yazdir) + "</button></div></section>";
-  return h;
+  S.push('<div class="gz-sl sl-delil"><div class="sl-ic"><h3>' + L(o.delil) + '</h3><div class="sl-delil">' + r.filter(artefaktVar).map((id) => { const n = VERI.istasyonlar[id]; return "<span>" + (n.artefakt_gorsel ? artResim(n.artefakt_gorsel, "", "") : "") + "<small>" + esc(TL(n.artefakt)) + "</small></span>"; }).join("") + "</div></div></div>");
+  S.push('<div class="gz-sl sl-basin"><div class="sl-ic"><h3>' + L(o.basin) + '</h3><div class="sl-gaz">' + o.gazete.map((g, n) => '<figure class="g' + n + '">' + res(g[0]) + "<figcaption>" + esc(g[1][dl]) + "</figcaption></figure>").join("") + "</div></div></div>");
+  S.push('<div class="gz-sl sl-gelecek"><div class="sl-ic"><h3>' + L(o.gelecek) + '</h3><div class="sl-kol">' + o.dosya_fotolar.map((id, n) => '<figure class="k' + (n % 4) + '">' + res(id) + "</figure>").join("") + "</div></div></div>");
+  S.push('<div class="gz-sl sl-son">' + res("h12", "sl-bg") + '<div class="sl-ic"><h3>' + L(o.karar) + "</h3>" + (o.karar_metin[dl] || []).map((x) => '<p class="sl-alinti">“' + esc(x) + "”</p>").join("") + '<div class="gz-damga">' + L(o.damga) + '</div><p class="sl-alt">' + L(o.sonsoz) + '</p><p class="sl-imza">' + L(o.imza) + "</p></div></div>");
+  const d = document.createElement("div");
+  d.className = "gz-deck" + (mod === "pdf" ? " yazdir" : "");
+  d.innerHTML = '<div class="gz-deck-sahne">' + S.join("") + '</div><div class="gz-deck-bar"><button type="button" id="dkOnce" aria-label="‹">‹</button><span id="dkSay"></span><button type="button" id="dkSonra" aria-label="›">›</button><button type="button" id="dkOto">' + L(o.oto) + '</button>' + (mod === "pdf" ? '<button type="button" id="dkYaz">PDF</button>' : "") + '<button type="button" id="dkKapat">' + L(o.kapat) + "</button></div>";
+  document.body.appendChild(d);
+  const sl = [...d.querySelectorAll(".gz-sl")]; let k = 0, oto = null;
+  const goster = () => { sl.forEach((x, n) => x.classList.toggle("on", n === k)); $("dkSay").textContent = (k + 1) + " / " + sl.length; };
+  const git = (n) => { k = Math.max(0, Math.min(sl.length - 1, n)); goster(); };
+  const kapat = () => { clearInterval(oto); d.remove(); document.body.classList.remove("gz-deck-acik"); };
+  document.body.classList.add("gz-deck-acik");
+  goster();
+  $("dkOnce").onclick = () => git(k - 1); $("dkSonra").onclick = () => git(k + 1); $("dkKapat").onclick = kapat;
+  $("dkOto").onclick = () => { if (oto) { clearInterval(oto); oto = null; $("dkOto").classList.remove("acik"); } else { $("dkOto").classList.add("acik"); oto = setInterval(() => { if (k >= sl.length - 1) { clearInterval(oto); oto = null; $("dkOto").classList.remove("acik"); } else git(k + 1); }, 6500); } };
+  d.querySelector(".gz-deck-sahne").addEventListener("click", (e) => { const r2 = e.currentTarget.getBoundingClientRect(); git(e.clientX < r2.left + r2.width * 0.3 ? k - 1 : k + 1); });
+  document.addEventListener("keydown", function ok(e) { if (!document.body.contains(d)) { document.removeEventListener("keydown", ok); return; } if (e.key === "ArrowRight" || e.key === " ") git(k + 1); else if (e.key === "ArrowLeft") git(k - 1); else if (e.key === "Escape") kapat(); });
+  let x0 = null; d.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  d.addEventListener("touchend", (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) git(dx < 0 ? k + 1 : k - 1); });
+  const hazir = () => Promise.all([...d.querySelectorAll("img")].map((im) => (im.complete && im.naturalWidth) ? 1 : new Promise((ok) => { im.addEventListener("load", ok); im.addEventListener("error", ok); setTimeout(ok, 8000); })));
+  if (mod === "pdf") $("dkYaz").onclick = async () => { await hazir(); window.print(); };
+  if (mod === "pdf") { await hazir(); window.print(); }
+  return d;
 }
 function gzBitisCiz() {
   const s = $("bitis"), r = rota(), fe = VERI.final_ekran || {};
@@ -587,7 +609,8 @@ function gzBitisCiz() {
   $("kartBtn").onclick = hatiraKarti;
   if ($("gzFotoBtn")) $("gzFotoBtn").onclick = gzFotoKaydet;
   if ($("gzGazeteBtn")) $("gzGazeteBtn").onclick = gzGazeteAc;
-  if ($("gzOzetBtn")) $("gzOzetBtn").onclick = () => window.print();
+  if ($("gzSunumBtn")) $("gzSunumBtn").onclick = () => gzSunumAc("sun");
+  if ($("gzPdfBtn")) $("gzPdfBtn").onclick = () => gzSunumAc("pdf");
   $("degistirBtn").onclick = takimDegistir;
   const g = gzKayit();
   if (!g.ekran) { g.ekran = Date.now(); durumYaz(); if (!VERI.final_gorev) gzEkranaBak(); }
