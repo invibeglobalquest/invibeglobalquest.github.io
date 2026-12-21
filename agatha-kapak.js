@@ -1,8 +1,8 @@
 // Kapak: kapalı modda ana sayfa «Agatha'nın sırrı» + kod alanı. Doğru kod deneme/ oyununu açar (kod yalnız bu cihazda doğrulanır).
 "use strict";
 const AG_METIN = {
-  tr: { ust: "Dosya 411", baslik: "Agatha'nın Sırrı", not: "Bir mesaj seni bekliyor. Açmak için doğduğun günü yaz.", ph: "gg.aa.yyyy", btn: "Aç", hata: "Olmadı. Doğduğun günü rakamlarla yaz: gg.aa.yyyy", bekle: "Kontrol ediliyor…", alt: "Binbirdirek" },
-  ru: { ust: "Дело 411", baslik: "Тайна Агаты", not: "Тебя ждёт послание. Чтобы открыть его, введи дату своего рождения.", ph: "дд.мм.гггг", btn: "Открыть", hata: "Не получилось. Введи дату рождения цифрами: дд.мм.гггг", bekle: "Проверяю…", alt: "Binbirdirek" },
+  tr: { ust: "Dosya 411", baslik: "Agatha'nın Sırrı", not: "Bir mesaj seni bekliyor. Açmak için doğduğun günü yaz.", ph: "gg.aa.yyyy", btn: "Aç", hata: "Olmadı. Doğduğun günü rakamlarla yaz: gg.aa.yyyy", bekle: "Kontrol ediliyor…", alt: "Binbirdirek", izle: "Başlamadan önce izle", atla: "Geç", tekrar: "Fragmanı tekrar izle" },
+  ru: { ust: "Дело 411", baslik: "Тайна Агаты", not: "Тебя ждёт послание. Чтобы открыть его, введи дату своего рождения.", ph: "дд.мм.гггг", btn: "Открыть", hata: "Не получилось. Введи дату рождения цифрами: дд.мм.гггг", bekle: "Проверяю…", alt: "Binbirdirek" , izle: "Смотреть перед началом", atla: "Пропустить", tekrar: "Смотреть трейлер ещё раз" },
 };
 const AG_SIL = '<svg viewBox="0 0 200 240" role="img" aria-label="Agatha"><defs><linearGradient id="agG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd48f"/><stop offset="1" stop-color="#8f6f33"/></linearGradient>' +
   '<radialGradient id="agR" cx="50%" cy="46%" r="55%"><stop offset="0" stop-color="#3a2850"/><stop offset="1" stop-color="#16121f"/></radialGradient><clipPath id="agC"><ellipse cx="100" cy="120" rx="86" ry="110"/></clipPath></defs>' +
@@ -21,14 +21,29 @@ async function agKodDogruMu(kod) {
   const k = await crypto.subtle.importKey("raw", bits, "AES-GCM", false, ["decrypt"]);
   try { await crypto.subtle.decrypt({ name: "AES-GCM", iv: agB64(zarf.n) }, k, agB64(zarf.c)); return true; } catch (e) { return false; }
 }
+// fragman: ilk açılışta oynar; bitince (ya da geçilince) kod ekranı açılır
+function agFragman(s, yenidenCiz, L) {
+  s.innerHTML = '<div class="ag-sayfa ag-fr"><div class="dil ag-dil" id="dilKutu"></div><p class="ag-ust">' + L.ust + '</p>' +
+    '<div class="ag-vkutu"><video id="agV" playsinline preload="metadata" poster="medya/agatha.webp" src="medya/fragman-' + (DIL === "ru" ? "ru" : "tr") + '.mp4"></video>' +
+    '<button type="button" class="ag-oynat" id="agOynat" aria-label="' + L.izle + '"><span>▶</span><small>' + L.izle + '</small></button></div>' +
+    '<button type="button" class="ag-atla" id="agAtla">' + L.atla + "</button></div>";
+  dilDugmeleri($("dilKutu"), yenidenCiz);
+  const v = $("agV"), bitir = () => { try { localStorage.setItem("agFr", "1"); } catch (e) {} window.__agAtla = true; yenidenCiz(); };
+  $("agOynat").onclick = () => { $("agOynat").style.display = "none"; v.play().catch(() => { $("agOynat").style.display = ""; }); };
+  v.onended = bitir; $("agAtla").onclick = bitir;
+}
 function agathaKapak(s, yenidenCiz, eskiIcerik) {
   const L = AG_METIN[DIL] || AG_METIN.tr;
+  let izlendi = !!window.__agAtla; try { izlendi = izlendi || localStorage.getItem("agFr") === "1"; } catch (e) {}
+  if (!izlendi) return agFragman(s, yenidenCiz, L);
   s.innerHTML = '<div class="ag-sayfa"><div class="dil ag-dil" id="dilKutu"></div>' +
     '<div class="ag-kamera"><img class="ag-foto" src="medya/agatha.webp" width="480" height="600" alt="Agatha"></div><p class="ag-ust">' + L.ust + '</p><h1 class="ag-baslik">' + L.baslik + '</h1><p class="ag-not">' + L.not + "</p>" +
     '<form class="ag-form" id="agForm" autocomplete="off"><input id="agKod" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + L.ph + '" aria-label="' + L.ph + '">' +
     '<button type="submit" id="agBtn">' + L.btn + '</button><p class="ag-hata" id="agHata" role="alert"></p></form>' +
+    '<button type="button" class="ag-tekrar" id="agTekrar">' + L.tekrar + "</button>" +
     '<details class="ag-alt"><summary>' + L.alt + "</summary>" + eskiIcerik + "</details></div>";
   dilDugmeleri($("dilKutu"), yenidenCiz);
+  $("agTekrar").onclick = () => { window.__agAtla = false; try { localStorage.removeItem("agFr"); } catch (e) {} yenidenCiz(); };
   $("agForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const kod = agKod($("agKod").value), hata = $("agHata"), btn = $("agBtn");

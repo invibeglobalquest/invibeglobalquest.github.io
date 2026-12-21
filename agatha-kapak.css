@@ -25,3 +25,10 @@
 .ag-kamera { width: min(52vw, 220px); }
 .ag-foto { width: 100%; height: auto; display: block; border-radius: 50% / 42%; border: 3px solid #c9a35a; box-shadow: 0 0 0 5px #1a1305, 0 0 0 7px #8a6b2b, 0 10px 30px rgba(0,0,0,.5); object-fit: cover; aspect-ratio: 4 / 5; filter: sepia(.25) contrast(1.05); }
 html:has(.ag-sayfa), body:has(.ag-sayfa) { background: #120d1c; }
+.ag-vkutu { position: relative; width: min(82vw, calc(66vh * .5625)); aspect-ratio: 9 / 16; margin: 10px 0; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 0 0 2px #8a6b2b, 0 14px 40px rgba(0,0,0,.6); }
+.ag-vkutu video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ag-oynat { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border: 0; background: rgba(8,5,4,.55); color: #f4e7c6; cursor: pointer; }
+.ag-oynat span { width: 74px; height: 74px; border-radius: 50%; border: 2px solid #c9a35a; display: flex; align-items: center; justify-content: center; font-size: 30px; padding-left: 5px; color: #c9a35a; }
+.ag-oynat small { font: 600 15px/1.3 "Nunito", system-ui, sans-serif; letter-spacing: .04em; }
+.ag-atla { margin-top: 8px; background: none; border: 0; color: #8d7f62; font: 600 14px/1 "Nunito", system-ui, sans-serif; padding: 10px; cursor: pointer; }
+.ag-tekrar { background: none; border: 0; color: #8d7f62; font: 600 13px/1 "Nunito", system-ui, sans-serif; padding: 12px; cursor: pointer; text-decoration: underline; }
