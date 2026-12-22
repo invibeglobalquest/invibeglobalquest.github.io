@@ -175,7 +175,7 @@ function kapaliCiz() {
   h += markaAlt();
   if (typeof agathaKapak === "function") {   // ana sayfa: Agatha'nın sırrı; eski kapalı kart «Binbirdirek» altında küçük durur
     agathaKapak(s, kapaliCiz, h.slice(h.indexOf('<div class="kart kapali-kart">')));
-    document.title = (DIL === "ru" ? "Тайна Агаты" : "Agatha'nın Sırrı");
+    document.title = (DIL === "ru" ? "Городские квесты" : "Şehir Oyunları") + " · Invibe Global";
     return;
   }
   s.innerHTML = h;
