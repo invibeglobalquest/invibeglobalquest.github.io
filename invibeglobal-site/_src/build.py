@@ -767,21 +767,22 @@ def company():
         c = json.loads(rd('legal.json'))
     except OSError:
         c = {}
-    return {k: str(c.get(k, '')).strip() for k in ('unvan', 'vergi_dairesi', 'vergi_no', 'mersis')}
+    return {k: str(c.get(k, '')).strip() for k in ('unvan', 'isletme', 'vergi_dairesi', 'vergi_no', 'mersis', 'esnaf_sicil', 'oda')}
 
 
 def kunye(lang):
     """footer line with the legal entity data that has been filled in (empty string when none)"""
     c, L = company(), legal.LABELS[lang]
-    parts = [('unvan', c['unvan']), ('vd', c['vergi_dairesi']), ('vn', c['vergi_no']), ('mersis', c['mersis'])]
+    parts = [('unvan', c['unvan']), ('vd', c['vergi_dairesi']), ('vn', c['vergi_no']), ('mersis', c['mersis']), ('esnaf', c['esnaf_sicil'])]
     parts = ['%s: %s' % (L[k], esc(v)) for k, v in parts if v]
     return '<br>' + ' · '.join(parts) if parts else ''
 
 
 def controller_line(lang):
     c, L = company(), legal.LABELS[lang]
-    parts = [('unvan', c['unvan']), ('vd', c['vergi_dairesi']), ('vn', c['vergi_no']), ('mersis', c['mersis'])]
-    return ', '.join('%s: %s' % (L[k], v) for k, v in parts if v)
+    parts = [('unvan', c['unvan']), ('isletme', c['isletme']), ('vd', c['vergi_dairesi']), ('vn', c['vergi_no']), ('mersis', c['mersis']),
+             ('esnaf', c['esnaf_sicil']), ('oda', c['oda'])]
+    return '; '.join('%s: %s' % (L[k], v) for k, v in parts if v)
 
 
 def build_legal(lang):

@@ -5,9 +5,9 @@ of the page and the footer, so nothing invented is ever published. Fill the file
 Body items: a str is a paragraph, a list is a bullet list. '{CONTROLLER}' is replaced by the company line.
 """
 LABELS = {
-    'tr': {'unvan': 'Ticari unvan', 'vd': 'Vergi dairesi', 'vn': 'Vergi no', 'mersis': 'MERSİS no'},
-    'en': {'unvan': 'Company name', 'vd': 'Tax office', 'vn': 'Tax no.', 'mersis': 'MERSIS no.'},
-    'ru': {'unvan': 'Наименование', 'vd': 'Налоговый орган', 'vn': 'Налоговый номер', 'mersis': 'MERSIS №'},
+    'tr': {'unvan': 'Ticari unvan', 'vd': 'Vergi dairesi', 'vn': 'Vergi no', 'mersis': 'MERSİS no', 'isletme': 'İşletme adı', 'esnaf': 'Esnaf ve Sanatkâr Sicil No', 'oda': 'Oda'},
+    'en': {'unvan': 'Company name', 'vd': 'Tax office', 'vn': 'Tax no.', 'mersis': 'MERSIS no.', 'isletme': 'Trade name', 'esnaf': 'Tradesmen register no.', 'oda': 'Chamber'},
+    'ru': {'unvan': 'Наименование', 'vd': 'Налоговый орган', 'vn': 'Налоговый номер', 'mersis': 'MERSIS №', 'isletme': 'Название предприятия', 'esnaf': 'Esnaf реестр №', 'oda': 'Палата'},
 }
 ADDRESS = 'Küçükbakkalköy Mah. Kayışdağı Cad. Allianz Plaza No: 1/108, Ataşehir / İstanbul'
 EMAIL = 'i@invibeglobal.ru'
