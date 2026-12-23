@@ -7,7 +7,7 @@ Body items: a str is a paragraph, a list is a bullet list. '{CONTROLLER}' is rep
 LABELS = {
     'tr': {'unvan': 'Ticari unvan', 'vd': 'Vergi dairesi', 'vn': 'Vergi no', 'mersis': 'MERSİS no'},
     'en': {'unvan': 'Company name', 'vd': 'Tax office', 'vn': 'Tax no.', 'mersis': 'MERSIS no.'},
-    'ru': {'unvan': 'Наименование', 'vd': 'Налоговый орган', 'vn': 'ИНН / налоговый №', 'mersis': 'MERSIS №'},
+    'ru': {'unvan': 'Наименование', 'vd': 'Налоговый орган', 'vn': 'Налоговый номер', 'mersis': 'MERSIS №'},
 }
 ADDRESS = 'Küçükbakkalköy Mah. Kayışdağı Cad. Allianz Plaza No: 1/108, Ataşehir / İstanbul'
 EMAIL = 'i@invibeglobal.ru'
