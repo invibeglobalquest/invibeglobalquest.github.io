@@ -170,7 +170,9 @@
   "fq8a": "We have non-disclosure agreements (NDAs) with many of the brands we work with, so we cannot name their private events publicly. Your brand is named only with your approval, and reference details are shared on request.",
   "fq9q": "What is Invibe Quest, and can it be added to a program?",
   "fq9a": "Invibe Quest is InvibeGlobal's own city-quest brand. Teams explore the city on their phones through a story, a map and tasks, while the organizer panel shows live scores. It can be added to team building and incentive programs and adapts to any city.",
-  "sv_al": "Areas of expertise"
+  "sv_al": "Areas of expertise",
+  "m_priv_l": "Privacy and KVKK notice",
+  "ft_pv": "Privacy and KVKK"
  },
  "ru": {
   "he": "MICE · Встречи, инсентив-туры, конференции, события",
@@ -343,7 +345,9 @@
   "fq8a": "С многими нашими клиентами подписаны соглашения о неразглашении (NDA), поэтому названия их закрытых мероприятий мы публично не раскрываем. Имя вашего бренда упоминается только с вашего согласия, а подробности по референсам предоставляются по запросу.",
   "fq9q": "Что такое Invibe Quest и можно ли добавить его в программу?",
   "fq9a": "Invibe Quest — собственный бренд городских квестов InvibeGlobal. Команды исследуют город с телефона по истории, карте и заданиям, а панель организатора показывает баллы в реальном времени. Квест можно добавить в тимбилдинг и инсентив-программы, он адаптируется под любой город.",
-  "sv_al": "Наши направления"
+  "sv_al": "Наши направления",
+  "m_priv_l": "Политика конфиденциальности",
+  "ft_pv": "Конфиденциальность"
  },
  "alt": {
   "p1": {

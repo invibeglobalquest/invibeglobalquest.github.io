@@ -175,8 +175,8 @@
 /tr/contact/ /#contact 301
 /tr/gallery /#gallery 301
 /tr/gallery/ /#gallery 301
-/tr/privacy / 301
-/tr/privacy/ / 301
+/tr/privacy /gizlilik/ 301
+/tr/privacy/ /gizlilik/ 301
 /tr/russian /ru/ 301
 /tr/russian/ /ru/ 301
 /tr/services /hizmetler/ 301
@@ -189,7 +189,7 @@
 /tr/services/transfer/ /hizmetler/ 301
 /tr/services/video-production /hizmetler/video-produksiyon/ 301
 /tr/services/video-production/ /hizmetler/video-produksiyon/ 301
-/tr/terms / 301
-/tr/terms/ / 301
+/tr/terms /gizlilik/ 301
+/tr/terms/ /gizlilik/ 301
 /we-are-a-creative-agency-located-in-istanbul / 301
 /we-are-a-creative-agency-located-in-istanbul/ / 301

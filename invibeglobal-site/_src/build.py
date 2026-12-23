@@ -41,6 +41,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import faq  # noqa: E402
 import mdlite  # noqa: E402
+import legal  # noqa: E402
 import services  # noqa: E402
 import turkeymap  # noqa: E402
 
@@ -190,6 +191,11 @@ def post_path(p):
 def hub_path(lang):
     """overview of all services: /hizmetler/, /en/services/, /ru/services/"""
     return '/hizmetler/' if lang == 'tr' else '/%s/services/' % lang
+
+
+def legal_path(lang):
+    """privacy / KVKK notice: /gizlilik/, /en/privacy/, /ru/privacy/"""
+    return '/gizlilik/' if lang == 'tr' else '/%s/privacy/' % lang
 
 
 def service_path(lang, key):
@@ -484,7 +490,7 @@ def finish(text, pg):
         '{{LANG}}': lang, '{{SITE}}': SITE, '{{HOME}}': home_prefix, '{{BLOG}}': rel(p, blog_path(lang)), '{{BLOGCUR}}': blog_cur,
         '{{NAVCLS}}': '' if pg['kind'] == 'home' else ' solid keep', '{{HEADCOMMON}}': head_common(pg), '{{SCRIPTS}}': scripts(pg),
         '{{LANGLINKS}}': langlinks(lang, {l: rel(p, pg['links'][l]) for l in LANGS}), '{{ALTERNATES}}': alt, '{{OGLOCALE}}': og,
-        '{{FORMAPI}}': rd('form_api.txt').strip(), '{{URL}}': url(p), '{{SVCHUB}}': rel(p, hub_path(lang)),
+        '{{FORMAPI}}': rd('form_api.txt').strip(), '{{PRIVACY}}': rel(p, legal_path(lang)), '{{KUNYE}}': kunye(lang), '{{URL}}': url(p), '{{SVCHUB}}': rel(p, hub_path(lang)),
         '{{SVCLINKS}}': ''.join('<a href="%s">%s</a>' % (rel(p, service_path(lang, k)), esc(svc_name(lang, k))) for k in services.ORDER),
     }
     for i, k in enumerate(services.ORDER, 1):   # {{SV1}}..{{SV6}}: links of the home page service cards
@@ -756,6 +762,58 @@ def qlink(h):
     return h.replace('Invibe Quest', '<a class="ext" href="https://questinvibe.com" target="_blank" rel="noopener">Invibe Quest</a>', 1)
 
 
+def company():
+    try:
+        c = json.loads(rd('legal.json'))
+    except OSError:
+        c = {}
+    return {k: str(c.get(k, '')).strip() for k in ('unvan', 'vergi_dairesi', 'vergi_no', 'mersis')}
+
+
+def kunye(lang):
+    """footer line with the legal entity data that has been filled in (empty string when none)"""
+    c, L = company(), legal.LABELS[lang]
+    parts = [('unvan', c['unvan']), ('vd', c['vergi_dairesi']), ('vn', c['vergi_no']), ('mersis', c['mersis'])]
+    parts = ['%s: %s' % (L[k], esc(v)) for k, v in parts if v]
+    return '<br>' + ' · '.join(parts) if parts else ''
+
+
+def controller_line(lang):
+    c, L = company(), legal.LABELS[lang]
+    parts = [('unvan', c['unvan']), ('vd', c['vergi_dairesi']), ('vn', c['vergi_no']), ('mersis', c['mersis'])]
+    return ', '.join('%s: %s' % (L[k], v) for k, v in parts if v)
+
+
+def build_legal(lang):
+    t = legal.TEXT[lang]
+    path = legal_path(lang)
+    pg = dict(kind='legal', lang=lang, path=path, links={l: legal_path(l) for l in LANGS}, hreflang={l: legal_path(l) for l in LANGS})
+    crumbs = [(ui(lang, 'home'), home_path(lang)), (t['crumb'], None)]
+    title = t['seo'] + ' | InvibeGlobal'
+    body = []
+    for h, items in t['body']:
+        body.append('<h2>%s</h2>' % esc(h))
+        for it in items:
+            if isinstance(it, list):
+                body.append('<ul>%s</ul>' % ''.join('<li>%s</li>' % esc(x) for x in it))
+            elif it == '{CONTROLLER}':
+                line = controller_line(lang)
+                if line:
+                    body.append('<p>%s</p>' % esc(line))
+            else:
+                body.append('<p>%s</p>' % esc(it))
+        # a list of bullets directly given as an item of a one-item section ([[...]]) is handled above
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebPage', '@id': url(path) + '#page', 'name': t['h1'], 'url': url(path), 'description': t['desc'], 'inLanguage': lang,
+         'isPartOf': {'@id': SITE + '#org'}}, org_node(), breadcrumb_ld(lang, crumbs, path)]}
+    pg['reps'] = {
+        '{{TITLE}}': esc(title), '{{DESC}}': esc(t['desc']), '{{LDJSON}}': jdump(ld), '{{ROBOTS}}': 'index, follow',
+        '{{OGIMG}}': SITE + 'img/og.jpg', '{{CRUMBS}}': crumbs_html(lang, crumbs, path), '{{EYEBROW}}': esc(t['crumb']),
+        '{{H1}}': esc(t['h1']), '{{LEAD}}': esc(t['lead']), '{{BODY}}': '\n'.join(body), '{{UPDATED}}': esc(t['updated']),
+    }
+    write(out_file(path), finish(rd('legal', 'page.html'), pg))
+
+
 def org_node():
     return {'@type': 'Organization', '@id': SITE + '#org', 'name': 'InvibeGlobal', 'url': SITE,
             'logo': {'@type': 'ImageObject', 'url': SITE + 'logos/icon-192.png'}}
@@ -894,6 +952,9 @@ def build_sitemap(posts):
         alts = {l: service_path(l, k) for l in LANGS}
         for l in LANGS:
             entry(alts[l], alts, '0.8', 'monthly')
+    lg = {l: legal_path(l) for l in LANGS}
+    for l in LANGS:
+        entry(lg[l], lg, '0.3', 'yearly')
     idx = {l: blog_path(l) for l in LANGS if any(p['lang'] == l for p in posts)}
     for l, pth in idx.items():
         entry(pth, idx, '0.8', 'weekly', max(p['date'] for p in posts if p['lang'] == l).isoformat())
@@ -906,7 +967,7 @@ def build_sitemap(posts):
 OLD_PAGES = {'tr/about': '/#about', 'tr/gallery': '/#gallery', 'tr/contact': '/#contact', 'tr/services': hub_path('tr'),
              'tr/services/corporate-events': service_path('tr', 'corporate'), 'tr/services/exclusive-events': service_path('tr', 'private'),
              'tr/services/transfer': hub_path('tr'), 'tr/services/video-production': service_path('tr', 'video'),
-             'tr/russian': '/ru/', 'tr/privacy': '/', 'tr/terms': '/'}
+             'tr/russian': '/ru/', 'tr/privacy': legal_path('tr'), 'tr/terms': legal_path('tr')}
 
 
 def build_redirects(posts):
@@ -957,7 +1018,7 @@ def build_redirects(posts):
 
 # ------------------------------------------------------------------ main
 def main():
-    for d in ('blog', 'en', 'ru', 'tr', 'hizmetler'):
+    for d in ('blog', 'en', 'ru', 'tr', 'hizmetler', 'gizlilik'):
         shutil.rmtree(os.path.join(OUT, d), ignore_errors=True)
     FILEVER.update(prepare_assets())
     posts = load_posts()
@@ -966,6 +1027,7 @@ def main():
     for l in LANGS:
         build_home(l, posts)
         build_hub(l)
+        build_legal(l)
         for k in services.ORDER:
             build_service(l, k, posts)
         build_blog_index(l, posts)

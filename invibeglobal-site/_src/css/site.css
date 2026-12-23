@@ -554,3 +554,7 @@ footer{background:#000;color:#9a98a1;font-size:15px}
  .js .rv{opacity:1;transform:none;transition:none}
  *{transition-duration:.01ms!important}
 }
+.priv a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.priv a:hover{color:var(--gold)}
+.fbot .pvl{margin-left:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;opacity:.85}
+.fbot .pvl:hover{opacity:1}

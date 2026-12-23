@@ -220,6 +220,33 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.invibeglobal.com/gizlilik/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/gizlilik/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/privacy/"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/gizlilik/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/privacy/"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/ru/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/gizlilik/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/privacy/"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://www.invibeglobal.com/blog/</loc>
     <lastmod>2026-07-20</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/blog/"/>
