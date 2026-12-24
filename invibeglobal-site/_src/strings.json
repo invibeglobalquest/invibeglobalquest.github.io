@@ -142,7 +142,7 @@
   "p_date": "e.g. May 2027",
   "p_msg": "Type of event, your goals and expectations…",
   "n6": "Blog",
-  "hl1": "Basilica Cistern",
+  "hl1": "Historic underground venue",
   "bn0": "At a glance",
   "bn_t": "<em>InvibeGlobal</em> in numbers.",
   "bn_pre": "within",
@@ -317,7 +317,7 @@
   "p_date": "напр., май 2027",
   "p_msg": "Тип мероприятия, цели и ожидания…",
   "n6": "Блог",
-  "hl1": "Цистерна Базилика",
+  "hl1": "Исторический подземный зал",
   "bn0": "Коротко о нас",
   "bn_t": "<em>InvibeGlobal</em> в цифрах.",
   "bn_pre": "в течение",
@@ -396,9 +396,9 @@
    "ru": "Корпоративное мероприятие на яхте"
   },
   "s4": {
-   "tr": "Yerebatan Sarnıcı'nda sema gösterisi",
-   "en": "Whirling dervish performance in the Basilica Cistern",
-   "ru": "Выступление дервишей в Цистерне Базилика"
+   "tr": "Tarihî bir yeraltı mekânında sema gösterisi",
+   "en": "Whirling dervish performance in a historic underground venue",
+   "ru": "Выступление дервишей в историческом подземном зале"
   },
   "s5": {
    "tr": "Sahnede canlı grup ve LED ekran",
@@ -451,14 +451,14 @@
    "ru": "Участники шоколадного мастер-класса"
   },
   "g9": {
-   "tr": "Yerebatan Sarnıcı'nda gösteri izleyen konuklar",
-   "en": "Guests watching a performance in the Basilica Cistern",
-   "ru": "Гости на выступлении в Цистерне Базилика"
+   "tr": "Tarihî yeraltı mekânında gösteri izleyen konuklar",
+   "en": "Guests watching a performance in a historic underground venue",
+   "ru": "Гости на выступлении в историческом подземном зале"
   },
   "g10": {
-   "tr": "Yerebatan Sarnıcı'nda sema",
-   "en": "Whirling dervish in the Basilica Cistern",
-   "ru": "Танец дервиша в Цистерне Базилика"
+   "tr": "Tarihî yeraltı mekânında sema",
+   "en": "Whirling dervish in a historic underground venue",
+   "ru": "Танец дервиша в историческом подземном зале"
   },
   "gr": {
    "tr": "Grup programı",
@@ -471,9 +471,29 @@
    "ru": "Кадры из игры Invibe Quest"
   },
   "hs1": {
-   "tr": "Yerebatan Sarnıcı'nda konuklara sema yapan semazen, arkadan görünüm",
-   "en": "A whirling dervish seen from behind, performing for guests in the Basilica Cistern, Istanbul",
-   "ru": "Дервиш, исполняющий сема перед гостями в цистерне Базилика в Стамбуле, вид со спины"
+   "tr": "Tarihî bir yeraltı mekânında konuklara sema yapan semazen, arkadan görünüm",
+   "en": "A whirling dervish seen from behind, performing for guests in a historic underground venue in Istanbul",
+   "ru": "Дервиш, исполняющий сема перед гостями в историческом подземном зале в Стамбуле, вид со спины"
+  },
+  "g11": {
+   "tr": "Meşalelerle aydınlatılmış kırmızı tünelde ilerleyen ekip",
+   "en": "A team walking through a torch-lit red tunnel",
+   "ru": "Команда идёт по красному тоннелю, освещённому факелами"
+  },
+  "g12": {
+   "tr": "Kibrit çöpleriyle kurulmuş bulmaca ve oyun masası",
+   "en": "A puzzle table with a matchstick riddle and wooden blocks",
+   "ru": "Игровой стол с головоломкой из спичек и деревянными блоками"
+  },
+  "g13": {
+   "tr": "Obeliskin önünde ipucu arayan ekip",
+   "en": "A team looking for clues in front of an obelisk",
+   "ru": "Команда ищет подсказки у обелиска"
+  },
+  "g14": {
+   "tr": "Oyun finalindeki hazine sandığı",
+   "en": "The treasure chest at the finale of the game",
+   "ru": "Сундук с сокровищами в финале игры"
   }
  },
  "meta": {
