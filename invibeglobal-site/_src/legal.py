@@ -19,7 +19,7 @@ TEXT = {
   'desc': 'InvibeGlobal web sitesi ve iletişim formu için gizlilik politikası ve 6698 sayılı KVKK kapsamında aydınlatma metni.',
   'h1': 'Gizlilik ve KVKK aydınlatma metni',
   'lead': 'İletişim formunu kullandığınızda kişisel verilerinizin nasıl işlendiğini ve haklarınızı burada bulabilirsiniz.',
-  'updated': 'Son güncelleme: 23 Aralık 2026',
+  'updated': 'Son güncelleme: 24 Aralık 2026',
   'body': [
    ('1. Veri sorumlusu', [
      '6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca veri sorumlusu InvibeGlobal\'dır.',
@@ -43,7 +43,7 @@ TEXT = {
    ('5. Saklama süresi', [
      'Talep ve yazışmalarınız, amaç için gerekli olduğu süre ve yasal saklama yükümlülüklerimiz boyunca saklanır; süre sonunda silinir, yok edilir veya anonim hale getirilir.']),
    ('6. Çerezler ve benzeri teknolojiler', [
-     'Sitemiz reklam veya takip amaçlı çerez kullanmaz. Dil tercihiniz yalnızca tarayıcınızın yerel depolamasında saklanır ve sunucuya gönderilmez. Barındırma altyapısı güvenlik ve performans için zorunlu teknik kayıtlar tutabilir.']),
+     'Sitemiz reklam veya takip amaçlı çerez kullanmaz. Dil tercihiniz yalnızca tarayıcınızın yerel depolamasında saklanır ve sunucuya gönderilmez. Barındırma altyapısı güvenlik ve performans için zorunlu teknik kayıtlar tutabilir. Ayrıca Cloudflare Web Analytics ile sayfa görüntüleme, performans, ülke ve tarayıcı türü gibi toplu ziyaret istatistikleri ölçülür; Cloudflare\'in belgelerine göre bu ölçüm çerez veya tarayıcı depolaması kullanmaz ve ziyaretçiyi siteler arasında takip etmez.']),
    ('7. Haklarınız (KVKK m.11)', [
      'Veri sorumlusuna başvurarak şunları talep edebilirsiniz:',
      ['Kişisel verilerinizin işlenip işlenmediğini öğrenme ve bilgi talep etme',
@@ -63,7 +63,7 @@ TEXT = {
   'desc': 'Privacy notice for the InvibeGlobal website and contact form, including your rights under Turkish Law No. 6698 (KVKK).',
   'h1': 'Privacy notice',
   'lead': 'How we handle your personal data when you use the contact form, and the rights you have.',
-  'updated': 'Last updated: 23 December 2026',
+  'updated': 'Last updated: 24 December 2026',
   'body': [
    ('1. Data controller', [
      'The data controller under Turkish Personal Data Protection Law No. 6698 (KVKK) is InvibeGlobal.',
@@ -87,7 +87,7 @@ TEXT = {
    ('5. Retention', [
      'We keep requests and correspondence for as long as needed for the purpose and as required by law, then delete, destroy or anonymise them.']),
    ('6. Cookies', [
-     'This site does not use advertising or tracking cookies. Your language choice is kept only in your browser\'s local storage and is not sent to our server. The hosting infrastructure may keep strictly necessary technical logs for security and performance.']),
+     'This site does not use advertising or tracking cookies. Your language choice is kept only in your browser\'s local storage and is not sent to our server. The hosting infrastructure may keep strictly necessary technical logs for security and performance. We also use Cloudflare Web Analytics to measure aggregate visit statistics such as page views, performance, country and browser type; according to Cloudflare\'s documentation this measurement does not use cookies or browser storage and does not track visitors across sites.']),
    ('7. Your rights (KVKK Art. 11)', [
      'You may contact the controller to:',
      ['Find out whether your data is processed and request information',
@@ -107,7 +107,7 @@ TEXT = {
   'desc': 'Уведомление о конфиденциальности сайта InvibeGlobal и формы обратной связи, ваши права по закону Турции № 6698 (KVKK).',
   'h1': 'Политика конфиденциальности',
   'lead': 'Как мы обрабатываем ваши персональные данные при использовании формы связи и какие права у вас есть.',
-  'updated': 'Последнее обновление: 23 декабря 2026',
+  'updated': 'Последнее обновление: 24 декабря 2026',
   'body': [
    ('1. Оператор данных', [
      'Оператором персональных данных по закону Турции № 6698 (KVKK) является InvibeGlobal.',
@@ -131,7 +131,7 @@ TEXT = {
    ('5. Срок хранения', [
      'Мы храним запросы и переписку столько, сколько нужно для цели и требуется по закону, затем удаляем, уничтожаем или обезличиваем их.']),
    ('6. Cookie', [
-     'Сайт не использует рекламные и отслеживающие cookie. Выбранный язык хранится только в локальном хранилище вашего браузера и не отправляется на сервер. Хостинг-инфраструктура может вести обязательные технические журналы для безопасности и производительности.']),
+     'Сайт не использует рекламные и отслеживающие cookie. Выбранный язык хранится только в локальном хранилище вашего браузера и не отправляется на сервер. Хостинг-инфраструктура может вести обязательные технические журналы для безопасности и производительности. Кроме того, мы используем Cloudflare Web Analytics для сводной статистики посещений (просмотры страниц, производительность, страна и тип браузера); по документации Cloudflare этот сервис не использует cookie и хранилище браузера и не отслеживает посетителей между сайтами.']),
    ('7. Ваши права (KVKK ст. 11)', [
      'Вы можете обратиться к оператору, чтобы:',
      ['узнать, обрабатываются ли ваши данные, и запросить информацию',
