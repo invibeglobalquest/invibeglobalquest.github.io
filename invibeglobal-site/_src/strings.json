@@ -476,24 +476,84 @@
    "ru": "Дервиш, исполняющий сема перед гостями в историческом подземном зале в Стамбуле, вид со спины"
   },
   "g11": {
-   "tr": "Meşalelerle aydınlatılmış kırmızı tünelde ilerleyen ekip",
-   "en": "A team walking through a torch-lit red tunnel",
-   "ru": "Команда идёт по красному тоннелю, освещённому факелами"
+   "tr": "Ekip, ışıklı bir geçitte oyuna doğru ilerliyor",
+   "en": "A team heading into the game through a lit passage",
+   "ru": "Команда идёт к игре по освещённому проходу"
   },
   "g12": {
-   "tr": "Kibrit çöpleriyle kurulmuş bulmaca ve oyun masası",
-   "en": "A puzzle table with a matchstick riddle and wooden blocks",
-   "ru": "Игровой стол с головоломкой из спичек и деревянными блоками"
+   "tr": "Oyun alanında masa etrafında toplanan ekip",
+   "en": "A team gathered around a table in the game area",
+   "ru": "Команда собралась у стола на игровой площадке"
   },
   "g13": {
-   "tr": "Obeliskin önünde ipucu arayan ekip",
-   "en": "A team looking for clues in front of an obelisk",
-   "ru": "Команда ищет подсказки у обелиска"
+   "tr": "Şehir macerasında tarihî bir noktada ekip",
+   "en": "A team at a historic spot during a city adventure",
+   "ru": "Команда у исторического места во время городского приключения"
   },
   "g14": {
-   "tr": "Oyun finalindeki hazine sandığı",
-   "en": "The treasure chest at the finale of the game",
-   "ru": "Сундук с сокровищами в финале игры"
+   "tr": "Oyun alanında özenle hazırlanmış dekor detayı",
+   "en": "A carefully crafted decor detail in the game area",
+   "ru": "Тщательно проработанная деталь декора на игровой площадке"
+  },
+  "g15": {
+   "tr": "Işıklandırılmış tarihî yeraltı mekânında konuklar",
+   "en": "Guests in a lit historic underground venue",
+   "ru": "Гости в подсвеченном историческом подземном зале"
+  },
+  "g16": {
+   "tr": "Gece programında kadeh kaldıran konuklar",
+   "en": "Guests raising a glass at the evening party",
+   "ru": "Гости поднимают бокалы на вечерней вечеринке"
+  },
+  "g17": {
+   "tr": "Şehir macerasında bir an",
+   "en": "A moment from a city adventure",
+   "ru": "Момент городского приключения"
+  },
+  "g18": {
+   "tr": "Çarşıda baharat reyonu ve ekip",
+   "en": "Team at a spice stand in the bazaar",
+   "ru": "Команда у прилавка со специями на базаре"
+  },
+  "g19": {
+   "tr": "Katılımcı oyun sırasında telefonuna bakıyor",
+   "en": "A participant on their phone during the game",
+   "ru": "Участница с телефоном во время игры"
+  },
+  "g20": {
+   "tr": "Fenerli, maskeli oyun karakteri",
+   "en": "A masked character carrying a lantern",
+   "ru": "Персонаж в маске с фонарём"
+  },
+  "g21": {
+   "tr": "Katılımcı telefonda oyun görevini takip ediyor",
+   "en": "A participant following a game task on a phone",
+   "ru": "Участница выполняет игровое задание на телефоне"
+  },
+  "g22": {
+   "tr": "Fenerli, maskeli oyun karakteri",
+   "en": "A masked game character carrying a lantern",
+   "ru": "Персонаж игры в маске с фонарём"
+  },
+  "g23": {
+   "tr": "Gemide dans eden konuklar",
+   "en": "Guests dancing on a boat evening",
+   "ru": "Гости танцуют на вечере на борту"
+  },
+  "g24": {
+   "tr": "Oyun alanında mumlarla hazırlanmış masa",
+   "en": "A table set with candles in the game area",
+   "ru": "Стол со свечами на игровой площадке"
+  },
+  "g25": {
+   "tr": "Konukların izlediği sema gösterisi",
+   "en": "Guests watching a whirling dervish performance",
+   "ru": "Гости смотрят выступление дервишей"
+  },
+  "g26": {
+   "tr": "El yapımı dekor nesnesi, ayrıntı",
+   "en": "A handcrafted decor object, close-up",
+   "ru": "Предмет декора ручной работы, крупный план"
   }
  },
  "meta": {
