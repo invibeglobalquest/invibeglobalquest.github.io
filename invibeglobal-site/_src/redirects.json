@@ -20,5 +20,15 @@
  "/about": "/",
  "/en/about": "/en/",
  "/blog/sssss": "/blog/",
- "/en/blog/istanbul-da-uluslararasi-kongre-ve-zirve-yonetimi": "/blog/istanbul-da-uluslararasi-kongre-ve-zirve-yonetimi/"
+ "/en/blog/istanbul-da-uluslararasi-kongre-ve-zirve-yonetimi": "/blog/istanbul-da-uluslararasi-kongre-ve-zirve-yonetimi/",
+ "/contact": "/#contact",
+ "/contact-us": "/#contact",
+ "/iletisim": "/#contact",
+ "/en/contact": "/en/#contact",
+ "/en/contact-us": "/en/#contact",
+ "/ru/contact": "/ru/#contact",
+ "/ru/contact-us": "/ru/#contact",
+ "/services": "/hizmetler/",
+ "/en/about-us": "/en/",
+ "/about-us": "/"
 }
