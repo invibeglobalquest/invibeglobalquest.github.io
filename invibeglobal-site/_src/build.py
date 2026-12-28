@@ -837,7 +837,7 @@ def build_legal(lang):
 def org_node():
     return {'@type': 'Organization', '@id': SITE + '#org', 'name': 'InvibeGlobal', 'url': SITE,
             'logo': {'@type': 'ImageObject', 'url': SITE + 'logos/icon-192.png'},
-            'founder': {'@type': 'Person', 'name': 'Okay Yıldız', 'jobTitle': 'Founder', 'image': SITE + 'img/okay-yildiz.jpg'}}
+            'founder': {'@type': 'Person', 'name': 'Okay Yıldız', 'jobTitle': 'Co-founder', 'image': SITE + 'img/okay-yildiz.jpg'}}
 
 
 def svc_card(lang, key, from_path):

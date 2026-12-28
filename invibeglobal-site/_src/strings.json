@@ -174,10 +174,10 @@
   "m_priv_l": "Privacy and KVKK notice",
   "ft_pv": "Privacy and KVKK",
   "ft_ls": "Listed on",
-  "fnd0": "Founder",
-  "fnd_t": "Meet <em>Okay Yıldız</em>.",
-  "fnd_p": "Founder of InvibeGlobal. You can write directly to tell about your project.",
-  "fnd_r": "Founder, InvibeGlobal",
+  "fnd0": "Co-founder",
+  "fnd_t": "Co-founder: <em>Okay Yıldız</em>.",
+  "fnd_p": "Co-founder of InvibeGlobal. You can write directly to tell about your project.",
+  "fnd_r": "Co-founder, InvibeGlobal",
   "fnd_b": "Write on WhatsApp"
  },
  "ru": {
@@ -355,10 +355,10 @@
   "m_priv_l": "Политика конфиденциальности",
   "ft_pv": "Конфиденциальность",
   "ft_ls": "Мы в каталогах",
-  "fnd0": "Основатель",
-  "fnd_t": "Знакомьтесь: <em>Okay Yıldız</em>.",
-  "fnd_p": "Основатель InvibeGlobal. Расскажите о своём проекте — напишите напрямую.",
-  "fnd_r": "Основатель, InvibeGlobal",
+  "fnd0": "Сооснователь",
+  "fnd_t": "Сооснователь: <em>Okay Yıldız</em>.",
+  "fnd_p": "Сооснователь InvibeGlobal. Расскажите о своём проекте — напишите напрямую.",
+  "fnd_r": "Сооснователь, InvibeGlobal",
   "fnd_b": "Написать в WhatsApp"
  },
  "alt": {
@@ -568,9 +568,9 @@
    "ru": "Предмет декора ручной работы, крупный план"
   },
   "fnd": {
-   "tr": "Okay Yıldız, InvibeGlobal kurucusu",
-   "en": "Okay Yıldız, founder of InvibeGlobal",
-   "ru": "Okay Yıldız, основатель InvibeGlobal"
+   "tr": "Okay Yıldız, InvibeGlobal kurucu ortağı",
+   "en": "Okay Yıldız, co-founder of InvibeGlobal",
+   "ru": "Okay Yıldız, сооснователь InvibeGlobal"
   }
  },
  "meta": {
