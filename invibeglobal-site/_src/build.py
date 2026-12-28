@@ -580,7 +580,7 @@ def build_home(lang, posts):
            'address': {'@type': 'PostalAddress', 'streetAddress': 'Küçükbakkalköy Mah. Kayışdağı Cad. Allianz Plaza No: 1/108',
                        'addressLocality': 'Ataşehir', 'addressRegion': 'İstanbul', 'addressCountry': 'TR'},
            'areaServed': 'TR', 'knowsLanguage': ['tr', 'en', 'ru'],
-           'sameAs': ['https://www.instagram.com/invibeglobal/', 'https://www.linkedin.com/company/invibeglobal', 'https://www.youtube.com/@invibeglobal', 'https://clutch.co/profile/nvibeglobal', 'https://www.sortlist.com/agency/invibeglobal', 'https://t.me/invibeglobalistanbul']}
+           'sameAs': ['https://www.instagram.com/invibeglobal/', 'https://www.linkedin.com/company/invibeglobal', 'https://www.youtube.com/@invibeglobal', 'https://clutch.co/profile/nvibeglobal', 'https://www.sortlist.com/agency/invibeglobal', 'https://www.eventplanner.net/directory/15659_invibeglobal.html', 'https://t.me/invibeglobalistanbul']}
     faq_ld = {'@type': 'FAQPage', '@id': url(pg['path']) + '#faq', 'url': url(pg['path']) + '#faq', 'inLanguage': lang,
               'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq.pairs(lang, STR)]}
     ld = {'@context': 'https://schema.org', '@graph': [org, faq_ld]}
