@@ -99,6 +99,8 @@
 /en/russian/ /en/ 301
 /en/services/corporate-events /en/services/corporate-programs/ 301
 /en/services/corporate-events/ /en/services/corporate-programs/ 301
+/en/terms /en/privacy/ 301
+/en/terms/ /en/privacy/ 301
 /event-organization-istanbul /blog/event-organization-istanbul/ 301
 /event-organization-istanbul/ /blog/event-organization-istanbul/ 301
 /gallery /#gallery 301
@@ -169,6 +171,8 @@
 /ru/russian/ /ru/ 301
 /ru/services/corporate-events /ru/services/korporativnye-programmy/ 301
 /ru/services/corporate-events/ /ru/services/korporativnye-programmy/ 301
+/ru/terms /ru/privacy/ 301
+/ru/terms/ /ru/privacy/ 301
 /russian /ru/ 301
 /russian/ /ru/ 301
 /services /hizmetler/ 301
