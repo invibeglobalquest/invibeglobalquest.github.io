@@ -1,5 +1,6 @@
 ---
 title: İstanbul'da Kurumsal Etkinliklerde Medya ve PR Yönetimi
+seo_title: Kurumsal Etkinliklerde Medya ve PR
 date: 2026-07-20
 description: Kurumsal etkinlik, zirve ve lansmanların basında yer bulması için medya ilişkileri, basın bülteni ve PR operasyonu nasıl yönetilir? İstanbul örneğiyle.
 category: Medya ve PR

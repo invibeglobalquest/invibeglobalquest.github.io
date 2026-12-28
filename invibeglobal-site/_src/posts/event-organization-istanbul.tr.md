@@ -1,6 +1,6 @@
 ---
 title: İstanbul'da Etkinlik Organizasyonu: Rusya ve Orta Asya'dan Markalar İçin Güvenilir Deneyim
-seo_title: İstanbul'da Etkinlik Organizasyonu: Rusya ve Orta Asya
+seo_title: İstanbul Etkinlik Organizasyonu Rehberi
 date: 2026-07-16
 description: İstanbul'da Rusya ve Orta Asya'dan gelen markalar için etkinlik organizasyonu: dil desteği, VIP lojistik, B2B alanları, gala gecesi ve özel sosyal programlar.
 category: Planlama

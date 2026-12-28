@@ -1,6 +1,6 @@
 ---
 title: İstanbul'da Kurumsal Etkinliklerde Lojistik ve Filo Yönetimi
-seo_title: Kurumsal Etkinliklerde Lojistik ve Filo Yönetimi
+seo_title: Etkinlikte Lojistik ve Filo Yönetimi
 date: 2026-07-20
 description: Uluslararası zirveler için İstanbul'da lojistik ve filo yönetimi: havalimanı karşılama, ulaşım planı ve VIP konvoy organizasyonunda dikkat edilecekler.
 category: Lojistik

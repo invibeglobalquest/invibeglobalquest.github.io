@@ -1,5 +1,6 @@
 ---
 title: İstanbul'da Uluslararası Kongre ve Zirve Yönetimi
+seo_title: Uluslararası Kongre ve Zirve Yönetimi
 date: 2026-07-20
 description: Uluslararası kongre ve zirveler için İstanbul'un sunduğu kongre merkezleri, teknik altyapı ve profesyonel organizasyon stratejileri.
 category: Kongre ve Zirve

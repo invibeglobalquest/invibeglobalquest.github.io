@@ -1,6 +1,6 @@
 ---
 title: İstanbul'da Kurumsal Etkinliklerde Gastronomi ve Gurme Konseptler
-seo_title: Kurumsal Etkinliklerde Gastronomi ve Gurme Konseptler
+seo_title: Kurumsal Etkinlikte Gastronomi Konseptleri
 date: 2026-07-20
 description: Kurumsal etkinlik ve VIP gala yemeklerinde Türk misafirperverliğini modern gastronomiyle buluşturan menü planlama ve ikram stratejileri.
 category: Gastronomi

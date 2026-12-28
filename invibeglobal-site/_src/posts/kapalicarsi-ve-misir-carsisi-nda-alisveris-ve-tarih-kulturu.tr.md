@@ -1,5 +1,6 @@
 ---
 title: Kapalıçarşı ve Mısır Çarşısı'nda Alışveriş ve Tarih Kültürü
+seo_title: Kapalıçarşı ve Mısır Çarşısı Rehberi
 date: 2026-07-20
 description: Kapalıçarşı ve Mısır Çarşısı'nda alışveriş ve tarih kültürü: yerel zanaatkârlar, geleneksel ürünler ve kurumsal gruplar için çarşı programı önerileri.
 category: İstanbul Rehberi

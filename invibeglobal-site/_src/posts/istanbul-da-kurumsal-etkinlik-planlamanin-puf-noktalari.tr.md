@@ -1,5 +1,6 @@
 ---
 title: İstanbul'da Kurumsal Etkinlik Planlamanın Püf Noktaları
+seo_title: Kurumsal Etkinlik Planlamanın Püf Noktaları
 date: 2026-07-20
 description: İstanbul'da kurumsal etkinlik planlamanın püf noktaları: hedef, lokasyon, takvim, teknik altyapı, ulaşım, ikram, bütçe, güvenlik ve etkinlik sonrası takip.
 category: Planlama

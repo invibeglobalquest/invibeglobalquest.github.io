@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.invibeglobal.com/</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/"/>
@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://www.invibeglobal.com/en/</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/"/>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://www.invibeglobal.com/ru/</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/"/>
@@ -251,18 +251,54 @@
     <lastmod>2026-07-20</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/blog/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/blog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/blog/"/>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.invibeglobal.com/en/blog/</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/blog/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/blog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/blog/"/>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/ru/blog/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.invibeglobal.com/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.invibeglobal.com/en/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.invibeglobal.com/ru/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.invibeglobal.com/en/blog/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/ru/blog/organizatsiya-meropriyatiy-v-stambule/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/ru/blog/mice-v-turtsii-gid/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/en/blog/how-to-choose-event-agency-istanbul/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.invibeglobal.com/en/blog/mice-in-turkey-planning-guide/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.invibeglobal.com/en/blog/event-and-mice-services-in-turkey/</loc>

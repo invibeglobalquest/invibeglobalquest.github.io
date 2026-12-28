@@ -1,6 +1,6 @@
 ---
 title: İstanbul'da Kurumsal Etkinliklerde Yeni Trend: Hibrit Çözümler ve Lüks Ağırlama
-seo_title: Kurumsal Etkinlikte Yeni Trend: Hibrit ve Lüks Ağırlama
+seo_title: Hibrit ve Lüks Ağırlama: Yeni Trend
 date: 2026-07-20
 description: İstanbul'da kurumsal etkinliklerde hibrit teknolojiler ve lüks ağırlama trendleri: uluslararası markalar ve VIP heyetler için yeni nesil etkinlik kurguları.
 category: VIP ve Lüks

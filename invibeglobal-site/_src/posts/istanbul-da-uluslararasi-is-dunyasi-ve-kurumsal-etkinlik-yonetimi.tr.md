@@ -1,6 +1,6 @@
 ---
 title: İstanbul'da Uluslararası İş Dünyası ve Kurumsal Etkinlik Yönetimi
-seo_title: Uluslararası İş Dünyası ve Kurumsal Etkinlik Yönetimi
+seo_title: Uluslararası İş Dünyası ve Etkinlik Yönetimi
 date: 2026-07-20
 description: Küresel markalar ve yatırımcılar için İstanbul'da kurumsal etkinlik, VIP zirve ve modern operasyon yaklaşımı: mekân seçimi, protokol ve program akışı.
 category: Kongre ve Zirve

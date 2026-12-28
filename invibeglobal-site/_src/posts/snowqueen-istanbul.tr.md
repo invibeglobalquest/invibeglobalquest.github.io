@@ -1,6 +1,6 @@
 ---
 title: SnowQueen x İstanbul – InvibeGlobal ile Çarpıcı Bir Moda Kampanyası
-seo_title: SnowQueen x İstanbul: Moda Kampanyası Prodüksiyonu
+seo_title: SnowQueen x İstanbul: Moda Prodüksiyonu
 date: 2026-07-16
 description: Rus lüks moda markası SnowQueen'in İstanbul'daki kampanya çekimi: konsept, lokasyon, prodüksiyon ve lojistik süreci InvibeGlobal tarafından yönetildi.
 category: Proje

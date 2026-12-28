@@ -1,5 +1,6 @@
 ---
 title: İstanbul'da Luxury Lifestyle ve Boğaz Turu Deneyimi
+seo_title: Luxury Lifestyle ve Boğaz Turu Deneyimi
 date: 2026-07-20
 description: İstanbul Boğazı'nda lüks yaşam, özel yat kiralama ve VIP etkinlik deneyimleri: kurumsal misafirler için Boğaz turu ve gece programı fikirleri.
 category: VIP ve Lüks

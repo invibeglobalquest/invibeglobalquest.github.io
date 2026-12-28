@@ -1,6 +1,6 @@
 ---
 title: Türkiye'de Kurumsal Etkinlik Planlarken Dikkat Edilmesi Gereken 7 Kritik Faktör
-seo_title: Türkiye'de Kurumsal Etkinlik Planlama: 7 Kritik Faktör
+seo_title: Kurumsal Etkinlik Planlama: 7 Kritik Faktör
 date: 2026-07-16
 description: Türkiye'de kurumsal etkinlik planlarken 7 kritik faktör: mekân ve lojistik, hedef kitle, takvim, teknik altyapı, izinler, gastronomi ve sosyal program.
 category: Planlama

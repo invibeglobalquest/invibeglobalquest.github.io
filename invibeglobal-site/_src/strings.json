@@ -562,7 +562,7 @@
    "label": "Dil",
    "locale": "tr_TR",
    "path": "",
-   "title": "InvibeGlobal | Kurumsal Etkinlik, Kongre ve Lansman Organizasyonu",
+   "title": "Kurumsal Etkinlik ve Kongre Organizasyonu | InvibeGlobal",
    "desc": "Türkiye'nin her şehrinde lansman, kongre, toplantı ve kurumsal etkinlik organizasyonu. Tek ekip, tek muhatap. InvibeGlobal, İstanbul.",
    "ld": "Türkiye'nin her şehrinde kurumsal etkinlik, kongre ve lansman organizasyonu."
   },
@@ -571,7 +571,7 @@
    "label": "Language",
    "locale": "en_US",
    "path": "en/",
-   "title": "InvibeGlobal | Corporate Events, Congresses and Launches in Turkey",
+   "title": "Event & MICE Company in Istanbul, Turkey | InvibeGlobal",
    "desc": "Launches, congresses, meetings and corporate events in every city of Turkey. One team, one point of contact. InvibeGlobal, Istanbul.",
    "ld": "Corporate event, congress and launch organization in every city of Turkey."
   },
@@ -580,7 +580,7 @@
    "label": "Язык",
    "locale": "ru_RU",
    "path": "ru/",
-   "title": "InvibeGlobal | Корпоративные мероприятия, конгрессы и запуски в Турции",
+   "title": "Организация мероприятий в Стамбуле и Турции | InvibeGlobal",
    "desc": "Запуски, конгрессы, встречи и корпоративные мероприятия в любом городе Турции. Одна команда — один контакт. InvibeGlobal, Стамбул.",
    "ld": "Организация корпоративных мероприятий, конгрессов и запусков в любом городе Турции."
   }
@@ -648,7 +648,7 @@
    "all": "Tüm yazılar",
    "read": "Yazıyı oku",
    "min": "{n} dk okuma",
-   "idx_title": "Blog: Kurumsal Etkinlik, Kongre ve MICE Rehberi",
+   "idx_title": "Blog: Kurumsal Etkinlik ve MICE Rehberi",
    "idx_desc": "Türkiye'de kurumsal etkinlik, kongre, lansman ve MICE organizasyonu hakkında rehberler, planlama ipuçları ve İstanbul'dan notlar.",
    "idx_h1": "Etkinlik dünyasından rehberler ve notlar.",
    "idx_lead": "Türkiye'de kurumsal etkinlik, kongre ve lansman planlayanlar için pratik bilgiler. Sahadaki ekibimizden, İstanbul'dan.",
@@ -709,7 +709,7 @@
    "all": "All articles",
    "read": "Read article",
    "min": "{n} min read",
-   "idx_title": "Blog: Corporate Events, Congresses and MICE in Turkey",
+   "idx_title": "Blog: Corporate Events and MICE in Turkey",
    "idx_desc": "Guides, planning tips and notes from Istanbul on corporate events, congresses, launches and MICE in Turkey.",
    "idx_h1": "Guides and notes from the world of events.",
    "idx_lead": "Practical know-how for anyone planning corporate events, congresses and launches in Turkey, from our team on the ground in Istanbul.",
@@ -758,7 +758,7 @@
    "sv_more": "Our other solutions",
    "sv_rel": "Related articles",
    "sv_go": "Details",
-   "sv_hub_t": "Corporate Event Services: Launches, Congresses",
+   "sv_hub_t": "Corporate Event Services in Turkey",
    "sv_hub_d": "Launches, congresses, corporate programs, cultural experiences, video production and private events in every city of Turkey. One team, one point of contact.",
    "sv_hub_h1": "Our corporate event solutions",
    "sv_hub_lead": "From launches to congresses, corporate programs to video production: in every city of Turkey, with one team and one point of contact."
@@ -770,7 +770,7 @@
    "all": "Все статьи",
    "read": "Читать статью",
    "min": "{n} мин чтения",
-   "idx_title": "Блог: корпоративные мероприятия, конгрессы и MICE в Турции",
+   "idx_title": "Блог: мероприятия и MICE в Турции",
    "idx_desc": "Руководства, советы по планированию и заметки из Стамбула о корпоративных мероприятиях, конгрессах, запусках и MICE в Турции.",
    "idx_h1": "Руководства и заметки из мира событий.",
    "idx_lead": "Практические материалы для тех, кто планирует корпоративные мероприятия, конгрессы и запуски в Турции. От нашей команды на месте, в Стамбуле.",
@@ -819,7 +819,7 @@
    "sv_more": "Другие наши решения",
    "sv_rel": "Статьи по теме",
    "sv_go": "Подробнее",
-   "sv_hub_t": "Услуги: запуски, конгрессы, корпоративные мероприятия",
+   "sv_hub_t": "Услуги по организации мероприятий в Турции",
    "sv_hub_d": "Запуски, конгрессы, корпоративные программы, культурные впечатления, видеопродакшн и частные мероприятия в любом городе Турции. Одна команда — один контакт.",
    "sv_hub_h1": "Наши решения для корпоративных мероприятий",
    "sv_hub_lead": "От запусков до конгрессов, от корпоративных программ до видеопродакшна: в любом городе Турции, одной командой и с одним контактом."

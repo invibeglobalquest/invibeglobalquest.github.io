@@ -1,5 +1,6 @@
 ---
 title: İstanbul Tarihi Yarımada'da Bir Gün: Zaman İçinde Yürüyüş
+seo_title: İstanbul Tarihi Yarımada'da Bir Gün
 date: 2026-07-16
 description: Tarihi Yarımada'da tam gün yürüyüş rehberi: Eminönü'nden Kapalıçarşı, Ayasofya, Topkapı Sarayı ve Süleymaniye'ye durak durak planlanmış rota.
 category: İstanbul Rehberi

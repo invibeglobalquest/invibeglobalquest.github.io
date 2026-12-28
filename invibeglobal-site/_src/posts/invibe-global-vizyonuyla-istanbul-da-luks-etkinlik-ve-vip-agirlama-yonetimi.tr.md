@@ -1,6 +1,6 @@
 ---
 title: InvibeGlobal Vizyonuyla İstanbul'da Lüks Etkinlik ve VIP Ağırlama Yönetimi
-seo_title: İstanbul'da Lüks Etkinlik ve VIP Ağırlama Yönetimi
+seo_title: Lüks Etkinlik ve VIP Ağırlama, İstanbul
 date: 2026-07-20
 description: İstanbul'da uluslararası markalar ve VIP heyetler için lüks etkinlik ve ağırlama yönetimi: mekân, protokol, güvenlik, ulaşım ve kişiye özel deneyimler.
 category: VIP ve Lüks

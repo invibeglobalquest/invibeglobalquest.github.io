@@ -1,6 +1,6 @@
 ---
 title: İstanbul'un Prestijli Zirvelerinde Sponsorluk ve Marka Entegrasyonu Yönetimi
-seo_title: Zirvelerde Sponsorluk ve Marka Entegrasyonu Yönetimi
+seo_title: Zirvelerde Sponsorluk ve Marka Entegrasyonu
 date: 2026-07-20
 description: Prestijli zirvelerde sponsor markaların görünürlüğü: stratejik yerleşim, dijital entegrasyon ve ortaklık yönetimiyle sponsorluk değeri nasıl artırılır?
 category: Kongre ve Zirve

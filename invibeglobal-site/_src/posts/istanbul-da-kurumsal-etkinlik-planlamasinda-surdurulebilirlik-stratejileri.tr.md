@@ -1,6 +1,6 @@
 ---
 title: İstanbul'da Kurumsal Etkinlik Planlamasında Sürdürülebilirlik Stratejileri
-seo_title: Kurumsal Etkinlikte Sürdürülebilirlik Stratejileri
+seo_title: Etkinlikte Sürdürülebilirlik Stratejileri
 date: 2026-07-20
 description: İstanbul'daki kurumsal etkinliklerde sıfır atık, kağıtsız operasyon ve yeşil lojistik uygulamalarıyla sürdürülebilir etkinlik planlama stratejileri.
 category: Sürdürülebilirlik

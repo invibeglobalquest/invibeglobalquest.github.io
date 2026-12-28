@@ -97,7 +97,7 @@ TEXT = {
     ),
     'culture': dict(
         h1="Cultural and City Experiences in Istanbul",
-        seo="Istanbul Cultural Programs and City Experiences",
+        seo="Istanbul Cultural Programs & City Experiences",
         desc="Private shows in historic venues, whirling dervish programs, city tours and Bosphorus boat programs for corporate groups in Istanbul.",
         lead="Private programs, tailored to your corporate group, that introduce your guests to the history and culture of Istanbul up close.",
         intro="Istanbul offers an exceptionally rich range of cultural experiences for corporate groups. From the venues of the historic peninsula to the Bosphorus shore, "

@@ -1,6 +1,6 @@
 ---
 title: Karaköy'deki Mısır Satıcısı Fenomeni: Etkinlik Turizmi İçin Yeni Bir Mıknatıs
-seo_title: Karaköy'deki Mısır Satıcısı Fenomeni ve Etkinlik Turizmi
+seo_title: Karaköy Mısır Satıcısı ve Etkinlik Turizmi
 date: 2026-07-16
 description: Karaköy'deki mısır satıcısı fenomeni ve sokak lezzetlerinin etkinlik turizmindeki yeri: kurumsal misafirler için otantik İstanbul deneyimi.
 category: İstanbul Rehberi

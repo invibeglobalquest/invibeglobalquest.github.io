@@ -102,7 +102,7 @@ TEXT = {
     ),
     'culture': dict(
         h1="İstanbul'da kültür ve şehir deneyimleri",
-        seo="İstanbul'da Sema ve Şehir Deneyimi Programları",
+        seo="İstanbul Sema ve Şehir Deneyim Programları",
         desc="İstanbul'da kurumsal gruplar için tarihi mekânlarda özel gösteriler, sema programı, şehir turları ve Boğaz'da tekne programları. Gruba özel kurgulanır.",
         lead="Konuklarınızı İstanbul'un tarihi ve kültürüyle yakından tanıştıran, kurumsal gruplarınıza özel kurgulanmış programlar.",
         intro="İstanbul, kurumsal gruplara sunulabilecek kültür deneyimleri açısından çok zengin bir şehir. Tarihi yarımadanın mekânlarından Boğaz kıyısına, geleneksel gösterilerden "
