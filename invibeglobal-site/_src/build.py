@@ -135,7 +135,7 @@ def package(zip_path):
         listed = [i.filename for i in infos]
         if z.testzip():
             bad.append('the zip is damaged')
-        for need in ('index.html', '_redirects', 'sitemap.xml', 'robots.txt'):
+        for need in ('index.html', '_redirects', '_headers', 'sitemap.xml', 'robots.txt'):
             if need not in listed:
                 bad.append('%s is not at the top level of the zip' % need)
         if len(infos) > 20000:
@@ -508,8 +508,27 @@ def finish(text, pg):
     return text
 
 
+WEBP_SKIP = re.compile(r'<meta\b[^>]*>|<script type="application/ld\+json">.*?</script>', re.S)
+
+
+def webpify(text):
+    """img/NAME.jpg -> img/NAME.webp in the page body when a WebP copy exists (about a third lighter). Left alone on purpose:
+    <meta> tags (og:image, twitter:image: social networks want JPEG) and the JSON-LD blocks."""
+    def swap(m):
+        return m.group(0)[:-4] + '.webp' if os.path.exists(os.path.join(OUT, 'img', m.group(1) + '.webp')) else m.group(0)
+    parts, last, out = [], 0, []
+    for m in WEBP_SKIP.finditer(text):
+        out.append(re.sub(r'img/([A-Za-z0-9_-]+)\.jpg', swap, text[last:m.start()]))
+        out.append(m.group(0))
+        last = m.end()
+    out.append(re.sub(r'img/([A-Za-z0-9_-]+)\.jpg', swap, text[last:]))
+    return ''.join(out)
+
+
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    if path.endswith('.html'):
+        text = webpify(text)
     with open(path, 'w', encoding='utf-8') as f:
         f.write(text)
     written.append(os.path.relpath(path, OUT))
@@ -817,7 +836,8 @@ def build_legal(lang):
 
 def org_node():
     return {'@type': 'Organization', '@id': SITE + '#org', 'name': 'InvibeGlobal', 'url': SITE,
-            'logo': {'@type': 'ImageObject', 'url': SITE + 'logos/icon-192.png'}}
+            'logo': {'@type': 'ImageObject', 'url': SITE + 'logos/icon-192.png'},
+            'founder': {'@type': 'Person', 'name': 'Okay Yıldız', 'jobTitle': 'Founder', 'image': SITE + 'img/okay-yildiz.jpg'}}
 
 
 def svc_card(lang, key, from_path):
@@ -1037,6 +1057,7 @@ def main():
         build_post(p, posts)
     build_sitemap(posts)
     build_redirects(posts)
+    write(os.path.join(OUT, '_headers'), rd('headers.txt'))
     # strings sanity
     used = set(re.findall(r'data-k="(\w+)"', rd('template.html') + ''.join(PARTIALS.values()))) | \
         {'p_' + k for k in re.findall(r'data-kp="(\w+)"', rd('template.html'))} | set(re.findall(r'data-kal="(\w+)"', rd('template.html'))) | GEN_KEYS

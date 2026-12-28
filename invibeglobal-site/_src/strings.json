@@ -75,7 +75,7 @@
   "qb": "Go to the Invibe Quest site",
   "qb2": "See a sample game",
   "rf0": "References",
-  "rf_t": "Brands that <em>trust us</em>.",
+  "rf_t": "Brands we have <em>worked with</em>.",
   "rf_p": "+ confidential private events",
   "rf_n": "We cannot name many of the brands and companies we work with because of confidentiality agreements (NDA). These are private events. Reference details are shared on request.",
   "s1t": "Brief",
@@ -173,7 +173,12 @@
   "sv_al": "Areas of expertise",
   "m_priv_l": "Privacy and KVKK notice",
   "ft_pv": "Privacy and KVKK",
-  "ft_ls": "Listed on"
+  "ft_ls": "Listed on",
+  "fnd0": "Founder",
+  "fnd_t": "Meet <em>Okay Yıldız</em>.",
+  "fnd_p": "Founder of InvibeGlobal. You can write directly to tell about your project.",
+  "fnd_r": "Founder, InvibeGlobal",
+  "fnd_b": "Write on WhatsApp"
  },
  "ru": {
   "he": "MICE · Встречи, инсентив-туры, конференции, события",
@@ -251,7 +256,7 @@
   "qb": "Перейти на сайт Invibe Quest",
   "qb2": "Посмотреть пример игры",
   "rf0": "Клиенты",
-  "rf_t": "Бренды, которые <em>нам доверяют</em>.",
+  "rf_t": "Бренды, <em>с которыми мы работали</em>.",
   "rf_p": "+ закрытые мероприятия (NDA)",
   "rf_n": "Мы не можем называть многие бренды и компании, с которыми работаем, из-за соглашений о конфиденциальности (NDA). Это закрытые (private) мероприятия. Подробности — по запросу.",
   "s1t": "Бриф",
@@ -349,7 +354,12 @@
   "sv_al": "Наши направления",
   "m_priv_l": "Политика конфиденциальности",
   "ft_pv": "Конфиденциальность",
-  "ft_ls": "Мы в каталогах"
+  "ft_ls": "Мы в каталогах",
+  "fnd0": "Основатель",
+  "fnd_t": "Знакомьтесь: <em>Okay Yıldız</em>.",
+  "fnd_p": "Основатель InvibeGlobal. Расскажите о своём проекте — напишите напрямую.",
+  "fnd_r": "Основатель, InvibeGlobal",
+  "fnd_b": "Написать в WhatsApp"
  },
  "alt": {
   "p1": {
@@ -556,6 +566,11 @@
    "tr": "El yapımı dekor nesnesi, ayrıntı",
    "en": "A handcrafted decor object, close-up",
    "ru": "Предмет декора ручной работы, крупный план"
+  },
+  "fnd": {
+   "tr": "Okay Yıldız, InvibeGlobal kurucusu",
+   "en": "Okay Yıldız, founder of InvibeGlobal",
+   "ru": "Okay Yıldız, основатель InvibeGlobal"
   }
  },
  "meta": {

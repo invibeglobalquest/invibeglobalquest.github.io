@@ -72,5 +72,6 @@ window.IGU={$,$$,L,TXT,reduce,hasIO};
   x.addEventListener('click',()=>{bar.classList.remove('show');try{sessionStorage.setItem('ig_bn','1')}catch(e){}setTimeout(()=>bar.remove(),500)});
   bar.append(t,go,x);document.body.appendChild(bar);
   setTimeout(()=>bar.classList.add('show'),1500);
+  setTimeout(()=>{if(bar.isConnected){bar.classList.remove('show');setTimeout(()=>bar.remove(),500)}},13500);
 })();
 })();

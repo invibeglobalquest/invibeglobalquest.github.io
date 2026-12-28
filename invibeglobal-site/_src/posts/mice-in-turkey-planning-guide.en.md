@@ -2,7 +2,7 @@
 title: MICE in Turkey: A Planning Guide for Conferences, Incentives and Corporate Meetings
 seo_title: MICE in Turkey: A Planning Guide
 date: 2026-12-28
-description: How to plan a conference, incentive trip or corporate meeting in Turkey: which cities fit which formats, the planning steps, common mistakes and what to look for in a partner.
+description: How to plan a conference, incentive trip or corporate meeting in Turkey: cities and formats, planning steps, common mistakes and how to choose a partner.
 category: MICE
 tags: [MICE, Turkey, incentive travel, conferences]
 cover: img/hero.jpg
