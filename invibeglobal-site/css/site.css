@@ -563,10 +563,6 @@ footer{background:#000;color:#9a98a1;font-size:15px}
 .priv a:hover{color:var(--gold)}
 .fbot .pvl{margin-left:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;opacity:.85}
 .fbot .pvl:hover{opacity:1}
-.wa-fab{position:fixed;z-index:45;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .25s,bottom .3s}
-.wa-fab:hover{transform:scale(1.08)}
-@media(min-width:561px){body:has(.langbar.show) .wa-fab{bottom:calc(92px + env(safe-area-inset-bottom))}}
-@media print{.wa-fab{display:none}}
 .fnd-s{position:relative;overflow:hidden;padding:clamp(40px,5vw,60px) 0 calc(min(10.4vw,136px)*1.05 + 16px);border-top:1px solid rgba(255,255,255,.08)}
 .fnd{display:flex;gap:22px;align-items:center}.fnd-t{max-width:760px}
 .fnd-ph{flex:none;width:84px;height:84px;margin:0;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,.35)}
